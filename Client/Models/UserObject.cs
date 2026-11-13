@@ -414,6 +414,7 @@ namespace Client.Models
         }
         public void AttemptAction(ObjectAction action)
         {
+            GameScene.Game.Navigation?.ActionIntent();
             if (CEnvir.Now < NextActionTime || ActionQueue.Count > 0) return;
             if (CEnvir.Now < ServerTime) return; //Next Server response Time.
 
@@ -583,6 +584,8 @@ namespace Client.Models
                     MoveTime = CEnvir.Now + Globals.MoveTime;
 
                     CEnvir.Enqueue(new C.Move { Direction = action.Direction, Distance = MoveDistance });
+                    if (CEnvir.Connection != null && !CEnvir.GameUiOperationsBlocked)
+                        GameScene.Game.Navigation?.MoveSent(CurrentLocation, action.Direction, MoveDistance);
                     GameScene.Game.CanRun = true;
                     break;
                 case MirAction.Attack:

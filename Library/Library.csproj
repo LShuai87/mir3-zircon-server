@@ -60,6 +60,8 @@
     <Compile Include="Network\BaseConnection.cs" />
     <Compile Include="Network\ClientPackets.cs" />
     <Compile Include="Network\GeneralPackets.cs" />
+    <Compile Include="Network\MapNpcEntry.cs" />
+    <Compile Include="Network\ProtocolCompatibility.cs" />
     <Compile Include="Network\Packet.cs" />
     <Compile Include="Network\ServerPackets.cs" />
     <Compile Include="Stat.cs" />

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -17,7 +17,7 @@ using C = Library.Network.ClientPackets;
 //Cleaned
 namespace Client.Scenes.Views
 {
-    public sealed  class BigMapDialog : DXWindow
+    public sealed partial class BigMapDialog : DXWindow
     {
         #region Properties
 
@@ -47,17 +47,19 @@ namespace Client.Scenes.Views
 
             MapInfoObjects.Clear();
 
+            ClearNavigationMarkers();
             if (SelectedInfo == null) return;
 
             TitleLabel.Text = SelectedInfo.Description;
             Image.Index = SelectedInfo.MiniMap;
 
-            SetClientSize(Image.Size);
+            FitNavigationWindow();
             Location = new Point((GameScene.Game.Size.Width - Size.Width) / 2, (GameScene.Game.Size.Height - Size.Height) / 2);
 
             Size size = GetMapSize(SelectedInfo.FileName);
-            ScaleX = Image.Size.Width / (float)size.Width;
-            ScaleY = Image.Size.Height / (float)size.Height;
+            navigationMapSize = size;
+            ScaleX = size.Width > 0 && Image.Index >= 0 && Image.Library != null ? Image.Size.Width / (float)size.Width : 0;
+            ScaleY = size.Height > 0 && Image.Index >= 0 && Image.Library != null ? Image.Size.Height / (float)size.Height : 0;
 
             foreach (NPCInfo ob in Globals.NPCInfoList.Binding)
                 Update(ob);
@@ -72,7 +74,7 @@ namespace Client.Scenes.Views
         }
         private Size GetMapSize(string fileName)
         {
-            if (!File.Exists(Config.MapPath + fileName + ".map")) return Size.Empty;
+            if (!File.Exists(Config.MapPath + fileName + ".map") || new FileInfo(Config.MapPath + fileName + ".map").Length < 26) return Size.Empty;
 
             using (FileStream stream = File.OpenRead(Config.MapPath + fileName + ".map"))
             using (BinaryReader reader = new BinaryReader(stream))
@@ -101,12 +103,14 @@ namespace Client.Scenes.Views
 
             Panel.Location = ClientArea.Location;
             Panel.Size = ClientArea.Size;
+            LayoutNavigationUi();
         }
         public override void OnIsVisibleChanged(bool oValue, bool nValue)
         {
             base.OnIsVisibleChanged(oValue, nValue);
 
             SelectedInfo = IsVisible ? GameScene.Game.MapControl.MapInfo : null;
+            if (IsVisible) { GameScene.Game.Navigation?.RefreshDirectory(); RefreshNavigationUi(); }
 
         }
         public override void OnOpacityChanged(float oValue, float nValue)
@@ -163,6 +167,7 @@ namespace Client.Scenes.Views
                 LibraryFile = LibraryFile.MiniMap,
             };
             Image.MouseClick += Image_MouseClick;
+            InitializeNavigationUi();
         }
 
         private sealed class CloseButtonArtwork : DXControl
@@ -235,23 +240,17 @@ namespace Client.Scenes.Views
 
         private void Image_MouseClick(object sender, MouseEventArgs e)
         {
-
-            //if (SelectedInfo != GameScene.Game.MapControl.MapInfo) return;
-
-            //if (MapObject.User.Buffs.All(z => z.Type != BuffType.Developer))
-            //if (!SelectedInfo.AllowRT || !SelectedInfo.AllowTT || !GameScene.Game.MapControl.MapInfo.AllowRT || !GameScene.Game.MapControl.MapInfo.AllowTT) return;
-
-
-            if ((e.Button & MouseButtons.Right) == MouseButtons.Right)
+            if (e == null || SelectedInfo == null || !MapNavigationOverlay.IsClick(imagePointerDown, e.Location, imagePointerDragged)) return;
+            Point point;
+            if (!MapNavigationOverlay.TryMapPoint(e.Location, Image.DisplayArea, MapNavigationOverlay.VisibleBounds(Image),
+                ScaleX, ScaleY, navigationMapSize, out point)) return;
+            if (e.Button == MouseButtons.Left && CurrentNavigationMap) GameScene.Game.Navigation.NavigateTo(point);
+            else if (e.Button == MouseButtons.Right)
             {
-                //TODO Teleport Ring
-                int x = (int)((e.Location.X - Image.DisplayArea.X) / ScaleX);
-                int y = (int)((e.Location.Y - Image.DisplayArea.Y) / ScaleY);
-               
-                CEnvir.Enqueue(new C.TeleportRing { Location = new Point(x, y), Index = SelectedInfo.Index });
+                GameScene.Game.Navigation?.Cancel("手动传送已停止寻路");
+                CEnvir.Enqueue(new C.TeleportRing { Location = point, Index = SelectedInfo.Index });
             }
         }
-
         #region Methods
         public override void Draw()
         {
@@ -271,6 +270,8 @@ namespace Client.Scenes.Views
         }
         public void Update(NPCInfo ob)
         {
+            if (CurrentNavigationMap) { RefreshActualNpcMarkers(); return; }
+            ClearNavigationMarkers();
             if (SelectedInfo == null) return;
 
             DXControl control;
@@ -296,6 +297,7 @@ namespace Client.Scenes.Views
             MapInfoObjects[ob] = control;
 
             Size size = GetMapSize(SelectedInfo.FileName);
+            if (size.Width <= 0 || size.Height <= 0 || ScaleX <= 0 || ScaleY <= 0) return;
 
             if (ob.Region.PointList == null)
                 ob.Region.CreatePoints(size.Width);
@@ -327,6 +329,7 @@ namespace Client.Scenes.Views
             if (ob.DestinationRegion?.Map == null || ob.Icon == MapIcon.None) return;
 
             Size size = GetMapSize(SelectedInfo.FileName);
+            if (size.Width <= 0 || size.Height <= 0 || ScaleX <= 0 || ScaleY <= 0) return;
 
             if (ob.SourceRegion.PointList == null)
                 ob.SourceRegion.CreatePoints(size.Width);
@@ -393,6 +396,7 @@ namespace Client.Scenes.Views
         }
         public void Update(ClientObjectData ob)
         {
+            ClearNavigationMarkers();
             if (SelectedInfo == null) return;
 
 
@@ -523,6 +527,7 @@ namespace Client.Scenes.Views
 
             if (disposing)
             {
+                ClearNavigationMarkers();
                 _SelectedInfo = null;
                 SelectedInfoChanged = null;
 

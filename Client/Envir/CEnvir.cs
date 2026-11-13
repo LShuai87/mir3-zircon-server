@@ -14,6 +14,7 @@ using Client.Scenes.Views;
 using Client.UserModels;
 using Library;
 using Library.Network;
+using C = Library.Network.ClientPackets;
 using Library.SystemModels;
 using MirDB;
 using SlimDX.Direct3D9;
@@ -409,6 +410,8 @@ namespace Client.Envir
         {
             // Direct connection heartbeat/response processing remains available.
             if (GameUiOperationsBlocked) return;
+            if (packet is C.NPCCall || packet is C.Mount || packet is C.MarriageTeleport || packet is C.TeleportRing)
+                GameScene.Game?.Navigation?.Interrupt("主动操作，寻路已停止");
             Connection?.Enqueue(packet);
         }
 

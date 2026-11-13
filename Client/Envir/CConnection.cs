@@ -27,6 +27,8 @@ namespace Client.Envir
 
         public int Ping;
 
+        private bool versionChallengeAnswered;
+
         public CConnection(TcpClient client)
             : base(client)
         {
@@ -45,6 +47,7 @@ namespace Client.Envir
         }
         public override void Disconnect()
         {
+            GameScene.Game?.Navigation?.Interrupt("连接断开，寻路已停止");
             base.Disconnect();
             GameScene.Game?.MonsterBox?.Clear();
 
@@ -73,6 +76,7 @@ namespace Client.Envir
         public void Process(G.Disconnect p)
         {
             Disconnecting = true;
+            GameScene.Game?.Navigation?.Interrupt("连接断开，寻路已停止");
             GameScene.Game?.MonsterBox?.Clear();
 
             LoginScene scene = DXControl.ActiveScene as LoginScene;
@@ -126,6 +130,7 @@ namespace Client.Envir
         }
         public void Process(G.Connected p)
         {
+            versionChallengeAnswered = false;
             Enqueue(new G.Connected());
             ServerConnected = true;
 
@@ -139,10 +144,22 @@ namespace Client.Envir
                     clientHash = md5.ComputeHash(stream);
             }
 
-            Enqueue(new G.Version { ClientHash = clientHash });
+            Enqueue(new G.Version { ClientHash = ProtocolCompatibility.CreateVersionHash(clientHash) });
+            versionChallengeAnswered = true;
         }
         public void Process(G.GoodVersion p)
         {
+            if (Disconnecting) return;
+            if (!versionChallengeAnswered)
+            {
+                // A legacy server with CheckVersion=false skips the challenge and
+                // would otherwise accept incompatible reflected gameplay IDs.
+                CEnvir.WrongVersion = true;
+                var rejected = new G.Disconnect { Reason = DisconnectReason.WrongVersion };
+                SendDisconnect(rejected);
+                Process(rejected);
+                return;
+            }
             LoginScene scene = DXControl.ActiveScene as LoginScene;
             scene?.ShowLogin();
 
@@ -782,7 +799,9 @@ namespace Client.Envir
         public void Process(S.MapChanged p)
         {
             GameScene.Game.MonsterBox.Suppress(GameScene.Game.MouseObject, GameScene.Game.FocusObject);
-            GameScene.Game.MapControl.MapInfo = Globals.MapInfoList.Binding.FirstOrDefault(x => x.Index == p.MapIndex);
+            var nextMap = Globals.MapInfoList.Binding.FirstOrDefault(x => x.Index == p.MapIndex);
+            if (GameScene.Game.MapControl.MapInfo == nextMap) GameScene.Game.Navigation?.MapChanged();
+            GameScene.Game.MapControl.MapInfo = nextMap;
 
             MapObject.User.NameChanged();
         }
@@ -793,7 +812,13 @@ namespace Client.Envir
 
         public void Process(S.UserLocation p)
         {
-            GameScene.Game.Displacement(p.Direction, p.Location);
+            bool correction = GameScene.Game.Navigation?.MoveRejected(p.Location) == true;
+            GameScene.Game.Displacement(p.Direction, p.Location, correction);
+        }
+
+        public void Process(S.MapNpcListResponse p)
+        {
+            GameScene.Game?.Navigation?.DirectoryReceived(p);
         }
         public void Process(S.ObjectRemove p)
         {
@@ -959,7 +984,7 @@ namespace Client.Envir
         {
             if (MapObject.User.ObjectID == p.ObjectID && !GameScene.Game.Observer)
             {
-
+                GameScene.Game.Navigation?.MoveAcknowledged(p.Location, p.Direction, p.Distance);
                 if (MapObject.User.CurrentLocation != p.Location || MapObject.User.Direction != p.Direction)
                     GameScene.Game.Displacement(p.Direction, p.Location);
                 MapObject.User.ServerTime = DateTime.MinValue;
@@ -979,6 +1004,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectPushed p)
         {
+            if (p.ObjectID == MapObject.User?.ObjectID) GameScene.Game.Navigation?.Interrupt("被强制移动，寻路已停止");
             foreach (MapObject ob in GameScene.Game.MapControl.Objects)
             {
                 if (ob.ObjectID != p.ObjectID) continue;
@@ -1067,6 +1093,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectDash p)
         {
+            if (p.ObjectID == MapObject.User?.ObjectID) GameScene.Game.Navigation?.Interrupt("被强制移动，寻路已停止");
             
 
             if (MapObject.User.ObjectID == p.ObjectID && !GameScene.Game.Observer)
@@ -1183,6 +1210,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectDied p)
         {
+            if (p.ObjectID == MapObject.User?.ObjectID) GameScene.Game.Navigation?.Interrupt("角色死亡，寻路已停止");
             foreach (MapObject ob in GameScene.Game.MapControl.Objects)
             {
                 if (ob.ObjectID != p.ObjectID) continue;

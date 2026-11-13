@@ -132,6 +132,7 @@
     <Compile Include="Envir\Translations\EnglishMessages.cs" />
     <Compile Include="Envir\Translations\StringMessages.cs" />
     <Compile Include="Envir\SConnection.cs" />
+    <Compile Include="Envir\SConnection.MapNpcDirectory.cs" />
     <Compile Include="Envir\SEnvir.cs" />
     <Compile Include="Models\ConquestWar.cs" />
     <Compile Include="Models\DelayedAction.cs" />

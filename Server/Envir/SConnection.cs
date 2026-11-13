@@ -16,7 +16,7 @@ using S = Library.Network.ServerPackets;
 
 namespace Server.Envir
 {
-    public sealed class SConnection : BaseConnection
+    public sealed partial class SConnection : BaseConnection
     {
         private static int SessionCount;
 
@@ -244,20 +244,17 @@ namespace Server.Envir
         }
         public void Process(G.Connected p)
         {
-            if (Config.CheckVersion)
-            {
-                Enqueue(new G.CheckVersion());
-                return;
-            }
+            if (Stage != GameStage.None) return;
 
-            Stage = GameStage.Login;
-            Enqueue(new G.GoodVersion());
+            // Protocol compatibility is mandatory even when executable MD5 checks
+            // are disabled: reflected non-General packet IDs changed in revision 2.
+            Enqueue(new G.CheckVersion());
         }
         public void Process(G.Version p)
         {
             if (Stage != GameStage.None) return;
 
-            if (!Functions.IsMatch(Config.ClientHash, p.ClientHash))
+            if (!ProtocolCompatibility.IsCompatible(p.ClientHash, Config.ClientHash, Config.CheckVersion))
             {
                 SendDisconnect(new G.Disconnect { Reason = DisconnectReason.WrongVersion });
                 return;

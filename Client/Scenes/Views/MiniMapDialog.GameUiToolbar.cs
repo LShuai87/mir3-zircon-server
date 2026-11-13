@@ -24,6 +24,8 @@ namespace Client.Scenes.Views
                     bigMap.Visible = true;
                     bigMap.SelectedInfo = mapSource.MapInfo;
                     bigMap.BringToFront();
+                    // Keep the always-visible minimap HUD and its reopen/zoom controls accessible.
+                    BringToFront();
                 };
             }
             if (gameUiTransparency == null)
