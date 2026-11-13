@@ -141,6 +141,9 @@
     <Compile Include="Models\PlayerObject.cs" />
     <Compile Include="Models\SpellObject.cs" />
     <Compile Include="Models\UserObject.cs" />
+    <Compile Include="Navigation\NavigationSearch.cs" />
+    <Compile Include="Navigation\NavigationMoveGate.cs" />
+    <Compile Include="Navigation\MapNavigationController.cs" />
     <Compile Include="Controls\DXImageControl.cs" />
     <Compile Include="Controls\DXItemCell.cs" />
     <Compile Include="Controls\DXItemGrid.cs" />
@@ -166,6 +169,9 @@
     <Compile Include="Scenes\Views\BeltDialog.cs" />
     <Compile Include="Scenes\Views\BeltDialog.GameUi.cs" />
     <Compile Include="Scenes\Views\BigMapDialog.cs" />
+    <Compile Include="Scenes\Views\MapNavigationOverlay.cs" />
+    <Compile Include="Scenes\Views\MiniMapDialog.Navigation.cs" />
+    <Compile Include="Scenes\Views\BigMapDialog.Navigation.cs" />
     <Compile Include="Scenes\Views\BuffDialog.cs" />
     <Compile Include="Scenes\Views\CharacterDialog.cs" />
     <Compile Include="Scenes\Views\ChatOptionsDialog.cs" />

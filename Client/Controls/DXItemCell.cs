@@ -709,6 +709,8 @@ namespace Client.Controls
         }
         public void MoveItem()
         {
+            if (GridType == GridType.Equipment || SelectedCell?.GridType == GridType.Equipment)
+                GameScene.Game?.Navigation?.Interrupt("手动装备操作，寻路已停止");
             if (SelectedCell == null)
             {
                 if (Item == null) return;
@@ -789,6 +791,7 @@ namespace Client.Controls
         }
         public void ToEquipment(DXItemCell fromCell)
         {
+            GameScene.Game?.Navigation?.Interrupt("手动装备操作，寻路已停止");
             if (Locked || ReadOnly) return;
 
             if (Item != null && (Item.Flags & UserItemFlags.Marriage) == UserItemFlags.Marriage) return;
@@ -1354,6 +1357,7 @@ namespace Client.Controls
 
         public bool UseItem()
         {
+            GameScene.Game?.Navigation?.Interrupt("手动物品操作，寻路已停止");
             if (Item == null || Locked || ReadOnly || SelectedCell == this || (!Linked && Link != null) || !GameScene.Game.CanUseItem(Item) || GameScene.Game.Observer) return false;
 
             if (GridType == GridType.Belt || GridType == GridType.Belt)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -101,6 +101,7 @@ namespace Client.Scenes.Views
             mapSource = GameScene.Game.MapControl;
             mapSource.MapInfoChanged += MapControl_MapInfoChanged;
             Image.Moving += Image_Moving;
+            InitializeNavigationUi();
         }
 
         #region Methods
@@ -155,6 +156,7 @@ namespace Client.Scenes.Views
 
         private void MapControl_MapInfoChanged(object sender, EventArgs e)
         {
+            ClearNavigationMarkers();
             foreach (DXControl temp in MapInfoObjects.Values)
                 temp.Dispose();
 
@@ -195,54 +197,8 @@ namespace Client.Scenes.Views
 
         public void Update(NPCInfo ob)
         {
-            if (mapSource.MapInfo == null || ScaleX <= 0 || ScaleY <= 0) return;
-
-            DXControl control;
-
-            if (!MapInfoObjects.TryGetValue(ob, out control))
-            {
-                if (ob.Region?.Map != GameScene.Game.MapControl.MapInfo) return;
-
-                control = GameScene.Game.GetNPCControl(ob);
-                control.Parent = Image;
-                control.Opacity = Opacity;
-
-                MapInfoObjects[ob] = control;
-            }
-            else if ((QuestIcon)control.Tag == ob.CurrentIcon) return;
-
-            control.Dispose();
-            MapInfoObjects.Remove(ob);
-            if (ob.Region?.Map != GameScene.Game.MapControl.MapInfo) return;
-
-            control = GameScene.Game.GetNPCControl(ob);
-            control.Parent = Image;
-            control.Opacity = Opacity;
-            MapInfoObjects[ob] = control;
-
-            if (ob.Region.PointList == null)
-                ob.Region.CreatePoints(GameScene.Game.MapControl.Width);
-
-            int minX = GameScene.Game.MapControl.Width, maxX = 0, minY = GameScene.Game.MapControl.Height, maxY = 0;
-
-            foreach (Point point in ob.Region.PointList)
-            {
-                if (point.X < minX)
-                    minX = point.X;
-                if (point.X > maxX)
-                    maxX = point.X;
-
-                if (point.Y < minY)
-                    minY = point.Y;
-                if (point.Y > maxY)
-                    maxY = point.Y;
-            }
-
-            int x = (minX + maxX) / 2;
-            int y = (minY + maxY) / 2;
-
-
-            control.Location = new Point((int)(ScaleX * x) - control.Size.Width / 2, (int)(ScaleY * y) - control.Size.Height / 2);
+            // Region centers are not runtime NPC positions. Only actual directory entries are navigable.
+            RefreshNavigationNpcMarkers();
         }
         public void Update(MovementInfo ob)
         {
@@ -504,6 +460,7 @@ namespace Client.Scenes.Views
         {
             if (disposing)
             {
+                ClearNavigationMarkers();
                 mapSource.MapInfoChanged -= MapControl_MapInfoChanged;
                 if (Image != null) Image.Moving -= Image_Moving;
                 DisableGameUiMiniMap();

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
@@ -266,6 +266,7 @@ namespace Client.Scenes.Views
             RefreshGameUiCoordinates();
             RefreshGameUiSafety();
             RefreshGameUiBigMapButton();
+            RefreshNavigationUi();
         }
 
         public override Size GetAcceptableResize(Size size)

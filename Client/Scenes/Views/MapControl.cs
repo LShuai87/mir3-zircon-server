@@ -43,6 +43,7 @@ namespace Client.Scenes.Views
         {
             TextureValid = false;
             LoadMap();
+            GameScene.Game?.Navigation?.MapChanged();
 
             if (oValue != null)
             {
@@ -398,7 +399,9 @@ namespace Client.Scenes.Views
         {
             try
             {
-                if (!File.Exists(Config.MapPath + MapInfo.FileName + ".map")) return;
+                Cells = null;
+                Width = Height = 0;
+                if (MapInfo == null || !File.Exists(Config.MapPath + MapInfo.FileName + ".map")) return;
 
                 using (MemoryStream mStream = new MemoryStream(File.ReadAllBytes(Config.MapPath + MapInfo.FileName + ".map")))
                 using (BinaryReader reader = new BinaryReader(mStream))
@@ -449,11 +452,14 @@ namespace Client.Scenes.Views
             }
             catch (Exception ex)
             {
+                Cells = null;
+                Width = Height = 0;
                 CEnvir.SaveError(ex.ToString());
             }
 
+            if (Cells == null) return;
             foreach (MapObject ob in Objects)
-                if (ob.CurrentLocation.X < Width && ob.CurrentLocation.Y < Height)
+                if (ob.CurrentLocation.X >= 0 && ob.CurrentLocation.Y >= 0 && ob.CurrentLocation.X < Width && ob.CurrentLocation.Y < Height)
                     Cells[ob.CurrentLocation.X, ob.CurrentLocation.Y].AddObject(ob);
         }
 
@@ -468,6 +474,8 @@ namespace Client.Scenes.Views
 
             base.OnMouseDown(e);
             GameScene.Game.MonsterBox.Resume();
+            if (e.Button == MouseButtons.Left || e.Button == MouseButtons.Right)
+                GameScene.Game.Navigation?.Interrupt("手动操作，寻路已停止");
 
             if (GameScene.Game.Observer) return;
 
@@ -674,6 +682,11 @@ namespace Client.Scenes.Views
 
         public void ProcessInput()
         {
+            if (GameScene.Game.Navigation?.Active == true)
+            {
+                GameScene.Game.Navigation.ProcessMovement();
+                return;
+            }
             if (GameScene.Game.Observer) return;
 
             if (User.Dead || (User.Poison & PoisonType.Paralysis) == PoisonType.Paralysis || User.Buffs.Any(x => x.Type == BuffType.DragonRepulse || x.Type == BuffType.FrostBite)) return; //Para or Frozen??
@@ -969,13 +982,23 @@ namespace Client.Scenes.Views
             return CanMove(next, distance) ? next : dir;
         }
 
+        internal int NavigationStepLimit => CEnvir.Now >= User.NextRunTime &&
+            User.BagWeight <= User.Stats[Stat.BagWeight] && User.WearWeight <= User.Stats[Stat.WearWeight]
+                ? (User.Horse == HorseType.None ? 2 : 3) : 1;
+
+        internal void TryNavigationMove(MirDirection direction, int distance)
+        {
+            if (distance < 1 || distance > NavigationStepLimit || !GameScene.Game.MoveFrame || !CanMove(direction, distance)) return;
+            User.AttemptAction(new ObjectAction(MirAction.Moving, direction, Functions.Move(User.CurrentLocation, direction, distance), distance, MagicType.None));
+        }
+
         private bool CanMove(MirDirection dir, int distance)
         {
             for (int i = 1; i <= distance; i++)
             {
                 Point loc = Functions.Move(User.CurrentLocation, dir, i);
 
-                if (loc.X < 0 || loc.Y < 0 || loc.X >= Width || loc.Y > Height) return false;
+                if (loc.X < 0 || loc.Y < 0 || loc.X >= Width || loc.Y >= Height) return false;
 
                 if (Cells[loc.X, loc.Y].Blocking())
                     return false;
@@ -1063,7 +1086,7 @@ namespace Client.Scenes.Views
 
         public bool HasTarget(Point loc)
         {
-            if (loc.X < 0 || loc.Y < 0 || loc.X >= Width || loc.Y > Height) return false;
+            if (loc.X < 0 || loc.Y < 0 || loc.X >= Width || loc.Y >= Height) return false;
 
             Cell cell = Cells[loc.X, loc.Y];
 

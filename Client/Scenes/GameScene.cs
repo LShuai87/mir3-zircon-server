@@ -26,6 +26,8 @@ namespace Client.Scenes
         #region Properties
         public static GameScene Game;
 
+        public Client.Navigation.MapNavigationController Navigation { get; private set; }
+
         public DXItemCell SelectedCell
         {
             get => _SelectedCell;
@@ -80,6 +82,7 @@ namespace Client.Scenes
         public event EventHandler<EventArgs> ObserverChanged;
         public void OnObserverChanged(bool oValue, bool nValue)
         {
+            if (nValue) Navigation?.Interrupt("观察模式，寻路已停止");
             ObserverChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -412,6 +415,7 @@ namespace Client.Scenes
         internal void StopGameUiOperations()
         {
             if (MapControl != null) MapControl.MapButtons = MouseButtons.None;
+            Navigation?.Cancel();
             _AutoRun = false; // No chat events while containing a UI fault.
             CanRun = false;
             MagicObject = TargetObject = FocusObject = null;
@@ -466,6 +470,7 @@ namespace Client.Scenes
                 Parent = this,
                 Size = Size,
             };
+            Navigation = new Client.Navigation.MapNavigationController(this);
             MapControl.MouseWheel += (o, e) =>
             {
                 foreach (ChatTab tab in ChatTab.Tabs)
@@ -1018,6 +1023,7 @@ namespace Client.Scenes
         public override void Process()
         {
             base.Process();
+            Navigation?.Tick();
 
             if (CEnvir.Now >= MoveTime)
             {
@@ -1082,7 +1088,7 @@ namespace Client.Scenes
                     // Game.ReceiveChat("初始化nextAutoSkillTime", MessageType.Announcement);
                     Game.nextAutoSkillTime = CEnvir.Now;
                 }
-                if (CEnvir.Now >= Game.nextAutoSkillTime)
+                if (Navigation?.Active != true && CEnvir.Now >= Game.nextAutoSkillTime)
                 {
                     switch (User.Class)
                     {
@@ -1330,6 +1336,7 @@ namespace Client.Scenes
         // Do not bypass observer, queued-action or in-flight server throttling.
         public void ToggleMount()
         {
+            Navigation?.Interrupt("手动骑乘，寻路已停止");
             if (!IsEnabled || Observer || User == null) return;
             if (CEnvir.Now < User.NextActionTime || User.ActionQueue.Count > 0) return;
             if (CEnvir.Now < User.ServerTime) return;
@@ -1346,6 +1353,13 @@ namespace Client.Scenes
 
         public override void OnKeyDown(KeyEventArgs e)
         {
+            if (e.KeyCode == Keys.Escape && Navigation?.Active == true)
+            {
+                Navigation.Cancel("寻路已停止");
+                MonsterBox.Suppress(MouseObject, FocusObject);
+                e.Handled = true;
+                return;
+            }
             MonsterBox.UpdateDetailKey(e.KeyData, false);
             if (e.KeyCode == Keys.Escape)
                 MonsterBox.Suppress(MouseObject, FocusObject);
@@ -1523,7 +1537,12 @@ namespace Client.Scenes
                     case KeyBindAction.AutoRunToggle:
                         if (Observer) continue;
 
-                        AutoRun = !AutoRun;
+                        if (Navigation?.Active == true)
+                        {
+                            Navigation.Cancel("寻路已停止");
+                            AutoRun = false;
+                        }
+                        else AutoRun = !AutoRun;
                         break;
                     case KeyBindAction.UseBelt01:
                         if (Observer) continue;
@@ -3106,6 +3125,7 @@ namespace Client.Scenes
 
         public void UseMagic(ClientUserMagic magic)
         {
+            Navigation?.Interrupt("手动技能，寻路已停止");
             if (Game.Observer || User == null || User.Horse != HorseType.None || MagicBarBox == null) return;
             if (magic == null || User.Level < magic.Info.NeedLevel1) return;
             switch (magic.Info.Magic)
@@ -3510,6 +3530,7 @@ namespace Client.Scenes
         }
         public void UseMagic(SpellKey key)
         {
+            Navigation?.Interrupt("手动技能，寻路已停止");
             if (Game.Observer || User == null || User.Horse != HorseType.None || MagicBarBox == null) return;
 
             ClientUserMagic magic = null;
@@ -3620,8 +3641,9 @@ namespace Client.Scenes
 
         }
 
-        public void Displacement(MirDirection direction, Point location)
+        public void Displacement(MirDirection direction, Point location, bool navigationCorrection = false)
         {
+            if (!navigationCorrection) Navigation?.Interrupt("位置变化，寻路已停止");
             //if (MapObject.User.Direction == direction && MapObject.User.CurrentLocation == location) return;
 
             MapObject.User.ServerTime = DateTime.MinValue;
@@ -4375,6 +4397,7 @@ namespace Client.Scenes
 
         protected override void Dispose(bool disposing)
         {
+            if (disposing) Navigation?.Dispose();
             // Detach while original controls and borrowed GPU resources are still alive.
             if (disposing)
             {
