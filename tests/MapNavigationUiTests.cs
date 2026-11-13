@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Windows.Forms;
+using SlimDX.Direct3D9;
 using Client;
 using Client.Controls;
 using Client.Envir;
@@ -24,6 +25,7 @@ using UserObject = Client.Models.UserObject;
 internal static class MapNavigationUiTests
 {
     private static int checks;
+    private static string renderPath;
     private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
     private static readonly Type Overlay = typeof(BigMapDialog).Assembly.GetType("Client.Scenes.Views.MapNavigationOverlay", true);
     private static void Check(bool value, string reason) { checks++; if (!value) throw new Exception(reason); }
@@ -33,6 +35,7 @@ internal static class MapNavigationUiTests
     private static T Get<T>(object target, string name) { return (T)Field(target.GetType(), name).GetValue(target); }
     private static object Call(object target, string name, params object[] args)
     { return target.GetType().GetMethod(name, Flags).Invoke(target, args); }
+    private static T ReadProperty<T>(object target, string name) { return (T)target.GetType().GetProperty(name, Flags).GetValue(target); }
     private static void Property(object target, string name, object value) { target.GetType().GetProperty(name, Flags).SetValue(target, value); }
     private static void Raise(DXControl control, string name, Point point)
     { var e = Get<EventHandler<MouseEventArgs>>(control, name); if (e != null) e(control, new MouseEventArgs(MouseButtons.Left, 1, point.X, point.Y, 0)); }
@@ -89,16 +92,40 @@ internal static class MapNavigationUiTests
             BigMapDialog.ScaleX = BigMapDialog.ScaleY = 2;
             Call(big, "ClearNavigationMarkers");
             Call(big, "RefreshNavigationUi");
-            var rows = Get<List<DXButton>>(big, "npcRows");
+            var rows = Get<IList>(big, "npcRows");
             var markers = Get<Dictionary<uint, DXControl>>(big, "actualNpcMarkers");
             Check(Get<DXControl>(big, "npcPanel").Size.Width == 224, "NPC panel width changed");
             Check(rows.Count == 50 && markers.Count == 50, "Full directory missing rows or markers: " + rows.Count + "/" + markers.Count + " current=" + nav.MapIndex + "/" + big.SelectedInfo.Index);
             Check(markers[2].Location == new Point(2, 18), "Marker did not use actual NPC coordinate");
+            foreach (Size size in new[] { new Size(600, 400), new Size(980, 640), new Size(320, 240) })
+            {
+                big.SetClientSize(size);
+                var footer = Get<DXControl>(big, "navigationFooter");
+                var status = Get<DXLabel>(big, "navigationLabel");
+                var stop = Get<DXLabel>(big, "stopNavigation");
+                Check(footer.Location.Y == big.Panel.Location.Y + big.Panel.Size.Height, "Footer overlaps map viewport");
+                Check(footer.Location.Y + footer.Size.Height == big.ClientArea.Bottom, "Footer exceeds client area");
+                Check(status.Size.Height == footer.Size.Height && status.DrawFormat.HasFlag(TextFormatFlags.VerticalCenter) && status.DrawFormat.HasFlag(TextFormatFlags.SingleLine), "Status text is not a vertically centered single line");
+                Check(status.Location.X + status.Size.Width <= stop.Location.X, "Status text overlaps stop action");
+                Check(stop.Location.Y * 2 + stop.Size.Height == footer.Size.Height, "Stop action is not vertically centered");
+                Check(stop.Location.X + stop.Size.Width < footer.Size.Width && stop.DrawFormat.HasFlag(TextFormatFlags.VerticalCenter), "Stop action overflows footer");
+            }
+            big.SetClientSize(new Size(600, 400));
+            foreach (DXControl row in rows)
+            {
+                Check(!(row is DXButton) && !row.Border, "NPC row still uses a button or bordered box");
+                var name = ReadProperty<DXLabel>(row, "NameLabel");
+                var coordinates = ReadProperty<DXLabel>(row, "CoordinatesLabel");
+                Check(name.Location.Y == coordinates.Location.Y && name.Size.Height == coordinates.Size.Height && name.DrawFormat.HasFlag(TextFormatFlags.VerticalCenter), "NPC text columns are not aligned");
+                Check(name.Location.X + name.Size.Width <= coordinates.Location.X && coordinates.Location.X + coordinates.Size.Width <= row.Size.Width, "NPC text columns overlap or overflow");
+                Check(ReadProperty<List<DXControl>>(row, "Controls").Any(c => !(c is DXLabel) && c.Size.Height == 1 && c.Location.Y == row.Size.Height - 1), "NPC row separator missing");
+                Check(ReadProperty<List<DXControl>>(row, "Controls").All(c => !c.IsControl), "Row children intercept NPC clicks");
+            }
             var scroll = Get<DXVScrollBar>(big, "npcScroll"); scroll.Value = 52;
-            Check(rows[0].Location.Y == -52, "NPC scroll did not offset rows");
+            Check(((DXControl)rows[0]).Location.Y == -52, "NPC scroll did not offset rows");
             Property(nav, "Active", true);
             Get<DXTextBox>(big, "npcSearch").TextBox.Text = "NPC 02";
-            Check(rows.Count == 1 && (uint)rows[0].Tag == 2 && nav.Active, "Search changed navigation or matched wrong identity");
+            Check(rows.Count == 1 && (uint)((DXControl)rows[0]).Tag == 2 && nav.Active, "Search changed navigation or matched wrong identity");
             Get<DXTextBox>(big, "npcSearch").TextBox.Text = "";
             Check(rows.Count == 50 && nav.Active, "Clearing search changed navigation");
             Property(nav, "Active", false);
@@ -108,7 +135,7 @@ internal static class MapNavigationUiTests
             Raise(marker, "MouseDown", origin); Raise(marker, "MouseClick", origin);
             Check(Get<uint?>(big, "selectedNpcId") == 2 && marker.Border, "Marker selection/highlight missing");
             Call(big, "RefreshNavigationUi");
-            Check(Get<uint?>(big, "selectedNpcId") == 2 && rows.Single(r => (uint)r.Tag == 2).Label.ForeColour == Color.Gold, "Selection did not survive inactive route");
+            Check(Get<uint?>(big, "selectedNpcId") == 2 && ReadProperty<DXLabel>(rows.Cast<DXControl>().Single(r => (uint)r.Tag == 2), "NameLabel").ForeColour == Color.Gold, "Selection did not survive inactive route");
             MiniMapDialog.ScaleX = MiniMapDialog.ScaleY = 2;
             Call(mini, "RefreshNavigationUi");
             Check(Get<Dictionary<uint, DXControl>>(mini, "navigationNpcMarkers").Count == 50, "Minimap actual NPC markers missing");
@@ -119,6 +146,15 @@ internal static class MapNavigationUiTests
             using (var parent = new DXControl { Parent = root, Location = new Point(50, 50), Size = new Size(100, 90) })
             using (var image = new DXControl { Parent = parent, Location = new Point(-10, -5), Size = new Size(200, 200) })
                 Check((Rectangle)Overlay.GetMethod("VisibleBounds", Flags).Invoke(null, new object[] { image }) == parent.DisplayArea, "Overlay not clipped to parent viewport");
+            var clickedRow = rows.Cast<DXControl>().Single(r => (uint)r.Tag == 3);
+            Raise(clickedRow, "MouseClick", Point.Empty);
+            Check(Get<uint?>(big, "selectedNpcId") == 3, "Plain text row is not clickable");
+            Property(nav, "Active", true); Call(big, "RefreshNavigationUi");
+            Raise(Get<DXLabel>(big, "stopNavigation"), "MouseClick", Point.Empty);
+            Check(!nav.Active, "Footer stop action did not cancel navigation");
+            // Restore selection used by the removal regression below.
+            Raise(marker, "MouseDown", origin); Raise(marker, "MouseClick", origin);
+            if (renderPath != null) Render(big, nav);
             entries = entries.Where(n => n.ObjectId != 2).ToList(); Set(nav, "npcs", entries); Call(big, "RefreshNavigationUi");
             Check(!Get<uint?>(big, "selectedNpcId").HasValue && rows.Count == 49, "Removed NPC selection retained");
             Set(big, "_SelectedInfo", new MapInfo());
@@ -129,11 +165,65 @@ internal static class MapNavigationUiTests
             scene.BigMapBox = null; scene.MiniMapBox = null;
         }
     }
-    [STAThread] private static int Main()
+    // Render the actual DX text rows and footer; no live map or game session.
+    private static void Render(BigMapDialog big, MapNavigationController nav)
+    {
+        Directory.CreateDirectory(renderPath);
+        var names = new[] { "门传送石—六面神石", "宠物管理员", "公告栏", "潘夜村法师教头", "潘夜村服饰店", "潘夜村收藏店", "潘夜杂货铺", "肉店", "首饰店", "书店", "武器店", "物品分解", "药店" };
+        Set(nav, "npcs", names.Select((name, i) => new MapNpcEntry { ObjectId = (uint)(i + 1), NpcIndex = -1, Name = name, Location = new Point(134 + i, 158) }).ToList());
+        Property(nav, "StatusText", "已到达 NPC 附近，请点击 NPC 对话");
+        Property(nav, "DirectoryStatus", "当前地图 13 个 NPC");
+        big.SetClientSize(new Size(980, 640)); big.Location = new Point(10, 10); Call(big, "RefreshNavigationUi");
+        Get<DXVScrollBar>(big, "npcScroll").Value = 0;
+        var panel = Get<DXControl>(big, "npcPanel"); var footer = Get<DXControl>(big, "navigationFooter");
+        // Scrollbar art and the native search textbox are outside this text-layout capture.
+        Get<DXVScrollBar>(big, "npcScroll").Visible = false;
+        using (var d3d = new Direct3D())
+        {
+            var parameters = new PresentParameters { Windowed = true, SwapEffect = SwapEffect.Discard, BackBufferFormat = Format.X8R8G8B8,
+                BackBufferWidth = 1024, BackBufferHeight = 768, PresentFlags = PresentFlags.LockableBackBuffer };
+            using (var device = new Device(d3d, 0, DeviceType.Hardware, CEnvir.Target.Handle, CreateFlags.SoftwareVertexProcessing, parameters))
+            {
+                typeof(DXManager).GetProperty("Device").SetValue(null, device);
+                typeof(DXManager).GetProperty("Parameters").SetValue(null, parameters);
+                try
+                {
+                    typeof(DXManager).GetMethod("LoadTextures", Flags).Invoke(null, null);
+                    device.Clear(ClearFlags.Target, Color.Black, 1, 0);
+                    device.BeginScene(); DXManager.Sprite.Begin(SpriteFlags.AlphaBlend);
+                    panel.Draw(); footer.Draw();
+                    DXManager.Sprite.End(); device.EndScene();
+                    string full = Path.Combine(renderPath, "navigation-layout.png");
+                    Surface.ToFile(DXManager.MainSurface, full, ImageFileFormat.Png);
+                    using (var bitmap = new Bitmap(full))
+                    {
+                        using (var crop = bitmap.Clone(panel.DisplayArea, bitmap.PixelFormat)) crop.Save(Path.Combine(renderPath, "npc-directory.png"));
+                        using (var crop = bitmap.Clone(footer.DisplayArea, bitmap.PixelFormat)) crop.Save(Path.Combine(renderPath, "navigation-footer.png"));
+                        DXControl row = Get<IList>(big, "npcRows").Cast<DXControl>().First();
+                        var rule = ReadProperty<List<DXControl>>(row, "Controls").First(c => !(c is DXLabel) && c.Size.Height == 1);
+                        Color pixel = bitmap.GetPixel(rule.DisplayArea.X + 8, rule.DisplayArea.Y);
+                        Check(Math.Abs(pixel.R - rule.BackColour.R) <= 2 && Math.Abs(pixel.G - rule.BackColour.G) <= 2, "Separator was not rendered at the row boundary");
+                    }
+                }
+                finally
+                {
+                    typeof(DXManager).GetMethod("CleanUp", Flags).Invoke(null, null);
+                    typeof(DXManager).GetProperty("Device").SetValue(null, null);
+                    Get<DXVScrollBar>(big, "npcScroll").Visible = true;
+                }
+            }
+        }
+        // Restore the directory used by the subsequent removal checks.
+        Set(nav, "npcs", Enumerable.Range(1, 50).Select(i => new MapNpcEntry { ObjectId = (uint)i, NpcIndex = -1, Name = "NPC " + i.ToString("D2"), Location = new Point(i, 10) }).ToList());
+        big.SetClientSize(new Size(600, 400)); Call(big, "RefreshNavigationUi");
+    }
+
+    [STAThread] private static int Main(string[] args)
     {
         string libraryFile = Path.GetTempFileName();
         try
         {
+            renderPath = args.Length == 0 ? null : args[0];
             CoordinatesAndCache();
             using (var target = new TargetForm { ClientSize = new Size(1024, 768) })
             using (var maps = new MirLibrary(libraryFile) { Loaded = true, Images = new MirImage[0] })

@@ -1,6 +1,6 @@
 # Exercises real Client controls in an isolated process; no network or game login.
 [CmdletBinding()]
-param([string]$CompilerPath)
+param([string]$CompilerPath, [string]$RenderPath)
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 if (!$CompilerPath) {
@@ -21,7 +21,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Navigation UI test compilation failed.' }
     Copy-Item -LiteralPath (Join-Path $repositoryRoot 'ImageManager\app.config') -Destination ($executable + '.config')
     Push-Location -LiteralPath $testDirectory
-    try { & $executable; if ($LASTEXITCODE -ne 0) { throw 'Navigation UI tests failed.' } }
+    try { if ($RenderPath) { & $executable $RenderPath } else { & $executable }; if ($LASTEXITCODE -ne 0) { throw 'Navigation UI tests failed.' } }
     finally { Pop-Location }
 } finally {
     $resolved = [IO.Path]::GetFullPath($testDirectory)

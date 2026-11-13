@@ -13,12 +13,14 @@ namespace Client.Scenes.Views
     public sealed partial class BigMapDialog
     {
         private const int NpcPanelWidth = 224;
-        private DXControl npcPanel, npcList;
+        private const int NpcRowHeight = 30;
+        private const int NavigationFooterHeight = 36;
+        private DXControl npcPanel, npcList, navigationFooter;
         private DXTextBox npcSearch;
         private DXVScrollBar npcScroll;
         private DXLabel directoryLabel, navigationLabel;
-        private DXButton stopNavigation;
-        private readonly List<DXButton> npcRows = new List<DXButton>();
+        private DXLabel stopNavigation;
+        private readonly List<NpcDirectoryRow> npcRows = new List<NpcDirectoryRow>();
         private readonly Dictionary<uint, DXControl> actualNpcMarkers = new Dictionary<uint, DXControl>();
         private IReadOnlyList<MapNpcEntry> displayedNpcs;
         private Size navigationMapSize, navigationSceneSize;
@@ -34,16 +36,20 @@ namespace Client.Scenes.Views
         {
             npcPanel = new DXControl { Parent = this, DrawTexture = true, BackColour = Color.FromArgb(20, 18, 15), Border = true, BorderColour = Color.FromArgb(110, 90, 60) };
             new DXLabel { Parent = npcPanel, Text = "当前地图 NPC", Location = new Point(10, 7), ForeColour = Color.Gold };
-            npcSearch = new DXTextBox { Parent = npcPanel, Location = new Point(10, 31), Size = new Size(204, 22), Hint = "输入 NPC 名称搜索" };
+            npcSearch = new DXTextBox { Parent = npcPanel, Location = new Point(10, 31), Size = new Size(204, 24), Hint = "输入 NPC 名称搜索" };
             npcSearch.TextBox.TextChanged += (o, e) => { npcScroll.Value = 0; RebuildNpcRows(); };
-            directoryLabel = new DXLabel { Parent = npcPanel, AutoSize = false, Location = new Point(10, 59), Size = new Size(204, 38), DrawFormat = TextFormatFlags.WordBreak, ForeColour = Color.Silver };
-            npcList = new DXControl { Parent = npcPanel, Location = new Point(8, 100) };
-            npcScroll = new DXVScrollBar { Parent = npcPanel, Change = 26 };
+            directoryLabel = new DXLabel { Parent = npcPanel, AutoSize = false, Location = new Point(10, 61), Size = new Size(204, 24), DrawFormat = TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix, ForeColour = Color.Silver };
+            new DXControl { Parent = npcPanel, Location = new Point(10, 89), Size = new Size(204, 1), DrawTexture = true, BackColour = Color.FromArgb(69, 57, 38), IsControl = false };
+            npcList = new DXControl { Parent = npcPanel, Location = new Point(8, 96) };
+            npcScroll = new DXVScrollBar { Parent = npcPanel, Change = NpcRowHeight };
             npcScroll.ValueChanged += (o, e) => PositionNpcRows();
             npcList.MouseWheel += npcScroll.DoMouseWheel;
             npcPanel.MouseWheel += npcScroll.DoMouseWheel;
-            navigationLabel = new DXLabel { Parent = this, AutoSize = false, DrawFormat = TextFormatFlags.WordBreak, ForeColour = Color.Gold };
-            stopNavigation = new DXButton { Parent = this, Size = new Size(66, 24), ButtonType = ButtonType.SmallButton, Label = { Text = "停止" } };
+            navigationFooter = new DXControl { Parent = this, DrawTexture = true, BackColour = Color.FromArgb(14, 12, 10) };
+            navigationLabel = new DXLabel { Parent = navigationFooter, AutoSize = false, DrawFormat = TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix, ForeColour = Color.Gold, IsControl = false };
+            stopNavigation = new DXLabel { Parent = navigationFooter, AutoSize = false, Size = new Size(72, 26), Text = "停止寻路", DrawFormat = TextFormatFlags.SingleLine | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix, ForeColour = Color.Gold, Border = true, BorderColour = Color.FromArgb(110, 90, 60) };
+            stopNavigation.MouseEnter += (o, e) => stopNavigation.ForeColour = Color.White;
+            stopNavigation.MouseLeave += (o, e) => stopNavigation.ForeColour = Color.Gold;
             stopNavigation.MouseClick += (o, e) => { if (e.Button == MouseButtons.Left) GameScene.Game.Navigation?.Cancel("已停止寻路"); };
             Image.Movable = true;
             Image.IgnoreMoveBounds = true;
@@ -60,18 +66,20 @@ namespace Client.Scenes.Views
             try
             {
                 int mapWidth = Math.Max(1, ClientArea.Width - NpcPanelWidth);
-                int mapHeight = Math.Max(1, ClientArea.Height - 40);
+                int mapHeight = Math.Max(1, ClientArea.Height - NavigationFooterHeight);
                 Panel.Location = ClientArea.Location;
                 Panel.Size = new Size(mapWidth, mapHeight);
                 npcPanel.Location = new Point(ClientArea.X + mapWidth, ClientArea.Y);
                 npcPanel.Size = new Size(NpcPanelWidth, mapHeight);
-                npcList.Size = new Size(190, Math.Max(1, mapHeight - 108));
-                npcScroll.Location = new Point(201, 100);
+                npcList.Size = new Size(194, Math.Max(1, mapHeight - 104));
+                npcScroll.Location = new Point(203, 96);
                 npcScroll.Size = new Size(14, npcList.Size.Height);
                 npcScroll.VisibleSize = npcList.Size.Height;
-                navigationLabel.Location = new Point(ClientArea.X + 7, ClientArea.Y + mapHeight + 5);
-                navigationLabel.Size = new Size(Math.Max(1, ClientArea.Width - 86), 33);
-                stopNavigation.Location = new Point(ClientArea.Right - 73, ClientArea.Y + mapHeight + 6);
+                navigationFooter.Location = new Point(ClientArea.X, ClientArea.Y + mapHeight);
+                navigationFooter.Size = new Size(ClientArea.Width, NavigationFooterHeight);
+                navigationLabel.Location = new Point(10, 0);
+                navigationLabel.Size = new Size(Math.Max(1, ClientArea.Width - 100), NavigationFooterHeight);
+                stopNavigation.Location = new Point(ClientArea.Width - stopNavigation.Size.Width - 8, (NavigationFooterHeight - stopNavigation.Size.Height) / 2);
                 ClampNavigationImage();
                 PositionNpcRows();
             }
@@ -83,10 +91,10 @@ namespace Client.Scenes.Views
             navigationSceneSize = GameScene.Game.Size;
             int width = Math.Max(1, Image.Size.Width), height = Math.Max(280, Image.Size.Height);
             // Preserve the original bitmap scale. Large maps use a clipped, draggable viewport.
-            SetClientSize(new Size(width + NpcPanelWidth, height + 40));
+            SetClientSize(new Size(width + NpcPanelWidth, height + NavigationFooterHeight));
             int overheadX = Size.Width - ClientArea.Width, overheadY = Size.Height - ClientArea.Height;
             SetClientSize(new Size(Math.Min(width + NpcPanelWidth, Math.Max(320, navigationSceneSize.Width - overheadX - 16)),
-                Math.Min(height + 40, Math.Max(240, navigationSceneSize.Height - overheadY - 16))));
+                Math.Min(height + NavigationFooterHeight, Math.Max(240, navigationSceneSize.Height - overheadY - 16))));
             Location = new Point(Math.Max(0, (navigationSceneSize.Width - Size.Width) / 2), Math.Max(0, (navigationSceneSize.Height - Size.Height) / 2));
             LayoutNavigationUi();
         }
@@ -128,8 +136,7 @@ namespace Client.Scenes.Views
                     .OrderBy(n => n.Name).ThenBy(n => n.ObjectId))
                 {
                     var captured = entry;
-                    var row = new DXButton { Parent = npcList, Size = new Size(188, 25), ButtonType = ButtonType.SmallButton,
-                        Tag = entry.ObjectId, Hint = $"{entry.Name} ({entry.Location.X}, {entry.Location.Y})", Label = { Text = $"{entry.Name}  ({entry.Location.X},{entry.Location.Y})" } };
+                    var row = new NpcDirectoryRow(entry) { Parent = npcList, Tag = entry.ObjectId };
                     row.MouseClick += (o, e) => { if (e.Button == MouseButtons.Left && CurrentNavigationMap) SelectNpc(captured); };
                     row.MouseWheel += npcScroll.DoMouseWheel;
                     npcRows.Add(row);
@@ -140,8 +147,48 @@ namespace Client.Scenes.Views
         private void PositionNpcRows()
         {
             if (npcScroll == null || npcList == null) return;
-            npcScroll.MaxValue = Math.Max(npcList.Size.Height, npcRows.Count * 26);
-            for (int i = 0; i < npcRows.Count; i++) npcRows[i].Location = new Point(0, i * 26 - npcScroll.Value);
+            npcScroll.MaxValue = Math.Max(npcList.Size.Height, npcRows.Count * NpcRowHeight);
+            for (int i = 0; i < npcRows.Count; i++) npcRows[i].Location = new Point(0, i * NpcRowHeight - npcScroll.Value);
+        }
+
+        // Text and separators share one row hit area, independent of button sprite dimensions.
+        private sealed class NpcDirectoryRow : DXControl
+        {
+            public DXLabel NameLabel { get; }
+            public DXLabel CoordinatesLabel { get; }
+            private bool selected, hovered;
+
+            public NpcDirectoryRow(MapNpcEntry entry)
+            {
+                Size = new Size(194, NpcRowHeight);
+                Hint = $"{entry.Name} ({entry.Location.X}, {entry.Location.Y})";
+                NameLabel = new DXLabel { Parent = this, IsControl = false, AutoSize = false,
+                    Location = new Point(4, 0), Size = new Size(118, NpcRowHeight - 1), Text = entry.Name,
+                    DrawFormat = TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix };
+                CoordinatesLabel = new DXLabel { Parent = this, IsControl = false, AutoSize = false,
+                    Location = new Point(122, 0), Size = new Size(68, NpcRowHeight - 1), Text = $"({entry.Location.X},{entry.Location.Y})",
+                    DrawFormat = TextFormatFlags.SingleLine | TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix };
+                new DXControl { Parent = this, IsControl = false, DrawTexture = true, BackColour = Color.FromArgb(57, 48, 34),
+                    Location = new Point(4, NpcRowHeight - 1), Size = new Size(186, 1) };
+                MouseEnter += (o, e) => { hovered = true; UpdateColours(); };
+                MouseLeave += (o, e) => { hovered = false; UpdateColours(); };
+                UpdateColours();
+            }
+
+            public void SetSelected(bool value)
+            {
+                if (selected == value) return;
+                selected = value;
+                UpdateColours();
+            }
+
+            private void UpdateColours()
+            {
+                NameLabel.ForeColour = selected ? Color.Gold : hovered ? Color.White : Color.Gainsboro;
+                CoordinatesLabel.ForeColour = selected ? Color.Gold : Color.FromArgb(166, 155, 134);
+                BackColour = selected ? Color.FromArgb(42, 34, 20) : Color.FromArgb(30, 26, 20);
+                DrawTexture = selected || hovered;
+            }
         }
 
         private void RefreshActualNpcMarkers()
@@ -182,9 +229,7 @@ namespace Client.Scenes.Views
             foreach (var row in npcRows)
             {
                 bool selected = selectedNpcId.HasValue && row.Tag is uint && (uint)row.Tag == selectedNpcId.Value;
-                row.Label.ForeColour = selected ? Color.Gold : Color.White;
-                row.Border = selected;
-                row.BorderColour = Color.Gold;
+                row.SetSelected(selected);
             }
             foreach (var pair in actualNpcMarkers)
             {
