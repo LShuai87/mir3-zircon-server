@@ -9,6 +9,7 @@ namespace Client.Models.Combat
         public int Radius { get; set; } = 8;
         public int StopHealthPercent { get; set; } = 20;
         public bool SkipBosses { get; set; } = true;
+        public bool AutoPickUp { get; set; } = true;
         public MagicType Primary { get; set; }
         public MagicType Backup { get; set; }
         public bool BladeStorm { get; set; }

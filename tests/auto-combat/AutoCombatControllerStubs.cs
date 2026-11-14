@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using Client.Models.Automation;
 using Client.Models.Combat;
@@ -22,9 +23,14 @@ namespace Client.Envir
 namespace Client.Models
 {
     public sealed class TestMonsterInfo { public bool IsBoss; public int AI; }
-    public sealed class MonsterObject
+    public class MapObject
     {
-        public uint ObjectID; public Point CurrentLocation; public bool Visible = true, Dead;
+        public uint ObjectID; public Point CurrentLocation; public bool Visible = true;
+    }
+    public sealed class ItemObject : MapObject { public object Item = new object(); }
+    public sealed class MonsterObject : MapObject
+    {
+        public bool Dead;
         public string PetOwner, Name = "test monster"; public object CompanionObject;
         public TestMonsterInfo MonsterInfo = new TestMonsterInfo();
     }
@@ -33,7 +39,7 @@ namespace Client.Models
         public Point CurrentLocation = new Point(32,32); public bool Dead, InSafeZone;
         public HorseType Horse; public AttackMode AttackMode = AttackMode.Peace; public MirClass Class;
         public int CurrentHP = 100; public object MagicAction;
-        public Dictionary<Stat,int> Stats = new Dictionary<Stat,int>{{Stat.Health,100}};
+        public Dictionary<Stat,int> Stats = new Dictionary<Stat,int>{{Stat.Health,100},{Stat.PickUpRadius,0}};
     }
 }
 namespace Client.Scenes
@@ -44,7 +50,8 @@ namespace Client.Scenes
     public sealed class TestMap
     {
         public object Cells = new object(); public TestMapInfo MapInfo = new TestMapInfo();
-        public List<Client.Models.MonsterObject> Objects = new List<Client.Models.MonsterObject>();
+        public List<Client.Models.MapObject> Objects = new List<Client.Models.MapObject>();
+        public int NavigationStepLimit = 2;
         public MouseButtons MapButtons; public bool Mining;
     }
     public sealed class GameScene
@@ -65,7 +72,7 @@ namespace Client.Scenes
         public void Cancel() { }
         public bool CanCombatEnter(Point p) => !BlockNextStep && !Walls.Contains(p);
         public NavigationGrid CreateGrid(Func<Point,bool> constraint) => new NavigationGrid(64,64,p=>!Walls.Contains(p),null,
-            new HashSet<Point>(scene.MapControl.Objects.FindAll(m=>m.Visible && !m.Dead).ConvertAll(m=>m.CurrentLocation)),constraint);
+            new HashSet<Point>(scene.MapControl.Objects.OfType<Client.Models.MonsterObject>().Where(m=>m.Visible && !m.Dead).Select(m=>m.CurrentLocation)),constraint);
     }
     public sealed class TestSkills
     {
@@ -77,7 +84,7 @@ namespace Client.Scenes
     {
         private readonly GameScene scene;
         public bool BusyOverride, DeclineMove;
-        public int AttackCount, CastCount, MoveCount;
+        public int AttackCount, CastCount, MoveCount, PickUpCount, LastDistance;
         public MagicType LastCast; public Point LastDestination;
         public HashSet<MagicType> Skills = new HashSet<MagicType>(AutoCombatSkillPolicy.WizardAttacks);
         public Dictionary<MagicType,CombatRejection> RejectMagic = new Dictionary<MagicType,CombatRejection>();
@@ -89,9 +96,12 @@ namespace Client.Scenes
         public ActionSubmission Move(Point destination,ActionContext context)
         {
             if(Busy || DeclineMove) return ActionSubmission.Busy;
-            if(!scene.Automation.Moves.TryBegin(context.Session,context.MapEpoch,scene.User.CurrentLocation,destination,0,1,Client.Envir.CEnvir.Now)) return ActionSubmission.Busy;
+            LastDistance=NavigationGrid.Distance(scene.User.CurrentLocation,destination);
+            if(!scene.Automation.Moves.TryBegin(context.Session,context.MapEpoch,scene.User.CurrentLocation,destination,(int)Functions.DirectionFromPoint(scene.User.CurrentLocation,destination),LastDistance,Client.Envir.CEnvir.Now)) return ActionSubmission.Busy;
             scene.Automation.MoveSent(context); LastDestination=destination; MoveCount++; return ActionSubmission.Sent;
         }
+        public ActionSubmission PickUp(ActionContext context)
+        { if(Busy) return ActionSubmission.Busy; PickUpCount++; return ActionSubmission.Sent; }
         public ActionSubmission Attack(Client.Models.MonsterObject target,MagicType magic,ActionContext context)
         { if(Busy) return ActionSubmission.Busy; scene.Automation.ActionSent(context,AutomaticActionKind.Attack,scene.User.CurrentLocation,0,Client.Envir.CEnvir.Now); AttackCount++; return ActionSubmission.Sent; }
         public ActionSubmission Cast(MagicType magic,Client.Models.MonsterObject target,ActionContext context)

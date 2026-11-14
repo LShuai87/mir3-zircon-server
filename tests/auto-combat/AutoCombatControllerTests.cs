@@ -26,6 +26,8 @@ internal static class AutoCombatControllerTests
         public void Step(int milliseconds=150) { Now=Now.AddMilliseconds(milliseconds); CEnvir.Now=Now; Combat.Tick(); }
         public MonsterObject Add(uint id,int x,int y)
         {var m=new MonsterObject{ObjectID=id,CurrentLocation=new Point(x,y)}; Scene.MapControl.Objects.Add(m); Combat.ObjectsChanged(); return m;}
+        public ItemObject Drop(uint id,int x,int y)
+        {var item=new ItemObject{ObjectID=id,CurrentLocation=new Point(x,y)};Scene.MapControl.Objects.Add(item);Combat.ObjectsChanged();return item;}
         public void Until(Func<bool> result) {for(int i=0;i<100 && !result();i++) Step(); Check(result(),"expected transition; state="+Combat.State+" status="+Combat.StatusText);}
         public void MoveAck()
         { Scene.User.CurrentLocation=Scene.CombatActions.LastDestination; Scene.Automation.Moves.Reset(); Scene.Automation.MoveCompleted(ActionFeedbackKind.Confirmed); }
@@ -36,6 +38,63 @@ internal static class AutoCombatControllerTests
     {
         try
         {
+            Run("run straight routes and fall back when restricted",()=>{using(var w=new World()){
+                w.Start();w.Add(1,38,32);w.Until(()=>w.Scene.CombatActions.MoveCount==1);
+                Check(w.Scene.CombatActions.LastDistance==2,"straight chase runs two tiles");
+                w.Step();Check(w.Scene.CombatActions.MoveCount==1,"run waits for matching movement receipt");
+            }using(var w=new World()){
+                w.Scene.MapControl.NavigationStepLimit=1;w.Start();w.Add(1,38,32);w.Until(()=>w.Scene.CombatActions.MoveCount==1);
+                Check(w.Scene.CombatActions.LastDistance==1,"run restriction falls back to walking");
+            }});
+            Run("pickup approaches by running and waits for server disappearance",()=>{using(var w=new World()){
+                w.Start();var item=w.Drop(100,36,32);w.Until(()=>w.Scene.CombatActions.MoveCount==1);
+                Check(w.Combat.State==AutoCombatState.Looting && w.Scene.CombatActions.LastDistance==2,"loot route runs");
+                for(int i=0;i<10 && w.Scene.CombatActions.PickUpCount==0;i++){if(w.Scene.Automation.Moves.Pending)w.MoveAck();w.Step();}
+                Check(w.Scene.User.CurrentLocation==item.CurrentLocation && w.Scene.CombatActions.PickUpCount==1,"normal pickup sent on item cell");
+                w.Step(600);Check(w.Scene.CombatActions.PickUpCount==1 && w.Scene.MapControl.Objects.Contains(item),"no speculative pickup or rapid repeat");
+                w.Scene.MapControl.Objects.Remove(item);w.Combat.ObjectsChanged();var mob=w.Add(1,37,32);
+                w.Until(()=>w.Scene.CombatActions.AttackCount==1);Check(w.Combat.Target==mob,"object removal resumes combat");
+            }});
+            Run("finish current monster before picking up",()=>{using(var w=new World()){
+                w.Start();var mob=w.Add(1,33,32);w.Until(()=>w.Scene.CombatActions.AttackCount==1);w.Drop(100,32,32);
+                w.Scene.Automation.Confirm(AutomaticActionKind.Attack,MagicType.None,w.Scene.User.CurrentLocation,0);w.Step();
+                Check(w.Scene.CombatActions.AttackCount==2 && w.Scene.CombatActions.PickUpCount==0,"current fight retains priority");
+                mob.Dead=true;w.Scene.Automation.Confirm(AutomaticActionKind.Attack,MagicType.None,w.Scene.User.CurrentLocation,0);
+                w.Until(()=>w.Scene.CombatActions.PickUpCount==1);Check(w.Combat.Active,"loot starts after target death");
+            }});
+            Run("failed pickup backs off and combat continues",()=>{using(var w=new World()){
+                w.Start();w.Drop(100,32,32);w.Until(()=>w.Scene.CombatActions.PickUpCount==1);
+                w.Step(750);Check(w.Scene.CombatActions.PickUpCount==2,"second attempt after response window");
+                var mob=w.Add(1,33,32);w.Step(750);w.Until(()=>w.Scene.CombatActions.AttackCount==1);
+                Check(w.Scene.CombatActions.PickUpCount==2 && w.Combat.Target==mob,"unconfirmed item skipped without halting combat");
+                mob.Dead=true;w.Scene.Automation.Confirm(AutomaticActionKind.Attack,MagicType.None,w.Scene.User.CurrentLocation,0);w.Step(1000);
+                Check(w.Scene.CombatActions.PickUpCount==2,"failed item stays on cooldown");
+                w.Step(10000);w.Until(()=>w.Scene.CombatActions.PickUpCount==3);Check(w.Combat.Active,"failed item may retry later");
+            }});
+            Run("pickup disabled, out of radius and unreachable drops",()=>{using(var w=new World()){
+                var config=AutoCombatSettings.Defaults(MirClass.Warrior);config.AutoPickUp=false;Check(w.Combat.Start(config),"start without pickup");w.Drop(100,32,32);w.Step();w.Step(1100);
+                Check(w.Scene.CombatActions.PickUpCount==0 && w.Scene.CombatActions.MoveCount==0,"unchecked pickup sends nothing");
+            }using(var w=new World()){
+                w.Start();w.Drop(100,41,32);w.Step();w.Step(1100);Check(w.Scene.CombatActions.MoveCount==0,"outside radius ignored");
+                w.Drop(101,34,32);w.Scene.Navigation.Walls.Add(new Point(34,32));var mob=w.Add(1,33,32);
+                w.Until(()=>w.Scene.CombatActions.AttackCount==1);Check(w.Combat.Target==mob && w.Scene.CombatActions.PickUpCount==0,"unreachable loot skipped for combat");
+            }});
+            Run("pickup radius and modal pause",()=>{using(var w=new World()){
+                w.Start();w.Scene.User.Stats[Stat.PickUpRadius]=2;w.Drop(100,34,32);w.Scene.ConfigBox.IsVisible=true;w.Step();
+                Check(w.Scene.CombatActions.PickUpCount==0,"modal prevents pickup");w.Scene.ConfigBox.IsVisible=false;w.Until(()=>w.Scene.CombatActions.PickUpCount==1);
+                Check(w.Scene.CombatActions.MoveCount==0,"server pickup radius avoids needless movement");
+                w.Combat.Stop();w.Step(2000);Check(w.Scene.CombatActions.PickUpCount==1,"stop prevents further pickup");
+            }});
+            Run("disappearing loot and manual takeover retire pickup intent",()=>{using(var w=new World()){
+                w.Start();var item=w.Drop(100,36,32);w.Until(()=>w.Scene.Automation.Moves.Pending);
+                w.Scene.MapControl.Objects.Remove(item);w.MoveAck();var mob=w.Add(1,w.Scene.User.CurrentLocation.X+1,w.Scene.User.CurrentLocation.Y);
+                w.Until(()=>w.Scene.CombatActions.AttackCount==1);
+                Check(w.Scene.CombatActions.PickUpCount==0 && w.Combat.Target==mob,"removed drop cancels pickup after pending move");
+            }using(var w=new World()){
+                w.Start();w.Drop(100,32,32);w.Until(()=>w.Scene.CombatActions.PickUpCount==1);
+                w.Scene.Automation.Coordinator.ManualIntent();w.Step(20000);
+                Check(!w.Combat.Active && w.Scene.CombatActions.PickUpCount==1,"manual takeover cannot resume delayed pickup");
+            }});
             Run("empty confirmation, waiting and object wake",()=>{using(var w=new World()){
                 w.Start(); w.Step(0); Check(w.Combat.State==AutoCombatState.Searching,"empty is initially unconfirmed");
                 w.Step(999); Check(w.Combat.State==AutoCombatState.Searching,"empty boundary before confirmation");

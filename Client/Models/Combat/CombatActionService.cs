@@ -69,10 +69,24 @@ namespace Client.Models.Combat
             var rejection = SubmissionState(context);
             if (rejection != CombatRejection.None) return Reject(rejection);
             if (!scene.MoveFrame) return Reject(CombatRejection.Busy);
-            if (Navigation.NavigationGrid.Distance(scene.User.CurrentLocation, destination) != 1) return Reject(CombatRejection.OutOfRange);
-            if (!scene.Navigation.CanCombatEnter(destination)) return Reject(CombatRejection.InvalidTarget);
-            var direction = Functions.DirectionFromPoint(scene.User.CurrentLocation, destination);
-            return Result(scene.User.TryAttemptAction(new ObjectAction(MirAction.Moving, direction, destination, 1, MagicType.None), context));
+            var start = scene.User.CurrentLocation;
+            int distance = Navigation.NavigationGrid.Distance(start, destination);
+            if (distance < 1 || distance > scene.MapControl.NavigationStepLimit) return Reject(CombatRejection.OutOfRange);
+            var direction = Functions.DirectionFromPoint(start, destination);
+            if (Functions.Move(start, direction, distance) != destination) return Reject(CombatRejection.OutOfRange);
+            for (int step = 1; step <= distance; step++)
+                if (!scene.Navigation.CanCombatEnter(Functions.Move(start, direction, step))) return Reject(CombatRejection.InvalidTarget);
+            return Result(scene.User.TryAttemptAction(new ObjectAction(MirAction.Moving, direction, destination, distance, MagicType.None), context));
+        }
+        // PickUp has no action acknowledgement; floor-object removal remains server authoritative.
+        public ActionSubmission PickUp(ActionContext context)
+        {
+            var rejection = SubmissionState(context);
+            if (rejection != CombatRejection.None) return Reject(rejection);
+            if (CEnvir.Now <= scene.PickUpTime) return Reject(CombatRejection.Busy);
+            if (!CEnvir.TryEnqueue(new C.PickUp())) return Reject(CombatRejection.InvalidState);
+            scene.PickUpTime = CEnvir.Now.AddMilliseconds(250);
+            return Result(ActionSubmission.Sent);
         }
         public ActionSubmission Attack(MonsterObject target, MagicType magic, ActionContext context)
         {

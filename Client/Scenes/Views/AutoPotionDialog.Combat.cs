@@ -11,7 +11,7 @@ namespace Client.Scenes.Views
     public sealed partial class AutoPotionDialog
     {
         private DXNumberBox combatRadius, combatHealth;
-        private DXCheckBox combatSkipBoss;
+        private DXCheckBox combatSkipBoss, combatPickUp;
         private DXComboBox combatPrimary, combatBackup;
         private DXLabel combatStatus, combatCenter, combatSave, combatPrimaryLabel, combatBackupLabel;
         private DXButton combatStart;
@@ -26,6 +26,7 @@ namespace Client.Scenes.Views
             CombatLabel("停止血量（%）", 12, 50);
             combatHealth = new DXNumberBox { Parent = AutoBattleTab, Location = new Point(172, 48), MinValue = 5, MaxValue = 50, Value = 20, Change = 5 };
             combatSkipBoss = new DXCheckBox { Parent = AutoBattleTab, Location = new Point(12, 82), Checked = true, Label = { Text = "跳过首领" } };
+            combatPickUp = new DXCheckBox { Parent = AutoBattleTab, Location = new Point(142, 82), Checked = true, Label = { Text = "自动拾取" } };
             combatPrimaryLabel = CombatLabel("主攻击技能", 12, 116);
             combatPrimary = new DXComboBox { Parent = AutoBattleTab, Location = new Point(106, 116), Size = new Size(156, 18), DropDownHeight = 150 };
             combatBackupLabel = CombatLabel("备用技能", 12, 150);
@@ -67,7 +68,7 @@ namespace Client.Scenes.Views
         {
             var user = GameScene.Game?.User;
             var settings = new AutoCombatSettings { Class = user?.Class ?? MirClass.Warrior,
-                Radius = (int)combatRadius.Value, StopHealthPercent = (int)combatHealth.Value, SkipBosses = combatSkipBoss.Checked,
+                Radius = (int)combatRadius.Value, StopHealthPercent = (int)combatHealth.Value, SkipBosses = combatSkipBoss.Checked, AutoPickUp = combatPickUp.Checked,
                 Primary = combatPrimary.SelectedItem is MagicType ? (MagicType)combatPrimary.SelectedItem : MagicType.None,
                 Backup = combatBackup.SelectedItem is MagicType ? (MagicType)combatBackup.SelectedItem : MagicType.None,
                 BladeStorm = AutoBladeStormSkillCheckBox.Checked, FlamingSword = AutoFlamingSwordSkillCheckBox.Checked,
@@ -114,7 +115,7 @@ namespace Client.Scenes.Views
             {
                 combatCharacter = user.CharacterIndex; combatEndpoint = Endpoint; combatClass = user.Class; loadingCombat = true;
                 var settings = AutoCombatSettingsStore.Load(Endpoint, user.CharacterIndex, user.Class);
-                combatRadius.Value = settings.Radius; combatHealth.Value = settings.StopHealthPercent; combatSkipBoss.Checked = settings.SkipBosses;
+                combatRadius.Value = settings.Radius; combatHealth.Value = settings.StopHealthPercent; combatSkipBoss.Checked = settings.SkipBosses; combatPickUp.Checked = settings.AutoPickUp;
                 AutoBladeStormSkillCheckBox.Checked = settings.BladeStorm; AutoFlamingSwordSkillCheckBox.Checked = settings.FlamingSword;
                 AutoMightSkillCheckBox.Checked = settings.Might; AutoMagicShieldSkillCheckBox.Checked = settings.MagicShield;
                 AutoRenounceSkillCheckBox.Checked = settings.Renounce; AutoCelestialLightSkillCheckBox.Checked = settings.CelestialLight;
@@ -125,7 +126,7 @@ namespace Client.Scenes.Views
             }
             if (combatSkillSignature != SkillSignature()) RebuildCombatSkills(ReadCombatSettings());
             bool running = scene.AutoCombat.Active, ranged = AutoCombatSkillPolicy.Ranged(user.Class);
-            combatRadius.Enabled = combatHealth.Enabled = combatSkipBoss.Enabled = !running;
+            combatRadius.Enabled = combatHealth.Enabled = combatSkipBoss.Enabled = combatPickUp.Enabled = !running;
             combatPrimary.Enabled = combatBackup.Enabled = !running && ranged;
             combatPrimary.Visible = combatBackup.Visible = combatPrimaryLabel.Visible = combatBackupLabel.Visible = ranged;
             WarriorSkillPanel.Visible = user.Class == MirClass.Warrior; WizardSkillPanel.Visible = user.Class == MirClass.Wizard;

@@ -105,7 +105,7 @@ internal static class AutoCombatTests
     }
     private static void Settings()
     {
-        var defaults=AutoCombatSettings.Defaults(MirClass.Wizard);Check(defaults.Radius==8 && defaults.StopHealthPercent==20 && defaults.SkipBosses,"defaults");
+        var defaults=AutoCombatSettings.Defaults(MirClass.Wizard);Check(defaults.Radius==8 && defaults.StopHealthPercent==20 && defaults.SkipBosses && defaults.AutoPickUp,"defaults");
         Check(defaults.Primary==MagicType.ThunderBolt && defaults.Backup==MagicType.FireBall,"wizard defaults");
         var snapshot=defaults.Snapshot();defaults.Radius=12;Check(snapshot.Radius==8,"run settings independent from UI edits");
         defaults.Radius=99;defaults.StopHealthPercent=-1;defaults.Primary=MagicType.WhiteLotus;defaults.Normalize(MirClass.Wizard);
@@ -116,7 +116,11 @@ internal static class AutoCombatTests
         Check(AutoCombatSettingsStore.ProfileKey("a:1",1)!=AutoCombatSettingsStore.ProfileKey("b:1",1) && AutoCombatSettingsStore.ProfileKey("a:1",1)!=AutoCombatSettingsStore.ProfileKey("a:1",2),"profile isolation");
         Check(AutoCombatSettingsStore.Save("a:1",1,defaults),"atomic create");defaults.Radius=6;Check(AutoCombatSettingsStore.Save("a:1",1,defaults),"atomic replacement");
         Check(AutoCombatSettingsStore.Load("a:1",1,MirClass.Wizard).Radius==6,"round trip");
+        defaults.AutoPickUp=false;Check(AutoCombatSettingsStore.Save("a:1",1,defaults),"save pickup toggle");
+        Check(!AutoCombatSettingsStore.Load("a:1",1,MirClass.Wizard).AutoPickUp,"pickup toggle persists");
         var file=AutoCombatSettingsStore.FileName("a:1",1);var json=File.ReadAllText(file);
+        File.WriteAllText(file,"{\"SchemaVersion\":1,\"Class\":"+(int)MirClass.Wizard+"}");
+        Check(AutoCombatSettingsStore.Load("a:1",1,MirClass.Wizard).AutoPickUp,"old profile enables pickup by default");
         Check(!json.Contains("Center") && !json.Contains("Enabled") && !json.Contains("Target"),"runtime state never persisted");
         File.WriteAllText(file,"{broken");Check(AutoCombatSettingsStore.Load("a:1",1,MirClass.Wizard).Radius==8,"corrupt JSON fallback");
         File.WriteAllText(file,"{\"SchemaVersion\":2}");Check(AutoCombatSettingsStore.Load("a:1",1,MirClass.Wizard).Radius==8,"unknown schema fallback");

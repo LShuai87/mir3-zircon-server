@@ -861,6 +861,7 @@ namespace Client.Envir
         public void Process(S.ObjectItem p)
         {
             new ItemObject(p);
+            GameScene.Game.AutoCombat?.ObjectsChanged();
         }
         public void Process(S.ObjectMonster p)
         {

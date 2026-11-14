@@ -24,7 +24,11 @@ namespace Client.Models.Combat
         private Point plannedTarget;
         private uint targetId;
         private int replans;
-        private NavigationSearch returnSearch;
+        private NavigationSearch returnSearch, lootSearch;
+        private uint lootId;
+        private int pickUpAttempts;
+        private DateTime nextPickUp;
+        private readonly Dictionary<uint, DateTime> skippedLoot = new Dictionary<uint, DateTime>();
         public bool Active => State != AutoCombatState.Stopped;
         public AutoCombatState State { get; private set; }
         public AutoCombatStopReason StopReason { get; private set; }
@@ -65,7 +69,7 @@ namespace Client.Models.Combat
         }
         public void Stop(AutoCombatStopReason reason = AutoCombatStopReason.Manual, string message = "挂机已停止")
         {
-            targetId = 0; route = new Point[0]; returnSearch = null; selector.Reset();
+            targetId = 0; ClearLoot(); skippedLoot.Clear(); route = new Point[0]; returnSearch = null; selector.Reset();
             emptySince = resourceSince = blockedSince = pausedAt = DateTime.MinValue; replans = 0;
             StopReason = reason;
             scene.Automation.Coordinator.Release(ActionOrigin.Combat);
@@ -125,7 +129,7 @@ namespace Client.Models.Combat
             if (PauseRequired)
             {
                 if (State != AutoCombatState.Paused) pausedAt = Now;
-                emptySince = DateTime.MinValue; route = new Point[0]; returnSearch = null;
+                emptySince = DateTime.MinValue; route = new Point[0]; returnSearch = lootSearch = null;
                 Set(AutoCombatState.Paused, "挂机已暂停，等待窗口恢复"); return;
             }
             if (State == AutoCombatState.Paused)
@@ -133,18 +137,19 @@ namespace Client.Models.Combat
                 var paused = Now - pausedAt;
                 if (resourceSince != DateTime.MinValue) resourceSince += paused;
                 if (blockedSince != DateTime.MinValue) blockedSince += paused;
+                if (nextPickUp != DateTime.MinValue) nextPickUp += paused;
                 pausedAt = DateTime.MinValue; nextDecision = nextScan = DateTime.MinValue; selector.Reset();
                 Set(AutoCombatState.Searching, "恢复挂机，重新检查目标");
             }
-            bool continuingSearch = (State == AutoCombatState.Searching && SearchResult == TargetSearchResult.Searching) || returnSearch != null;
+            bool continuingSearch = (State == AutoCombatState.Searching && SearchResult == TargetSearchResult.Searching) || returnSearch != null || lootSearch != null;
             if (Now < nextDecision && !continuingSearch) return;
             if (Now >= nextDecision) nextDecision = Now.AddMilliseconds(AutoCombatTiming.DecisionMs);
             if (scene.CombatActions.Busy) { resourceSince = DateTime.MinValue; return; }
             var user = scene.User;
             if (NavigationGrid.Distance(Center, user.CurrentLocation) > settings.Radius)
-            { targetId = 0; Return(); return; }
+            { targetId = 0; if (lootId != 0) ClearLoot(); Return(); return; }
             MonsterObject target = Target;
-            if (!Eligible(target)) { targetId = 0; route = new Point[0]; target = null; }
+            if (targetId != 0 && !Eligible(target)) { targetId = 0; route = new Point[0]; target = null; }
             if (target != null)
             {
                 emptySince = DateTime.MinValue;
@@ -159,6 +164,7 @@ namespace Client.Models.Combat
                 else if (route.Count > 0) { Walk(false); return; }
                 else targetId = 0;
             }
+            if (TryLoot()) return;
             if (Now >= nextScan)
             {
                 selector.Update(Snapshot(), scene.MapControl.MapInfo.Index, Center, user.CurrentLocation, settings);
@@ -183,6 +189,62 @@ namespace Client.Models.Combat
             if (Now - emptySince < TimeSpan.FromMilliseconds(AutoCombatTiming.EmptyConfirmMs))
             { Set(AutoCombatState.Searching, "正在确认附近没有合格目标"); return; }
             Return();
+        }
+        private void ClearLoot()
+        {
+            lootId = 0; lootSearch = null; pickUpAttempts = 0; nextPickUp = DateTime.MinValue;
+            route = new Point[0]; blockedSince = DateTime.MinValue; replans = 0;
+        }
+        private void SkipLoot()
+        {
+            if (lootId != 0) skippedLoot[lootId] = Now.AddMilliseconds(AutoCombatTiming.PickUpRetryMs);
+            ClearLoot();
+        }
+        private bool TryLoot()
+        {
+            if (!settings.AutoPickUp) return false;
+            var drops = scene.MapControl.Objects.OfType<ItemObject>()
+                .Where(x => x.Visible && x.Item != null && NavigationGrid.Distance(Center, x.CurrentLocation) <= settings.Radius).ToArray();
+            foreach (uint id in skippedLoot.Keys.Where(id => skippedLoot[id] <= Now || !drops.Any(x => x.ObjectID == id)).ToArray())
+                skippedLoot.Remove(id);
+            var item = drops.FirstOrDefault(x => x.ObjectID == lootId);
+            if (lootId != 0 && item == null) ClearLoot();
+            if (item == null)
+            {
+                item = drops.Where(x => !skippedLoot.ContainsKey(x.ObjectID))
+                    .OrderBy(x => NavigationGrid.Distance(scene.User.CurrentLocation, x.CurrentLocation)).ThenBy(x => x.ObjectID).FirstOrDefault();
+                if (item == null) return false;
+                ClearLoot(); returnSearch = null; selector.Reset(); nextScan = DateTime.MinValue;
+                lootId = item.ObjectID;
+            }
+            emptySince = resourceSince = DateTime.MinValue;
+            Set(AutoCombatState.Looting, "正在拾取附近掉落");
+            int radius = Math.Max(0, Math.Min(settings.Radius, scene.User.Stats[Stat.PickUpRadius]));
+            var current = scene.User.CurrentLocation;
+            if (NavigationGrid.Distance(current, item.CurrentLocation) <= radius)
+            {
+                route = new Point[0]; lootSearch = null;
+                if (Now < nextPickUp) return true;
+                if (pickUpAttempts >= AutoCombatTiming.MaxPickUpAttempts) { SkipLoot(); return false; }
+                if (scene.CombatActions.PickUp(scene.Automation.Coordinator.Context(lootId)) == ActionSubmission.Sent)
+                {
+                    pickUpAttempts++;
+                    nextPickUp = Now.AddMilliseconds(AutoCombatTiming.PickUpResponseMs);
+                }
+                return true;
+            }
+            if (route.Count > 0) { Walk(false); return true; }
+            if (lootSearch == null)
+            {
+                var grid = scene.Navigation.CreateGrid(p => NavigationGrid.Distance(Center, p) <= settings.Radius);
+                var goals = AutoCombatTargetSelector.Goals(item.CurrentLocation, current, grid, 1, radius).ToList();
+                if (grid.CanEnter(item.CurrentLocation)) goals.Add(item.CurrentLocation);
+                lootSearch = new NavigationSearch(current, goals, grid.Width, grid.Height, grid.CanEnter)
+                { MaxExpandedNodes = 4096, MaxElapsedMilliseconds = 50 };
+            }
+            if (!lootSearch.Step(2)) return true;
+            if (lootSearch.Status != NavigationSearchStatus.Found) { SkipLoot(); return false; }
+            route = lootSearch.Path; lootSearch = null; Walk(false); return true;
         }
         private void Fight(MonsterObject target, bool ranged)
         {
@@ -250,7 +312,17 @@ namespace Client.Models.Combat
             int index = -1;
             for (int i = 0; i < route.Count; i++) if (route[i] == scene.User.CurrentLocation) { index = i; break; }
             if (index < 0 || index + 1 >= route.Count) { route = new Point[0]; return; }
+            var start = scene.User.CurrentLocation;
             var destination = route[index + 1];
+            var direction = Functions.DirectionFromPoint(start, destination);
+            for (int step = 2; step <= scene.MapControl.NavigationStepLimit && index + step < route.Count && scene.Navigation.CanCombatEnter(destination); step++)
+            {
+                var candidate = route[index + step];
+                if (candidate != Functions.Move(start, direction, step) || !scene.Navigation.CanCombatEnter(candidate)) break;
+                if (returning && NavigationGrid.Distance(Center, start) > settings.Radius &&
+                    NavigationGrid.Distance(Center, candidate) >= NavigationGrid.Distance(Center, destination)) break;
+                destination = candidate;
+            }
             if (returning && NavigationGrid.Distance(Center, scene.User.CurrentLocation) > settings.Radius &&
                 NavigationGrid.Distance(Center, destination) >= NavigationGrid.Distance(Center, scene.User.CurrentLocation))
             { Stop(AutoCombatStopReason.ReturnBlocked, "当前位置无法向中心收敛，挂机已停止"); return; }
@@ -260,11 +332,13 @@ namespace Client.Models.Combat
                 if (Now - blockedSince < TimeSpan.FromMilliseconds(AutoCombatTiming.BlockWaitMs)) return;
                 Retry(returning); return;
             }
-            Set(returning ? AutoCombatState.Returning : AutoCombatState.Approaching, returning ? "正在返回中心" : "正在接近目标");
-            scene.CombatActions.Move(destination, scene.Automation.Coordinator.Context(targetId));
+            Set(returning ? AutoCombatState.Returning : lootId != 0 ? AutoCombatState.Looting : AutoCombatState.Approaching,
+                returning ? "正在返回中心" : lootId != 0 ? "正在接近掉落物" : "正在接近目标");
+            scene.CombatActions.Move(destination, scene.Automation.Coordinator.Context(lootId != 0 ? lootId : targetId));
         }
         private void Retry(bool returning)
         {
+            if (lootId != 0) { SkipLoot(); return; }
             if (blockedSince == DateTime.MinValue) blockedSince = Now;
             replans++; route = new Point[0]; returnSearch = null;
             if (replans > AutoCombatTiming.MaxReplans || Now - blockedSince >= TimeSpan.FromMilliseconds(AutoCombatTiming.NoProgressMs))

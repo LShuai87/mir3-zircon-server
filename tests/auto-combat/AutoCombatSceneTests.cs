@@ -413,6 +413,7 @@ internal static partial class OfficialUiFullSceneTests
         connection.Process(new S.MagicToggle{Magic=MagicType.FlamingSword,CanUse=true});
         scene.Automation.Coordinator.Release(ActionOrigin.Combat); ReadyActions(scene); QueueClear(connection);
         AutoLoop(scene,connection,config,target,decoy);
+        AutoLootRun(scene,connection,config,target,decoy);
         Check(scene.AutoCombat.Start(config),"Start for escape test");
         var escape=new KeyEventArgs(Keys.Escape); scene.OnKeyDown(escape);
         Check(escape.Handled && !scene.AutoCombat.Active,"Esc must stop combat before ordinary window closing");
@@ -424,12 +425,90 @@ internal static partial class OfficialUiFullSceneTests
         Check(scene.AutoCombat.Start(config),"Start for disconnect test"); connection.Connected=false; scene.AutoCombat.Tick();
         Check(!scene.AutoCombat.Active && !CEnvir.TryEnqueue(new C.Attack()),"Disconnected queue must reject actual submission");
     }
+    private static void AutoLootRun(GameScene scene, CConnection connection, AutoCombatSettings config, MonsterObject first, MonsterObject second)
+    {
+        var user=scene.User; first.Dead=second.Dead=true; user.CurrentLocation=new Point(64,64);
+        user.NextRunTime=DateTime.MinValue; user.BagWeight=user.WearWeight=0; user.Stats[Stat.PickUpRadius]=0;
+        ReadyActions(scene); QueueClear(connection);
+        scene.Automation.Coordinator.Claim(ActionOrigin.Combat);
+        var context=scene.Automation.Coordinator.Context();
+        var blocker=Mob(scene,200,new Point(65,64));
+        Check(scene.CombatActions.Move(new Point(66,64),context)==ActionSubmission.Rejected && connection.SendList.IsEmpty,"Run rejects an occupied intermediate tile");
+        blocker.CurrentLocation=new Point(66,64);
+        Check(scene.CombatActions.Move(new Point(66,64),context)==ActionSubmission.Rejected && connection.SendList.IsEmpty,"Run rejects an occupied destination");
+        blocker.Dead=true;
+        user.NextRunTime=CEnvir.Now.AddSeconds(5);
+        Check(scene.CombatActions.Move(new Point(66,64),context)==ActionSubmission.Rejected,"Run cooldown rejects a two-tile submission");
+        user.NextRunTime=DateTime.MinValue;user.BagWeight=user.Stats[Stat.BagWeight]+1;
+        Check(scene.CombatActions.Move(new Point(66,64),context)==ActionSubmission.Rejected,"Excess bag weight prevents running");
+        user.BagWeight=0;user.WearWeight=user.Stats[Stat.WearWeight]+1;
+        Check(scene.CombatActions.Move(new Point(66,64),context)==ActionSubmission.Rejected,"Excess equipment weight prevents running");
+        user.WearWeight=0;
+        Check(scene.CombatActions.Move(new Point(66,65),context)==ActionSubmission.Rejected,"Run rejects a non-straight endpoint");
+        scene.Automation.Coordinator.Release(ActionOrigin.Combat);
+        var info=Globals.ItemInfoList.CreateNewObject();info.ItemName="自动拾取测试";info.ItemType=ItemType.Consumable;
+        connection.Process(new S.ObjectItem {ObjectID=201,Location=new Point(68,64),Item=new ClientUserItem{Info=info,Count=1,AddedStats=new Stats()}});
+        Check(scene.AutoCombat.Start(config),"Start automatic pickup");
+        int moves=0,pickups=0;bool running=false;var inventory=scene.Inventory.ToArray();
+        for(int frame=0;frame<40 && pickups==0;frame++)
+        {
+            CEnvir.Now+=TimeSpan.FromMilliseconds(150);ReadyActions(scene);scene.AutoCombat.Tick();
+            Library.Network.Packet packet;
+            while(connection.SendList.TryDequeue(out packet))
+            {
+                var move=packet as C.Move;
+                if(move!=null)
+                {
+                    moves++;running|=move.Distance==2;
+                    ReadyActions(scene);
+                    Check(scene.CombatActions.PickUp(scene.Automation.Coordinator.Context(201))==ActionSubmission.Busy,"Pickup waits while running receipt is pending");
+                    connection.Process(new S.ObjectMove{ObjectID=user.ObjectID,Location=user.CurrentLocation,Direction=move.Direction,Distance=move.Distance});
+                    Check(!scene.Automation.Pending,"Real move reply settles loot movement");
+                }
+                if(packet is C.PickUp)pickups++;
+            }
+        }
+        Check(moves>0 && running && pickups==1 && user.CurrentLocation==new Point(68,64),"Loot chase sends actual running and pickup packets");
+        Check(scene.MapControl.Objects.Any(x=>x.ObjectID==201) && scene.Inventory.SequenceEqual(inventory),"Pickup request never removes floor item or credits inventory locally");
+        CEnvir.Now+=TimeSpan.FromMilliseconds(100);ReadyActions(scene);scene.AutoCombat.Tick();
+        Check(connection.SendList.IsEmpty && !scene.Automation.Pending,"Pickup uses bounded response wait without a nonexistent action receipt");
+        connection.Process(new S.ObjectRemove{ObjectID=201});
+        first.Dead=false;first.CurrentLocation=new Point(69,64);
+        for(int frame=0;frame<20 && !connection.SendList.OfType<C.Attack>().Any();frame++)
+        { CEnvir.Now+=TimeSpan.FromMilliseconds(150);ReadyActions(scene);scene.AutoCombat.Tick(); }
+        Check(connection.SendList.OfType<C.Attack>().Count()==1 && scene.AutoCombat.Target==first,"Actual object-removal reply resumes hunting");
+        var attack=connection.SendList.OfType<C.Attack>().Single();
+        connection.Process(new S.ObjectAttack{ObjectID=user.ObjectID,Location=user.CurrentLocation,Direction=attack.Direction,AttackMagic=attack.AttackMagic});
+        first.Dead=true;scene.AutoCombat.Stop();ReadyActions(scene);QueueClear(connection);
+        user.CurrentLocation=new Point(64,64);user.Stats[Stat.PickUpRadius]=2;scene.PickUpTime=DateTime.MinValue;
+        connection.Process(new S.ObjectItem{ObjectID=202,Location=new Point(66,64),Item=new ClientUserItem{Info=info,Count=1,AddedStats=new Stats()}});
+        Check(scene.AutoCombat.Start(config),"Start pickup with radius bonus");
+        scene.ConfigBox.Visible=true;CEnvir.Now+=TimeSpan.FromMilliseconds(150);scene.AutoCombat.Tick();
+        Check(connection.SendList.IsEmpty,"Modal settings pause automatic pickup");
+        scene.ConfigBox.Visible=false;CEnvir.Now+=TimeSpan.FromMilliseconds(150);ReadyActions(scene);scene.AutoCombat.Tick();
+        Check(connection.SendList.OfType<C.PickUp>().Count()==1 && !connection.SendList.OfType<C.Move>().Any(),"Pickup radius bonus avoids movement");
+        QueueClear(connection);CEnvir.Now+=TimeSpan.FromMilliseconds(750);scene.AutoCombat.Tick();
+        Check(connection.SendList.OfType<C.PickUp>().Count()==1,"Unconfirmed pickup has one delayed retry");
+        QueueClear(connection);CEnvir.Now+=TimeSpan.FromMilliseconds(750);scene.AutoCombat.Tick();
+        Check(connection.SendList.IsEmpty && scene.AutoCombat.Active,"Failed pickup backs off and keeps hunting active");
+        scene.AutoCombat.Stop();connection.Process(new S.ObjectRemove{ObjectID=202});user.Stats[Stat.PickUpRadius]=0;
+        var toggle=Field<DXCheckBox>(scene.AutoPotionBox,"combatPickUp");scene.AutoPotionBox.UpdateCombatTab();
+        Check(toggle.IsEnabled,"Pickup setting editable while stopped");toggle.Checked=false;
+        var withoutLoot=scene.AutoPotionBox.ReadCombatSettings();Check(!withoutLoot.AutoPickUp,"Settings checkbox controls pickup");
+        Check(scene.AutoCombat.Start(withoutLoot),"Start with pickup disabled");scene.AutoPotionBox.UpdateCombatTab();
+        Check(!toggle.IsEnabled,"Pickup setting locked while running");
+        connection.Process(new S.ObjectItem{ObjectID=203,Location=user.CurrentLocation,Item=new ClientUserItem{Info=info,Count=1,AddedStats=new Stats()}});
+        CEnvir.Now+=TimeSpan.FromMilliseconds(150);ReadyActions(scene);scene.AutoCombat.Tick();
+        Check(!connection.SendList.OfType<C.PickUp>().Any(),"Disabled pickup never sends a pickup packet");
+        scene.AutoCombat.Stop();connection.Process(new S.ObjectRemove{ObjectID=203});toggle.Checked=true;scene.AutoPotionBox.UpdateCombatTab();
+        ReadyActions(scene);QueueClear(connection);
+    }
     private static void AutoLoop(GameScene scene, CConnection connection, AutoCombatSettings config, MonsterObject first, MonsterObject second)
     {
         var user=scene.User; user.CurrentLocation=new Point(64,64); first.Dead=second.Dead=false;
         first.CurrentLocation=new Point(68,64); second.CurrentLocation=new Point(64,69);
         ReadyActions(scene); QueueClear(connection); Check(scene.AutoCombat.Start(config),"Start continuous hunt");
-        var killed=new HashSet<uint>(); int moves=0;
+        var killed=new HashSet<uint>(); int moves=0, runs=0, returnRuns=0;
         for(int frame=0; frame<200 && (killed.Count<2 || scene.AutoCombat.State!=AutoCombatState.Waiting); frame++)
         {
             CEnvir.Now+=TimeSpan.FromMilliseconds(150); ReadyActions(scene); scene.AutoCombat.Tick();
@@ -439,6 +518,7 @@ internal static partial class OfficialUiFullSceneTests
                 var move=packet as C.Move;
                 if(move!=null)
                 {
+                    if(move.Distance==2){runs++;if(scene.AutoCombat.State==AutoCombatState.Returning)returnRuns++;}
                     moves++; Check(Client.Navigation.NavigationGrid.Distance(user.CurrentLocation,scene.AutoCombat.Center)<=config.Radius,"Hunt/return movement stays inside fixed radius");
                     connection.Process(new S.ObjectMove { ObjectID=user.ObjectID, Location=user.CurrentLocation, Direction=move.Direction, Distance=move.Distance });
                     Check(!scene.Automation.Pending,"Actual move handler settles combat movement ledger");
@@ -453,6 +533,7 @@ internal static partial class OfficialUiFullSceneTests
                 }
             }
         }
+        Check(runs>0 && returnRuns>0,"Actual hunt and return packets use two-tile running");
         Check(killed.Count==2 && moves>0,"Controller approaches and changes between multiple targets without mouse input");
         Check(scene.AutoCombat.State==AutoCombatState.Waiting && user.CurrentLocation==scene.AutoCombat.Center,"Confirmed empty hunt returns to center then waits");
         scene.AutoCombat.Stop(); ReadyActions(scene); QueueClear(connection);
