@@ -23,12 +23,14 @@ internal static partial class OfficialUiMiniMapLayoutTests
             return new Mir3Image { Width = width, Height = height, Data = stream.ToArray() };
         }
     }
-    private static void Capture(MiniMapDialog window, Device device, string path)
+    private static void Capture(MiniMapDialog window, Device device, string path, bool includeSelector = false)
     {
         device.Clear(ClearFlags.Target, Color.FromArgb(40, 80, 120), 1, 0);
         device.BeginScene(); DXManager.Sprite.Begin(SpriteFlags.AlphaBlend);
         device.SetSamplerState(0, SamplerState.MinFilter, TextureFilter.Point); device.SetSamplerState(0, SamplerState.MagFilter, TextureFilter.Point);
-        window.Draw(); DXManager.Sprite.End(); device.EndScene();
+        window.Draw();
+        if (includeSelector) window.AttackModeSelector.Draw();
+        DXManager.Sprite.End(); device.EndScene();
         Surface.ToFile(DXManager.MainSurface, path, ImageFileFormat.Png);
     }
     // Synthetic colours isolate frame/viewport order and ancestor clipping on the real GPU path.
@@ -224,6 +226,7 @@ internal static partial class OfficialUiMiniMapLayoutTests
                                 }
                                 Check(changed > 20, "Footer button ignored transparency: " + button.Hint);
                             }
+                            RenderAttackSelector(root, scene, d, device, output);
                             d.WindowSkin = Skin(library);
                         }
                         RenderViewportMatrix(d, library, scene, device, output);

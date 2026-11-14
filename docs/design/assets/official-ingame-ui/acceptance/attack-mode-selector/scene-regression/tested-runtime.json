@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Zircon.exe",
+    "sha256": "6477199cd009ac1ba1e0803031dbdd3cb1ff628b8b2fbe0bee7d030af3e51404"
+  },
+  {
+    "name": "Library.dll",
+    "sha256": "57152df2fc37812b682f6b710c767698341c749bd0a2d58647ae67e2d9b137ca"
+  },
+  {
+    "name": "SlimDX.dll",
+    "sha256": "f23ec20aeaec149ba963d1fb03af3ea1585ccdf1ac207f315361a80ceaadcc05"
+  }
+]

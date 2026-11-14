@@ -7,7 +7,7 @@
 - 工作目录：`C:\Users\shuai\.codex\worktrees\auto-combat-assist\mir3-zircon-server`。
 - 分支：`feat/auto-combat-assist`。
 - 基线：`8d94e351665e22c8d415360475a997f17e0ebd3f`。
-- 本轮修改尚未提交、合并或发布，不能用基线提交号代表新增代码已入库。验收目录的 `manifest.json` 记录新增/修改的 C#、工程及测试脚本 SHA256，以及 Debug/Release 产物和界面资源包摘要。
+- 功能提交 `cfac80d726cdc0e7bac419fc9c097c6f8f0993aa` 已于 2026-11-14 快进合入本地 `master`，尚未推送或发布。上方 worktree 路径与验收目录的 `manifest.json` 为实施阶段历史记录；合并后位置、构建和回归见文末。
 - 原工作目录存在其他未提交改动，本轮保留原目录，在隔离 worktree 实施。没有启动真实游戏服务器或连接真实游戏账号。
 
 设计依据：[自动战斗设计](auto-combat-assist-design.md)、[编码计划](auto-combat-assist-implementation-plan.md)。证据入口：[验收矩阵](assets/auto-combat-assist/acceptance/README.md)。
@@ -99,3 +99,11 @@
 验证过程中曾在并行构建期间出现一次离线 RenderGame 未完成帧检查，无业务异常日志；顺序重跑最终场景通过。尚未确认该次图形环境失败的具体原因，真实硬件失焦/设备丢失及联机验收边界仍按第 6 节处理。
 
 2026-11-14 素材更新验证：两帧来自用户截图，圆形外透明，嵌入程序集后不依赖临时文件。真实场景 571 项包含普通/悬停及闪烁周期的像素比较，Debug/Release 构建通过。
+
+## 10. 合并 master 与重新构建（2026-11-14）
+
+自动战斗功能提交 `cfac80d` 已合入本地 `master`。主工作目录为 `E:\workspace\mir3-zircon-server`。恢复并整合主目录原有攻击模式选择、小地图和 Buff 布局修改，Esc 优先关闭已展开的攻击模式菜单，随后保留自动控制停止逻辑。原始修改保留在 Git stash `pre-auto-combat-merge-master-20261114` 中供追溯，整合内容随本次 master 提交保存。
+
+合并后 Debug / Release 整个解决方案重新生成成功；Esc 顺序修复后两种配置再次构建成功。完整重新生成各保留 4 条既有服务端编译警告，无错误。产物为 `E:\workspace\Debug\Client\Zircon.exe` 与 `E:\workspace\Release\Client\Zircon.exe`；沿用现有资源目录，没有改变正式 UI 发布门禁。
+
+本次实际回归：纯逻辑 63 项、自动战斗控制器 15 场景 75 断言、导航控制器 29 场景 159 断言、小地图及攻击模式选择 1520 项、自动战斗真实 Client 离线场景 571 项、完整离线场景 5956 项（27 个真实构造器、48 帧、11 次显式设备重置）均通过。完整场景关闭截图和像素比较。测试日志位于 `E:\workspace\build-evidence\auto-combat-master-20261114-171425`；小地图首次发现事件顺序问题后已修复并重跑通过。未执行真实账号联机或真实硬件设备丢失验收。

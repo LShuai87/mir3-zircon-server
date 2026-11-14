@@ -2,7 +2,7 @@
 
 日期：2026-11-13
 
-状态：核心功能已实现并通过离线回归；真实联机与长期性能待验收。实施工作位于隔离 worktree，尚未提交或合并。
+状态：核心功能已实现并通过离线回归，2026-11-14 已提交并合并至本地 `master`；真实联机与长期性能待验收，尚未推送或发布。
 
 依据：[自动战斗设计](auto-combat-assist-design.md)、[地图导航设计](map-navigation-and-npc-directory-design.md)。实施基线为 Git `8d94e351665e22c8d415360475a997f17e0ebd3f`，分支 `feat/auto-combat-assist`。新增类型已经落地；代码、测试、回包契约和实现差异见[实施与验收记录](auto-combat-assist-implementation-record.md)。
 

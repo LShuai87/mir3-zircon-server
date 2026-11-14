@@ -1,0 +1,39 @@
+name|x|y|width|height|identicalPixels
+character panel|8|4|412|562|231544
+inventory panel|740|56|276|412|113712
+character panel|8|4|412|562|231544
+inventory panel|740|56|276|412|113712
+weapon-left-visible|26|110|36|92|changed=368
+weapon preserved equipment 1|154|300|38|38|1444
+weapon preserved equipment 2|110|300|38|38|1444
+weapon preserved equipment 3|66|300|38|38|1444
+weapon preserved equipment 4|198|104|38|38|1444
+weapon preserved equipment 5|22|202|38|38|1444
+weapon preserved equipment 6|198|202|38|38|1444
+weapon preserved equipment 7|22|251|38|38|1444
+weapon preserved equipment 8|198|251|38|38|1444
+weapon preserved equipment 9|22|300|38|38|1444
+weapon preserved equipment 10|22|346|38|38|1444
+weapon preserved equipment 11|154|346|38|38|1444
+weapon preserved equipment 12|198|346|38|38|1444
+weapon preserved equipment 13|110|346|38|38|1444
+weapon preserved equipment 14|198|153|38|38|1444
+weapon preserved equipment 15|66|346|38|38|1444
+weapon preserved attributes|260|104|147|197|28959
+weapon-left-visible|338|202|36|92|changed=368
+weapon preserved equipment 1|466|392|38|38|1444
+weapon preserved equipment 2|422|392|38|38|1444
+weapon preserved equipment 3|378|392|38|38|1444
+weapon preserved equipment 4|510|196|38|38|1444
+weapon preserved equipment 5|334|294|38|38|1444
+weapon preserved equipment 6|510|294|38|38|1444
+weapon preserved equipment 7|334|343|38|38|1444
+weapon preserved equipment 8|510|343|38|38|1444
+weapon preserved equipment 9|334|392|38|38|1444
+weapon preserved equipment 10|334|438|38|38|1444
+weapon preserved equipment 11|466|438|38|38|1444
+weapon preserved equipment 12|510|438|38|38|1444
+weapon preserved equipment 13|422|438|38|38|1444
+weapon preserved equipment 14|510|245|38|38|1444
+weapon preserved equipment 15|378|438|38|38|1444
+weapon preserved attributes|572|196|147|197|28959

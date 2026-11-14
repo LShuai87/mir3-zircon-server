@@ -229,6 +229,7 @@ namespace Client.Scenes.Views
                     gameUiExpandStroke.Visible = GameUiMiniMapCollapsed;
                 }
                 ArrangeGameUiMiniMapToolbar(layout);
+                ArrangeAttackModeSelector();
                 if (!GameUiMiniMapCollapsed && positionChanged) UpdateMapPosition();
             }
             finally { applyingGameUiMiniMap = false; }
@@ -267,6 +268,7 @@ namespace Client.Scenes.Views
             RefreshGameUiSafety();
             RefreshGameUiBigMapButton();
             RefreshNavigationUi();
+            AttackModeSelector?.RefreshMode();
         }
 
         public override Size GetAcceptableResize(Size size)
@@ -312,6 +314,7 @@ namespace Client.Scenes.Views
             snapshot.Close.Hint = snapshot.CloseHint;
             AllowResize = snapshot.AllowResize;
             gameUiMiniMapSnapshot = null;
+            ArrangeAttackModeSelector();
             UpdateMapPosition();
         }
 

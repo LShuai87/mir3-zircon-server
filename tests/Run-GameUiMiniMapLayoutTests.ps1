@@ -30,7 +30,7 @@ try {
     Copy-Item -LiteralPath $client -Destination $testDirectory
     Get-ChildItem -LiteralPath $clientDirectory -Filter '*.dll' | Copy-Item -Destination $testDirectory
     $executable = Join-Path $testDirectory 'OfficialUiMiniMapLayoutTests.exe'
-    & $CompilerPath /nologo /target:exe /platform:x86 /r:System.Drawing.dll /r:System.Windows.Forms.dll ('/r:' + $client) ('/r:' + (Join-Path $clientDirectory 'Library.dll')) ('/r:' + (Join-Path $clientDirectory 'SlimDX.dll')) ('/out:' + $executable) (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapLayoutTests.cs') (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapRenderTests.cs') (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapToolbarTests.cs') (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapViewportTests.cs') (Join-Path $repositoryRoot 'ImageManager\Mir3Library.cs')
+    & $CompilerPath /nologo /target:exe /platform:x86 /r:System.Drawing.dll /r:System.Windows.Forms.dll ('/r:' + $client) ('/r:' + (Join-Path $clientDirectory 'Library.dll')) ('/r:' + (Join-Path $clientDirectory 'SlimDX.dll')) ('/out:' + $executable) (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapLayoutTests.cs') (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapRenderTests.cs') (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapToolbarTests.cs') (Join-Path $PSScriptRoot 'game-ui\OfficialUiAttackModeSelectorTests.cs') (Join-Path $PSScriptRoot 'game-ui\OfficialUiMiniMapViewportTests.cs') (Join-Path $repositoryRoot 'ImageManager\Mir3Library.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Minimap layout test compilation failed.' }
     Copy-Item -LiteralPath (Join-Path $repositoryRoot 'ImageManager\app.config') -Destination ($executable + '.config')
     if ($RenderPath) {

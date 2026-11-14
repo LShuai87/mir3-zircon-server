@@ -330,12 +330,12 @@ internal static partial class OfficialUiMiniMapLayoutTests
                     var user = (UserObject)FormatterServices.GetUninitializedObject(typeof(UserObject)); user.ObjectID = 7; Set(scene, "_User", user);
                     using (var map = new MapControl { Width = 600, Height = 1040 })
                     {
-                        scene.MapControl = map; Set(map, "_MapInfo", new MapInfo()); Geometry(args[0]); SavedVisibility(root, library); WindowTitles(root, library); Adapt(root, scene, user, map, library); Toolbar(root, scene, user, map, library); Viewport(root, scene, user, map, library, maps);
+                        scene.MapControl = map; Set(map, "_MapInfo", new MapInfo()); AttackSelector(root, scene, user); Geometry(args[0]); SavedVisibility(root, library); WindowTitles(root, library); Adapt(root, scene, user, map, library); Toolbar(root, scene, user, map, library); Viewport(root, scene, user, map, library, maps);
                         if (args.Length > 1) Render(root, scene, args[1], args.Length > 2 ? args[2] : null);
                     }
                 }
             }
-            Console.WriteLine("Minimap layout: " + checks + " checks passed; title/safety, true collapse/expand, live collapsed coordinates, native viewport/markers/pan, geometry, map-subscriber transitions, rollback and disposal. No real map loading, packets or final-art/game acceptance."); return 0;
+            Console.WriteLine("Minimap layout: " + checks + " checks passed; title/safety, true collapse/expand, live collapsed coordinates, native viewport/markers/pan, geometry, map-subscriber transitions, rollback and disposal. Attack selector mouse routing, local packet queue and server-reply synchronization verified. No network, real map loading or online game acceptance."); return 0;
         }
         catch (Exception error) { Console.Error.WriteLine(error); return 1; }
         finally { GameScene.Game = oldGame; DXControl.ActiveScene = oldActive; CEnvir.Target = null; Globals.NPCInfoList = oldNPC; Globals.MovementInfoList = oldMovement; if (hadMap) CEnvir.LibraryList[LibraryFile.MiniMap] = oldMap; else CEnvir.LibraryList.Remove(LibraryFile.MiniMap); File.Delete(file); File.Delete(mapFile); }

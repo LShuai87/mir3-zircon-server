@@ -231,6 +231,7 @@ internal static partial class OfficialUiFullSceneTests
             var links = scene.BeltBox.Links; var input = scene.ChatTextBox.TextBox; var text = input.TextBox;
             text.Text = "未发送中文草稿 English"; text.Select(2, 4); var hwnd = text.Handle;
             var tabs = ChatTab.Tabs.ToArray(); var histories = tabs.Select(t=>t.History.ToArray()).ToArray();
+            if (official) VerifyAttackSelectorBuffBounds(scene);
             Render(scene, Path.Combine(evidence, prefix + "-hud.png"));
             scene.CharacterBox.Visible = true; scene.InventoryBox.Visible = true;
             Render(scene, Path.Combine(evidence, prefix + "-panels.png"));
@@ -252,6 +253,7 @@ internal static partial class OfficialUiFullSceneTests
                 foreach (var size in new[] { new Size(1024,768), new Size(1366,768), new Size(1280,800), new Size(1440,900), new Size(1600,900), new Size(1920,1080), new Size(1024,768) })
                 {
                     Reset(size); scene.Size = size;
+                    if (official) VerifyAttackSelectorBuffBounds(scene);
                     Render(scene, Path.Combine(evidence, prefix + "-reset-" + size.Width + "x" + size.Height + ".png"));
                     Check(scene.CharacterBox.Grid.SequenceEqual(cells) && scene.InventoryBox.Grid.Grid.SequenceEqual(inventory) && scene.BeltBox.Grid.Grid.SequenceEqual(belt), "Reset/resize replaced original cells");
                     Check(ReferenceEquals(scene.BeltBox.Links, links), "Reset replaced belt data");
@@ -279,6 +281,21 @@ internal static partial class OfficialUiFullSceneTests
         DXControl.ActiveScene = null;
         Check(GameScene.Game == null && ChatTab.Tabs.Count == 0, "Real scene teardown leaked scene or chat tabs");
         Check(!owner.RequiresRestart && !owner.IsDisposed, "Scene exit disposed/faulted application session");
+    }
+    private static void VerifyAttackSelectorBuffBounds(GameScene scene)
+    {
+        var selector = scene.MiniMapBox.AttackModeSelector;
+        var buffs = scene.BuffBox;
+        foreach (int y in new[] { selector.Location.Y, selector.Location.Y + 36 })
+        {
+            buffs.Location = new Point(selector.Location.X, y);
+            buffs.ArrangeAroundMiniMap();
+            Check(!buffs.DisplayArea.IntersectsWith(selector.ExpandedDisplayArea), "Buff icons cover attack selector or dropdown");
+            Check(!buffs.DisplayArea.IntersectsWith(scene.MiniMapBox.DisplayArea), "Buff icons cover minimap after selector avoidance");
+            Check(new Rectangle(Point.Empty, scene.Size).Contains(buffs.DisplayArea), "Buff avoidance moved icons off screen");
+        }
+        var toggle = Field<DXButton>(selector, "toggle");
+        CompanionHit(scene, toggle, false);
     }
     private static void CompanionHit(GameScene scene, DXControl target, bool click)
     {

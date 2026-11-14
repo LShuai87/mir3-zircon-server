@@ -56,6 +56,8 @@ namespace Client.Scenes.Views
             if (!map.IsVisible) return;
             var bounds = new Rectangle(Location, Size);
             var exclusion = new Rectangle(map.Location, map.Size);
+            if (map.AttackModeSelector?.IsVisible == true)
+                exclusion = Rectangle.Union(exclusion, map.AttackModeSelector.ExpandedDisplayArea);
             exclusion.Inflate(5, 5);
             if (!bounds.IntersectsWith(exclusion)) return;
 

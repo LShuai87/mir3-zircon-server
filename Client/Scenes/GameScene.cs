@@ -1171,6 +1171,12 @@ namespace Client.Scenes
                 MonsterBox.UpdateTarget(AutoCombat?.Active == true ? AutoCombat.Target : MouseObject, AutoCombat?.Active == true ? null : FocusObject);
         }
 
+        public override void OnMouseDown(MouseEventArgs e)
+        {
+            MiniMapBox?.AttackModeSelector?.DismissOutside(e.Location);
+            base.OnMouseDown(e);
+        }
+
         public override void OnMouseWheel(MouseEventArgs e)
         {
             if (!IsEnabled) return;
@@ -1202,6 +1208,12 @@ namespace Client.Scenes
 
         public override void OnKeyDown(KeyEventArgs e)
         {
+            if (e.KeyCode == Keys.Escape && MiniMapBox?.AttackModeSelector?.Showing == true)
+            {
+                MiniMapBox.AttackModeSelector.Close();
+                e.Handled = true;
+                return;
+            }
             MonsterBox.UpdateDetailKey(e.KeyData, false);
             if (e.KeyCode == Keys.Escape)
                 MonsterBox.Suppress(MouseObject, FocusObject);
@@ -1334,8 +1346,7 @@ namespace Client.Scenes
                     case KeyBindAction.ChangeAttackMode:
                         Automation?.Coordinator.ManualIntent("攻击模式变化，自动控制已停止");
                         if (Observer) continue;
-                        User.AttackMode = (AttackMode) (((int) User.AttackMode + 1) % 5);
-                        CEnvir.Enqueue(new C.ChangeAttackMode { Mode = User.AttackMode });
+                        ChangeAttackMode((AttackMode)(((int)User.AttackMode + 1) % 5));
                         break;
                     case KeyBindAction.ChangePetMode:
                         if (Observer) continue;
@@ -3877,6 +3888,14 @@ namespace Client.Scenes
 
             MainPanel.ManaLabel.Text = $"{User.CurrentMP}/{User.Stats[Stat.Mana]}";
         }
+        public void ChangeAttackMode(AttackMode mode)
+        {
+            if (!IsEnabled || Observer || User == null || CEnvir.GameUiOperationsBlocked ||
+                !Enum.IsDefined(typeof(AttackMode), mode) || User.AttackMode == mode) return;
+            User.AttackMode = mode;
+            CEnvir.Enqueue(new C.ChangeAttackMode { Mode = mode });
+        }
+
         public void AttackModeChanged()
         {
             if (User == null) return;
@@ -3887,7 +3906,8 @@ namespace Client.Scenes
 
             DescriptionAttribute description = infos[0].GetCustomAttribute<DescriptionAttribute>();
 
-            MainPanel.AttackModeLabel.Text = description?.Description ?? User.AttackMode.ToString();
+            if (MainPanel != null) MainPanel.AttackModeLabel.Text = description?.Description ?? User.AttackMode.ToString();
+            MiniMapBox?.AttackModeSelector?.RefreshMode();
         }
         public void PetModeChanged()
         {

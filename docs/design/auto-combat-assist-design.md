@@ -2,7 +2,7 @@
 
 日期：2026-11-13
 
-状态：已按用户确认的方案完成核心功能编码及离线回归，真实联机待验收。实现位于 `feat/auto-combat-assist` worktree；尚未合并或发布。实际实现、验证结果及与原方案的差异见[实施与验收记录](auto-combat-assist-implementation-record.md)。
+状态：已按用户确认的方案完成核心功能编码及离线回归，2026-11-14 已合并至本地 `master`；真实联机待验收，尚未推送或发布。实际实现、验证结果及与原方案的差异见[实施与验收记录](auto-combat-assist-implementation-record.md)。
 
 ## 1. 目标与首版范围
 

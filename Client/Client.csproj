@@ -206,6 +206,7 @@
     <Compile Include="Scenes\Views\MagicDialog.cs" />
     <Compile Include="Scenes\Views\MainPanel.cs" />
     <Compile Include="Scenes\Views\MapControl.cs" />
+    <Compile Include="Scenes\Views\AttackModeSelector.cs" />
     <Compile Include="Scenes\Views\MiniMapDialog.cs" />
     <Compile Include="Scenes\Views\MiniMapDialog.GameUi.cs" />
     <Compile Include="Scenes\Views\MiniMapDialog.GameUiToolbar.cs" />

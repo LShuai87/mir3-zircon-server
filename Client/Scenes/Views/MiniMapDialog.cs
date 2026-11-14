@@ -20,6 +20,7 @@ namespace Client.Scenes.Views
         private DXImageControl Image;
         private readonly MapControl mapSource;
         public DXControl Panel;
+        public AttackModeSelector AttackModeSelector { get; private set; }
 
         public Dictionary<object, DXControl> MapInfoObjects = new Dictionary<object, DXControl>();
 
@@ -102,9 +103,34 @@ namespace Client.Scenes.Views
             mapSource.MapInfoChanged += MapControl_MapInfoChanged;
             Image.Moving += Image_Moving;
             InitializeNavigationUi();
+            AttackModeSelector = new AttackModeSelector { Visible = false };
+            ParentChanged += (sender, args) => ArrangeAttackModeSelector();
+            LocationChanged += (sender, args) => ArrangeAttackModeSelector();
+            SizeChanged += (sender, args) => ArrangeAttackModeSelector();
+            IsVisibleChanged += (sender, args) => ArrangeAttackModeSelector();
         }
 
         #region Methods
+
+        private void ArrangeAttackModeSelector()
+        {
+            var selector = AttackModeSelector;
+            if (selector == null || selector.IsDisposed) return;
+            selector.Close();
+            selector.Parent = Parent;
+            selector.Visible = Parent != null && IsVisible;
+            // Keep the selector on screen if the minimap is dragged to the left edge.
+            int x = Math.Max(0, Location.X - selector.Size.Width - 2);
+            int y = Location.Y + (GameUiMiniMapLayout?.Safety.Y ?? 3);
+            if (Parent != null)
+            {
+                x = Math.Min(x, Math.Max(0, Parent.Size.Width - selector.Size.Width));
+                y = Math.Max(0, Math.Min(y, Parent.Size.Height - 108));
+            }
+            selector.Location = new Point(x, y);
+            selector.RefreshMode();
+            (Parent as GameScene)?.BuffBox?.ArrangeAroundMiniMap();
+        }
 
         public void ToggleDisplay()
         {
@@ -460,6 +486,7 @@ namespace Client.Scenes.Views
         {
             if (disposing)
             {
+                AttackModeSelector?.Dispose();
                 ClearNavigationMarkers();
                 mapSource.MapInfoChanged -= MapControl_MapInfoChanged;
                 if (Image != null) Image.Moving -= Image_Moving;
