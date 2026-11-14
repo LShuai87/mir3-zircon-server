@@ -175,6 +175,60 @@ internal static partial class OfficialUiFullSceneTests
         Render(scene,Path.Combine(evidence,"floating-off.png"));
         scene.AutoPotionBox.UpdateCombatTab(); QueueClear(connection); ReadyActions(scene);
     }
+    private static void SettingsButton(GameScene scene, CConnection connection, string evidence)
+    {
+        var box = scene.AutoPotionBox;
+        box.Location = new Point(20, 20); box.Visible = true; box.BringToFront();
+        Field<DXTabControl>(box, "SupportTabControl").SelectedTab = Field<DXTab>(box, "AutoBattleTab");
+        box.UpdateCombatTab();
+        var button = Field<DXButton>(box, "combatStart");
+        var status = Field<DXLabel>(box, "combatStatus");
+        var chat = ChatTab.Tabs.First(x => x.Panel != null);
+        chat.Panel.HintCheckBox.Checked = chat.Panel.SystemCheckBox.Checked = true;
+        Action click = () =>
+        {
+            var p = new Point(button.DisplayArea.X + button.Size.Width / 2, button.DisplayArea.Y + button.Size.Height / 2);
+            scene.ClickTime = DateTime.MinValue;
+            scene.OnMouseMove(Pointer(p, MouseButtons.None));
+            Check(DXControl.MouseControl == button, "Settings start receives scene hit testing: " + DXControl.MouseControl?.GetType().Name);
+            scene.OnMouseDown(Pointer(p));
+            scene.OnMouseClick(Pointer(p));
+            scene.OnMouseUp(Pointer(p));
+        };
+        Action<string> rejected = reason =>
+        {
+            click();
+            Check(!scene.AutoCombat.Active && button.Label.Text == "开始挂机" && status.Text.Contains(reason), "Rejected start explains: " + reason);
+            Check(status.ForeColour == Color.OrangeRed, "Rejected start highlights reason: " + reason);
+            var last = chat.History.Last();
+            Check(last.Text.Contains("[自动战斗] 无法开始挂机：") && last.Text.Contains(reason) && (MessageType)last.Tag == MessageType.System,
+                "Rejected start publishes immediate system feedback: " + reason);
+        };
+        click();
+        Check(scene.AutoCombat.Active && button.Label.Text == "停止挂机", "Native settings click starts combat");
+        Check(chat.History.Last().Text.Contains("[自动战斗] 挂机已开启") && chat.History.Last().Text.Contains("无怪时原地等待"), "Successful start explains hunting and empty-area waiting");
+        Render(scene, Path.Combine(evidence, "combat-started.png"));
+        click();
+        Check(!scene.AutoCombat.Active && button.Label.Text == "开始挂机", "Native settings click stops combat");
+        Check(chat.History.Last().Text.Contains("[自动战斗] 挂机已停止"), "Manual stop publishes immediate feedback");
+        scene.User.InSafeZone = true; rejected("安全区");
+        Render(scene, Path.Combine(evidence, "combat-start-rejected.png"));
+        scene.User.InSafeZone = false;
+        scene.User.Horse = HorseType.Brown; rejected("下马"); scene.User.Horse = HorseType.None;
+        scene.User.AttackMode = AttackMode.All; rejected("和平模式"); scene.User.AttackMode = AttackMode.Peace;
+        var health = scene.User.CurrentHP;
+        scene.User.CurrentHP = 1; rejected("血量过低"); scene.User.CurrentHP = health;
+        scene.User.Class = MirClass.Wizard; rejected("攻击技能"); scene.User.Class = MirClass.Warrior;
+        connection.Connected = false; rejected("连接已断开"); connection.Connected = true;
+        click();
+        Check(scene.AutoCombat.Active && status.ForeColour != Color.OrangeRed, "Correcting startup conditions allows native retry and clears error highlight");
+        click();
+        box.Visible = false;
+        scene.User.InSafeZone = true; FloatingClick(scene);
+        Check(!scene.AutoCombat.Active && chat.History.Last().Text.Contains("安全区"), "Hidden-window shortcut publishes the same rejection feedback");
+        scene.User.InSafeZone = false;
+        QueueClear(connection); ReadyActions(scene);
+    }
     private static void AutoScene(GameScene scene, CConnection connection, TargetForm form, string evidence)
     {
         var user = scene.User;
@@ -182,6 +236,7 @@ internal static partial class OfficialUiFullSceneTests
         form.Show(); form.Activate(); form.Focus(); Application.DoEvents();
         Check(form.ContainsFocus, "Native test window did not acquire focus");
         FloatingButton(scene,connection,form,evidence);
+        SettingsButton(scene, connection, evidence);
         var config = AutoCombatSettings.Defaults(MirClass.Warrior);
         config.BladeStorm = config.FlamingSword = config.Might = false;
         Check(scene.AutoCombat.Start(config), "Normal environment must start hunting");

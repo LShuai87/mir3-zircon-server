@@ -45,8 +45,20 @@ namespace Client.Scenes.Views
             var scene = GameScene.Game;
             if (scene?.AutoCombat == null || scene.User == null || CEnvir.GameUiOperationsBlocked) return;
             UpdateCombatTab();
-            if (scene.AutoCombat.Active) scene.AutoCombat.Stop();
-            else { SaveCombatSettings(); scene.AutoCombat.Start(ReadCombatSettings()); }
+            if (scene.AutoCombat.Active)
+            {
+                scene.AutoCombat.Stop();
+                scene.ReceiveChat("[自动战斗] 挂机已停止", MessageType.Hint);
+            }
+            else
+            {
+                SaveCombatSettings();
+                bool started = scene.AutoCombat.Start(ReadCombatSettings());
+                scene.ReceiveChat(started
+                    ? "[自动战斗] 挂机已开启，正在寻找附近怪物；无怪时原地等待。"
+                    : "[自动战斗] 无法开始挂机：" + scene.AutoCombat.StatusText,
+                    started ? MessageType.Hint : MessageType.System);
+            }
             UpdateCombatTab();
         }
         private DXLabel CombatLabel(string text, int x, int y) => new DXLabel { Parent = AutoBattleTab, Location = new Point(x, y), Text = text };
@@ -121,6 +133,9 @@ namespace Client.Scenes.Views
             foreach (var panel in new[] { WarriorSkillPanel, WizardSkillPanel, TaoistSkillPanel, AssassinSkillPanel })
             { panel.Enabled = !running; panel.Location = new Point(3, 10); }
             combatStatus.Text = scene.AutoCombat.StatusText;
+            combatStatus.ForeColour = running ? Color.LightGreen :
+                scene.AutoCombat.StopReason == AutoCombatStopReason.None || scene.AutoCombat.StopReason == AutoCombatStopReason.Manual
+                    ? Color.FromArgb(198, 166, 99) : Color.OrangeRed;
             combatCenter.Text = scene.AutoCombat.Active ? "中心：" + scene.AutoCombat.Center.X + ", " + scene.AutoCombat.Center.Y + "  目标：" + (scene.AutoCombat.Target?.Name ?? "无") : "启动位置作为中心";
             combatStart.Label.Text = scene.AutoCombat.Active ? "停止挂机" : "开始挂机";
         }
