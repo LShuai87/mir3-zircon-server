@@ -218,7 +218,10 @@ internal static partial class OfficialUiFullSceneTests
         scene.User.AttackMode = AttackMode.All; rejected("和平模式"); scene.User.AttackMode = AttackMode.Peace;
         var health = scene.User.CurrentHP;
         scene.User.CurrentHP = 1; rejected("血量过低"); scene.User.CurrentHP = health;
-        scene.User.Class = MirClass.Wizard; rejected("攻击技能"); scene.User.Class = MirClass.Warrior;
+        scene.User.Class = MirClass.Wizard; click();
+        Check(scene.AutoCombat.Active && button.Label.Text == "停止挂机" && status.ForeColour != Color.OrangeRed, "Native settings click starts wizard without attack spells");
+        Check(chat.History.Last().Text.Contains("[自动战斗] 挂机已开启"), "Wizard melee fallback reports successful start");
+        click(); scene.User.Class = MirClass.Warrior;
         connection.Connected = false; rejected("连接已断开"); connection.Connected = true;
         click();
         Check(scene.AutoCombat.Active && status.ForeColour != Color.OrangeRed, "Correcting startup conditions allows native retry and clears error highlight");
@@ -278,7 +281,28 @@ internal static partial class OfficialUiFullSceneTests
         Check(!scene.AutoCombat.Active && scene.AutoCombat.StopReason == AutoCombatStopReason.ActionTimeout, "Receipt must timeout while paused");
         scene.ConfigBox.Visible = false; QueueClear(connection); ReadyActions(scene);
         user.Class = MirClass.Wizard;
-        Check(!scene.AutoCombat.Start(AutoCombatSettings.Defaults(MirClass.Wizard)), "Ranged class without learned attack must not start");
+        target.CurrentLocation = new Point(70,64); decoy.Dead = true;
+        Check(scene.AutoCombat.Start(AutoCombatSettings.Defaults(MirClass.Wizard)), "Wizard without learned attack starts with melee fallback");
+        int fallbackMoves = 0;
+        for (int frame=0; frame<80 && !connection.SendList.OfType<C.Attack>().Any(); frame++)
+        {
+            CEnvir.Now += TimeSpan.FromMilliseconds(150); ReadyActions(scene); scene.AutoCombat.Tick();
+            foreach (var move in connection.SendList.OfType<C.Move>().ToArray())
+            {
+                fallbackMoves++;
+                Check(!connection.SendList.OfType<C.Attack>().Any() && !connection.SendList.OfType<C.Magic>().Any(), "Wizard approaches without remote normal attacks or spells");
+                QueueClear(connection);
+                connection.Process(new S.ObjectMove { ObjectID=user.ObjectID, Location=user.CurrentLocation, Direction=move.Direction, Distance=move.Distance });
+                Check(!scene.Automation.Pending, "Wizard fallback movement waits for the actual move receipt");
+            }
+        }
+        var normalAttack = connection.SendList.OfType<C.Attack>().Single();
+        Check(fallbackMoves>0 && Client.Navigation.NavigationGrid.Distance(user.CurrentLocation,target.CurrentLocation)==1, "Wizard without spells approaches to adjacent melee range");
+        Check(normalAttack.AttackMagic==MagicType.None && !connection.SendList.OfType<C.Magic>().Any(), "Wizard fallback sends an ordinary attack packet without magic");
+        connection.Process(new S.ObjectAttack { ObjectID=user.ObjectID, Location=user.CurrentLocation, Direction=normalAttack.Direction, AttackMagic=normalAttack.AttackMagic });
+        Check(!scene.Automation.Pending && scene.AutoCombat.Active, "Wizard normal attack receipt keeps hunting active");
+        scene.AutoCombat.Stop(); QueueClear(connection); ReadyActions(scene);
+        user.CurrentLocation = new Point(64,64); target.CurrentLocation = new Point(65,64); decoy.Dead = false;
         scene.AutoPotionBox.UpdateCombatTab();
         var thunder = Learn(scene, MagicType.ThunderBolt);
         scene.AutoPotionBox.UpdateCombatTab();

@@ -5,6 +5,7 @@ using Client.Models;
 using Client.Models.Automation;
 using Client.Models.Combat;
 using Client.Scenes;
+using Client.Navigation;
 using Library;
 internal static class AutoCombatControllerTests
 {
@@ -54,6 +55,24 @@ internal static class AutoCombatControllerTests
                 for(int i=0;i<8 && w.Scene.CombatActions.AttackCount==0;i++){if(w.Scene.Automation.Moves.Pending)w.MoveAck();w.Step();}
                 Check(w.Scene.CombatActions.AttackCount==1,"approach becomes melee");
             }});
+            Run("wizard without attack spells approaches and uses normal attack",()=>{using(var w=new World()){
+                w.Scene.CombatActions.Skills.Clear();w.Scene.CombatActions.Skills.Add(MagicType.MagicShield);
+                w.Start(MirClass.Wizard);var target=w.Add(1,38,32);
+                w.Until(()=>w.Scene.CombatActions.MoveCount==1);
+                Check(w.Scene.CombatActions.AttackCount==0 && w.Scene.CombatActions.CastCount==0,"no attack from spell range without spells");
+                for(int i=0;i<20 && w.Scene.CombatActions.AttackCount==0;i++){if(w.Scene.Automation.Moves.Pending)w.MoveAck();w.Step();}
+                Check(w.Scene.CombatActions.MoveCount>0 && w.Scene.CombatActions.AttackCount==1,"wizard moves and attacks without learned attack spells");
+                Check(NavigationGrid.Distance(w.Scene.User.CurrentLocation,target.CurrentLocation)==1 && w.Scene.CombatActions.CastCount==0,"normal attack requires adjacency and sends no spell");
+            }});
+            Run("wizard with only a learned backup keeps ranged casting",()=>{using(var w=new World()){
+                w.Scene.CombatActions.Skills.Clear();w.Scene.CombatActions.Skills.Add(MagicType.FireBall);
+                w.Start(MirClass.Wizard);w.Add(1,38,32);w.Until(()=>w.Scene.CombatActions.CastCount==1);
+                Check(w.Scene.CombatActions.LastCast==MagicType.FireBall && w.Scene.CombatActions.MoveCount==0 && w.Scene.CombatActions.AttackCount==0,"learned backup remains ranged");
+            }});
+            Run("taoist without attack spells still requires a spell",()=>{using(var w=new World()){
+                w.Scene.CombatActions.Skills.Clear();w.Scene.User.Class=MirClass.Taoist;
+                Check(!w.Combat.Start(AutoCombatSettings.Defaults(MirClass.Taoist)) && w.Combat.StopReason==AutoCombatStopReason.Resources,"taoist startup policy is preserved");
+            }});
             Run("empty return reaches center and waits",()=>{using(var w=new World()){
                 w.Start();var center=w.Combat.Center;w.Scene.User.CurrentLocation=new Point(35,32);w.Step(0);w.Step(1100);
                 w.Until(()=>w.Scene.Automation.Moves.Pending);
@@ -76,10 +95,10 @@ internal static class AutoCombatControllerTests
             Run("resource timeout and cooldown distinction",()=>{using(var w=new World()){
                 w.Start(MirClass.Wizard);w.Add(1,34,32);
                 foreach(var m in AutoCombatSkillPolicy.WizardAttacks)w.Scene.CombatActions.RejectMagic[m]=CombatRejection.Cooldown;
-                w.Until(()=>w.Combat.State==AutoCombatState.Fighting);w.Step(11000);Check(w.Combat.Active,"cooldown cannot become mana timeout");
+                w.Until(()=>w.Combat.State==AutoCombatState.Fighting);w.Step(11000);Check(w.Combat.Active && w.Scene.CombatActions.AttackCount==0 && w.Scene.CombatActions.MoveCount==0,"cooldown keeps ranged mode without melee fallback");
                 foreach(var m in AutoCombatSkillPolicy.WizardAttacks)w.Scene.CombatActions.RejectMagic[m]=CombatRejection.Mana;
                 w.Step();w.Step(9999);Check(w.Combat.Active,"resource deadline before boundary");w.Step(101);
-                Check(!w.Combat.Active && w.Combat.StopReason==AutoCombatStopReason.Resources,"resource timeout stops");
+                Check(!w.Combat.Active && w.Combat.StopReason==AutoCombatStopReason.Resources && w.Scene.CombatActions.AttackCount==0 && w.Scene.CombatActions.MoveCount==0,"resource timeout stops without melee fallback");
             }});
             Run("ranged backup is selected when primary lacks mana",()=>{using(var w=new World()){
                 w.Start(MirClass.Wizard);w.Add(1,34,32);w.Scene.CombatActions.RejectMagic[MagicType.ThunderBolt]=CombatRejection.Mana;

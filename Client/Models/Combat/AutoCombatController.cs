@@ -32,6 +32,9 @@ namespace Client.Models.Combat
         public string StatusText { get; private set; } = "尚未开始";
         public Point Center { get; private set; }
         public MonsterObject Target => targetId == 0 ? null : scene.MapControl.Objects.OfType<MonsterObject>().FirstOrDefault(x => x.ObjectID == targetId);
+        private bool HasLearnedAttack => AutoCombatSkillPolicy.Attacks(settings).Any(x => scene.CombatActions.Learned(x) != null);
+        private bool UsesRangedAttack => AutoCombatSkillPolicy.Ranged(scene.User.Class) &&
+            (scene.User.Class != MirClass.Wizard || HasLearnedAttack);
         public event Action Changed;
         public AutoCombatController(GameScene scene, Func<DateTime> clock = null)
         { this.scene = scene; this.clock = clock ?? (() => CEnvir.Now); scene.Automation.Feedback += Feedback; scene.Automation.MapInvalidated += OnMapChanged; }
@@ -43,7 +46,7 @@ namespace Client.Models.Combat
             settings = configuration.Snapshot(); settings.Normalize(scene.User?.Class ?? settings.Class);
             var reason = EnvironmentReason();
             if (reason != AutoCombatStopReason.None) { Stop(reason, ReasonText(reason)); return false; }
-            if (AutoCombatSkillPolicy.Ranged(scene.User.Class) && !AutoCombatSkillPolicy.Attacks(settings).Any(x => scene.CombatActions.Learned(x) != null))
+            if (UsesRangedAttack && !HasLearnedAttack)
             { Stop(AutoCombatStopReason.Resources, "没有已学会的合法攻击技能，请调整主备用技能"); return false; }
             scene.Navigation.Cancel();
             scene.Automation.Coordinator.Claim(ActionOrigin.Combat);
@@ -146,7 +149,7 @@ namespace Client.Models.Combat
             {
                 emptySince = DateTime.MinValue;
                 int distance = NavigationGrid.Distance(user.CurrentLocation, target.CurrentLocation);
-                bool ranged = AutoCombatSkillPolicy.Ranged(user.Class);
+                bool ranged = UsesRangedAttack;
                 if ((!ranged && distance == 1) || (ranged && distance <= Globals.MagicRange))
                 {
                     route = new Point[0]; blockedSince = DateTime.MinValue; replans = 0;
@@ -161,7 +164,7 @@ namespace Client.Models.Combat
                 selector.Update(Snapshot(), scene.MapControl.MapInfo.Index, Center, user.CurrentLocation, settings);
                 nextScan = Now.AddMilliseconds(AutoCombatTiming.IdleScanMs);
             }
-            bool range = AutoCombatSkillPolicy.Ranged(user.Class);
+            bool range = UsesRangedAttack;
             var grid = scene.Navigation.CreateGrid(p => NavigationGrid.Distance(Center, p) <= settings.Radius);
             SearchResult = selector.Step(Now, user.CurrentLocation, grid, range ? 4 : 1, range ? Math.Min(6, Globals.MagicRange) : 1, range ? Globals.MagicRange : 0);
             if (SearchResult == TargetSearchResult.TargetFound)
