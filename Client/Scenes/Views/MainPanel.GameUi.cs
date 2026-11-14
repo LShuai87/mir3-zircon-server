@@ -121,6 +121,18 @@ namespace Client.Scenes.Views
             }
         }
 
+        public void UpdateCombatStatus()
+        {
+            if (GameUiCombatButton == null || GameUiCombatButton.IsDisposed) return;
+            var combat = GameScene.Game?.AutoCombat;
+            bool active = combat?.Active == true;
+            bool paused = active && combat.State == Client.Models.Combat.AutoCombatState.Paused;
+            GameUiCombatButton.Pressed = active;
+            GameUiCombatButton.Label.Text = active ? (paused ? "暂停" : "挂机") : "";
+            GameUiCombatButton.Label.ForeColour = paused ? Color.Gold : Color.LimeGreen;
+            GameUiCombatButton.Hint = "战斗辅助 [A]：" + (combat?.StatusText ?? "尚未开始");
+        }
+
         private DXButton HudShortcut(Rectangle bounds, string hint)
         {
             var button = new DXButton

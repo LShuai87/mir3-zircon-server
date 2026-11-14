@@ -1,0 +1,45 @@
+Floating combat shortcut verification — 2026-11-13
+Worktree: C:/Users/shuai/.codex/worktrees/auto-combat-assist/mir3-zircon-server
+Branch: feat/auto-combat-assist; uncommitted
+External evidence: C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-final-840de5949fa3436792452ad48cc93fab
+
+Commands (run from worktree):
+MSBuild.exe "Zircon Server.sln" /t:Build /p:Configuration=Debug "/p:Platform=Any CPU" /m /nologo /v:minimal
+MSBuild.exe "Zircon Server.sln" /t:Build /p:Configuration=Release "/p:Platform=Any CPU" /m /nologo /v:minimal
+Result: PASS both configurations; Client x86.
+
+tests/Run-AutoCombatTests.ps1
+Auto combat pure behavior: 63 checks passed.
+tests/Run-AutoCombatControllerTests.ps1
+AutoCombat controller headless: 15 cases, 75 assertions; actual controller/search/executor, scene and transport adapters, no window or D3D.
+
+tests/Run-AutoCombatSceneTests.ps1 -PackagePath E:/workspace/Debug/Client/Data/GameUI/OfficialV1.Zl -LegacyDataDirectory E:/workspace/Debug/Client/Data -EvidenceDirectory C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-final-840de5949fa3436792452ad48cc93fab/combat-scene
+AutoCombat scene PASS: 541 checks
+Native controls, isolated outgoing queue, Legacy/OfficialV1, six supported viewport sizes, snapshots off/active/paused.
+
+tests/Run-GameUiFullSceneTests.ps1 -PackagePath E:/workspace/Debug/Client/Data/GameUI/OfficialV1.Zl -LegacyDataDirectory E:/workspace/Debug/Client/Data -EvidenceDirectory C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-final-840de5949fa3436792452ad48cc93fab/full-scene -NoScreenshots
+Native scene transitions: 23 normal game entries; 90 serialized loopback packets; 83 evidence rows.
+Native character refresh: 34 checkpoints, 52 serialized loopback packets, 1156 Legacy parity fields.
+Full-scene offline integration: 5893 checks passed; 27 real constructors, 48 presented frames, 11 explicit Device.Reset calls; screenshots and pixel comparisons disabled.
+
+tests/Run-GameUiWindowSetTests.ps1 -PackagePath E:/workspace/Debug/Client/Data/GameUI/OfficialV1.Zl -EvidenceDirectory C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-final-840de5949fa3436792452ad48cc93fab/window-set
+Window-set integration: 562069 checks passed with real catalog package.
+
+One earlier parallel-build UI run failed RenderGame frame completion without an application error log; final sequential scene and UI regression runs passed. Cause of that graphics environment failure is unconfirmed.
+Real online game combat and hardware loss/IME acceptance remain pending. Synthetic captures use a blank map and omit native WinForms input overlays.
+
+40x40 size follow-up (2026-11-13):
+Matched CashShopButton (Client/Envir/GameUiHudLayout.cs, 40x40). Proportional sword/rim artwork, 8pt caption, size-based hit radius and test pointer centers.
+Debug and Release builds: PASS.
+Scene command: tests/Run-AutoCombatSceneTests.ps1 -PackagePath E:/workspace/Debug/Client/Data/GameUI/OfficialV1.Zl -LegacyDataDirectory E:/workspace/Debug/Client/Data -EvidenceDirectory C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-40px-20261113
+AutoCombat scene PASS: 541 checks. Current snapshots are from this run.
+Full-scene/WindowSet/controller results above were run before the visual size adjustment; they were not repeated for this adjustment.
+
+Reference artwork and active blinking follow-up (2026-11-14):
+Two supplied reference screenshots cropped to native 40x40 transparent PNGs; embedded in Client (no dependency on original Temp paths at runtime). Normal first frame, hover second frame. Active (including paused) alternates every 450 ms; off restores steady normal/hover.
+Debug and Release MSBuild: PASS.
+Scene command: tests/Run-AutoCombatSceneTests.ps1 -PackagePath E:/workspace/Debug/Client/Data/GameUI/OfficialV1.Zl -LegacyDataDirectory E:/workspace/Debug/Client/Data -EvidenceDirectory C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-reference-20261114
+AutoCombat scene PASS: 571 checks. Includes actual rendered pixel comparisons: normal vs hover, initial active highlight, 450 ms normal frame while hovered, 900 ms repeat, stop while hovered and pointer leave. Current snapshots are from this run.
+Full scene command: tests/Run-GameUiFullSceneTests.ps1 -PackagePath E:/workspace/Debug/Client/Data/GameUI/OfficialV1.Zl -LegacyDataDirectory E:/workspace/Debug/Client/Data -EvidenceDirectory C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-reference-20261114/full-scene -NoScreenshots
+Full-scene offline integration: 5893 checks passed; 27 real constructors, 48 presented frames, 11 explicit Device.Reset calls.
+WindowSet, controller and pure results above remain historical and were not repeated for this artwork change. Real server login/gameplay remains unverified.

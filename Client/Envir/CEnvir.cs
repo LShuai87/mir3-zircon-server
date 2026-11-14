@@ -406,13 +406,20 @@ namespace Client.Envir
             foreach (ClientUserItem item in items)
                 Storage[item.Slot] = item;
         }
-        public static void Enqueue(Packet packet)
+        public static void Enqueue(Packet packet) => TryEnqueue(packet);
+
+        public static bool TryEnqueue(Packet packet)
         {
             // Direct connection heartbeat/response processing remains available.
-            if (GameUiOperationsBlocked) return;
-            if (packet is C.NPCCall || packet is C.Mount || packet is C.MarriageTeleport || packet is C.TeleportRing)
+            if (GameUiOperationsBlocked || Connection == null || !Connection.Connected || Connection.Disconnecting) return false;
+            if (packet is C.NPCCall || packet is C.Mount || packet is C.MarriageTeleport || packet is C.TeleportRing ||
+                packet is C.ChangeAttackMode || packet is C.ItemMove || packet is C.ItemUse)
+            {
+                GameScene.Game?.Automation?.Coordinator.ManualIntent();
                 GameScene.Game?.Navigation?.Interrupt("主动操作，寻路已停止");
-            Connection?.Enqueue(packet);
+            }
+            Connection.Enqueue(packet);
+            return true;
         }
 
         public static void ResetKeyBinds()

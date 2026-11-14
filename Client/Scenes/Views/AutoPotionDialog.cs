@@ -12,7 +12,7 @@ using C = Library.Network.ClientPackets;
 //Cleaned
 namespace Client.Scenes.Views
 {
-    public sealed class AutoPotionDialog : DXWindow
+    public sealed partial class AutoPotionDialog : DXWindow
     {
         // feature: 设置tag，用作自动喝药，辅助功能，挂机的分页
         private DXTabControl SupportTabControl;
@@ -85,6 +85,7 @@ namespace Client.Scenes.Views
                 TabButton = { Label = { Text = "挂机设置" } },
             };
 
+            BuildCombatTab();
             SupportTabControl.SelectedTab = AutoPotionTab;
 
             WarriorSkillPanel = new DXControl

@@ -1,0 +1,19 @@
+Final builds: 2026-11-13T19:00:39.0338174+08:00
+Configuration: Debug / Any CPU; Client x86
+
+  Launcher -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Debug\Launcher\Launcher.exe
+  Patcher -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Debug\Patcher\Patcher.exe
+  Library -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Debug\Library\Library.dll
+  PatchManager -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Debug\PatchManager\PatchManager.exe
+  ImageManager -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Debug\ImageManager\ImageManager.exe
+  Server -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Debug\Server\Server.exe
+  Client -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Debug\Client\Zircon.exe
+Configuration: Release / Any CPU; Client x86
+
+  Launcher -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Release\Launcher\Launcher.exe
+  Patcher -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Release\Patcher\Patcher.exe
+  Library -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Release\Library\Library.dll
+  PatchManager -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Release\PatchManager\PatchManager.exe
+  ImageManager -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Release\ImageManager\ImageManager.exe
+  Client -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Release\Client\Zircon.exe
+  Server -> C:\Users\shuai\.codex\worktrees\auto-combat-assist\Release\Server\Server.exe

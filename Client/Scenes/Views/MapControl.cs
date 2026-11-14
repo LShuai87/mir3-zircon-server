@@ -475,7 +475,10 @@ namespace Client.Scenes.Views
             base.OnMouseDown(e);
             GameScene.Game.MonsterBox.Resume();
             if (e.Button == MouseButtons.Left || e.Button == MouseButtons.Right)
+            {
+                GameScene.Game.Automation?.Coordinator.ManualIntent();
                 GameScene.Game.Navigation?.Interrupt("手动操作，寻路已停止");
+            }
 
             if (GameScene.Game.Observer) return;
 
@@ -682,6 +685,7 @@ namespace Client.Scenes.Views
 
         public void ProcessInput()
         {
+            if (GameScene.Game.AutoCombat?.Active == true) return;
             if (GameScene.Game.Navigation?.Active == true)
             {
                 GameScene.Game.Navigation.ProcessMovement();
@@ -989,7 +993,7 @@ namespace Client.Scenes.Views
         internal void TryNavigationMove(MirDirection direction, int distance)
         {
             if (distance < 1 || distance > NavigationStepLimit || !GameScene.Game.MoveFrame || !CanMove(direction, distance)) return;
-            User.AttemptAction(new ObjectAction(MirAction.Moving, direction, Functions.Move(User.CurrentLocation, direction, distance), distance, MagicType.None));
+            User.TryAttemptAction(new ObjectAction(MirAction.Moving, direction, Functions.Move(User.CurrentLocation, direction, distance), distance, MagicType.None), GameScene.Game.Navigation.Context);
         }
 
         private bool CanMove(MirDirection dir, int distance)

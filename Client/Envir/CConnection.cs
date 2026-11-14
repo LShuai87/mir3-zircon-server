@@ -8,6 +8,8 @@ using System.Security.Cryptography;
 using System.Windows.Forms;
 using Client.Controls;
 using Client.Models;
+using Client.Models.Automation;
+using Client.Models.Combat;
 using Client.Scenes;
 using Client.Scenes.Views;
 using Library.Network;
@@ -47,6 +49,7 @@ namespace Client.Envir
         }
         public override void Disconnect()
         {
+            GameScene.Game?.AutoCombat?.Stop(AutoCombatStopReason.Disconnected, "连接已断开，挂机已停止");
             GameScene.Game?.Navigation?.Interrupt("连接断开，寻路已停止");
             base.Disconnect();
             GameScene.Game?.MonsterBox?.Clear();
@@ -76,6 +79,7 @@ namespace Client.Envir
         public void Process(G.Disconnect p)
         {
             Disconnecting = true;
+            GameScene.Game?.AutoCombat?.Stop(AutoCombatStopReason.Disconnected, "连接已断开，挂机已停止");
             GameScene.Game?.Navigation?.Interrupt("连接断开，寻路已停止");
             GameScene.Game?.MonsterBox?.Clear();
 
@@ -822,6 +826,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectRemove p)
         {
+            GameScene.Game.AutoCombat?.ObjectsChanged();
             if (p.ObjectID == GameScene.Game.NPCID)
                 GameScene.Game.NPCBox.Visible = false;
 
@@ -859,6 +864,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectMonster p)
         {
+            GameScene.Game.AutoCombat?.ObjectsChanged();
             new MonsterObject(p);
 
         }
@@ -950,6 +956,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectShow p)
         {
+            GameScene.Game.AutoCombat?.ObjectsChanged();
             foreach (MapObject ob in GameScene.Game.MapControl.Objects)
             {
                 if (ob.ObjectID != p.ObjectID) continue;
@@ -972,6 +979,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectHide p)
         {
+            GameScene.Game.AutoCombat?.ObjectsChanged();
             foreach (MapObject ob in GameScene.Game.MapControl.Objects)
             {
                 if (ob.ObjectID != p.ObjectID) continue;
@@ -982,6 +990,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectMove p)
         {
+            GameScene.Game.AutoCombat?.ObjectsChanged();
             if (MapObject.User.ObjectID == p.ObjectID && !GameScene.Game.Observer)
             {
                 GameScene.Game.Navigation?.MoveAcknowledged(p.Location, p.Direction, p.Distance);
@@ -1114,6 +1123,8 @@ namespace Client.Envir
         }
         public void Process(S.ObjectAttack p)
         {
+            if (p.ObjectID == MapObject.User?.ObjectID && !GameScene.Game.Observer)
+                GameScene.Game.Automation?.Confirm(AutomaticActionKind.Attack, p.AttackMagic, p.Location, (int)p.Direction);
             if (MapObject.User.ObjectID == p.ObjectID && !GameScene.Game.Observer && p.AttackMagic != MagicType.DanceOfSwallow)
             {
                 if (MapObject.User.CurrentLocation != p.Location || MapObject.User.Direction != p.Direction)
@@ -1176,6 +1187,11 @@ namespace Client.Envir
         }
         public void Process(S.ObjectMagic p)
         {
+            if (p.ObjectID == MapObject.User?.ObjectID && !GameScene.Game.Observer)
+            {
+                if (p.Cast) GameScene.Game.Automation?.Confirm(AutomaticActionKind.Cast, p.Type, p.CurrentLocation, (int)p.Direction, p.Targets);
+                else GameScene.Game.Automation?.Reject();
+            }
             if (MapObject.User.ObjectID == p.ObjectID && !GameScene.Game.Observer)
             {
                 if (MapObject.User.CurrentLocation != p.CurrentLocation || MapObject.User.Direction != p.Direction)
@@ -1210,7 +1226,12 @@ namespace Client.Envir
         }
         public void Process(S.ObjectDied p)
         {
-            if (p.ObjectID == MapObject.User?.ObjectID) GameScene.Game.Navigation?.Interrupt("角色死亡，寻路已停止");
+            GameScene.Game.AutoCombat?.ObjectsChanged();
+            if (p.ObjectID == MapObject.User?.ObjectID)
+            {
+                GameScene.Game.AutoCombat?.Stop(AutoCombatStopReason.Dead, "角色死亡，挂机已停止");
+                GameScene.Game.Navigation?.Interrupt("角色死亡，寻路已停止");
+            }
             foreach (MapObject ob in GameScene.Game.MapControl.Objects)
             {
                 if (ob.ObjectID != p.ObjectID) continue;
@@ -1476,6 +1497,7 @@ namespace Client.Envir
         }
         public void Process(S.ObjectPetOwnerChanged p)
         {
+            GameScene.Game.AutoCombat?.ObjectsChanged();
             foreach (MapObject ob in GameScene.Game.MapControl.Objects)
             {
                 if (ob.ObjectID != p.ObjectID) continue;
@@ -1534,9 +1556,19 @@ namespace Client.Envir
         public void Process(S.MagicCooldown p)
         {
             MapObject.User.Magics[p.Info].NextCast = CEnvir.Now.AddMilliseconds(p.Delay);
+            var scene = GameScene.Game;
+            var context = scene.Automation.Coordinator.Context();
+            scene.Automation.Defer(() => { if (scene.Automation.Coordinator.IsCurrent(context)) scene.AutoSkills?.Consumption(p.Info.Magic); });
         }
         public void Process(S.MagicToggle p)
         {
+            GameScene.Game.Automation?.Preparation(p.Magic, p.CanUse);
+            if (!p.CanUse)
+            {
+                var scene = GameScene.Game;
+                var context = scene.Automation.Coordinator.Context();
+                scene.Automation.Defer(() => { if (scene.Automation.Coordinator.IsCurrent(context)) scene.AutoSkills?.Consumption(p.Magic); });
+            }
             switch (p.Magic)
             {
                 case MagicType.Slaying:

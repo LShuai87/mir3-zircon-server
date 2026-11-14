@@ -10,6 +10,8 @@ using System.Windows.Forms;
 using Client.Controls;
 using Client.Envir;
 using Client.Models;
+using Client.Models.Automation;
+using Client.Models.Combat;
 using Client.Scenes.Views;
 using Client.UserModels;
 using Library;
@@ -26,6 +28,11 @@ namespace Client.Scenes
         #region Properties
         public static GameScene Game;
 
+        public AutomaticActionExecutor Automation { get; private set; }
+        public AutoCombatController AutoCombat { get; private set; }
+        public AutoCombatFloatingButton AutoCombatButton { get; private set; }
+        public AutoSkillScheduler AutoSkills { get; private set; }
+        public CombatActionService CombatActions { get; private set; }
         public Client.Navigation.MapNavigationController Navigation { get; private set; }
 
         public DXItemCell SelectedCell
@@ -231,10 +238,6 @@ namespace Client.Scenes
             }
         }
         private bool _AutoRun;
-        private DateTime nextAutoSkillTime;
-        private int _AutoSkillCoolDown;
-        private MagicType autoUseSkillType;
-        private MagicType[] autoSkillList;
 
         #region AutoPickUpItemList
         public List<String> AutoPickUpItemList = new List<String>();
@@ -470,7 +473,16 @@ namespace Client.Scenes
                 Parent = this,
                 Size = Size,
             };
-            Navigation = new Client.Navigation.MapNavigationController(this);
+            Automation = new AutomaticActionExecutor();
+            Navigation = new Client.Navigation.MapNavigationController(this, Automation);
+            CombatActions = new CombatActionService(this);
+            AutoSkills = new AutoSkillScheduler(this);
+            AutoCombat = new AutoCombatController(this);
+            Automation.Coordinator.Interrupted += (origin, reason) =>
+            {
+                if (origin == ActionOrigin.Navigation) Navigation.Cancel(reason);
+                if (origin == ActionOrigin.Combat) AutoCombat.Stop(AutoCombatStopReason.Manual, reason);
+            };
             MapControl.MouseWheel += (o, e) =>
             {
                 foreach (ChatTab tab in ChatTab.Tabs)
@@ -768,6 +780,7 @@ namespace Client.Scenes
             // No user data or gameplay actions have been loaded at this point.
             CompleteStartupUi(CEnvir.GameUiSession, CEnvir.GameUiSession?.ConfigurationDirectory);
             BuffBox.ArrangeAroundMiniMap();
+            AutoCombatButton = new AutoCombatFloatingButton(this);
 
         }
 
@@ -1024,6 +1037,7 @@ namespace Client.Scenes
         {
             base.Process();
             Navigation?.Tick();
+            Automation?.Tick(CEnvir.Now);
 
             if (CEnvir.Now >= MoveTime)
             {
@@ -1081,176 +1095,6 @@ namespace Client.Scenes
                     }
                 }
 
-                // feature 辅助功能：自动释放技能
-                _AutoSkillCoolDown = 2; // 每次自动释放技能后，等待的ticks
-                if (Game.nextAutoSkillTime == null || Game.nextAutoSkillTime < CEnvir.Now)
-                {
-                    // Game.ReceiveChat("初始化nextAutoSkillTime", MessageType.Announcement);
-                    Game.nextAutoSkillTime = CEnvir.Now;
-                }
-                if (Navigation?.Active != true && CEnvir.Now >= Game.nextAutoSkillTime)
-                {
-                    switch (User.Class)
-                    {
-                        case MirClass.Warrior:
-                            if (autoSkillList == null)
-                            {
-                                autoSkillList = new MagicType[3] { MagicType.BladeStorm, MagicType.FlamingSword, MagicType.Might };
-                            }
-                            foreach (KeyValuePair<MagicInfo, ClientUserMagic> pair in User.Magics)
-                            {
-                                // 如果都没勾选就退出, 不用浪费循环
-                                if (!Game.AutoPotionBox.AutoBladeStormSkillCheckBox.Checked && !Game.AutoPotionBox.AutoFlamingSwordSkillCheckBox.Checked && !Game.AutoPotionBox.AutoMightSkillCheckBox.Checked)
-                                {
-                                    break;
-                                }
-                                // 如果不是指定可以自动化的技能，退出，不用浪费循环
-                                if (!autoSkillList.Contains(pair.Key.Magic))
-                                {
-                                    continue;
-                                }
-                                // 莲月剑法
-                                if (pair.Key.Magic == MagicType.BladeStorm && Game.AutoPotionBox.AutoBladeStormSkillCheckBox.Checked)
-                                {
-                                    UseMagic(pair.Value);
-                                    continue;
-                                }
-                                // 烈火剑法
-                                if (pair.Key.Magic == MagicType.FlamingSword && Game.AutoPotionBox.AutoFlamingSwordSkillCheckBox.Checked)
-                                {
-                                    UseMagic(pair.Value);
-                                    continue;
-                                }
-                                // 破血狂杀
-                                if (pair.Key.Magic == MagicType.Might && Game.AutoPotionBox.AutoMightSkillCheckBox.Checked && !User.VisibleBuffs.Contains(BuffType.Might))
-                                {
-                                    UseMagic(pair.Value);
-                                    break;
-                                }
-                            }
-                            break;
-                        case MirClass.Wizard:
-                            if(autoSkillList == null)
-                            {
-                                autoSkillList = new MagicType[2] { MagicType.MagicShield, MagicType.Renounce };
-                            }
-                            foreach (KeyValuePair<MagicInfo, ClientUserMagic> pair in User.Magics)
-                            {
-                                // 如果都没勾选就退出, 不用浪费循环
-                                if (!Game.AutoPotionBox.AutoMagicShieldSkillCheckBox.Checked && !Game.AutoPotionBox.AutoRenounceSkillCheckBox.Checked )
-                                {
-                                    break;
-                                }
-                                // 如果不是指定可以自动化的技能，退出，不用浪费循环
-                                if (!autoSkillList.Contains(pair.Key.Magic))
-                                {
-                                    continue;
-                                }
-                                // 魔法盾
-                                if (pair.Key.Magic == MagicType.MagicShield && Game.AutoPotionBox.AutoMagicShieldSkillCheckBox.Checked && !User.VisibleBuffs.Contains(BuffType.MagicShield))
-                                {
-                                    UseMagic(pair.Value);
-                                    break;
-                                }
-                                // 凝血离魄
-                                if (pair.Key.Magic == MagicType.Renounce && Game.AutoPotionBox.AutoRenounceSkillCheckBox.Checked && !User.VisibleBuffs.Contains(BuffType.Renounce))
-                                {
-                                    UseMagic(pair.Value);
-                                    break;
-                                }
-                            }
-                            break;
-                        case MirClass.Taoist:
-                            if (autoSkillList == null)
-                            {
-                                autoSkillList = new MagicType[1] { MagicType.CelestialLight };
-                            }
-                            foreach (KeyValuePair<MagicInfo, ClientUserMagic> pair in User.Magics)
-                            {
-                                // 如果都没勾选就退出, 不用浪费循环
-                                if (!Game.AutoPotionBox.AutoCelestialLightSkillCheckBox.Checked)
-                                {
-                                    break;
-                                }
-                                // 如果不是指定可以自动化的技能，退出，不用浪费循环
-                                if (!autoSkillList.Contains(pair.Key.Magic))
-                                {
-                                    continue;
-                                }
-                                // 阴阳法环
-                                if (pair.Key.Magic == MagicType.CelestialLight && Game.AutoPotionBox.AutoCelestialLightSkillCheckBox.Checked && !User.VisibleBuffs.Contains(BuffType.CelestialLight))
-                                {
-                                    UseMagic(pair.Value);
-                                    break;
-                                }
-                            }
-                            break;
-                        case MirClass.Assassin:
-                            if (autoSkillList == null)
-                            {
-                                autoSkillList = new MagicType[6] { MagicType.Evasion, MagicType.RagingWind, MagicType.FullBloom, MagicType.WhiteLotus, MagicType.RedLotus, MagicType.SweetBrier };
-                            }
-                            foreach (KeyValuePair<MagicInfo, ClientUserMagic> pair in User.Magics)
-                            {
-                                // 如果都没勾选就退出, 不用浪费循环
-                                if (!Game.AutoPotionBox.AutoEvasionSkillCheckBox.Checked && !Game.AutoPotionBox.AutoFourFlowerSkillCheckBox.Checked && !Game.AutoPotionBox.AutoRagingWindSkillCheckBox.Checked)
-                                {
-                                    break;
-                                }
-                                // 如果不是指定可以自动化的技能，退出，不用浪费循环
-                                if (!autoSkillList.Contains(pair.Key.Magic))
-                                {
-                                    continue;
-                                }
-                                // 风之闪避
-                                if (pair.Key.Magic == MagicType.Evasion && Game.AutoPotionBox.AutoEvasionSkillCheckBox.Checked && !User.VisibleBuffs.Contains(BuffType.Evasion))
-                                {
-                                    // Game.ReceiveChat("自动使用风之闪避", MessageType.Announcement);
-                                    UseMagic(pair.Value);
-                                    break;
-                                }
-                                // 风之守护
-                                if (pair.Key.Magic == MagicType.RagingWind && Game.AutoPotionBox.AutoRagingWindSkillCheckBox.Checked && !User.VisibleBuffs.Contains(BuffType.RagingWind) )
-                                {
-                                    // Game.ReceiveChat("自动使用风之守护", MessageType.Announcement);
-                                    UseMagic(pair.Value);
-                                    break;
-                                }
-                                // 自动四花
-                                if(Game.AutoPotionBox.AutoFourFlowerSkillCheckBox.Checked)
-                                {
-                                    // WhiteLotus --> RedLotus --> SweetBrier --> FullBloom --> WhiteLotus --> ..
-                                    if (autoUseSkillType == MagicType.SweetBrier && pair.Key.Magic == MagicType.SweetBrier)
-                                    {
-                                        UseMagic(pair.Value);
-                                        autoUseSkillType = MagicType.FullBloom;
-                                        continue;
-                                    }
-                                    else if (autoUseSkillType == MagicType.RedLotus && pair.Key.Magic == MagicType.RedLotus)
-                                    {
-                                        UseMagic(pair.Value);
-                                        autoUseSkillType = MagicType.SweetBrier;
-                                        break;
-                                    }
-                                    else if (autoUseSkillType == MagicType.WhiteLotus && pair.Key.Magic == MagicType.WhiteLotus)
-                                    {
-                                        UseMagic(pair.Value);
-                                        autoUseSkillType = MagicType.RedLotus;
-                                        break;
-                                    }
-                                    else if(pair.Key.Magic == MagicType.FullBloom && autoUseSkillType != MagicType.WhiteLotus && autoUseSkillType != MagicType.RedLotus && autoUseSkillType != MagicType.SweetBrier)
-                                    {
-                                        UseMagic(pair.Value);
-                                        autoUseSkillType = MagicType.WhiteLotus;
-                                        break;
-                                    }
-                                }
-
-                            }
-                            break;
-                    }
-                    Game.nextAutoSkillTime = CEnvir.Now.AddSeconds(_AutoSkillCoolDown);
-                }
                
             }
 
@@ -1260,6 +1104,10 @@ namespace Client.Scenes
             }
 
 
+            AutoPotionBox.UpdateCombatTab();
+            AutoCombat?.Tick();
+            MainPanel.UpdateCombatStatus();
+            if (AutoCombat?.Active != true) AutoSkills?.Tick(AutoPotionBox.ReadCombatSettings(), false);
             MapControl.ProcessInput();
 
             foreach (MapObject ob in MapControl.Objects)
@@ -1320,7 +1168,7 @@ namespace Client.Scenes
             if (CEnvir.Connection == null || CEnvir.Connection.Disconnecting)
                 MonsterBox.Clear();
             else
-                MonsterBox.UpdateTarget(MouseObject, FocusObject);
+                MonsterBox.UpdateTarget(AutoCombat?.Active == true ? AutoCombat.Target : MouseObject, AutoCombat?.Active == true ? null : FocusObject);
         }
 
         public override void OnMouseWheel(MouseEventArgs e)
@@ -1336,6 +1184,7 @@ namespace Client.Scenes
         // Do not bypass observer, queued-action or in-flight server throttling.
         public void ToggleMount()
         {
+            Automation?.Coordinator.ManualIntent("手动骑乘，自动控制已停止");
             Navigation?.Interrupt("手动骑乘，寻路已停止");
             if (!IsEnabled || Observer || User == null) return;
             if (CEnvir.Now < User.NextActionTime || User.ActionQueue.Count > 0) return;
@@ -1353,18 +1202,19 @@ namespace Client.Scenes
 
         public override void OnKeyDown(KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Escape && Navigation?.Active == true)
+            MonsterBox.UpdateDetailKey(e.KeyData, false);
+            if (e.KeyCode == Keys.Escape)
+                MonsterBox.Suppress(MouseObject, FocusObject);
+            if (e.KeyCode == Keys.Escape && DXTextBox.ActiveTextBox == null &&
+                !Controls.Any(control => control.IsVisible && control.Modal) &&
+                (AutoCombat?.Active == true || Navigation?.Active == true))
             {
-                Navigation.Cancel("寻路已停止");
+                Automation.Coordinator.ManualIntent("Esc 已停止自动控制");
                 MonsterBox.Suppress(MouseObject, FocusObject);
                 e.Handled = true;
                 return;
             }
-            MonsterBox.UpdateDetailKey(e.KeyData, false);
-            if (e.KeyCode == Keys.Escape)
-                MonsterBox.Suppress(MouseObject, FocusObject);
             base.OnKeyDown(e);
-
             if (e.Handled) return;
 
             switch (e.KeyCode)
@@ -1482,6 +1332,7 @@ namespace Client.Scenes
                         ExitBox.ShowConfirmation();
                         break;
                     case KeyBindAction.ChangeAttackMode:
+                        Automation?.Coordinator.ManualIntent("攻击模式变化，自动控制已停止");
                         if (Observer) continue;
                         User.AttackMode = (AttackMode) (((int) User.AttackMode + 1) % 5);
                         CEnvir.Enqueue(new C.ChangeAttackMode { Mode = User.AttackMode });
@@ -1535,6 +1386,7 @@ namespace Client.Scenes
                         ToggleMount();
                         break;
                     case KeyBindAction.AutoRunToggle:
+                        Automation?.Coordinator.ManualIntent();
                         if (Observer) continue;
 
                         if (Navigation?.Active == true)
@@ -3125,6 +2977,7 @@ namespace Client.Scenes
 
         public void UseMagic(ClientUserMagic magic)
         {
+            Automation?.Coordinator.ManualIntent("手动技能，自动控制已停止");
             Navigation?.Interrupt("手动技能，寻路已停止");
             if (Game.Observer || User == null || User.Horse != HorseType.None || MagicBarBox == null) return;
             if (magic == null || User.Level < magic.Info.NeedLevel1) return;
@@ -3200,9 +3053,7 @@ namespace Client.Scenes
                     //Endurance
             }
 
-            if (CEnvir.Now < User.NextMagicTime || User.Dead || User.Buffs.Any(x => x.Type == BuffType.DragonRepulse || x.Type == BuffType.FrostBite) ||
-                (User.Poison & PoisonType.Paralysis) == PoisonType.Paralysis ||
-                (User.Poison & PoisonType.Silenced) == PoisonType.Silenced) return;
+            if (CombatActions.CheckSpellState() != CombatRejection.None) return;
 
             if (CEnvir.Now < magic.NextCast)
             {
@@ -3526,10 +3377,11 @@ namespace Client.Scenes
             if (MouseObject != null && MouseObject.Race == ObjectType.Monster)
                 FocusObject = (MonsterObject)MouseObject;
 
-            User.MagicAction = new ObjectAction(MirAction.Spell, direction, MapObject.User.CurrentLocation, magic.Info.Magic, new List<uint> { targetID }, new List<Point> { targetLocation }, false);
+            User.MagicAction = CombatActions.BuildSpell(magic.Info.Magic, direction, targetID, targetLocation);
         }
         public void UseMagic(SpellKey key)
         {
+            Automation?.Coordinator.ManualIntent("手动技能，自动控制已停止");
             Navigation?.Interrupt("手动技能，寻路已停止");
             if (Game.Observer || User == null || User.Horse != HorseType.None || MagicBarBox == null) return;
 
@@ -4397,7 +4249,7 @@ namespace Client.Scenes
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) Navigation?.Dispose();
+            if (disposing) { AutoCombat?.Dispose(); Navigation?.Dispose(); }
             // Detach while original controls and borrowed GPU resources are still alive.
             if (disposing)
             {
@@ -4860,8 +4712,7 @@ namespace Client.Scenes
                 _NPCID = 0;
                 _Companion = null;
                 _Partner = null;
-                autoSkillList = null;
-                autoUseSkillType = MagicType.None;
+                AutoSkills?.Reset();
 
                 PickUpTime = DateTime.MinValue;
                 UseItemTime = DateTime.MinValue;

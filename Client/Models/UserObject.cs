@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using Client.Controls;
 using Client.Envir;
 using Client.Scenes;
+using Client.Models.Automation;
 using Client.Scenes.Views;
 using Library;
 using Library.Network.ServerPackets;
@@ -412,16 +413,27 @@ namespace Client.Models
             foreach (TimeSpan delay in CurrentFrame.Delays)
                 NextActionTime += delay;
         }
-        public void AttemptAction(ObjectAction action)
+        public void AttemptAction(ObjectAction action) => TryAttemptAction(action);
+
+        public ActionSubmission TryAttemptAction(ObjectAction action, ActionContext context = null)
         {
-            GameScene.Game.Navigation?.ActionIntent();
-            if (CEnvir.Now < NextActionTime || ActionQueue.Count > 0) return;
-            if (CEnvir.Now < ServerTime) return; //Next Server response Time.
+            var scene = GameScene.Game;
+            if (context == null)
+            {
+                scene.Automation?.Coordinator.ManualIntent();
+                scene.Navigation?.ActionIntent();
+                context = scene.Automation?.Coordinator.Context();
+            }
+            if (context?.Automatic == true && (!scene.Automation.CanSubmit(context) || CEnvir.Connection == null ||
+                !CEnvir.Connection.Connected || CEnvir.Connection.Disconnecting || CEnvir.GameUiOperationsBlocked)) return ActionSubmission.Busy;
+            if (scene.Automation?.Pending == true) return ActionSubmission.Busy;
+            if (CEnvir.Now < NextActionTime || ActionQueue.Count > 0) return ActionSubmission.Busy;
+            if (CEnvir.Now < ServerTime) return ActionSubmission.Busy; //Next Server response Time.
 
             switch (action.Action)
             {
                 case MirAction.Moving:
-                    if (CEnvir.Now < MoveTime) return;
+                    if (CEnvir.Now < MoveTime) return ActionSubmission.Busy;
                     break;
                 case MirAction.Attack:
                     action.Extra[2] = Functions.GetElement(Stats);
@@ -558,13 +570,15 @@ namespace Client.Models
                         attackMagic = MagicType.FlamingSword;
                     
 
+                    if (context?.Origin == ActionOrigin.Combat) attackMagic = context.Magic;
                     action.Extra[1] = attackMagic;
                     break;
                 case MirAction.Mount:
-                    return;
+                    return ActionSubmission.Busy;
             }
 
             SetAction(action);
+            bool sent = false;
 
             int attackDelay;
             switch (action.Action)
@@ -583,9 +597,8 @@ namespace Client.Models
                 case MirAction.Moving:
                     MoveTime = CEnvir.Now + Globals.MoveTime;
 
-                    CEnvir.Enqueue(new C.Move { Direction = action.Direction, Distance = MoveDistance });
-                    if (CEnvir.Connection != null && !CEnvir.GameUiOperationsBlocked)
-                        GameScene.Game.Navigation?.MoveSent(CurrentLocation, action.Direction, MoveDistance);
+                    sent = CEnvir.TryEnqueue(new C.Move { Direction = action.Direction, Distance = MoveDistance });
+                    if (sent) scene.Navigation?.MoveSent(CurrentLocation, action.Direction, MoveDistance, context);
                     GameScene.Game.CanRun = true;
                     break;
                 case MirAction.Attack:
@@ -596,7 +609,13 @@ namespace Client.Models
                     if (BagWeight > Stats[Stat.BagWeight])
                         AttackTime += TimeSpan.FromMilliseconds(attackDelay);
 
-                    CEnvir.Enqueue(new C.Attack { Direction = action.Direction, Action = action.Action, AttackMagic = MagicType });
+                    sent = CEnvir.TryEnqueue(new C.Attack { Direction = action.Direction, Action = action.Action, AttackMagic = MagicType });
+                    if (sent && context != null)
+                    {
+                        var receipt = new ActionContext(context.Origin, context.Session, context.MapEpoch, context.TargetId, MagicType);
+                        if (scene.Automation.ActionSent(receipt, AutomaticActionKind.Attack, CurrentLocation, (int)action.Direction, CEnvir.Now))
+                            scene.AutoSkills?.FlowerSent(MagicType, receipt);
+                    }
                     GameScene.Game.CanRun = false;
                     break;
                 case MirAction.Spell:
@@ -604,7 +623,8 @@ namespace Client.Models
                     if (BagWeight > Stats[Stat.BagWeight])
                         NextMagicTime += Globals.MagicDelay;
 
-                    CEnvir.Enqueue(new C.Magic { Direction = action.Direction, Action = action.Action, Type = MagicType, Target = AttackTargets?.Count > 0 ? AttackTargets[0].ObjectID : 0, Location = MagicLocations?.Count > 0 ? MagicLocations[0] : Point.Empty });
+                    sent = CEnvir.TryEnqueue(new C.Magic { Direction = action.Direction, Action = action.Action, Type = MagicType, Target = AttackTargets?.Count > 0 ? AttackTargets[0].ObjectID : 0, Location = MagicLocations?.Count > 0 ? MagicLocations[0] : Point.Empty });
+                    if (sent && context != null) scene.Automation.ActionSent(new ActionContext(context.Origin, context.Session, context.MapEpoch, context.TargetId, MagicType), AutomaticActionKind.Cast, CurrentLocation, (int)action.Direction, CEnvir.Now);
                     GameScene.Game.CanRun = false;
                     break;
                 case MirAction.Mining:
@@ -622,7 +642,8 @@ namespace Client.Models
                     GameScene.Game.CanRun = false;
                     break;
             }
-            ServerTime = CEnvir.Now.AddSeconds(5);
+            if (sent || context?.Automatic != true) ServerTime = CEnvir.Now.AddSeconds(5);
+            return sent ? ActionSubmission.Sent : ActionSubmission.Rejected;
 
         }
 

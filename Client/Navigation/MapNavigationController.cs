@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Linq;
 using Client.Envir;
 using Client.Models;
+using Client.Models.Automation;
 using Client.Scenes;
 using Library;
 using Library.Network;
@@ -17,7 +18,9 @@ namespace Client.Navigation
     public sealed class MapNavigationController : IDisposable
     {
         private readonly GameScene scene;
-        private readonly NavigationMoveGate moves = new NavigationMoveGate();
+        private readonly AutomaticActionExecutor executor;
+        private NavigationMoveGate moves => executor.Moves;
+        public ActionContext Context => executor.Coordinator.Context();
         private readonly HashSet<Point> portals = new HashSet<Point>();
         private readonly HashSet<Point> npcCells = new HashSet<Point>();
         private readonly Queue<DateTime> replans = new Queue<DateTime>();
@@ -25,7 +28,9 @@ namespace Client.Navigation
         private NavigationSearch search;
         private int cursor;
         private int pendingCursor;
-        private long navigationId, mapEpoch;
+        private long navigationId;
+        public long MapEpoch => executor.Coordinator.MapEpoch;
+        private long mapEpoch => MapEpoch;
         private DateTime waitUntil, lastProgress, nextDirectory, requestTime, directoryReceivedAt;
         private int requestId, pendingRequestId;
         private long requestEpoch;
@@ -50,9 +55,10 @@ namespace Client.Navigation
         public int LastExpandedNodes { get; private set; }
         public double LastSearchMilliseconds { get; private set; }
 
-        public MapNavigationController(GameScene scene)
+        public MapNavigationController(GameScene scene, AutomaticActionExecutor executor = null)
         {
             this.scene = scene ?? throw new ArgumentNullException(nameof(scene));
+            this.executor = executor ?? new AutomaticActionExecutor();
         }
 
         public bool IsCurrentMap(int mapIndex) => !disposed && MapIndex == mapIndex;
@@ -60,8 +66,7 @@ namespace Client.Navigation
         public void MapChanged()
         {
             Cancel();
-            mapEpoch++;
-            moves.Reset();
+            executor.MapChanged();
             pendingRequestId = 0;
             DirectoryAvailable = false;
             DirectoryStatus = "尚未加载 NPC 名单";
@@ -112,6 +117,7 @@ namespace Client.Navigation
                 Finish(portals.Contains(point) ? "目标是传送区域，请选择其他位置" : "目标位置不可通行");
                 return;
             }
+            executor.Coordinator.Claim(ActionOrigin.Navigation);
             Active = true;
             lastProgress = CEnvir.Now;
             replans.Clear();
@@ -139,6 +145,7 @@ namespace Client.Navigation
             pendingRequestForArrival = false;
             bool wasActive = Active;
             Active = false;
+            executor.Coordinator.Release(ActionOrigin.Navigation);
             search = null;
             path = new Point[0];
             cursor = 0;
@@ -163,6 +170,18 @@ namespace Client.Navigation
         }
 
         private bool InBounds(Point p) => p.X >= 0 && p.Y >= 0 && p.X < scene.MapControl.Width && p.Y < scene.MapControl.Height;
+
+        public NavigationGrid CreateGrid(Func<Point, bool> constraint = null)
+        {
+            var terrain = scene.MapControl.Cells;
+            var occupied = new HashSet<Point>(scene.MapControl.Objects.Where(x => x != scene.User && x.Blocking).Select(x => x.CurrentLocation));
+            occupied.UnionWith(npcCells);
+            return new NavigationGrid(scene.MapControl.Width, scene.MapControl.Height,
+                p => terrain[p.X, p.Y] != null && !terrain[p.X, p.Y].Flag,
+                new HashSet<Point>(portals), occupied, constraint);
+        }
+
+        public bool CanCombatEnter(Point p) => CanEnter(p, true);
 
         private bool CanEnter(Point p, bool dynamic)
         {
@@ -194,11 +213,8 @@ namespace Client.Navigation
             if (goals.Count == 0) { Finish("目标附近没有可达位置"); return; }
             confirmedStart = scene.User.CurrentLocation;
             // Snapshot visible dynamic occupancy for a consistent incremental search. Terrain is immutable for this map epoch.
-            var occupied = new HashSet<Point>(scene.MapControl.Objects.Where(x => x != scene.User && x.Blocking).Select(x => x.CurrentLocation));
-            occupied.UnionWith(npcCells);
-            var terrain = scene.MapControl.Cells;
-            search = new NavigationSearch(confirmedStart, goals, scene.MapControl.Width, scene.MapControl.Height,
-                p => terrain[p.X, p.Y] != null && !terrain[p.X, p.Y].Flag && !portals.Contains(p) && !occupied.Contains(p));
+            var grid = CreateGrid();
+            search = new NavigationSearch(confirmedStart, goals, grid.Width, grid.Height, grid.CanEnter);
             SetStatus("正在计算路线…");
         }
 
@@ -210,6 +226,7 @@ namespace Client.Navigation
             // Expiring that packet must release the gate without stopping its replacement.
             if (moves.Pending && moves.TimedOut(CEnvir.Now))
             {
+                executor.MoveCompleted(ActionFeedbackKind.Timeout);
                 bool currentRoute = Active && moves.NavigationId == navigationId && moves.MapEpoch == mapEpoch;
                 moves.Reset();
                 if (currentRoute) { Finish("移动确认超时，寻路已停止"); return; }
@@ -261,7 +278,7 @@ namespace Client.Navigation
 
         public void ProcessMovement()
         {
-            if (!Active || !Ready || moves.Pending || search != null || path.Count == 0 ||
+            if (!Active || !Ready || executor.Pending || search != null || path.Count == 0 ||
                 CEnvir.Now < waitUntil || !scene.MoveFrame) return;
             if (scene.User.CurrentLocation != path[cursor]) { Cancel("位置变化，寻路已停止"); return; }
             if (cursor + 1 >= path.Count) { Arrive(); return; }
@@ -284,16 +301,18 @@ namespace Client.Navigation
         }
 
         // Called only after C.Move was actually enqueued, never on a rejected AttemptAction.
-        public void MoveSent(Point end, MirDirection direction, int distance)
+        public void MoveSent(Point end, MirDirection direction, int distance, ActionContext context = null)
         {
-            moves.TryBegin(sending && Active ? navigationId : -1, mapEpoch,
+            long route = context?.Origin == ActionOrigin.Combat ? -context.Session - 2 : sending && Active ? navigationId : -1;
+            if (moves.TryBegin(route, mapEpoch,
                 sending ? confirmedStart : Functions.Move(end, Functions.ShiftDirection(direction, 4), distance),
-                end, (int)direction, distance, CEnvir.Now);
+                end, (int)direction, distance, CEnvir.Now)) executor.MoveSent(context ?? Context);
         }
 
         public void MoveAcknowledged(Point location, MirDirection direction, int distance)
         {
             var result = moves.Complete(location, (int)direction, distance, navigationId, mapEpoch);
+            executor.MoveCompleted(result == MoveAcknowledgement.Mismatch || result == MoveAcknowledgement.None ? ActionFeedbackKind.Mismatch : ActionFeedbackKind.Confirmed);
             if (!Active) return;
             if (result == MoveAcknowledgement.Mismatch || result == MoveAcknowledgement.None)
             { Cancel("移动位置变化，寻路已停止"); return; }
@@ -323,8 +342,11 @@ namespace Client.Navigation
         {
             bool retiredRefusal = moves.Pending && moves.MapEpoch == mapEpoch &&
                 moves.NavigationId != navigationId && moves.Start == location;
+            bool combatRefusal = moves.Pending && moves.Start == location && executor.Coordinator.Owner == ActionOrigin.Combat;
             bool retry = moves.Reject(location, navigationId, mapEpoch);
-            if (!Active) return false;
+            executor.MoveCompleted(retry || retiredRefusal || combatRefusal ? ActionFeedbackKind.Rejected : ActionFeedbackKind.Mismatch);
+            executor.Reject();
+            if (!Active) return combatRefusal;
             if (retry || retiredRefusal) Retry("移动被拒绝，正在重新寻路");
             else Cancel("位置变化，寻路已停止");
             return retry || retiredRefusal;

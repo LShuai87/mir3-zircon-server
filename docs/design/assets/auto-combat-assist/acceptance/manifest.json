@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-14",
+  "branch": "feat/auto-combat-assist",
+  "baseRevision": "8d94e351665e22c8d415360475a997f17e0ebd3f",
+  "sourceStatus": "uncommitted working tree; no implementation commit, merge or publication",
+  "worktree": "C:\\Users\\shuai\\.codex\\worktrees\\auto-combat-assist\\mir3-zircon-server",
+  "sourceFiles": [
+    {
+      "path": "Client/Client.csproj",
+      "sha256": "3c6b4101af5f8bb2218ccf53f5be2f079bdc2327e3f709196e5ec32e0e325028"
+    },
+    {
+      "path": "Client/Envir/AutoCombatSettingsStore.cs",
+      "sha256": "c010adae7ee165dda191e932e742b87c103c0b327c12858c0ad2ce3a20596a2c"
+    },
+    {
+      "path": "Client/Envir/CConnection.cs",
+      "sha256": "65f370c99ff2174b0d4b51a24dd00ea3985e935f99a31ddfeee2c2ba8368467c"
+    },
+    {
+      "path": "Client/Envir/CEnvir.cs",
+      "sha256": "718ea2ab5b57bd6c62eb75eef82312b95fae1989c4ffdb79f37be2acd9d435d3"
+    },
+    {
+      "path": "Client/Models/Automation/ActionContext.cs",
+      "sha256": "8bbd6b3babe9afab2a597a0677a6f58d5d23300601aae04c67742b845d393d62"
+    },
+    {
+      "path": "Client/Models/Automation/AutomaticActionCoordinator.cs",
+      "sha256": "34dfacb4794aa38ee2f800f406cfdd367ac145b80cab4859fd77bcafcd17d493"
+    },
+    {
+      "path": "Client/Models/Automation/AutomaticActionExecutor.cs",
+      "sha256": "029012bc8368e68ab2645608b2813e778b0587611f669eab5ec0fcafbf651725"
+    },
+    {
+      "path": "Client/Models/Combat/AutoCombatController.cs",
+      "sha256": "a29e7b866c84270ddd240b168838d092b122d39f36a339d10a77ab9c57c43e31"
+    },
+    {
+      "path": "Client/Models/Combat/AutoCombatSettings.cs",
+      "sha256": "b42bb108d7f2dc337a553fa22e8471f0b1b19b376cda99dbc17d07bc0db4a3b7"
+    },
+    {
+      "path": "Client/Models/Combat/AutoCombatSkillPolicy.cs",
+      "sha256": "609f7426a905513ea369b1f369f63480e98b4b4d62904eee7666dfd499bd344f"
+    },
+    {
+      "path": "Client/Models/Combat/AutoCombatState.cs",
+      "sha256": "65f6e8f196d090c49989a304a0cdf2144f928892b1b572865560e8a602e45240"
+    },
+    {
+      "path": "Client/Models/Combat/AutoCombatTargetSelector.cs",
+      "sha256": "e6490c438848256725d347f6d8698cbdf4883f90697209f415049f151c3b89cd"
+    },
+    {
+      "path": "Client/Models/Combat/AutoSkillScheduler.cs",
+      "sha256": "835ebf4fb9c651adb4067ab0fda2e3280cd0ab5c02e9687b593a8c4fb39922de"
+    },
+    {
+      "path": "Client/Models/Combat/CombatActionService.cs",
+      "sha256": "d7be0710a9de77d8efca97fddc4deff1c83afae159141564d109af48b8d12642"
+    },
+    {
+      "path": "Client/Models/UserObject.cs",
+      "sha256": "0563bd19749258880e2518bddddd1bd0140bc989859f52eec564270815dba344"
+    },
+    {
+      "path": "Client/Navigation/MapNavigationController.cs",
+      "sha256": "de12b1af6c10184ba7efb412e3fbc81b68aa4e351a47a2be42c17d4b7b1d0357"
+    },
+    {
+      "path": "Client/Navigation/NavigationGrid.cs",
+      "sha256": "0eebac9961adb5ffdb6cc6f57df14590f711665ac33b08efcff9518b02687e67"
+    },
+    {
+      "path": "Client/Scenes/GameScene.cs",
+      "sha256": "e340ddb55ebf76bd4bd3e787fc5c9253c5793119a19c71a51bb146ccc6f80174"
+    },
+    {
+      "path": "Client/Scenes/Views/AutoPotionDialog.Combat.cs",
+      "sha256": "b9b2bd5715528b45f94858541bb9df414fdbbaf9ea32699528f76636df25f688"
+    },
+    {
+      "path": "Client/Scenes/Views/AutoPotionDialog.cs",
+      "sha256": "40ee25c3f965a2ced40071703e2bdfbd6d07ca127b00b01cccf4a02f8724b3d1"
+    },
+    {
+      "path": "Client/Scenes/Views/MainPanel.GameUi.cs",
+      "sha256": "20bfb53f63f849a409b4d76a1cca15e157f52909a6694984b0debe77610ac2b1"
+    },
+    {
+      "path": "Client/Scenes/Views/MapControl.cs",
+      "sha256": "75efe110d9d7a1b88ad0c875530c7397aaa7df541866fc3d15872d0cdb35989e"
+    },
+    {
+      "path": "tests/Run-AutoCombatControllerTests.ps1",
+      "sha256": "cf8dade0be5622788df072670a02eb12010bc0401dcce1fb7c0a31aca9dd9cdb"
+    },
+    {
+      "path": "tests/Run-AutoCombatSceneTests.ps1",
+      "sha256": "95c275a997076cdfe6e30f4f738c9c2520b6b57e09fa2111abc40a9241c8a6ef"
+    },
+    {
+      "path": "tests/Run-AutoCombatTests.ps1",
+      "sha256": "654b6cccc7dbcb2d196ce3cb398c82e735c959224f80b234d9e46a50fde2fcfc"
+    },
+    {
+      "path": "tests/Run-MapNavigationControllerTests.ps1",
+      "sha256": "436978188cdac01bf9dcc7e8686b748688f948008abd21422667645f038f1f00"
+    },
+    {
+      "path": "tests/auto-combat/AutoCombatControllerStubs.cs",
+      "sha256": "49c6327a35145abfa24b891c768bdc485437bc362b0dfbb7b31c59c935fa4952"
+    },
+    {
+      "path": "tests/auto-combat/AutoCombatControllerTests.cs",
+      "sha256": "ec17851785068e8d79b36d63232d6878c0a0b3bef05bbadf7d85e178e0ed1f90"
+    },
+    {
+      "path": "tests/auto-combat/AutoCombatSceneTests.cs",
+      "sha256": "282ce87403ba435249d34b8ceed9b124fa758528440d966cb2625a0d226e24e0"
+    },
+    {
+      "path": "tests/auto-combat/AutoCombatTests.cs",
+      "sha256": "2179e035f90fbe65815f0a4cc5631b007289272fac558b7c90efee381fed594f"
+    },
+    {
+      "path": "tests/map-navigation/MapNavigationControllerStubs.cs",
+      "sha256": "d1ad47c99362716c384583516c2ae3a03a3ed522056640ea51a408e45d01ecdc"
+    },
+    {
+      "path": "Client/Scenes/Views/AutoCombatFloatingButton.cs",
+      "sha256": "a2bcdef634f92ebf93768544a69bedec945a339dd5eab7768cb9f024f6158f33"
+    },
+    {
+      "path": "Client/TargetForm.cs",
+      "sha256": "2612addbe37c4096cec7bdf53fc665157e26fed54957d3005ba8dc4e4d24043f"
+    },
+    {
+      "path": "Client/Resources/GameUi/auto-combat-normal.png",
+      "sha256": "4a7eec08a70c23b01b42360ae98ed176a36b37be7bdd76444c842a371c92535a"
+    },
+    {
+      "path": "Client/Resources/GameUi/auto-combat-hover.png",
+      "sha256": "40acd7334a113a493727d3fe8cbdd256fa8551e9b714529aabaee2c41b0db4d6"
+    }
+  ],
+  "binaries": [
+    {
+      "configuration": "Debug",
+      "clientPlatform": "x86",
+      "path": "C:\\Users\\shuai\\.codex\\worktrees\\auto-combat-assist\\Debug\\Client\\Zircon.exe",
+      "sha256": "7936346b99fc92d49afe59750a70f0ebbe8ae48cabb76cc711c572cfd4f9eb8a"
+    },
+    {
+      "configuration": "Debug",
+      "clientPlatform": "x86",
+      "path": "C:\\Users\\shuai\\.codex\\worktrees\\auto-combat-assist\\Debug\\Client\\Library.dll",
+      "sha256": "21c6bb034791c614f30ebb898d7b96f75fda950e85aea4231184b69b3f2a9685"
+    },
+    {
+      "configuration": "Release",
+      "clientPlatform": "x86",
+      "path": "C:\\Users\\shuai\\.codex\\worktrees\\auto-combat-assist\\Release\\Client\\Zircon.exe",
+      "sha256": "daf027420c159ba0f64b37a22a2ab58d8c8494b09463ac879337060f5a15b915"
+    },
+    {
+      "configuration": "Release",
+      "clientPlatform": "x86",
+      "path": "C:\\Users\\shuai\\.codex\\worktrees\\auto-combat-assist\\Release\\Client\\Library.dll",
+      "sha256": "4b2cd9545287d9e076bf42aecff4a8381709ee31178903524489bb11cf5e7e2c"
+    }
+  ],
+  "package": {
+    "path": "E:\\workspace\\Debug\\Client\\Data\\GameUI\\OfficialV1.Zl",
+    "sha256": "b91eb4f8d0ceb0a1858c21682e0c3717ece82f27ddcb4bfcb7347aad90c7890a"
+  },
+  "externalEvidenceDirectory": "C:\\Users\\shuai\\.codex\\worktrees\\auto-combat-assist\\evidence\\delivery-d5756f2902cd4fc9835f452e69844f04",
+  "screenshots": {
+    "styles": [
+      "Legacy",
+      "OfficialV1"
+    ],
+    "resolutions": [
+      "1024x768",
+      "1280x800",
+      "1366x768",
+      "1440x900",
+      "1600x900",
+      "1920x1080"
+    ],
+    "limitation": "DX captures omit WinForms native input overlays; isolated synthetic world only"
+  },
+  "results": {
+    "debugBuild": "PASS",
+    "releaseBuild": "PASS",
+    "pureChecks": 63,
+    "headlessControllerCases": 15,
+    "headlessControllerAssertions": 75,
+    "clientCombatSceneChecks": 571,
+    "navigationSearchChecks": 3748,
+    "randomBfsComparisons": 160,
+    "moveGateChecks": 102,
+    "navigationControllerCases": 29,
+    "navigationControllerAssertions": 159,
+    "navigationUiChecks": 499,
+    "monsterHudChecks": 75,
+    "windowSetChecks": 562069,
+    "offlineFullSceneChecks": 5893,
+    "realOnlineFourClassAcceptance": "PENDING",
+    "sustainedX86Performance": "PENDING"
+  },
+  "evidenceFiles": [
+    {
+      "path": "auto-combat-scene-result.txt",
+      "sha256": "cd4e17d0a3ca898758d13061a34c064e2bfe5b2e6d150dd445d1f51b246b0ac2"
+    },
+    {
+      "path": "build.txt",
+      "sha256": "7ce433723b8b34d0a5d446f8e61adb3e081d454908b4ec58deb4b17162fc0fa5"
+    },
+    {
+      "path": "floating-blink.gif",
+      "sha256": "652a2838a94975af4289e89b472e413a0ff4db4359138d324c5c3bcee2871aba"
+    },
+    {
+      "path": "floating-button-verification.txt",
+      "sha256": "0821dabfeabe55d0be9ae816f5ba31178d54322ed1233820f0ed7f146dd66e31"
+    },
+    {
+      "path": "floating-reference-assets.json",
+      "sha256": "7b6c14feee0e144b2c3c8f9e987373fe3a80b2ed7ec73b0c6a0e103763f2882f"
+    },
+    {
+      "path": "floating-states.png",
+      "sha256": "d01f712d6e753c5426d5bff6cbf9227014daa5d16a731b7935eb0a35e82df8ce"
+    },
+    {
+      "path": "legacy-1024x768.png",
+      "sha256": "ec1a2e824623cdeb1247a6195cf2861a95c6c96c4a6e26504496e18aac78ddf5"
+    },
+    {
+      "path": "legacy-floating-active.png",
+      "sha256": "69450ae879ed87cfbc1391ddd0df5bb00d7bbce53efe23b3d1f41d0db56398a2"
+    },
+    {
+      "path": "legacy-floating-blink-bright.png",
+      "sha256": "08a7ef58e13da794b40a6a6184498406f9a19dd1d556915d4364ae64d4a8c78f"
+    },
+    {
+      "path": "legacy-floating-blink-dim.png",
+      "sha256": "f434e036dc212082bf09e6a6ac8b53f035c7e046f71f486630a01258114b0e94"
+    },
+    {
+      "path": "legacy-floating-blink-repeat.png",
+      "sha256": "08a7ef58e13da794b40a6a6184498406f9a19dd1d556915d4364ae64d4a8c78f"
+    },
+    {
+      "path": "legacy-floating-hover.png",
+      "sha256": "08a7ef58e13da794b40a6a6184498406f9a19dd1d556915d4364ae64d4a8c78f"
+    },
+    {
+      "path": "legacy-floating-normal.png",
+      "sha256": "f434e036dc212082bf09e6a6ac8b53f035c7e046f71f486630a01258114b0e94"
+    },
+    {
+      "path": "legacy-floating-off.png",
+      "sha256": "a5144292a3a4a62412c43eaceaac7622fc7719b212a11458f42c1b4bc71ff72c"
+    },
+    {
+      "path": "legacy-floating-paused.png",
+      "sha256": "190497d4316e2a4477bae5cc031ee33c05fb39ee5a8925ef2e1e445e34b3641f"
+    },
+    {
+      "path": "legacy-resources.txt",
+      "sha256": "47713d590a1b9214abdef7a0fc33d6c28a2b5a73a0cff9794375a5083020b498"
+    },
+    {
+      "path": "officialv1-1024x768.png",
+      "sha256": "3ebd8ecc2c8191c690deb563948f2ecf8add2b4bd80c54173f641100ae3d24ff"
+    },
+    {
+      "path": "officialv1-floating-active.png",
+      "sha256": "3b040f0d93d4f01323da656ece04a09a000b12ed12ded7835ce5a7d53b07435b"
+    },
+    {
+      "path": "officialv1-floating-blink-bright.png",
+      "sha256": "2c1ffc9a66b7590c9cb06d3ccc54edb9bf2198b87bc6756354cdb641f3b6e077"
+    },
+    {
+      "path": "officialv1-floating-blink-dim.png",
+      "sha256": "c292fbdd8185dc759721658089f10d514a901ac5994fa7a073338a4f0599ce59"
+    },
+    {
+      "path": "officialv1-floating-blink-repeat.png",
+      "sha256": "2c1ffc9a66b7590c9cb06d3ccc54edb9bf2198b87bc6756354cdb641f3b6e077"
+    },
+    {
+      "path": "officialv1-floating-hover.png",
+      "sha256": "2c1ffc9a66b7590c9cb06d3ccc54edb9bf2198b87bc6756354cdb641f3b6e077"
+    },
+    {
+      "path": "officialv1-floating-normal.png",
+      "sha256": "c292fbdd8185dc759721658089f10d514a901ac5994fa7a073338a4f0599ce59"
+    },
+    {
+      "path": "officialv1-floating-off.png",
+      "sha256": "2c1ffc9a66b7590c9cb06d3ccc54edb9bf2198b87bc6756354cdb641f3b6e077"
+    },
+    {
+      "path": "officialv1-floating-paused.png",
+      "sha256": "5b12d8ed4d14cb97c2fdfb8dc9c6049a30e3f0f96c791cf8db74a0986ea409b0"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9e751dfe5f8643bc23c1c6851047da4c9c5d976847993287a698a8fa99d4fed6"
+    },
+    {
+      "path": "regression-core.txt",
+      "sha256": "a990cde3cd21a2e87556bf9a4b1d50e6520f6a32b949d5a95bd50433f5c3a6e3"
+    },
+    {
+      "path": "regression-ui.txt",
+      "sha256": "bde44d812e9eb637696c207ddade3dd878d95c7718ed08a279a94f449af43874"
+    }
+  ],
+  "floatingButton": {
+    "size": "40x40",
+    "reference": "User-provided normal/hover screenshots; CashShopButton dimensions",
+    "blinkFrameMilliseconds": 450,
+    "blinkWhileHovered": true,
+    "blinkWhilePaused": true,
+    "sceneEvidenceDirectory": "C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-reference-20261114",
+    "sceneChecks": 571,
+    "fullSceneEvidenceDirectory": "C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-reference-20261114/full-scene",
+    "fullSceneChecks": 5893,
+    "previousBroaderRegressionDirectory": "C:/Users/shuai/.codex/worktrees/auto-combat-assist/evidence/floating-final-840de5949fa3436792452ad48cc93fab",
+    "limitation": "WindowSet/controller/pure behavior verification preceded this artwork change; Debug/Release, combat scenes and full offline scene repeated for current sources."
+  }
+}

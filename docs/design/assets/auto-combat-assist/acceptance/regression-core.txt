@@ -1,0 +1,74 @@
+Final core regression: 2026-11-13T19:00:52.2706790+08:00
+Command: tests/Run-AutoCombatTests.ps1
+Auto combat pure behavior: 63 checks passed.
+Result: PASS
+Command: tests/Run-NavigationSearchTests.ps1
+NavigationSearch: PASS (3748 checks; 160 randomized BFS comparisons).
+Result: PASS
+Command: tests/Run-NavigationMoveGateTests.ps1
+NavigationMoveGate: PASS (102 checks).
+Result: PASS
+Command: tests/Run-MapNavigationControllerTests.ps1
+Controller SHA256: DE12B1AF6C10184BA7EFB412E3FBC81B68AA4E351A47A2BE42C17D4B7B1D0357
+Controller process: 32 bit; real controller/search/gate/DTO, stub scene/transport.
+PASS Begin clears manual intents; own movement does not interrupt
+PASS Arrival and cursor advance require actual move ACK
+PASS New target waits for old ACK and replans from confirmed end
+PASS Retired refusal retries replacement without displacement cancellation
+PASS Wrong-location refusal cancels and releases gate
+PASS Cancellation and invalid replacement never resurrect old route
+PASS Refused AttemptAction creates no pending packet; five second stall stops
+PASS Active pending timeout clears gate
+PASS Cancelled pending timeout cannot poison next navigation
+PASS Dynamic blocker retries after bounded delay
+PASS Repeated dynamic blockage has finite retry count
+PASS Search occupancy snapshot and live movement checks
+PASS NPC chooses shortest reachable adjacent goal
+PASS Already adjacent NPC finishes without movement or dialogue packet
+PASS Map epoch rejects same-map stale directory and duplicate response
+PASS Directory request dedup, filtering, rate limit and empty success
+PASS NPC directory expires at fifteen seconds despite move progress
+PASS NPC move while packet pending waits then replans
+PASS Visible NPC overrides by ObjectID and never configuration index
+PASS NPC unseen arrival waits; pre-arrival request cannot confirm
+PASS NPC unseen arrival accepts post-arrival fresh request
+PASS NPC confirmation requires visible same ID alive instance
+PASS NPC fresh confirmation moved position resumes planning
+PASS NPC arrival confirmation timeout is twelve seconds
+PASS Retired arrival request cannot confirm replacement navigation
+PASS Retired move timeout while replacement waits releases gate
+PASS Expired cancelled gate cleared even with no idle Tick
+PASS Null PointList portals excluded; starting portal can be left
+PASS State changes, active-only interrupt, map reset and disposal
+29 tests, 159 assertions, 0 failures.
+Result: PASS
+Command: tests/Run-ClientConnectionAttemptTests.ps1
+PASS: successful handoff retains socket ownership
+PASS: 200 cancellations complete safely; subsequent connection succeeds
+PASS: refused connection yields a failed result
+PASS: synchronous connection failure yields a failed result
+Result: PASS
+Command: tests/Run-GameUiLayoutContractTests.ps1
+Layout validated: 237 nodeCount, 111 interactiveCount, 1803 hitPairsChecked, 16 equipmentSlots, 49 inventoryCells, 10 quickbarCells, 57 statBindings, 8 existingControlBindings, 4 additionalImmediateBindings, 8 hermitPacketActions, 9 hudEntries, 6 resolutionCount; 21 rejected invalid contracts; runtime not enabled.
+Layout validated: 237 nodeCount, 111 interactiveCount, 1803 hitPairsChecked, 16 equipmentSlots, 49 inventoryCells, 10 quickbarCells, 57 statBindings, 8 existingControlBindings, 4 additionalImmediateBindings, 8 hermitPacketActions, 9 hudEntries, 6 resolutionCount; 21 rejected invalid contracts; runtime not enabled.
+PASS: compiled C# readback: 237 unique nodes, 111 contained hit regions, 60 placements, all 16 equipment cells on homepage, three tabs, unknown lookup guards, production disabled.
+PASS: all 11 generated files byte-identical.
+Result: PASS
+Command: tests/Run-AutoCombatControllerTests.ps1 (actual controller, no window or D3D)
+PASS empty confirmation, waiting and object wake
+PASS target death switches without mouse input
+PASS chase moves only after real executor receipt
+PASS empty return reaches center and waits
+PASS return interrupted by monster after pending movement settles
+PASS resource wait freezes across modal pause and recovers
+PASS resource timeout and cooldown distinction
+PASS ranged backup is selected when primary lacks mana
+PASS three-second return obstruction watchdog
+PASS unreachable monsters never count as empty
+PASS focus pause revalidates and rejects dead target
+PASS manual takeover and retired timeout cannot restart combat
+PASS paused combat still receives action timeout
+PASS map invalidation stops and clears old feedback
+PASS fatal environment conditions stop without automatic restart
+AutoCombat controller headless: 15 cases, 75 assertions; actual controller/search/executor, scene and transport adapters, no window or D3D.
+Result: PASS

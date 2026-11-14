@@ -6,6 +6,7 @@ using Client.Navigation;
 using Library;
 namespace Library
 {
+    public enum MagicType { None }
     public enum MirDirection { Up, UpRight, Right, DownRight, Down, DownLeft, Left, UpLeft }
     public enum MessageType { Hint }
     public enum ObjectType { Player, Monster, NPC }

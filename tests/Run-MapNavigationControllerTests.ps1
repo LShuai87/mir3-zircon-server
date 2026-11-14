@@ -17,6 +17,10 @@ try {
         (Join-Path $repositoryRoot 'Client\Navigation\MapNavigationController.cs'),
         (Join-Path $repositoryRoot 'Client\Navigation\NavigationSearch.cs'),
         (Join-Path $repositoryRoot 'Client\Navigation\NavigationMoveGate.cs'),
+        (Join-Path $repositoryRoot 'Client\Navigation\NavigationGrid.cs'),
+        (Join-Path $repositoryRoot 'Client\Models\Automation\ActionContext.cs'),
+        (Join-Path $repositoryRoot 'Client\Models\Automation\AutomaticActionCoordinator.cs'),
+        (Join-Path $repositoryRoot 'Client\Models\Automation\AutomaticActionExecutor.cs'),
         (Join-Path $repositoryRoot 'Library\Network\MapNpcEntry.cs'),
         (Join-Path $PSScriptRoot 'map-navigation\MapNavigationControllerStubs.cs'),
         (Join-Path $PSScriptRoot 'MapNavigationControllerTests.cs')

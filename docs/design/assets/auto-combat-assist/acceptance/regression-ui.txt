@@ -1,0 +1,21 @@
+Final UI regression: 2026-11-13T19:01:18.7355799+08:00
+Evidence: C:\Users\shuai\.codex\worktrees\auto-combat-assist\evidence\delivery-d5756f2902cd4fc9835f452e69844f04
+Command: tests/Run-AutoCombatSceneTests.ps1 (Legacy and OfficialV1)
+AutoCombat scene PASS: 439 checks
+Command: tests/Run-MapNavigationUiTests.ps1
+Map navigation UI: 499 checks passed; production overlay/cache and real DX list/search/scroll/markers. No game login or packets.
+Command: tests/Run-MonsterHudTests.ps1
+Monster HUD: 75 checks passed (production formatting, input state and real DX controls).
+Command: tests/Run-GameUiWindowSetTests.ps1
+CPU button masks: 17256 checks; 0 source PNG alpha comparisons; no GPU uploads.
+Button mask checks including real controls: 111539; hover, pressed, disabled, hide/restore, PassThrough, invalid rebind and Legacy reset.
+Native command actions: top then clockwise inventory -> skills -> settings -> guild -> quests -> group; actual mouse routing and original callbacks open/close only the intended window twice. Existing mail and character windows stay closed.
+Compact wheel ownership: zero shared opaque pixels; 12637 visible pixels tested for single click, hidden passthrough, disabled blocking and fixed draw order.
+Window-set integration: 562069 checks passed with real catalog package, eight registered participants plus original chat groups/input and six resolutions, identity/chat retention, actual GameScene resize/disposal, startup scene entry/reentry, clean/dirty rollback, render-fault input containment, loopback heartbeat and teardown. GPU probes cover glyph restoration and empty/half/full orb foreground; six native wheel actions checked; no full-scene/live-game/IME acceptance.
+Command: tests/Run-GameUiFullSceneTests.ps1 -NoScreenshots
+Native scene transitions: 11 normal game entries; 32 serialized loopback packets; 35 evidence rows. Native login/start/logout, EOF disconnect and eight in-game server reasons; synthetic account/world only.
+Native character refresh: 17 checkpoints, 26 serialized loopback packets, 0 Legacy parity fields; production acceptance remains false.
+Native scene transitions: 23 normal game entries; 90 serialized loopback packets; 83 evidence rows. Native login/start/logout, EOF disconnect and eight in-game server reasons; synthetic account/world only.
+Native character refresh: 34 checkpoints, 52 serialized loopback packets, 1156 Legacy parity fields; production acceptance remains false.
+Full-scene offline integration: 5893 checks passed; 27 real constructors, 48 presented frames, 11 explicit Device.Reset calls; screenshots and pixel comparisons disabled. Real legacy resources, synthetic user/map, three character pages, six resolutions, scene reentry, cell/chat/native-input retention. Synthetic loopback covers native login/scene dispatch; no real account login, server behavior, hardware device-loss, live IME or final visual acceptance.
+All final UI regressions PASS

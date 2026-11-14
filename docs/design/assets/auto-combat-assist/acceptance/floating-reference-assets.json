@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-11-14",
+  "source": "User-supplied reference screenshots, extracted directly without image synthesis.",
+  "size": {
+    "width": 40,
+    "height": 40
+  },
+  "alphaMask": "Distance from pixel center (19.5,19.5); alpha = clamp(20 - distance, 0, 1) * 255. Removes screenshot background outside circular button.",
+  "frames": [
+    {
+      "state": "normal",
+      "input": "C:/Users/shuai/AppData/Local/Temp/codex-clipboard-4d1f3725-5ae0-4ebe-a061-04f264e6ec5a.png",
+      "crop": {
+        "x": 37,
+        "y": 47,
+        "width": 40,
+        "height": 40
+      },
+      "output": "Client/Resources/GameUi/auto-combat-normal.png",
+      "inputSha256": "8557a2d8e40a2acba18d0405c13ae47da02e514ac3045cbcf44f4b929d322c18",
+      "outputSha256": "4a7eec08a70c23b01b42360ae98ed176a36b37be7bdd76444c842a371c92535a"
+    },
+    {
+      "state": "hover",
+      "input": "C:/Users/shuai/AppData/Local/Temp/codex-clipboard-cabeb7b4-3d45-481f-afda-ac3c5fbe19f8.png",
+      "crop": {
+        "x": 20,
+        "y": 27,
+        "width": 40,
+        "height": 40
+      },
+      "output": "Client/Resources/GameUi/auto-combat-hover.png",
+      "inputSha256": "1f7c57a9d85625c7bdade2ac2021c462644e00b76018526a8bfdfdb41cd994e3",
+      "outputSha256": "40acd7334a113a493727d3fe8cbdd256fa8551e9b714529aabaee2c41b0db4d6"
+    }
+  ]
+}
