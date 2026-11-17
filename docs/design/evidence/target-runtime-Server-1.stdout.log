@@ -1,0 +1,4 @@
+ServerGC=True CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=4.4998000000000005
+GC gen=1 elapsedMs=3.8302
+GC gen=2 elapsedMs=3.7354000000000003

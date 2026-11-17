@@ -1,0 +1,67 @@
+{
+  "Version": "a2-example-1",
+  "Profiles": [
+    {
+      "Key": "warrior",
+      "SeedRevision": "seed-1",
+      "Class": 0,
+      "Gender": 0,
+      "Level": 1,
+      "Gold": 100,
+      "MapId": 1,
+      "BindId": 1,
+      "X": 10,
+      "Y": 10,
+      "Items": [
+        {
+          "ItemId": 1,
+          "Count": 10,
+          "Slot": 0
+        },
+        {
+          "ItemId": 2,
+          "Count": 10,
+          "Slot": 1
+        }
+      ],
+      "Magics": [],
+      "Potions": [
+        {
+          "Kind": "HP",
+          "Slot": 0,
+          "ItemId": 1,
+          "Threshold": 80
+        },
+        {
+          "Kind": "MP",
+          "Slot": 1,
+          "ItemId": 2,
+          "Threshold": 20
+        }
+      ]
+    }
+  ],
+  "Plans": [
+    {
+      "Key": "manual",
+      "Capabilities": [
+        "Inspect",
+        "Spawn",
+        "Despawn"
+      ],
+      "RouteMapIds": [],
+      "MinimumPrice": 0,
+      "MaximumPrice": 0,
+      "Quantity": 0
+    }
+  ],
+  "Instances": [
+    {
+      "Key": "bot-001",
+      "Name": "BotWarrior001",
+      "ProfileKey": "warrior",
+      "PlanKey": "manual",
+      "ProvisioningRequestId": "11111111111141118111111111111111"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+
+  GcRuntimeProbe -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGcProbe-ecc3dcc02a3f4327ae258a46e3cb17a3\bin\GcRuntimeProbe.exe
+ServerGC=True CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=4034.5628
+GC gen=1 elapsedMs=17168.849000000002
+GC gen=2 elapsedMs=2950.8349000000003
+
+ServerGC=False CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=0.0888
+GC gen=1 elapsedMs=0.046400000000000004
+GC gen=2 elapsedMs=0.0391
+
+{
+  "fixture": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-ecc3dcc02a3f4327ae258a46e3cb17a3",
+  "maxPauseMilliseconds": 1000,
+  "timeoutSeconds": 45,
+  "results": [
+    {
+      "requestedMode": "Server",
+      "actualModeMatches": true,
+      "completed": true,
+      "exitCode": 0,
+      "passed": false,
+      "pauses": [
+        {
+          "generation": 0,
+          "milliseconds": 4034.5628
+        },
+        {
+          "generation": 1,
+          "milliseconds": 17168.849000000002
+        },
+        {
+          "generation": 2,
+          "milliseconds": 2950.8349000000003
+        }
+      ],
+      "stdout": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-ecc3dcc02a3f4327ae258a46e3cb17a3\\Server.stdout.log",
+      "stderr": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-ecc3dcc02a3f4327ae258a46e3cb17a3\\Server.stderr.log"
+    },
+    {
+      "requestedMode": "Workstation",
+      "actualModeMatches": true,
+      "completed": true,
+      "exitCode": 0,
+      "passed": true,
+      "pauses": [
+        {
+          "generation": 0,
+          "milliseconds": 0.0888
+        },
+        {
+          "generation": 1,
+          "milliseconds": 0.046400000000000004
+        },
+        {
+          "generation": 2,
+          "milliseconds": 0.0391
+        }
+      ],
+      "stdout": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-ecc3dcc02a3f4327ae258a46e3cb17a3\\Workstation.stdout.log",
+      "stderr": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-ecc3dcc02a3f4327ae258a46e3cb17a3\\Workstation.stderr.log"
+    }
+  ]
+}

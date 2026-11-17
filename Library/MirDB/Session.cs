@@ -191,15 +191,38 @@ namespace MirDB
 
         public void Save(bool commit)
         {
-            Parallel.ForEach(Collections, x => x.Value.SaveObjects());
+            try
+            {
+                Parallel.ForEach(Collections, x => x.Value.SaveObjects());
+            }
+            catch
+            {
+                DiscardSaveSnapshots();
+                throw;
+            }
 
             if (commit)
                 Commit();
         }
         public void Commit()
         {
-            SaveSystem();
-            SaveUsers();
+            try
+            {
+                SaveSystem();
+                SaveUsers();
+            }
+            catch
+            {
+                DiscardSaveSnapshots();
+                throw;
+            }
+        }
+        private void DiscardSaveSnapshots()
+        {
+            // The caller serializes save/commit with mutations. Discard consumed snapshots too:
+            // a later collection or backup can fail after earlier RawData was already written.
+            foreach (var collection in Collections.Values)
+                collection.DiscardSaveSnapshot();
         }
 
         private void SaveSystem()

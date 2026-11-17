@@ -1,0 +1,516 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-cb173f711d404898b3ddd552c16a144f\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-cb173f711d404898b3ddd552c16a144f\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-cb173f711d404898b3ddd552c16a144f\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-cb173f711d404898b3ddd552c16a144f\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-cb173f711d404898b3ddd552c16a144f\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-cb173f711d404898b3ddd552c16a144f
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok shipped example passes structural validation: bots.example.json
+ok shipped example passes structural validation: bots.gameplay.example.json
+ok cyclic NPC graph fails preflight
+ok ordinary internal NPC loop rejects calls without approved context
+ok NPC GiveGold cannot become farming income
+ok receipt NpcOpen
+ok runtime blocks changed unauthorized NPC actions before gift
+ok actual ordinary NPC loop detects repeat within approved context
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok approved ordinary NPC fee executes state=Succeeded code=Ok
+ok NPC fee debits ordinary gold
+ok receipt NpcOpen
+ok approved fee and explicit-route NPC teleport execute state=Succeeded code=Ok
+ok ordinary teleport reaches approved point with one fee
+ok activity area does not authorize new NPC teleport landing points
+ok receipt NpcOpen
+ok runtime rejects teleport inside activity area without an explicit route point
+ok server enforces hunt map quota even if controller bypasses scheduler
+ok receipt Equip
+ok ordinary warrior equipment state=Succeeded code=Ok
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok approved shop entry uses real NPC call state=Succeeded code=Ok
+ok receipt Sell
+ok changed stack cannot be sold using stale item ref
+ok ordinary NPC sale succeeds state=Succeeded code=Ok
+ok same sale envelope returns original receipt state=Succeeded code=Ok
+ok duplicate sale creates no gold or item delta
+ok changed body with identical command ID rejected
+ok receipt Sell
+ok locked sale item preserved
+ok configured supply is beyond first 32 shop goods
+ok bounded snapshot retains configured supplies regardless of shop order
+ok receipt Buy
+ok ordinary supply purchase state=Succeeded code=Ok
+ok supply item and gold deltas match ordinary price
+ok receipt Buy
+ok stale NPC quote rejected
+ok receipt MoveTo
+ok bounded ordinary movement to 5,5 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok open real repair page state=Succeeded code=Ok
+ok receipt Repair
+ok ordinary repair succeeds state=Succeeded code=Ok
+ok repair uses ordinary durability and gold rules
+ok receipt Consign
+ok ordinary market consignment state=Succeeded code=Ok
+ok consign transfers actual inventory quantity
+ok receipt CancelConsign
+ok partial own listing cancellation state=Succeeded code=Ok
+ok listing remainder preserved
+ok real socket human buyer spawns
+ok management counts socket humans separately from internal bots
+ok observation connections are not counted as additional player entities
+ok disconnected observers leave management population counts
+ok ordinary human NPC entry remains available without bot traversal context
+ok human buys bot listing through ordinary market path
+ok receipt CollectMail
+ok bot collects ordinary market sale mail state=Succeeded code=Ok
+ok market proceeds reach spendable gold after ordinary tax
+ok receipt Consign
+ok listing for full-bag cancellation state=Succeeded code=Ok
+ok full inventory cannot receive canceled listing
+ok receipt CancelConsign
+ok ordinary full-bag cancel succeeds via mail state=Succeeded code=Ok
+ok canceled listing transfers exactly once to ordinary mail
+ok receipt CancelConsign
+ok removed listing cannot create a second cancellation mail
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok distant candidate coexists with crowded local drops
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok rotating crowded-cell cursor eventually includes every candidate
+ok local priority preserves distant rotating discovery under crowding
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok receipt Loot
+ok other account loot ownership is enforced
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok supply reserve test opens shop state=Succeeded code=Ok
+ok receipt Buy
+ok insufficient reserve cannot buy or change assets
+ok receipt Sell
+ok item definition price revision invalidates sale reference
+ok PvP threat switches to retreat without attacking human
+ok first death requests ordinary revival
+ok death limit stops repeated revival
+ok ambiguous asset outcome halts instead of generating new sale ID
+ok outside UTC activity window returns to town
+ok receipt MoveTo
+ok bounded ordinary movement to 4,4 state=Succeeded code=Ok
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok all center cells retain ordinary collision
+ok receipt MoveTo
+ok activity arrival succeeds with all nine old arrival cells occupied state=Succeeded code=Ok
+ok arrival stops inside configured area without overlapping the crowded center
+ok receipt MoveTo
+ok expanded arrival range cannot authorize an arbitrary point, target or radius
+ok receipt MoveTo
+ok expanded arrival range cannot authorize an arbitrary point, target or radius
+ok receipt MoveTo
+ok expanded arrival range cannot authorize an arbitrary point, target or radius
+ok receipt MoveTo
+ok bounded ordinary movement to 4,20 state=Succeeded code=Ok
+ok receipt MoveTo
+ok open diagonal approach produces the shortest route within one 64-expansion tick
+ok directed search preserves per-tick expansion limit
+ok bounded directed route executes ordinary movement to authorized range state=Succeeded code=Ok
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok snapshot interprets PvPTime as last hit, not expiry
+ok receipt MoveTo
+ok dynamic detour fixture intercepts a pending cached path
+ok transient path blocker spawns
+ok transient blocker has effective ordinary collision
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok cached path replans around new occupancy without replacing command state=Succeeded code=Ok
+ok detour actually consumed bounded replan budget
+ok replans preserve cumulative search budget
+ok replans do not extend original command deadline
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok receipt MoveTo
+ok brief occupancy fixture intercepts a cached path
+ok brief occupancy blocker spawns
+ok brief ordinary collision waits without overlapping or consuming a replan
+ok cleared next cell immediately resumes the same cached path inside the wait window
+ok brief occupant does not force a replacement command or search state=Succeeded code=Ok
+ok occupancy waiting never extends the command deadline
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok receipt MoveTo
+ok dynamic obstacle terminates movement within bounded work
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok real monster spawned with ordinary drop table
+ok real monster spawned with ordinary drop table
+ok receipt MoveTo
+ok a different adjacent monster cannot complete target movement
+ok selected monster moves beside player before old destination
+ok selected nearby target completes movement before stale destination state=Succeeded code=Ok
+ok target arrival neither moves again nor attacks automatically
+ok receipt MoveTo
+ok nearby target does not bypass map authorization
+ok receipt MoveTo
+ok nearby target does not bypass arrival-range authorization
+ok receipt MoveTo
+ok player-owned pet cannot trigger target arrival
+ok selected ordinary monster remains locally reachable
+ok ordinary target arrival resumes without replacing command state=Succeeded code=Ok
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok real monster spawned with ordinary drop table
+ok receipt Attack
+ok attack receipt does not claim damage at acceptance
+ok ordinary delayed melee finishes state=Succeeded code=Ok
+ok normal warrior melee kills real monster
+ok normal monster death creates actual world loot
+ok receipt MoveTo
+ok bounded ordinary movement to 13,12 state=Succeeded code=Ok
+ok receipt Loot
+ok ordinary loot pickup state=Succeeded code=Ok
+ok world drop transfers into real inventory exactly once
+ok receipt Loot
+ok second pickup cannot duplicate removed drop
+ok real monster spawned with ordinary drop table
+ok bot cannot attack player-owned pets even in All mode
+ok receipt MoveTo
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok running movement receipt retained past result cache capacity
+ok release cancels pending move and cleans ordinary role
+ok receipt Spawn
+ok reacquire after cleanup state=Succeeded code=Ok
+ok receipt Revive
+ok ordinary death recovery state=Succeeded code=Ok
+ok revive returns to actual bind point
+ok old-price listing is canceled by immutable full-quantity reference before repricing
+ok reprice cancellation remains the only unresolved intent
+ok concurrent sale of repriced listing backs off and preserves rejection reason
+ok matching persisted listings are preserved across controller restart
+ok automatic repricing requires ordinary safe town context
+ok empty bounded candidate view reports an ordinary wait
+ok target chase begins outside melee range
+ok arrival drops an unobserved stale melee target instead of attacking from memory
+ok arrival selects a fresh melee target after the old target disappears
+ok unrefreshed arrival focus still expires within a bounded window
+ok partial distant absence retains bounded pursuit after long movement
+ok fresh melee candidate preempts distant pursuit
+ok service-local claim skips another brain's nearby target
+ok idle advisory claim expires with bounded focus
+ok unresolved command retains advisory claim beyond focus TTL
+ok successful attack releases advisory claim
+ok a newly claimed focus is relinquished for an available target
+ok halted brain cannot reserve a target
+ok returning brain cannot reserve a hunt target
+ok omitted activity radius uses documented default six
+ok activity radius outside one through twelve is rejected
+ok activity radius outside one through twelve is rejected
+ok arrival at area boundary enters hunt without requiring the occupied center
+ok empty snapshot inside activity area waits without center convergence
+ok idle return outside area uses only the configured bounded destination
+ok being inside area cannot skip an exact explicit waypoint
+ok waypoint NPC must finish before activity arrival
+ok successful route NPC permits subsequent activity arrival
+ok explicit radius one preserves legacy arrival distance
+ok coordinate proximity on another map never grants activity arrival
+ok activity window wait has an explicit operator reason
+ok first empty edge snapshot waits for rotating discovery
+ok partial discovery cannot trigger empty-area recovery
+ok full empty discovery at activity edge returns toward configured observation point
+ok empty-area recovery uses known authorized center and ordinary two-cell arrival
+ok recovery never replaces an unresolved movement command
+ok empty center stays still rather than inventing an off-map patrol point
+ok reset observation cursor restarts discovery window
+ok reset cursor still requires a whole new discovery window
+ok fresh local combat preempts empty-area recovery
+ok reserved candidates do not count as an empty discovery window
+ok visible reserved candidate resets previous empty-area progress
+ok batch enrolls the first existing role without provisioning
+ok batch advances a single next role per step
+ok batch target does not fill additional configured instances
+ok lowering target stops excess roles before replacing anyone
+ok unacknowledged release cannot cause target reduction to stop remaining roles
+ok release without a brain is retried while lease remains
+ok confirmed release settles batch membership
+ok activity end is exclusive and schedules ordinary offline cleanup
+ok outside activity hours does not start a role
+ok failed or manually stopped role is not automatically restarted or replaced
+ok all halted roles remain blocked until explicit operator reenable
+ok explicit reenable makes a reviewed role eligible again
+ok scheduled offline cleanup preserves existing fault and manual-review requirement
+ok timed shutdown with unresolved asset command cannot silently resume next window
+ok ordinary timed movement cancellation remains eligible next activity window
+ok successful combat report has no failure summary
+ok oversized combat failure remains serializable without changing the wire JSON limit
+ok fast active loop retains bounded idle pacing
+ok active loop subtracts actual work from its interval
+ok interval boundary returns directly to maintenance
+ok slow gameplay and transport work add no fixed sleep
+ok lease-free service keeps the idle reconnect interval
+ok transport failures retain retry backoff even with leases
+ok dispatch request ceiling stops new HTTP work
+ok dispatch yields at the slice time boundary
+ok due heartbeat or lease renewal preempts gameplay HTTP
+ok area arrival and first attack dispatch in the same bounded visit
+ok immediate terminal receipt resolves without waiting another role round
+ok new running command remains the sole pending envelope
+ok running replay keeps identity sequence and payload without observing or issuing another command
+ok lost response preserves the exact unresolved envelope
+ok old terminal receipt permits one fresh observation and at most one new command
+ok yield between decision and dispatch retains the prepared envelope
+ok prepared command resumes through the exact same envelope
+ok unresolved Unknown stops before observation or another command
+ok unresolved Conflict stops before observation or another command
+ok unresolved Forbidden stops before observation or another command
+ok unresolved Invalid stops before observation or another command
+ok unknown terminal history halts immediately without reading or deciding again
+ok expired command lease reports lost control without further work
+ok same-visit dispatch preserves the three ordinary rejection halt threshold
+ok advisory claims still exclude another active brain target
+ok pure waypoint progress is limited to four steps per observation
+ok receipt Consign
+ok receipt NpcOpen
+ok receipt Sell
+ok receipt MoveTo
+ok receipt MoveTo
+ok receipt MoveTo
+ok service brain completes town supply/equip/sell then hunt/return/hunt cycle: 
+ok independent gameplay process registers after server
+ok independent process activates B configuration
+ok explicit run retains startup intent across List and Acquire Busy then spawns B role over HTTP
+ok startup Busy retries produce exactly one gameplay brain
+ok real monster spawned with ordinary drop table
+ok independent process travels and kills actual wild monster
+ok independent process picks ordinary combat drop
+ok low HP causes independent return to town
+ok independent return sells real combat loot at NPC
+ok lost successful sale response reuses identical command ID
+ok sale replay credits gold exactly once
+ok independent service reaches configured activity area for next hunt cycle
+ok stop releases lease and performs ordinary offline cleanup
+ok stop reconciles a release request lost before execution
+ok stop retries a busy release until ordinary offline cleanup completes
+ok pending explicit run waits on a busy binding query
+ok pending run blocks configuration switching
+ok stop cancels a pending explicit run
+ok cancelled run never resumes when gateway recovers
+ok second pending run reaches busy gateway
+ok stop-all clears pending explicit startup intent
+ok stop-all prevents deferred role resurrection
+PROXY ERROR: System.Net.WebException: 操作超时
+   在 System.Net.HttpWebRequest.GetResponse()
+   在 GameplayTests.FaultProxy.Loop() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 639
+System.Exception: Timeout: explicit plan retries busy role startup without permanent suppression
+BotService starting; gameplay: run ID, stop ID, bots, plan-start KEY [COUNT], plan-stop KEY, plans, stop-all; commands: status, list, preflight [PATH], reload [PATH], provision KEY, pause ID, resume ID, acquire ID, renew ID, release ID, spawn ID, despawn ID, inspect ID, observe ID, results ID, quit.
+Registered: 0868bcd86633442e9b3f8ff3b052cfb9 / e73a07586b394e518f850474ddae8941
+{"Version":1,"Code":"Ok","Message":null,"GatewayState":"Ready","ServerRunId":"0868bcd86633442e9b3f8ff3b052cfb9","ServerTimeMs":255,"ServiceSessionId":"e73a07586b394e518f850474ddae8941","ServiceDeadlineMs":10223,"ServiceState":"Active","Capabilities":["ServiceSession","RoleLease","Inspect","Spawn","Despawn","Results","MoveTo","Attack","Loot","Equip","Return","Revive","NpcOpen","Buy","Repair","Sell","Consign","CancelConsign","CollectMail","Preflight","ActivateConfiguration","List","Provision","Pause","Resume"],"Lease":null,"Observations":null,"Results":null,"Cursor":3,"HistoryTruncated":false,"ConfigurationVersion":"b-v1","ConfigurationDigest":"itcD44YreW15HSFRIsmMD6UC1FmLnduzwFI9muhMKEw=","Bindings":[{"BindingId":1,"CharacterId":1,"InstanceKey":"SystemWarrior","Name":"SystemWarrior","ServiceId":"fixture","ProfileKey":"fixture","PlanKey":"manual","ProvisioningRequestId":"bd9d6d64a46b42f3b7b3371a664398e6","ProvisionState":"Ready","SeedRevision":"seed-1","ConfigurationVersion":null,"ConfigurationDigest":null,"Enabled":true,"Paused":false,"WorldState":"Offline","MapId":0,"X":0,"Y":0,"HP":0,"Gold":0,"FreeSlots":0,"Listings":0,"TargetId":0,"Activity":null,"Reason":null,"Issue":null},{"BindingId":2,"CharacterId":3,"InstanceKey":"alpha","Name":"BFarmalpha","ServiceId":"fixture","ProfileKey":"warrior","PlanKey":"farm","ProvisioningRequestId":"62dc92d0814b406089c8f218d0738bfe","ProvisionState":"Ready","SeedRevision":"seed1","ConfigurationVersion":"b-v1","ConfigurationDigest":"itcD44YreW15HSFRIsmMD6UC1FmLnduzwFI9muhMKEw=","Enabled":true,"Paused":false,"WorldState":"Offline","MapId":0,"X":0,"Y":0,"HP":0,"Gold":0,"FreeSlots":0,"Listings":0,"TargetId":0,"Activity":null,"Reason":null,"Issue":null},{"BindingId":3,"CharacterId":4,"InstanceKey":"beta","Name":"BFarmbeta","ServiceId":"fixture","ProfileKey":"warrior","PlanKey":"farm","ProvisioningRequestId":"0365b2dead594465ab2ebc24ed2674f2","ProvisionState":"Ready","SeedRevision":"seed1","ConfigurationVersion":"b-v1","ConfigurationDigest":"itcD44YreW15HSFRIsmMD6UC1FmLnduzwFI9muhMKEw=","Enabled":true,"Paused":false,"WorldState":"Offline","MapId":0,"X":0,"Y":0,"HP":0,"Gold":0,"FreeSlots":0,"Listings":0,"TargetId":0,"Activity":null,"Reason":null,"Issue":null}],"Binding":null,"Population":null}
+{"Version":1,"Code":"Ok","Message":null,"GatewayState":"Ready","ServerRunId":"0868bcd86633442e9b3f8ff3b052cfb9","ServerTimeMs":2320,"ServiceSessionId":"e73a07586b394e518f850474ddae8941","ServiceDeadlineMs":12286,"ServiceState":"Active","Capabilities":["ServiceSession","RoleLease","Inspect","Spawn","Despawn","Results","MoveTo","Attack","Loot","Equip","Return","Revive","NpcOpen","Buy","Repair","Sell","Consign","CancelConsign","CollectMail","Preflight","ActivateConfiguration","List","Provision","Pause","Resume"],"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":"b-v1","ConfigurationDigest":"itcD44YreW15HSFRIsmMD6UC1FmLnduzwFI9muhMKEw=","Bindings":null,"Binding":null,"Population":null}
+{"Version":1,"Code":"Ok","Message":null,"GatewayState":"Ready","ServerRunId":"0868bcd86633442e9b3f8ff3b052cfb9","ServerTimeMs":2343,"ServiceSessionId":"e73a07586b394e518f850474ddae8941","ServiceDeadlineMs":12286,"ServiceState":"Active","Capabilities":["ServiceSession","RoleLease","Inspect","Spawn","Despawn","Results","MoveTo","Attack","Loot","Equip","Return","Revive","NpcOpen","Buy","Repair","Sell","Consign","CancelConsign","CollectMail","Preflight","ActivateConfiguration","List","Provision","Pause","Resume"],"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":"b-v1","ConfigurationDigest":"itcD44YreW15HSFRIsmMD6UC1FmLnduzwFI9muhMKEw=","Bindings":null,"Binding":null,"Population":null}
+Configuration active: b-v1 / itcD44YreW15HSFRIsmMD6UC1FmLnduzwFI9muhMKEw=
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+{"Version":1,"Code":"Ok","Message":null,"GatewayState":"Ready","ServerRunId":"0868bcd86633442e9b3f8ff3b052cfb9","ServerTimeMs":4695,"ServiceSessionId":"e73a07586b394e518f850474ddae8941","ServiceDeadlineMs":14368,"ServiceState":"Active","Capabilities":["ServiceSession","RoleLease","Inspect","Spawn","Despawn","Results","MoveTo","Attack","Loot","Equip","Return","Revive","NpcOpen","Buy","Repair","Sell","Consign","CancelConsign","CollectMail","Preflight","ActivateConfiguration","List","Provision","Pause","Resume"],"Lease":{"CharacterId":3,"Generation":1,"FencingToken":"7ca6ac246ca74324805c40b14d9f3dfb","DeadlineMs":14695,"State":"Active"},"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+Gameplay started: 3
+NotConnected: ReceiveFailure; retaining registration/session identity for reconciliation.
+NotConnected: ReceiveFailure; retaining registration/session identity for reconciliation.
+Gameplay stopped: 3 Operator stopped.
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+Gameplay stopped: 3 Operator stopped.
+{"Version":1,"Code":"Ok","Message":null,"GatewayState":"Ready","ServerRunId":"0868bcd86633442e9b3f8ff3b052cfb9","ServerTimeMs":20743,"ServiceSessionId":"e73a07586b394e518f850474ddae8941","ServiceDeadlineMs":30682,"ServiceState":"Active","Capabilities":["ServiceSession","RoleLease","Inspect","Spawn","Despawn","Results","MoveTo","Attack","Loot","Equip","Return","Revive","NpcOpen","Buy","Repair","Sell","Consign","CancelConsign","CollectMail","Preflight","ActivateConfiguration","List","Provision","Pause","Resume"],"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+Configuration/command rejected: Stop plans and wait for their roles to release; cancel pending runs before reload.
+Pending run cancelled: 3
+Acquire a lease first.
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+Pending runs cancelled: 1
+Plan enabled: farm target=1
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+{"Version":1,"Code":"Busy","Message":null,"GatewayState":null,"ServerRunId":null,"ServerTimeMs":0,"ServiceSessionId":null,"ServiceDeadlineMs":0,"ServiceState":null,"Capabilities":null,"Lease":null,"Observations":null,"Results":null,"Cursor":0,"HistoryTruncated":false,"ConfigurationVersion":null,"ConfigurationDigest":null,"Bindings":null,"Binding":null,"Population":null}
+NotConnected: Timeout; retaining registration/session identity for reconciliation.
+   在 GameplayTests.Until(Action pump, Func`1 done, String description, Service service) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 601
+   在 GameplayTests.Processes() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 706
+   在 GameplayTests.Main(String[] args) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 794
+[2026年11月17日 6:50:30]: Bot checkpoint: snapshot=20ms commit+backup=7ms
+[2026年11月17日 6:50:30]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 6:50:30]: Bot checkpoint: snapshot=0ms commit+backup=196ms
+[2026年11月17日 6:50:30]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 6:50:30]: [Connection] IP Address:127.0.0.1
+[2026年11月17日 6:50:30]: [Connection] IP Address:127.0.0.1
+[2026年11月17日 6:50:33]: Bot checkpoint: snapshot=0ms commit+backup=7ms

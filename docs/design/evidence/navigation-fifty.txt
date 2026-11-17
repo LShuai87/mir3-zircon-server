@@ -1,0 +1,137 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-fac848a7185649ad8a499e67a6c3f43e\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-fac848a7185649ad8a499e67a6c3f43e\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-fac848a7185649ad8a499e67a6c3f43e\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-fac848a7185649ad8a499e67a6c3f43e\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-fac848a7185649ad8a499e67a6c3f43e\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-fac848a7185649ad8a499e67a6c3f43e
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok combat configuration preflights: 
+ok combat configuration activates
+ok combat independent service registers
+ok combat independent service activates configuration
+ok 50 combat brains and ordinary roles online
+COMBAT WINDOW: elapsedMs=15003 kills=9 pickedUp=7
+COMBAT WINDOW: elapsedMs=30006 kills=40 pickedUp=33
+COMBAT WINDOW: elapsedMs=45005 kills=94 pickedUp=87
+COMBAT METRICS: {"status":"failed","failure":"System.Exception: FAIL: every combat role makes repeated ordinary kills\r\n   在 GameplayTests.Assert(Boolean b, String message) 位置 E:\\workspace\\mir3-zircon-server\\tests\\dummy-player\\GameplayTests.cs:行号 34\r\n   在 GameplayTests.CombatLoad() 位置 E:\\workspace\\mir3-zircon-server\\tests\\dummy-player\\CombatLoadTests.cs:行号 168","failureArtifact":"combat-failure.log","httpMetricsScope":"whole control session including startup and cleanup","roles":50,"requestedSeconds":60,"mode":"synthetic-sustained-ordinary-combat","serverGC":true,"durationMilliseconds":60009,"includingCleanupMilliseconds":60077,"spawned":196,"kills":157,"lastHalfKills":117,"perRole":[{"CharacterId":5,"Kills":5,"PickedUp":5,"PickupActions":5,"LastPickupActionMilliseconds":48832,"InventoryCount":5,"LastKillMilliseconds":47357,"LastPickupMilliseconds":48832},{"CharacterId":6,"Kills":1,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":52092,"InventoryCount":1,"LastKillMilliseconds":49256,"LastPickupMilliseconds":52092},{"CharacterId":7,"Kills":1,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":38202,"InventoryCount":1,"LastKillMilliseconds":37114,"LastPickupMilliseconds":38202},{"CharacterId":8,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":45394,"InventoryCount":3,"LastKillMilliseconds":44068,"LastPickupMilliseconds":45394},{"CharacterId":9,"Kills":5,"PickedUp":5,"PickupActions":5,"LastPickupActionMilliseconds":58123,"InventoryCount":5,"LastKillMilliseconds":56533,"LastPickupMilliseconds":58123},{"CharacterId":10,"Kills":5,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":58138,"InventoryCount":4,"LastKillMilliseconds":58711,"LastPickupMilliseconds":58138},{"CharacterId":11,"Kills":5,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":54035,"InventoryCount":4,"LastKillMilliseconds":58711,"LastPickupMilliseconds":54035},{"CharacterId":12,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":58230,"InventoryCount":4,"LastKillMilliseconds":56781,"LastPickupMilliseconds":58230},{"CharacterId":13,"Kills":7,"PickedUp":8,"PickupActions":7,"LastPickupActionMilliseconds":58291,"InventoryCount":8,"LastKillMilliseconds":56781,"LastPickupMilliseconds":58291},{"CharacterId":14,"Kills":3,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":29976,"InventoryCount":2,"LastKillMilliseconds":58726,"LastPickupMilliseconds":29975},{"CharacterId":15,"Kills":4,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":54238,"InventoryCount":3,"LastKillMilliseconds":56781,"LastPickupMilliseconds":54238},{"CharacterId":16,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":52510,"InventoryCount":4,"LastKillMilliseconds":51326,"LastPickupMilliseconds":52510},{"CharacterId":17,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":58557,"InventoryCount":4,"LastKillMilliseconds":56797,"LastPickupMilliseconds":58557},{"CharacterId":18,"Kills":0,"PickedUp":0,"PickupActions":0,"LastPickupActionMilliseconds":0,"InventoryCount":0,"LastKillMilliseconds":0,"LastPickupMilliseconds":0},{"CharacterId":19,"Kills":2,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":30209,"InventoryCount":2,"LastKillMilliseconds":28741,"LastPickupMilliseconds":30209},{"CharacterId":20,"Kills":0,"PickedUp":0,"PickupActions":0,"LastPickupActionMilliseconds":0,"InventoryCount":0,"LastKillMilliseconds":0,"LastPickupMilliseconds":0},{"CharacterId":21,"Kills":3,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":51001,"InventoryCount":2,"LastKillMilliseconds":59127,"LastPickupMilliseconds":51001},{"CharacterId":22,"Kills":1,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":13295,"InventoryCount":1,"LastKillMilliseconds":12099,"LastPickupMilliseconds":13295},{"CharacterId":23,"Kills":3,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":36971,"InventoryCount":1,"LastKillMilliseconds":59159,"LastPickupMilliseconds":36971},{"CharacterId":24,"Kills":3,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":44271,"InventoryCount":2,"LastKillMilliseconds":59159,"LastPickupMilliseconds":44271},{"CharacterId":25,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":56797,"InventoryCount":4,"LastKillMilliseconds":55017,"LastPickupMilliseconds":56797},{"CharacterId":26,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":58727,"InventoryCount":4,"LastKillMilliseconds":55017,"LastPickupMilliseconds":58727},{"CharacterId":27,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":58773,"InventoryCount":4,"LastKillMilliseconds":57482,"LastPickupMilliseconds":58773},{"CharacterId":28,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":44363,"InventoryCount":3,"LastKillMilliseconds":41145,"LastPickupMilliseconds":44363},{"CharacterId":29,"Kills":3,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":52772,"InventoryCount":2,"LastKillMilliseconds":59408,"LastPickupMilliseconds":52772},{"CharacterId":30,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":59050,"InventoryCount":4,"LastKillMilliseconds":57482,"LastPickupMilliseconds":59050},{"CharacterId":31,"Kills":5,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":57077,"InventoryCount":4,"LastKillMilliseconds":59408,"LastPickupMilliseconds":57077},{"CharacterId":32,"Kills":1,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":42737,"InventoryCount":1,"LastKillMilliseconds":41364,"LastPickupMilliseconds":42737},{"CharacterId":33,"Kills":6,"PickedUp":5,"PickupActions":5,"LastPickupActionMilliseconds":54909,"InventoryCount":5,"LastKillMilliseconds":59612,"LastPickupMilliseconds":54909},{"CharacterId":34,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":34058,"InventoryCount":4,"LastKillMilliseconds":31130,"LastPickupMilliseconds":34058},{"CharacterId":35,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":51421,"InventoryCount":3,"LastKillMilliseconds":50175,"LastPickupMilliseconds":51421},{"CharacterId":36,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":59271,"InventoryCount":3,"LastKillMilliseconds":55489,"LastPickupMilliseconds":59271},{"CharacterId":37,"Kills":1,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":49878,"InventoryCount":1,"LastKillMilliseconds":46892,"LastPickupMilliseconds":49878},{"CharacterId":38,"Kills":4,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":57265,"InventoryCount":3,"LastKillMilliseconds":59841,"LastPickupMilliseconds":57265},{"CharacterId":39,"Kills":1,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":59363,"InventoryCount":1,"LastKillMilliseconds":55489,"LastPickupMilliseconds":59362},{"CharacterId":40,"Kills":2,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":46517,"InventoryCount":2,"LastKillMilliseconds":45271,"LastPickupMilliseconds":46517},{"CharacterId":41,"Kills":6,"PickedUp":5,"PickupActions":5,"LastPickupActionMilliseconds":55111,"InventoryCount":5,"LastKillMilliseconds":59857,"LastPickupMilliseconds":55111},{"CharacterId":42,"Kills":2,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":41286,"InventoryCount":2,"LastKillMilliseconds":39944,"LastPickupMilliseconds":41285},{"CharacterId":43,"Kills":4,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":55174,"InventoryCount":3,"LastKillMilliseconds":57984,"LastPickupMilliseconds":55174},{"CharacterId":44,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":59565,"InventoryCount":3,"LastKillMilliseconds":57984,"LastPickupMilliseconds":59565},{"CharacterId":45,"Kills":2,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":59627,"InventoryCount":2,"LastKillMilliseconds":57984,"LastPickupMilliseconds":59627},{"CharacterId":46,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":57654,"InventoryCount":4,"LastKillMilliseconds":55755,"LastPickupMilliseconds":57654},{"CharacterId":47,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":57685,"InventoryCount":3,"LastKillMilliseconds":52262,"LastPickupMilliseconds":57685},{"CharacterId":48,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":57764,"InventoryCount":3,"LastKillMilliseconds":56046,"LastPickupMilliseconds":57764},{"CharacterId":49,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":34586,"InventoryCount":3,"LastKillMilliseconds":31581,"LastPickupMilliseconds":34585},{"CharacterId":50,"Kills":2,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":51952,"InventoryCount":2,"LastKillMilliseconds":50673,"LastPickupMilliseconds":51952},{"CharacterId":51,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":59965,"InventoryCount":3,"LastKillMilliseconds":58200,"LastPickupMilliseconds":59965},{"CharacterId":52,"Kills":1,"PickedUp":1,"PickupActions":1,"LastPickupActionMilliseconds":43240,"InventoryCount":1,"LastKillMilliseconds":40180,"LastPickupMilliseconds":43240},{"CharacterId":53,"Kills":4,"PickedUp":4,"PickupActions":4,"LastPickupActionMilliseconds":46922,"InventoryCount":4,"LastKillMilliseconds":43851,"LastPickupMilliseconds":46922},{"CharacterId":54,"Kills":2,"PickedUp":2,"PickupActions":2,"LastPickupActionMilliseconds":52045,"InventoryCount":2,"LastKillMilliseconds":50893,"LastPickupMilliseconds":52044}],"killWindows":[9,31,54,63],"requests":3823,"responseBytes":5729698,"maxResponseBytes":17430,"p95RoundTripMilliseconds":26.6764,"p95PlayerMonsterGatewaySliceMilliseconds":4.8042,"maxPlayerMonsterGatewaySliceMilliseconds":23.6732,"hostCpuMilliseconds":25828.125,"botCpuMilliseconds":2593.75,"hostWorkingSet":242782208,"botWorkingSet":35725312,"gen0Collections":40,"gen1Collections":12,"gen2Collections":3,"checkpointMilliseconds":0,"cleanExit":false,"cleanRoles":false,"limitations":"24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."}
+System.Exception: FAIL: every combat role makes repeated ordinary kills
+   在 GameplayTests.Assert(Boolean b, String message) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 34
+   在 GameplayTests.CombatLoad() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\CombatLoadTests.cs:行号 179
+   在 GameplayTests.Main(String[] args) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 796
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=15ms commit+backup=13ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 7:02:12]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=10ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=10ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=8ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 7:02:13]: Bot checkpoint: snapshot=0ms commit+backup=6ms

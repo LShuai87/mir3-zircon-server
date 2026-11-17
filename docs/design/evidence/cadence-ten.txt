@@ -1,0 +1,45 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-be2f006de14b4613b1f16ce040a31a37\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-be2f006de14b4613b1f16ce040a31a37\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-be2f006de14b4613b1f16ce040a31a37\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-be2f006de14b4613b1f16ce040a31a37\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-be2f006de14b4613b1f16ce040a31a37\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-be2f006de14b4613b1f16ce040a31a37
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok combat configuration preflights: 
+ok combat configuration activates
+ok combat independent service registers
+ok combat independent service activates configuration
+ok 10 combat brains and ordinary roles online
+COMBAT WINDOW: elapsedMs=15011 kills=11 pickedUp=10
+COMBAT WINDOW: elapsedMs=30006 kills=36 pickedUp=36
+COMBAT WINDOW: elapsedMs=45012 kills=60 pickedUp=63
+ok every combat role makes repeated ordinary kills
+ok every combat role picks up repeated real combat drops
+ok every combat role completes at least two distinct successful loot commands
+ok every combat role kills and picks up in second half of observation period
+ok synthetic player/monster/gateway slices meet local p95 50ms and max 1000ms guard (not target SLO)
+ok synthetic HTTP p95 meets local 1000ms guard
+ok combat full isolated MirDB checkpoint
+ok combat service unregisters and exits
+ok combat ordinary roles clean up after unregister
+ok combat independent service exits with code zero
+COMBAT METRICS: {"status":"passed","failure":null,"httpMetricsScope":"whole control session including startup and cleanup","roles":10,"requestedSeconds":60,"mode":"synthetic-sustained-ordinary-combat","serverGC":true,"durationMilliseconds":60003,"includingCleanupMilliseconds":70196,"spawned":90,"kills":82,"lastHalfKills":46,"perRole":[{"CharacterId":5,"Kills":8,"PickedUp":9,"PickupActions":8,"LastPickupActionMilliseconds":57258,"InventoryCount":9,"LastKillMilliseconds":57117,"LastPickupMilliseconds":57258},{"CharacterId":6,"Kills":11,"PickedUp":12,"PickupActions":11,"LastPickupActionMilliseconds":59161,"InventoryCount":12,"LastKillMilliseconds":59051,"LastPickupMilliseconds":59161},{"CharacterId":7,"Kills":6,"PickedUp":6,"PickupActions":6,"LastPickupActionMilliseconds":59364,"InventoryCount":6,"LastKillMilliseconds":58973,"LastPickupMilliseconds":59363},{"CharacterId":8,"Kills":9,"PickedUp":10,"PickupActions":9,"LastPickupActionMilliseconds":52762,"InventoryCount":10,"LastKillMilliseconds":52669,"LastPickupMilliseconds":52762},{"CharacterId":9,"Kills":11,"PickedUp":12,"PickupActions":11,"LastPickupActionMilliseconds":56369,"InventoryCount":12,"LastKillMilliseconds":56196,"LastPickupMilliseconds":56368},{"CharacterId":10,"Kills":9,"PickedUp":10,"PickupActions":9,"LastPickupActionMilliseconds":55402,"InventoryCount":10,"LastKillMilliseconds":55308,"LastPickupMilliseconds":55401},{"CharacterId":11,"Kills":8,"PickedUp":9,"PickupActions":8,"LastPickupActionMilliseconds":46458,"InventoryCount":9,"LastKillMilliseconds":46304,"LastPickupMilliseconds":46457},{"CharacterId":12,"Kills":7,"PickedUp":8,"PickupActions":7,"LastPickupActionMilliseconds":57369,"InventoryCount":8,"LastKillMilliseconds":56837,"LastPickupMilliseconds":57368},{"CharacterId":13,"Kills":5,"PickedUp":5,"PickupActions":5,"LastPickupActionMilliseconds":48843,"InventoryCount":5,"LastKillMilliseconds":48765,"LastPickupMilliseconds":48842},{"CharacterId":14,"Kills":8,"PickedUp":9,"PickupActions":8,"LastPickupActionMilliseconds":55668,"InventoryCount":9,"LastKillMilliseconds":55559,"LastPickupMilliseconds":55668}],"killWindows":[11,25,24,22],"requests":3820,"responseBytes":4531483,"maxResponseBytes":7475,"p95RoundTripMilliseconds":15.9419,"p95PlayerMonsterGatewaySliceMilliseconds":1.4509,"maxPlayerMonsterGatewaySliceMilliseconds":20.8518,"hostCpuMilliseconds":10453.125,"botCpuMilliseconds":2015.625,"hostWorkingSet":232345600,"botWorkingSet":34766848,"gen0Collections":16,"gen1Collections":5,"gen2Collections":1,"checkpointMilliseconds":5.2202,"cleanExit":true,"cleanRoles":true,"limitations":"24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."}
+PASS: 25 B gameplay assertions using isolated real maps, rules and assets.
+Isolated fixture retained: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-be2f006de14b4613b1f16ce040a31a37

@@ -1,0 +1,153 @@
+{
+  "Version": "b-example-1",
+  "Profiles": [
+    {
+      "Key": "warrior",
+      "SeedRevision": "seed-1",
+      "Class": 0,
+      "Gender": 0,
+      "Level": 1,
+      "Gold": 500,
+      "MapId": 1,
+      "BindId": 1,
+      "X": 10,
+      "Y": 10,
+      "Items": [
+        {
+          "ItemId": 1,
+          "Count": 10,
+          "Slot": 0
+        },
+        {
+          "ItemId": 2,
+          "Count": 1,
+          "Slot": 1
+        }
+      ],
+      "Magics": [],
+      "Potions": [
+        {
+          "Kind": "HP",
+          "Slot": 0,
+          "ItemId": 1,
+          "Threshold": 80
+        }
+      ]
+    }
+  ],
+  "Plans": [
+    {
+      "Key": "farm",
+      "Capabilities": [
+        "Inspect",
+        "Spawn",
+        "Despawn",
+        "MoveTo",
+        "Attack",
+        "Loot",
+        "Equip",
+        "Return",
+        "Revive",
+        "NpcOpen",
+        "Buy",
+        "Repair",
+        "Sell",
+        "Consign",
+        "CancelConsign",
+        "CollectMail"
+      ],
+      "Gameplay": {
+        "HuntMapId": 1,
+        "HuntX": 25,
+        "HuntY": 25,
+        "HuntRadius": 6,
+        "TownMapId": 1,
+        "TownX": 10,
+        "TownY": 10,
+        "Outbound": [
+          {
+            "MapId": 1,
+            "X": 18,
+            "Y": 18
+          }
+        ],
+        "Inbound": [
+          {
+            "MapId": 1,
+            "X": 18,
+            "Y": 18
+          }
+        ],
+        "NpcRoutes": [
+          {
+            "Key": "shop",
+            "NpcId": 1,
+            "PageId": 1,
+            "MapId": 1,
+            "X": 11,
+            "Y": 10,
+            "Buttons": []
+          },
+          {
+            "Key": "repair",
+            "NpcId": 2,
+            "PageId": 2,
+            "MapId": 1,
+            "X": 12,
+            "Y": 10,
+            "Buttons": []
+          }
+        ],
+        "Supplies": [
+          {
+            "ItemId": 1,
+            "GoodId": 1,
+            "RouteKey": "shop",
+            "MinimumCount": 2,
+            "TargetCount": 10
+          }
+        ],
+        "Sales": [
+          {
+            "ItemId": 3,
+            "Destination": "NPC",
+            "RouteKey": "shop",
+            "KeepCount": 0
+          },
+          {
+            "ItemId": 4,
+            "Destination": "Market",
+            "Price": 100,
+            "KeepCount": 0
+          }
+        ],
+        "Equipment": [
+          {
+            "ItemId": 2,
+            "Slot": 0
+          }
+        ],
+        "RepairRouteKey": "repair",
+        "RecallItemId": 0,
+        "MaxListings": 8,
+        "ReserveGold": 100,
+        "ReturnHPPercent": 30,
+        "ResumeHPPercent": 80,
+        "MinimumFreeSlots": 5,
+        "MapBotLimit": 1,
+        "MaxDeaths": 3,
+        "StartHourUtc": 0,
+        "EndHourUtc": 24
+      }
+    }
+  ],
+  "Instances": [
+    {
+      "Key": "bot-001",
+      "Name": "BotWarrior001",
+      "ProfileKey": "warrior",
+      "PlanKey": "farm",
+      "ProvisioningRequestId": "11111111111141118111111111111111"
+    }
+  ]
+}

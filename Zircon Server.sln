@@ -17,12 +17,24 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImageManager", "ImageManage
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patcher", "Patcher\Patcher.csproj", "{9D96CE9C-EBA1-4293-B9BD-ADCAB5DFB900}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BotContracts", "BotContracts\BotContracts.csproj", "{B762379A-6BE6-43A5-A7F5-81955C98E231}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BotService", "BotService\BotService.csproj", "{807399DD-FE6E-4C84-8665-110E06723771}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B762379A-6BE6-43A5-A7F5-81955C98E231}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+		{B762379A-6BE6-43A5-A7F5-81955C98E231}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+		{B762379A-6BE6-43A5-A7F5-81955C98E231}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+		{B762379A-6BE6-43A5-A7F5-81955C98E231}.Release|Any CPU.Build.0 = Release|AnyCPU
+		{807399DD-FE6E-4C84-8665-110E06723771}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+		{807399DD-FE6E-4C84-8665-110E06723771}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+		{807399DD-FE6E-4C84-8665-110E06723771}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+		{807399DD-FE6E-4C84-8665-110E06723771}.Release|Any CPU.Build.0 = Release|AnyCPU
 		{CDB4E695-FED9-481D-B636-ADA5106AD844}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CDB4E695-FED9-481D-B636-ADA5106AD844}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CDB4E695-FED9-481D-B636-ADA5106AD844}.Release|Any CPU.ActiveCfg = Release|Any CPU

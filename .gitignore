@@ -10,3 +10,6 @@ tests/game-ui/__pycache__/
 # Python bytecode caches
 __pycache__/
 *.py[cod]
+
+/BotContracts/bin/
+/BotService/bin/

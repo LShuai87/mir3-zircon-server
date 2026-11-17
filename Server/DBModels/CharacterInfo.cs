@@ -592,6 +592,10 @@ namespace Server.DBModels
         [Association("Items", true)]
         public DBBindingList<UserItem> Items { get; set; }
 
+        [Association("BotBindings", true)]
+        [System.ComponentModel.Browsable(false)]
+        public DBBindingList<BotCharacterInfo> BotBindings { get; set; }
+
         [Association("BeltLinks", true)]
         public DBBindingList<CharacterBeltLink> BeltLinks { get; set; }
 

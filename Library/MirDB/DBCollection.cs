@@ -135,6 +135,14 @@ namespace MirDB
             VersionValid = true;
         }
 
+        internal override void DiscardSaveSnapshot()
+        {
+            SaveList = null;
+            // SaveObjects may have cleared IsModified before a failed or partial commit.
+            // Rebuild all serialized data from the current objects on the next save.
+            VersionValid = false;
+        }
+
         internal override byte[] GetSaveData()
         {
             using (MemoryStream mStream = new MemoryStream())

@@ -7,9 +7,27 @@ using Server.Envir;
 
 namespace Server.DBModels
 {
+    public enum AccountControlMode { Human = 0, SystemBot = 1 }
+
     [UserObject]
     public sealed class AccountInfo : DBObject
     {
+        // MirDB persists this property; missing fields in old users retain Human (zero).
+        [System.ComponentModel.Browsable(false)]
+        public AccountControlMode ControlMode
+        {
+            get { return _ControlMode; }
+            set
+            {
+                if (value != AccountControlMode.Human && value != AccountControlMode.SystemBot) throw new ArgumentOutOfRangeException(nameof(value));
+                if (_ControlMode == value) return;
+                var oldValue = _ControlMode; _ControlMode = value;
+                if (value == AccountControlMode.SystemBot) { Admin = false; TempAdmin = false; }
+                OnChanged(oldValue, value, "ControlMode");
+            }
+        }
+        private AccountControlMode _ControlMode;
+
         public string EMailAddress
         {
             get { return _EMailAddress; }
@@ -481,9 +499,10 @@ namespace Server.DBModels
 
         public bool Admin
         {
-            get { return _Admin; }
+            get { return ControlMode == AccountControlMode.Human && _Admin; }
             set
             {
+                if (ControlMode == AccountControlMode.SystemBot) value = false;
                 if (_Admin == value) return;
 
                 var oldValue = _Admin;
@@ -587,7 +606,14 @@ namespace Server.DBModels
         
 
 
-        public bool TempAdmin;
+        [IgnoreProperty]
+        [System.ComponentModel.Browsable(false)]
+        public bool TempAdmin
+        {
+            get { return ControlMode == AccountControlMode.Human && _TempAdmin; }
+            set { _TempAdmin = ControlMode == AccountControlMode.Human && value; }
+        }
+        private bool _TempAdmin;
         
 
         [Association("Items")]

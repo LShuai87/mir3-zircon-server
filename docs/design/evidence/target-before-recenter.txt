@@ -1,0 +1,406 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-1d5dfa6d50ed46e4a0404aa08a6d6cfe\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-1d5dfa6d50ed46e4a0404aa08a6d6cfe\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-1d5dfa6d50ed46e4a0404aa08a6d6cfe\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-1d5dfa6d50ed46e4a0404aa08a6d6cfe\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-1d5dfa6d50ed46e4a0404aa08a6d6cfe\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-1d5dfa6d50ed46e4a0404aa08a6d6cfe
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok shipped example passes structural validation: bots.example.json
+ok shipped example passes structural validation: bots.gameplay.example.json
+ok cyclic NPC graph fails preflight
+ok ordinary internal NPC loop rejects calls without approved context
+ok NPC GiveGold cannot become farming income
+ok receipt NpcOpen
+ok runtime blocks changed unauthorized NPC actions before gift
+ok actual ordinary NPC loop detects repeat within approved context
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok approved ordinary NPC fee executes state=Succeeded code=Ok
+ok NPC fee debits ordinary gold
+ok receipt NpcOpen
+ok approved fee and explicit-route NPC teleport execute state=Succeeded code=Ok
+ok ordinary teleport reaches approved point with one fee
+ok activity area does not authorize new NPC teleport landing points
+ok receipt NpcOpen
+ok runtime rejects teleport inside activity area without an explicit route point
+ok server enforces hunt map quota even if controller bypasses scheduler
+ok receipt Equip
+ok ordinary warrior equipment state=Succeeded code=Ok
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok approved shop entry uses real NPC call state=Succeeded code=Ok
+ok receipt Sell
+ok changed stack cannot be sold using stale item ref
+ok ordinary NPC sale succeeds state=Succeeded code=Ok
+ok same sale envelope returns original receipt state=Succeeded code=Ok
+ok duplicate sale creates no gold or item delta
+ok changed body with identical command ID rejected
+ok receipt Sell
+ok locked sale item preserved
+ok configured supply is beyond first 32 shop goods
+ok bounded snapshot retains configured supplies regardless of shop order
+ok receipt Buy
+ok ordinary supply purchase state=Succeeded code=Ok
+ok supply item and gold deltas match ordinary price
+ok receipt Buy
+ok stale NPC quote rejected
+ok receipt MoveTo
+ok bounded ordinary movement to 5,5 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok open real repair page state=Succeeded code=Ok
+ok receipt Repair
+ok ordinary repair succeeds state=Succeeded code=Ok
+ok repair uses ordinary durability and gold rules
+ok receipt Consign
+ok ordinary market consignment state=Succeeded code=Ok
+ok consign transfers actual inventory quantity
+ok receipt CancelConsign
+ok partial own listing cancellation state=Succeeded code=Ok
+ok listing remainder preserved
+ok real socket human buyer spawns
+ok management counts socket humans separately from internal bots
+ok observation connections are not counted as additional player entities
+ok disconnected observers leave management population counts
+ok ordinary human NPC entry remains available without bot traversal context
+ok human buys bot listing through ordinary market path
+ok receipt CollectMail
+ok bot collects ordinary market sale mail state=Succeeded code=Ok
+ok market proceeds reach spendable gold after ordinary tax
+ok receipt Consign
+ok listing for full-bag cancellation state=Succeeded code=Ok
+ok full inventory cannot receive canceled listing
+ok receipt CancelConsign
+ok ordinary full-bag cancel succeeds via mail state=Succeeded code=Ok
+ok canceled listing transfers exactly once to ordinary mail
+ok receipt CancelConsign
+ok removed listing cannot create a second cancellation mail
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok distant candidate coexists with crowded local drops
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok rotating crowded-cell cursor eventually includes every candidate
+ok local priority preserves distant rotating discovery under crowding
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok nearby snapshots exclude another account's protected loot
+ok receipt Loot
+ok other account loot ownership is enforced
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok supply reserve test opens shop state=Succeeded code=Ok
+ok receipt Buy
+ok insufficient reserve cannot buy or change assets
+ok receipt Sell
+ok item definition price revision invalidates sale reference
+ok PvP threat switches to retreat without attacking human
+ok first death requests ordinary revival
+ok death limit stops repeated revival
+ok ambiguous asset outcome halts instead of generating new sale ID
+ok outside UTC activity window returns to town
+ok receipt MoveTo
+ok bounded ordinary movement to 4,4 state=Succeeded code=Ok
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok crowded center occupant spawns
+ok all center cells retain ordinary collision
+ok receipt MoveTo
+ok activity arrival succeeds with all nine old arrival cells occupied state=Succeeded code=Ok
+ok arrival stops inside configured area without overlapping the crowded center
+ok receipt MoveTo
+ok expanded arrival range cannot authorize an arbitrary point, target or radius
+ok receipt MoveTo
+ok expanded arrival range cannot authorize an arbitrary point, target or radius
+ok receipt MoveTo
+ok expanded arrival range cannot authorize an arbitrary point, target or radius
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok snapshot interprets PvPTime as last hit, not expiry
+ok receipt MoveTo
+ok dynamic detour fixture intercepts a pending cached path
+ok transient path blocker spawns
+ok transient blocker has effective ordinary collision
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok ordinary detour never overlaps blocker
+ok cached path replans around new occupancy without replacing command state=Succeeded code=Ok
+ok detour actually consumed bounded replan budget
+ok replans preserve cumulative search budget
+ok replans do not extend original command deadline
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok receipt MoveTo
+ok brief occupancy fixture intercepts a cached path
+ok brief occupancy blocker spawns
+ok brief ordinary collision waits without overlapping or consuming a replan
+ok cleared next cell immediately resumes the same cached path inside the wait window
+ok brief occupant does not force a replacement command or search state=Succeeded code=Ok
+ok occupancy waiting never extends the command deadline
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok receipt MoveTo
+ok dynamic obstacle terminates movement within bounded work
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok real monster spawned with ordinary drop table
+ok real monster spawned with ordinary drop table
+ok receipt MoveTo
+ok a different adjacent monster cannot complete target movement
+ok selected monster moves beside player before old destination
+ok selected nearby target completes movement before stale destination state=Succeeded code=Ok
+ok target arrival neither moves again nor attacks automatically
+ok receipt MoveTo
+ok nearby target does not bypass map authorization
+ok receipt MoveTo
+ok nearby target does not bypass arrival-range authorization
+ok receipt MoveTo
+ok player-owned pet cannot trigger target arrival
+ok selected ordinary monster remains locally reachable
+ok ordinary target arrival resumes without replacing command state=Succeeded code=Ok
+ok receipt MoveTo
+ok bounded ordinary movement to 12,12 state=Succeeded code=Ok
+ok real monster spawned with ordinary drop table
+ok receipt Attack
+ok attack receipt does not claim damage at acceptance
+ok ordinary delayed melee finishes state=Succeeded code=Ok
+ok normal warrior melee kills real monster
+ok normal monster death creates actual world loot
+ok receipt MoveTo
+ok bounded ordinary movement to 13,12 state=Succeeded code=Ok
+ok receipt Loot
+ok ordinary loot pickup state=Succeeded code=Ok
+ok world drop transfers into real inventory exactly once
+ok receipt Loot
+ok second pickup cannot duplicate removed drop
+ok real monster spawned with ordinary drop table
+ok bot cannot attack player-owned pets even in All mode
+ok receipt MoveTo
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok receipt Inspect
+ok running movement receipt retained past result cache capacity
+ok release cancels pending move and cleans ordinary role
+ok receipt Spawn
+ok reacquire after cleanup state=Succeeded code=Ok
+ok receipt Revive
+ok ordinary death recovery state=Succeeded code=Ok
+ok revive returns to actual bind point
+ok old-price listing is canceled by immutable full-quantity reference before repricing
+ok reprice cancellation remains the only unresolved intent
+ok concurrent sale of repriced listing backs off and preserves rejection reason
+ok matching persisted listings are preserved across controller restart
+ok automatic repricing requires ordinary safe town context
+ok empty bounded candidate view reports an ordinary wait
+ok target chase begins outside melee range
+ok arrival drops an unobserved stale melee target instead of attacking from memory
+ok arrival selects a fresh melee target after the old target disappears
+ok unrefreshed arrival focus still expires within a bounded window
+ok partial distant absence retains bounded pursuit after long movement
+ok fresh melee candidate preempts distant pursuit
+ok service-local claim skips another brain's nearby target
+ok idle advisory claim expires with bounded focus
+ok unresolved command retains advisory claim beyond focus TTL
+ok successful attack releases advisory claim
+ok a newly claimed focus is relinquished for an available target
+ok halted brain cannot reserve a target
+ok returning brain cannot reserve a hunt target
+ok omitted activity radius uses documented default six
+ok activity radius outside one through twelve is rejected
+ok activity radius outside one through twelve is rejected
+ok arrival at area boundary enters hunt without requiring the occupied center
+ok empty snapshot inside activity area waits without center convergence
+ok idle return outside area uses only the configured bounded destination
+ok being inside area cannot skip an exact explicit waypoint
+ok waypoint NPC must finish before activity arrival
+ok successful route NPC permits subsequent activity arrival
+ok explicit radius one preserves legacy arrival distance
+ok coordinate proximity on another map never grants activity arrival
+ok activity window wait has an explicit operator reason
+ok first empty edge snapshot waits for rotating discovery
+ok partial discovery cannot trigger empty-area recovery
+System.Exception: FAIL: full empty discovery at activity edge returns toward configured observation point
+   在 GameplayTests.Assert(Boolean b, String message) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 33
+   在 GameplayTests.EmptyHuntRecovery() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 344
+   在 GameplayTests.Main(String[] args) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 769
+[2026年11月17日 5:24:00]: Bot checkpoint: snapshot=6ms commit+backup=7ms
+[2026年11月17日 5:24:00]: Bot checkpoint: snapshot=0ms commit+backup=26ms
+[2026年11月17日 5:24:00]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 5:24:00]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 5:24:00]: [Connection] IP Address:127.0.0.1
+[2026年11月17日 5:24:00]: [Connection] IP Address:127.0.0.1
+Gameplay fixture failed.
+At E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1:54 char:32
++     if ($LASTEXITCODE -ne 0) { throw 'Gameplay fixture failed.' }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Gameplay fixture failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Gameplay fixture failed.
+ 

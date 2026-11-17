@@ -1,0 +1,12 @@
+PASS PS5.1 AST: Run-AccountIsolationTests.ps1
+PASS PS5.1 AST: Run-BotGatewayTests.ps1
+PASS PS5.1 AST: Run-GameplayTests.ps1
+PASS PS5.1 AST: Run-InternalSessionTests.ps1
+PASS PS5.1 AST: Run-ProvisioningTests.ps1
+PASS PS5.1 AST: Test-BotPackage.ps1
+PASS PS5.1 AST: Test-GcRuntime.ps1
+PASS PS5.1 AST: Build-BotService.ps1
+PASS source and release Server configs retain gcServer=true without GCNoAffinitize.
+PASS no remaining processes from this follow-up owned fixtures.
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+PASS tracked diff check.

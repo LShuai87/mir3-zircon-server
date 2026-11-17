@@ -1,0 +1,227 @@
+PS5 AST PASS: tests\dummy-player\Test-GcRuntime.ps1
+PS5 AST PASS: tests\dummy-player\Run-GameplayTests.ps1
+PS5 AST PASS: tests\dummy-player\Test-BotPackage.ps1
+PS5 AST PASS: build\Build-BotService.ps1
+GC probe: mode=Server; iteration=1; requestedGCNoAffinitize=True; pid=36192
+ServerGC=True CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=4.1355
+GC gen=1 elapsedMs=4.1588
+GC gen=2 elapsedMs=4.0218
+
+GC probe: mode=Workstation; iteration=1; requestedGCNoAffinitize=False; pid=1404
+ServerGC=False CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=0.0825
+GC gen=1 elapsedMs=0.0438
+GC gen=2 elapsedMs=0.0517
+
+GC probe: mode=Server; iteration=2; requestedGCNoAffinitize=True; pid=34204
+ServerGC=True CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=4.1080000000000005
+GC gen=1 elapsedMs=4.0373
+GC gen=2 elapsedMs=4.0442
+
+GC probe: mode=Workstation; iteration=2; requestedGCNoAffinitize=False; pid=30980
+ServerGC=False CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=0.0833
+GC gen=1 elapsedMs=0.0432
+GC gen=2 elapsedMs=0.0519
+
+GC probe: mode=Server; iteration=3; requestedGCNoAffinitize=True; pid=26604
+ServerGC=True CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=4.0985000000000005
+GC gen=1 elapsedMs=4.0557
+GC gen=2 elapsedMs=4.014
+
+GC probe: mode=Workstation; iteration=3; requestedGCNoAffinitize=False; pid=7860
+ServerGC=False CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=0.0862
+GC gen=1 elapsedMs=0.0434
+GC gen=2 elapsedMs=0.0357
+
+{
+    "fixture":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5",
+    "timestampUtc":  "2026-11-17T00:46:09.6634296Z",
+    "host":  {
+                 "computerName":  "DESKTOP-G4122CQ",
+                 "os":  "Microsoft Windows NT 10.0.26300.0",
+                 "logicalProcessors":  16,
+                 "diagnosticShell":  "5.1.26100.9818",
+                 "probeSha256":  "5901758c9139ec3f7b6e388c675314c9d26fca23dfe1f5f7abd2415fcf3038f0",
+                 "osCaption":  "Microsoft Windows 11 专业版",
+                 "osBuild":  "26300",
+                 "dotNetFullRelease":  534296,
+                 "clrFileVersion":  "4.8.10008.0 built by: d5c29ab0c000001"
+             },
+    "maxPauseMilliseconds":  1000,
+    "timeoutSeconds":  45,
+    "iterations":  3,
+    "requestedGCNoAffinitize":  true,
+    "affinityVerification":  "Requested via EXE runtime configuration; actual GC affinity policy is not introspected.",
+    "results":  [
+                    {
+                        "requestedMode":  "Server",
+                        "iteration":  1,
+                        "requestedGCNoAffinitize":  true,
+                        "processId":  36192,
+                        "actualModeMatches":  true,
+                        "completed":  true,
+                        "exitCode":  null,
+                        "passed":  false,
+                        "pauses":  [
+                                       {
+                                           "generation":  0,
+                                           "milliseconds":  4.1355
+                                       },
+                                       {
+                                           "generation":  1,
+                                           "milliseconds":  4.1588
+                                       },
+                                       {
+                                           "generation":  2,
+                                           "milliseconds":  4.0218
+                                       }
+                                   ],
+                        "stdout":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Server-1.stdout.log",
+                        "stderr":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Server-1.stderr.log"
+                    },
+                    {
+                        "requestedMode":  "Workstation",
+                        "iteration":  1,
+                        "requestedGCNoAffinitize":  false,
+                        "processId":  1404,
+                        "actualModeMatches":  true,
+                        "completed":  true,
+                        "exitCode":  null,
+                        "passed":  false,
+                        "pauses":  [
+                                       {
+                                           "generation":  0,
+                                           "milliseconds":  0.0825
+                                       },
+                                       {
+                                           "generation":  1,
+                                           "milliseconds":  0.0438
+                                       },
+                                       {
+                                           "generation":  2,
+                                           "milliseconds":  0.0517
+                                       }
+                                   ],
+                        "stdout":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Workstation-1.stdout.log",
+                        "stderr":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Workstation-1.stderr.log"
+                    },
+                    {
+                        "requestedMode":  "Server",
+                        "iteration":  2,
+                        "requestedGCNoAffinitize":  true,
+                        "processId":  34204,
+                        "actualModeMatches":  true,
+                        "completed":  true,
+                        "exitCode":  null,
+                        "passed":  false,
+                        "pauses":  [
+                                       {
+                                           "generation":  0,
+                                           "milliseconds":  4.1080000000000005
+                                       },
+                                       {
+                                           "generation":  1,
+                                           "milliseconds":  4.0373
+                                       },
+                                       {
+                                           "generation":  2,
+                                           "milliseconds":  4.0442
+                                       }
+                                   ],
+                        "stdout":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Server-2.stdout.log",
+                        "stderr":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Server-2.stderr.log"
+                    },
+                    {
+                        "requestedMode":  "Workstation",
+                        "iteration":  2,
+                        "requestedGCNoAffinitize":  false,
+                        "processId":  30980,
+                        "actualModeMatches":  true,
+                        "completed":  true,
+                        "exitCode":  null,
+                        "passed":  false,
+                        "pauses":  [
+                                       {
+                                           "generation":  0,
+                                           "milliseconds":  0.0833
+                                       },
+                                       {
+                                           "generation":  1,
+                                           "milliseconds":  0.0432
+                                       },
+                                       {
+                                           "generation":  2,
+                                           "milliseconds":  0.0519
+                                       }
+                                   ],
+                        "stdout":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Workstation-2.stdout.log",
+                        "stderr":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Workstation-2.stderr.log"
+                    },
+                    {
+                        "requestedMode":  "Server",
+                        "iteration":  3,
+                        "requestedGCNoAffinitize":  true,
+                        "processId":  26604,
+                        "actualModeMatches":  true,
+                        "completed":  true,
+                        "exitCode":  null,
+                        "passed":  false,
+                        "pauses":  [
+                                       {
+                                           "generation":  0,
+                                           "milliseconds":  4.0985000000000005
+                                       },
+                                       {
+                                           "generation":  1,
+                                           "milliseconds":  4.0557
+                                       },
+                                       {
+                                           "generation":  2,
+                                           "milliseconds":  4.014
+                                       }
+                                   ],
+                        "stdout":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Server-3.stdout.log",
+                        "stderr":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Server-3.stderr.log"
+                    },
+                    {
+                        "requestedMode":  "Workstation",
+                        "iteration":  3,
+                        "requestedGCNoAffinitize":  false,
+                        "processId":  7860,
+                        "actualModeMatches":  true,
+                        "completed":  true,
+                        "exitCode":  null,
+                        "passed":  false,
+                        "pauses":  [
+                                       {
+                                           "generation":  0,
+                                           "milliseconds":  0.0862
+                                       },
+                                       {
+                                           "generation":  1,
+                                           "milliseconds":  0.0434
+                                       },
+                                       {
+                                           "generation":  2,
+                                           "milliseconds":  0.0357
+                                       }
+                                   ],
+                        "stdout":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Workstation-3.stdout.log",
+                        "stderr":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5\\Workstation-3.stderr.log"
+                    }
+                ]
+}
+GC runtime check failed; evidence: C:\Users\shuai\AppData\Local\Temp\ZirconBotGcProbe-88b3703c15884cc6931d0cc0de3d73d5
+At C:\Users\shuai\AppData\Local\Temp\Zircon Runtime [portable] 13fc2fd684bc41f6ab69d2a9de76821b\Test-GcRuntime.ps1:80 c
+har:62
++ ... ount -gt 0) { throw ('GC runtime check failed; evidence: ' + $root) }
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (GC runtime chec...31d0cc0de3d73d5:String) [], RuntimeException
+    + FullyQualifiedErrorId : GC runtime check failed; evidence: C:\Users\shuai\AppData\Local\Temp\ZirconBotGcProbe-88 
+   b3703c15884cc6931d0cc0de3d73d5
+ 

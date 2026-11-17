@@ -97,11 +97,22 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Bots\BotCoordinator.cs" />
+    <Compile Include="..\diagnostics\BotRuntimeTrace.cs"><Link>Bots\BotRuntimeTrace.cs</Link></Compile>
+    <Compile Include="Bots\BotGateway.cs" />
+    <Compile Include="Bots\BotHost.cs" />
+    <Compile Include="Bots\BotWorld.cs" />
+    <Compile Include="Bots\BotGameplayWorld.cs" />
+    <Compile Include="Bots\BotGameplayPolicy.cs" />
+    <Compile Include="Bots\BotManagement.cs" />
+    <Compile Include="Views\BotManagementView.cs" />
+    <Compile Include="DBModels\BotCharacterInfo.cs" />
     <Compile Include="DBModels\AccountInfo.cs" />
     <Compile Include="DBModels\AuctionHistoryInfo.cs" />
     <Compile Include="DBModels\AutoPotionLink.cs" />
@@ -554,6 +565,7 @@
       <DependentUpon>UserDropView.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />
+    <Content Include="Bots\BotProvisionPolicy.example.json"><Link>BotProvisionPolicy.example.json</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -565,6 +577,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BotContracts\BotContracts.csproj"><Project>{B762379A-6BE6-43A5-A7F5-81955C98E231}</Project><Name>BotContracts</Name></ProjectReference>
     <ProjectReference Include="..\Library\Library.csproj">
       <Project>{cdb4e695-fed9-481d-b636-ada5106ad844}</Project>
       <Name>Library</Name>

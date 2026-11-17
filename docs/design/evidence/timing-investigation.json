@@ -1,0 +1,5001 @@
+{
+  "date": "2026-11-17",
+  "status": "in-progress",
+  "events": {
+    "functional": {
+      "processes": [
+        {
+          "pid": 4896,
+          "serverGC": false,
+          "firstUtc": "2026-11-17T06:06:23.5337746Z",
+          "samples": 3,
+          "maxSamplerGapMilliseconds": 114.5785,
+          "maxServiceLoopGapMilliseconds": 2102.5883,
+          "maxGatewayTickGapMilliseconds": null,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        },
+        {
+          "pid": 6140,
+          "serverGC": false,
+          "firstUtc": "2026-11-17T06:05:24.1031319Z",
+          "samples": 46,
+          "maxSamplerGapMilliseconds": 2261.924,
+          "maxServiceLoopGapMilliseconds": 7594.5807,
+          "maxGatewayTickGapMilliseconds": null,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": [
+            {
+              "stage": "runtime-sample",
+              "pid": 6140,
+              "qpc": 3979252338991,
+              "utc": "2026-11-17T06:05:53.4180587Z",
+              "gapMilliseconds": 727.5699,
+              "gc0": 10,
+              "gc1": 10,
+              "gc2": 10,
+              "cpuMilliseconds": 546.875,
+              "workers": 2047,
+              "io": 1000,
+              "dropped": 0
+            },
+            {
+              "stage": "runtime-sample",
+              "pid": 6140,
+              "qpc": 3979256048505,
+              "utc": "2026-11-17T06:05:53.7884779Z",
+              "gapMilliseconds": 370.9514,
+              "gc0": 10,
+              "gc1": 10,
+              "gc2": 10,
+              "cpuMilliseconds": 546.875,
+              "workers": 2047,
+              "io": 1000,
+              "dropped": 0
+            },
+            {
+              "stage": "runtime-sample",
+              "pid": 6140,
+              "qpc": 3979343577380,
+              "utc": "2026-11-17T06:06:02.5413761Z",
+              "gapMilliseconds": 2261.924,
+              "gc0": 10,
+              "gc1": 10,
+              "gc2": 10,
+              "cpuMilliseconds": 546.875,
+              "workers": 2047,
+              "io": 1000,
+              "dropped": 0
+            }
+          ]
+        },
+        {
+          "pid": 7008,
+          "serverGC": true,
+          "firstUtc": "2026-11-17T06:05:23.9748733Z",
+          "samples": 56,
+          "maxSamplerGapMilliseconds": 2533.7352,
+          "maxServiceLoopGapMilliseconds": null,
+          "maxGatewayTickGapMilliseconds": 2453.6101,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": [
+            {
+              "stage": "runtime-sample",
+              "pid": 7008,
+              "qpc": 3979298419884,
+              "utc": "2026-11-17T06:05:58.0260264Z",
+              "gapMilliseconds": 2533.7352,
+              "gc0": 1,
+              "gc1": 0,
+              "gc2": 0,
+              "cpuMilliseconds": 1781.25,
+              "workers": 32764,
+              "io": 1000,
+              "dropped": 0
+            },
+            {
+              "stage": "runtime-sample",
+              "pid": 7008,
+              "qpc": 3979311341986,
+              "utc": "2026-11-17T06:05:59.3182778Z",
+              "gapMilliseconds": 1072.8619,
+              "gc0": 1,
+              "gc1": 0,
+              "gc2": 0,
+              "cpuMilliseconds": 1781.25,
+              "workers": 32764,
+              "io": 1000,
+              "dropped": 0
+            },
+            {
+              "stage": "runtime-sample",
+              "pid": 7008,
+              "qpc": 3979325741699,
+              "utc": "2026-11-17T06:06:00.7582362Z",
+              "gapMilliseconds": 447.3276,
+              "gc0": 1,
+              "gc1": 0,
+              "gc2": 0,
+              "cpuMilliseconds": 1781.25,
+              "workers": 32764,
+              "io": 1000,
+              "dropped": 0
+            },
+            {
+              "stage": "runtime-sample",
+              "pid": 7008,
+              "qpc": 3979363438917,
+              "utc": "2026-11-17T06:06:04.5278905Z",
+              "gapMilliseconds": 1599.6055,
+              "gc0": 1,
+              "gc1": 0,
+              "gc2": 0,
+              "cpuMilliseconds": 1890.625,
+              "workers": 32763,
+              "io": 999,
+              "dropped": 0
+            }
+          ]
+        }
+      ],
+      "correlations": 286,
+      "completeGatewayPaths": 270,
+      "clientCompleted": 281,
+      "slowRequests": [
+        {
+          "id": "621ac872bcd548ac957287d535e7d7a4",
+          "operation": "Heartbeat",
+          "role": 0,
+          "milliseconds": 4122.0343,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:57.1589691Z",
+              "qpc": 3979289754624,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:57.1589691Z",
+              "qpc": 3979289756226,
+              "offsetMilliseconds": 0.1602,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:57.5150827Z",
+              "qpc": 3979293311123,
+              "offsetMilliseconds": 355.6499,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:57.5150827Z",
+              "qpc": 3979293311208,
+              "offsetMilliseconds": 355.6584,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:59.7086280Z",
+              "qpc": 3979315246441,
+              "offsetMilliseconds": 2549.1817,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:59.7086280Z",
+              "qpc": 3979315248806,
+              "offsetMilliseconds": 2549.4182,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:00.1871071Z",
+              "qpc": 3979320030893,
+              "offsetMilliseconds": 3027.6269,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:00.1871071Z",
+              "qpc": 3979320032892,
+              "offsetMilliseconds": 3027.8268,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:01.2041779Z",
+              "qpc": 3979330205719,
+              "offsetMilliseconds": 4045.1095,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:01.2041779Z",
+              "qpc": 3979330206512,
+              "offsetMilliseconds": 4045.1888,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:01.2799565Z",
+              "qpc": 3979330960905,
+              "offsetMilliseconds": 4120.6281,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:01.2799565Z",
+              "qpc": 3979330963734,
+              "offsetMilliseconds": 4120.911,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:01.2810579Z",
+              "qpc": 3979330969839,
+              "offsetMilliseconds": 4121.5215,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:01.2810579Z",
+              "qpc": 3979330973160,
+              "offsetMilliseconds": 4121.8536,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:01.2815741Z",
+              "qpc": 3979330974967,
+              "offsetMilliseconds": 4122.0343,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "3a71b01c548e452da7da5a03c7ffaa8e",
+          "operation": "List",
+          "role": 0,
+          "milliseconds": 2868.2491,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:01.2815741Z",
+              "qpc": 3979330975256,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:01.2815741Z",
+              "qpc": 3979330976566,
+              "offsetMilliseconds": 0.131,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:01.2815741Z",
+              "qpc": 3979330978206,
+              "offsetMilliseconds": 0.295,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:01.2815741Z",
+              "qpc": 3979330978242,
+              "offsetMilliseconds": 0.2986,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:03.5413648Z",
+              "qpc": 3979353578075,
+              "offsetMilliseconds": 2260.2819,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:03.5413648Z",
+              "qpc": 3979353579864,
+              "offsetMilliseconds": 2260.4608,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:03.5413648Z",
+              "qpc": 3979353581584,
+              "offsetMilliseconds": 2260.6328,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:03.5423687Z",
+              "qpc": 3979353582998,
+              "offsetMilliseconds": 2260.7742,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.0410175Z",
+              "qpc": 3979358578069,
+              "offsetMilliseconds": 2760.2813,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.0420215Z",
+              "qpc": 3979358580131,
+              "offsetMilliseconds": 2760.4875,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.1481938Z",
+              "qpc": 3979359642242,
+              "offsetMilliseconds": 2866.6986,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.1486982Z",
+              "qpc": 3979359647280,
+              "offsetMilliseconds": 2867.2024,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.1486982Z",
+              "qpc": 3979359647352,
+              "offsetMilliseconds": 2867.2096,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.1486982Z",
+              "qpc": 3979359654020,
+              "offsetMilliseconds": 2867.8764,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.1497028Z",
+              "qpc": 3979359657747,
+              "offsetMilliseconds": 2868.2491,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "d124ab9e675944a0b054044dd6b748a4",
+          "operation": "Acquire",
+          "role": 3,
+          "milliseconds": 604.0689,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.1497028Z",
+              "qpc": 3979359657918,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.1497028Z",
+              "qpc": 3979359659123,
+              "offsetMilliseconds": 0.1205,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.1497028Z",
+              "qpc": 3979359660897,
+              "offsetMilliseconds": 0.2979,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.1497028Z",
+              "qpc": 3979359660928,
+              "offsetMilliseconds": 0.301,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.2774360Z",
+              "qpc": 3979360936195,
+              "offsetMilliseconds": 127.8277,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.2774360Z",
+              "qpc": 3979360937924,
+              "offsetMilliseconds": 128.0006,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.3881219Z",
+              "qpc": 3979362041702,
+              "offsetMilliseconds": 238.3784,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.3881219Z",
+              "qpc": 3979362043471,
+              "offsetMilliseconds": 238.5553,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.4026579Z",
+              "qpc": 3979362187620,
+              "offsetMilliseconds": 252.9702,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.4026579Z",
+              "qpc": 3979362188881,
+              "offsetMilliseconds": 253.0963,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.7529433Z",
+              "qpc": 3979365689120,
+              "offsetMilliseconds": 603.1202,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.7529433Z",
+              "qpc": 3979365692194,
+              "offsetMilliseconds": 603.4276,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:06:04.7529433Z",
+              "qpc": 3979365692463,
+              "offsetMilliseconds": 603.4545,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.7529433Z",
+              "qpc": 3979365696190,
+              "offsetMilliseconds": 603.8272,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:06:04.7529433Z",
+              "qpc": 3979365698607,
+              "offsetMilliseconds": 604.0689,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "79a7adf6639a4e3992dc8203e111b630",
+          "operation": "List",
+          "role": 0,
+          "milliseconds": 344.2081,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:53.4726386Z",
+              "qpc": 3979252891210,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:53.4726386Z",
+              "qpc": 3979252892365,
+              "offsetMilliseconds": 0.1155,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.7834787Z",
+              "qpc": 3979256000830,
+              "offsetMilliseconds": 310.962,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:53.7844776Z",
+              "qpc": 3979256005844,
+              "offsetMilliseconds": 311.4634,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:53.7844776Z",
+              "qpc": 3979256005928,
+              "offsetMilliseconds": 311.4718,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.7844776Z",
+              "qpc": 3979256007853,
+              "offsetMilliseconds": 311.6643,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.8014944Z",
+              "qpc": 3979256178092,
+              "offsetMilliseconds": 328.6882,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.8075049Z",
+              "qpc": 3979256235809,
+              "offsetMilliseconds": 334.4599,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.8152297Z",
+              "qpc": 3979256315410,
+              "offsetMilliseconds": 342.42,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.8152297Z",
+              "qpc": 3979256316920,
+              "offsetMilliseconds": 342.571,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.8162359Z",
+              "qpc": 3979256321617,
+              "offsetMilliseconds": 343.0407,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.8162359Z",
+              "qpc": 3979256321836,
+              "offsetMilliseconds": 343.0626,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:53.8162359Z",
+              "qpc": 3979256321871,
+              "offsetMilliseconds": 343.0661,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:53.8162359Z",
+              "qpc": 3979256329817,
+              "offsetMilliseconds": 343.8607,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:53.8172351Z",
+              "qpc": 3979256333291,
+              "offsetMilliseconds": 344.2081,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "3611ca7523c1430584e16e48a7c0c4a4",
+          "operation": "Register",
+          "role": 0,
+          "milliseconds": 250.8086,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:24.0926205Z",
+              "qpc": 3978959082745,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:24.2429030Z",
+              "qpc": 3978960585871,
+              "offsetMilliseconds": 150.3126,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.2540389Z",
+              "qpc": 3978960697040,
+              "offsetMilliseconds": 161.4295,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:24.2540389Z",
+              "qpc": 3978960699136,
+              "offsetMilliseconds": 161.6391,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:24.2540389Z",
+              "qpc": 3978960699189,
+              "offsetMilliseconds": 161.6444,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.2822876Z",
+              "qpc": 3978960985124,
+              "offsetMilliseconds": 190.2379,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.2912938Z",
+              "qpc": 3978961076395,
+              "offsetMilliseconds": 199.365,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.2958080Z",
+              "qpc": 3978961120094,
+              "offsetMilliseconds": 203.7349,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.3073137Z",
+              "qpc": 3978961229937,
+              "offsetMilliseconds": 214.7192,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.3073137Z",
+              "qpc": 3978961234552,
+              "offsetMilliseconds": 215.1807,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.3083156Z",
+              "qpc": 3978961241199,
+              "offsetMilliseconds": 215.8454,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.3113148Z",
+              "qpc": 3978961274955,
+              "offsetMilliseconds": 219.221,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 7008,
+              "utc": "2026-11-17T06:05:24.3113148Z",
+              "qpc": 3978961276856,
+              "offsetMilliseconds": 219.4111,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:24.3128203Z",
+              "qpc": 3978961291491,
+              "offsetMilliseconds": 220.8746,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 6140,
+              "utc": "2026-11-17T06:05:24.3435005Z",
+              "qpc": 3978961590831,
+              "offsetMilliseconds": 250.8086,
+              "detail": "Ok"
+            }
+          ]
+        }
+      ],
+      "planRetry": {
+        "milliseconds": 14671.0487,
+        "begin": {
+          "stage": "fixture-until-begin",
+          "id": null,
+          "operation": null,
+          "role": 0,
+          "detail": "explicit plan retries busy role startup without permanent suppression",
+          "pid": 7008,
+          "thread": 1,
+          "qpc": 3979221742344,
+          "utc": "2026-11-17T06:05:50.3582885Z"
+        },
+        "end": {
+          "stage": "fixture-until-end",
+          "id": null,
+          "operation": null,
+          "role": 0,
+          "detail": "explicit plan retries busy role startup without permanent suppression",
+          "pid": 7008,
+          "thread": 1,
+          "qpc": 3979368452831,
+          "utc": "2026-11-17T06:06:05.0289822Z"
+        }
+      }
+    },
+    "single": {
+      "processes": [
+        {
+          "pid": 9108,
+          "serverGC": false,
+          "firstUtc": "2026-11-17T06:11:22.6421100Z",
+          "samples": 61,
+          "maxSamplerGapMilliseconds": 112.532,
+          "maxServiceLoopGapMilliseconds": 2123.0385,
+          "maxGatewayTickGapMilliseconds": null,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        },
+        {
+          "pid": 9188,
+          "serverGC": true,
+          "firstUtc": "2026-11-17T06:11:22.5549851Z",
+          "samples": 68,
+          "maxSamplerGapMilliseconds": 111.0876,
+          "maxServiceLoopGapMilliseconds": null,
+          "maxGatewayTickGapMilliseconds": 62.2665,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        }
+      ],
+      "correlations": 1119,
+      "completeGatewayPaths": 1119,
+      "clientCompleted": 1119,
+      "slowRequests": [
+        {
+          "id": "97a6954592cb4c3ea128413858e0111c",
+          "operation": "Register",
+          "role": 0,
+          "milliseconds": 91.8245,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:22.6335804Z",
+              "qpc": 3982544530642,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:22.6719865Z",
+              "qpc": 3982544917269,
+              "offsetMilliseconds": 38.6627,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.6785602Z",
+              "qpc": 3982544979945,
+              "offsetMilliseconds": 44.9303,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:22.6785602Z",
+              "qpc": 3982544981993,
+              "offsetMilliseconds": 45.1351,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:22.6785602Z",
+              "qpc": 3982544982023,
+              "offsetMilliseconds": 45.1381,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.6908488Z",
+              "qpc": 3982545109718,
+              "offsetMilliseconds": 57.9076,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.6983887Z",
+              "qpc": 3982545183973,
+              "offsetMilliseconds": 65.3331,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.7004317Z",
+              "qpc": 3982545201700,
+              "offsetMilliseconds": 67.1058,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.7060055Z",
+              "qpc": 3982545253534,
+              "offsetMilliseconds": 72.2892,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.7060055Z",
+              "qpc": 3982545255913,
+              "offsetMilliseconds": 72.5271,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.7060055Z",
+              "qpc": 3982545259349,
+              "offsetMilliseconds": 72.8707,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.7070063Z",
+              "qpc": 3982545265590,
+              "offsetMilliseconds": 73.4948,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:22.7070063Z",
+              "qpc": 3982545266852,
+              "offsetMilliseconds": 73.621,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:22.7095902Z",
+              "qpc": 3982545289522,
+              "offsetMilliseconds": 75.888,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:22.7249642Z",
+              "qpc": 3982545448887,
+              "offsetMilliseconds": 91.8245,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "eab037b124c949cd8674ff592385fe0d",
+          "operation": "Observe",
+          "role": 0,
+          "milliseconds": 52.0903,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587315622,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587316628,
+              "offsetMilliseconds": 0.1006,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587317814,
+              "offsetMilliseconds": 0.2192,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587318851,
+              "offsetMilliseconds": 0.3229,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587318888,
+              "offsetMilliseconds": 0.3266,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587320071,
+              "offsetMilliseconds": 0.4449,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587321285,
+              "offsetMilliseconds": 0.5663,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9121928Z",
+              "qpc": 3982587323549,
+              "offsetMilliseconds": 0.7927,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9393640Z",
+              "qpc": 3982587593083,
+              "offsetMilliseconds": 27.7461,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9593895Z",
+              "qpc": 3982587796188,
+              "offsetMilliseconds": 48.0566,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9593895Z",
+              "qpc": 3982587796551,
+              "offsetMilliseconds": 48.0929,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9603891Z",
+              "qpc": 3982587800153,
+              "offsetMilliseconds": 48.4531,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9603891Z",
+              "qpc": 3982587800750,
+              "offsetMilliseconds": 48.5128,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9610091Z",
+              "qpc": 3982587811928,
+              "offsetMilliseconds": 49.6306,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9640150Z",
+              "qpc": 3982587836525,
+              "offsetMilliseconds": 52.0903,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "09fd4297166a4603887e794998359a19",
+          "operation": "Command",
+          "role": 5,
+          "milliseconds": 45.5763,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187577280,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187578516,
+              "offsetMilliseconds": 0.1236,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187580094,
+              "offsetMilliseconds": 0.2814,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187581147,
+              "offsetMilliseconds": 0.3867,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187581176,
+              "offsetMilliseconds": 0.3896,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187582348,
+              "offsetMilliseconds": 0.5068,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187583689,
+              "offsetMilliseconds": 0.6409,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9377202Z",
+              "qpc": 3983187585776,
+              "offsetMilliseconds": 0.8496,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9822679Z",
+              "qpc": 3983188025527,
+              "offsetMilliseconds": 44.8247,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9822679Z",
+              "qpc": 3983188026425,
+              "offsetMilliseconds": 44.9145,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9822679Z",
+              "qpc": 3983188026729,
+              "offsetMilliseconds": 44.9449,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9822679Z",
+              "qpc": 3983188028557,
+              "offsetMilliseconds": 45.1277,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:12:26.9822679Z",
+              "qpc": 3983188028849,
+              "offsetMilliseconds": 45.1569,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 9108,
+              "utc": "2026-11-17T06:12:26.9832673Z",
+              "qpc": 3983188031709,
+              "offsetMilliseconds": 45.4429,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:12:26.9832673Z",
+              "qpc": 3983188033043,
+              "offsetMilliseconds": 45.5763,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "492b00df724a4b64a34846f6e1422e8a",
+          "operation": "Command",
+          "role": 5,
+          "milliseconds": 39.8471,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9790331Z",
+              "qpc": 3982587990917,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9800358Z",
+              "qpc": 3982587993140,
+              "offsetMilliseconds": 0.2223,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9800358Z",
+              "qpc": 3982587994876,
+              "offsetMilliseconds": 0.3959,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9800358Z",
+              "qpc": 3982587996545,
+              "offsetMilliseconds": 0.5628,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:26.9800358Z",
+              "qpc": 3982587996582,
+              "offsetMilliseconds": 0.5665,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9820415Z",
+              "qpc": 3982588016687,
+              "offsetMilliseconds": 2.577,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9820415Z",
+              "qpc": 3982588019080,
+              "offsetMilliseconds": 2.8163,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:26.9820415Z",
+              "qpc": 3982588021627,
+              "offsetMilliseconds": 3.071,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:27.0020591Z",
+              "qpc": 3982588215503,
+              "offsetMilliseconds": 22.4586,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:27.0175926Z",
+              "qpc": 3982588377967,
+              "offsetMilliseconds": 38.705,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:27.0175926Z",
+              "qpc": 3982588378295,
+              "offsetMilliseconds": 38.7378,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:27.0185928Z",
+              "qpc": 3982588382009,
+              "offsetMilliseconds": 39.1092,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:27.0185928Z",
+              "qpc": 3982588382272,
+              "offsetMilliseconds": 39.1355,
+              "detail": "Ok"
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:27.0190985Z",
+              "qpc": 3982588387578,
+              "offsetMilliseconds": 39.6661,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:27.0190985Z",
+              "qpc": 3982588389388,
+              "offsetMilliseconds": 39.8471,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "fb922d0d2ad74e84bc8a080338ca3a57",
+          "operation": "Observe",
+          "role": 0,
+          "milliseconds": 27.0937,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:58.2375843Z",
+              "qpc": 3982900573615,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:58.2375843Z",
+              "qpc": 3982900574939,
+              "offsetMilliseconds": 0.1324,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2375843Z",
+              "qpc": 3982900576663,
+              "offsetMilliseconds": 0.3048,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:58.2375843Z",
+              "qpc": 3982900577640,
+              "offsetMilliseconds": 0.4025,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:58.2375843Z",
+              "qpc": 3982900577668,
+              "offsetMilliseconds": 0.4053,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2375843Z",
+              "qpc": 3982900578843,
+              "offsetMilliseconds": 0.5228,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2375843Z",
+              "qpc": 3982900580177,
+              "offsetMilliseconds": 0.6562,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2385892Z",
+              "qpc": 3982900582603,
+              "offsetMilliseconds": 0.8988,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2531030Z",
+              "qpc": 3982900729315,
+              "offsetMilliseconds": 15.57,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2621096Z",
+              "qpc": 3982900824976,
+              "offsetMilliseconds": 25.1361,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2621096Z",
+              "qpc": 3982900825306,
+              "offsetMilliseconds": 25.1691,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2631130Z",
+              "qpc": 3982900829011,
+              "offsetMilliseconds": 25.5396,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 9188,
+              "utc": "2026-11-17T06:11:58.2631130Z",
+              "qpc": 3982900829328,
+              "offsetMilliseconds": 25.5713,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:58.2641125Z",
+              "qpc": 3982900841889,
+              "offsetMilliseconds": 26.8274,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 9108,
+              "utc": "2026-11-17T06:11:58.2641125Z",
+              "qpc": 3982900844552,
+              "offsetMilliseconds": 27.0937,
+              "detail": "Ok"
+            }
+          ]
+        }
+      ],
+      "planRetry": null
+    },
+    "ten": {
+      "processes": [
+        {
+          "pid": 30724,
+          "serverGC": false,
+          "firstUtc": "2026-11-17T06:13:47.7979074Z",
+          "samples": 61,
+          "maxSamplerGapMilliseconds": 111.5151,
+          "maxServiceLoopGapMilliseconds": 2128.4117,
+          "maxGatewayTickGapMilliseconds": null,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        },
+        {
+          "pid": 52640,
+          "serverGC": true,
+          "firstUtc": "2026-11-17T06:13:47.7130810Z",
+          "samples": 70,
+          "maxSamplerGapMilliseconds": 111.1862,
+          "maxServiceLoopGapMilliseconds": null,
+          "maxGatewayTickGapMilliseconds": 48.724,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        }
+      ],
+      "correlations": 3847,
+      "completeGatewayPaths": 3840,
+      "clientCompleted": 3847,
+      "slowRequests": [
+        {
+          "id": "fae1fc06cdb04482a629a98de56aa8c8",
+          "operation": "Command",
+          "role": 9,
+          "milliseconds": 104.3522,
+          "result": "Busy",
+          "completeGatewayPath": false,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:35.6558485Z",
+              "qpc": 3984474777791,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:35.6558485Z",
+              "qpc": 3984474779101,
+              "offsetMilliseconds": 0.131,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:35.6568121Z",
+              "qpc": 3984474781187,
+              "offsetMilliseconds": 0.3396,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:35.6568121Z",
+              "qpc": 3984474782390,
+              "offsetMilliseconds": 0.4599,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:35.6568121Z",
+              "qpc": 3984474782428,
+              "offsetMilliseconds": 0.4637,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:35.6568121Z",
+              "qpc": 3984474783698,
+              "offsetMilliseconds": 0.5907,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:35.6568121Z",
+              "qpc": 3984474785101,
+              "offsetMilliseconds": 0.731,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:35.6568121Z",
+              "qpc": 3984474785136,
+              "offsetMilliseconds": 0.7345,
+              "detail": "Busy"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:35.6568121Z",
+              "qpc": 3984474786427,
+              "offsetMilliseconds": 0.8636,
+              "detail": "Busy"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:35.7438693Z",
+              "qpc": 3984475659704,
+              "offsetMilliseconds": 88.1913,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:35.7596180Z",
+              "qpc": 3984475820430,
+              "offsetMilliseconds": 104.2639,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:35.7596180Z",
+              "qpc": 3984475821313,
+              "offsetMilliseconds": 104.3522,
+              "detail": "Busy"
+            }
+          ]
+        },
+        {
+          "id": "360d2f71d38b4c339c526b6643934192",
+          "operation": "Register",
+          "role": 0,
+          "milliseconds": 92.8797,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:47.7873925Z",
+              "qpc": 3983996089592,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:47.8285415Z",
+              "qpc": 3983996499769,
+              "offsetMilliseconds": 41.0177,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8356518Z",
+              "qpc": 3983996564775,
+              "offsetMilliseconds": 47.5183,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:47.8356518Z",
+              "qpc": 3983996566681,
+              "offsetMilliseconds": 47.7089,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:47.8356518Z",
+              "qpc": 3983996566716,
+              "offsetMilliseconds": 47.7124,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8491642Z",
+              "qpc": 3983996702338,
+              "offsetMilliseconds": 61.2746,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8566735Z",
+              "qpc": 3983996776859,
+              "offsetMilliseconds": 68.7267,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8576736Z",
+              "qpc": 3983996793898,
+              "offsetMilliseconds": 70.4306,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8606738Z",
+              "qpc": 3983996815880,
+              "offsetMilliseconds": 72.6288,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8606738Z",
+              "qpc": 3983996818998,
+              "offsetMilliseconds": 72.9406,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8606738Z",
+              "qpc": 3983996823456,
+              "offsetMilliseconds": 73.3864,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8616773Z",
+              "qpc": 3983996830627,
+              "offsetMilliseconds": 74.1035,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:47.8616773Z",
+              "qpc": 3983996832007,
+              "offsetMilliseconds": 74.2415,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:47.8641868Z",
+              "qpc": 3983996855898,
+              "offsetMilliseconds": 76.6306,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:47.8806980Z",
+              "qpc": 3983997018389,
+              "offsetMilliseconds": 92.8797,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "aed1182f30e24b63888fd3cad20a3372",
+          "operation": "Observe",
+          "role": 0,
+          "milliseconds": 50.4982,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:52.9655804Z",
+              "qpc": 3984647873139,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:52.9655804Z",
+              "qpc": 3984647873910,
+              "offsetMilliseconds": 0.0771,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:52.9655804Z",
+              "qpc": 3984647875101,
+              "offsetMilliseconds": 0.1962,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:52.9655804Z",
+              "qpc": 3984647876170,
+              "offsetMilliseconds": 0.3031,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:52.9655804Z",
+              "qpc": 3984647876208,
+              "offsetMilliseconds": 0.3069,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:52.9655804Z",
+              "qpc": 3984647877760,
+              "offsetMilliseconds": 0.4621,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:52.9655804Z",
+              "qpc": 3984647879232,
+              "offsetMilliseconds": 0.6093,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:52.9665802Z",
+              "qpc": 3984647881728,
+              "offsetMilliseconds": 0.8589,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:53.0129358Z",
+              "qpc": 3984648350657,
+              "offsetMilliseconds": 47.7518,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:53.0139369Z",
+              "qpc": 3984648362255,
+              "offsetMilliseconds": 48.9116,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:53.0139369Z",
+              "qpc": 3984648362580,
+              "offsetMilliseconds": 48.9441,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:53.0149370Z",
+              "qpc": 3984648367462,
+              "offsetMilliseconds": 49.4323,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:14:53.0149370Z",
+              "qpc": 3984648367641,
+              "offsetMilliseconds": 49.4502,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:53.0159370Z",
+              "qpc": 3984648375220,
+              "offsetMilliseconds": 50.2081,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:14:53.0159370Z",
+              "qpc": 3984648378121,
+              "offsetMilliseconds": 50.4982,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "1474a58b51bc4aa9b1d7370d2e09ec80",
+          "operation": "Observe",
+          "role": 0,
+          "milliseconds": 47.4522,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.5085321Z",
+              "qpc": 3984043300581,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.5085321Z",
+              "qpc": 3984043302175,
+              "offsetMilliseconds": 0.1594,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5095364Z",
+              "qpc": 3984043304941,
+              "offsetMilliseconds": 0.436,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.5095364Z",
+              "qpc": 3984043306395,
+              "offsetMilliseconds": 0.5814,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.5095364Z",
+              "qpc": 3984043306440,
+              "offsetMilliseconds": 0.5859,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5095364Z",
+              "qpc": 3984043307900,
+              "offsetMilliseconds": 0.7319,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5095364Z",
+              "qpc": 3984043309447,
+              "offsetMilliseconds": 0.8866,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5095364Z",
+              "qpc": 3984043311773,
+              "offsetMilliseconds": 1.1192,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5341753Z",
+              "qpc": 3984043554826,
+              "offsetMilliseconds": 25.4245,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5532020Z",
+              "qpc": 3984043747475,
+              "offsetMilliseconds": 44.6894,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5532020Z",
+              "qpc": 3984043747792,
+              "offsetMilliseconds": 44.7211,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5542041Z",
+              "qpc": 3984043750609,
+              "offsetMilliseconds": 45.0028,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.5542041Z",
+              "qpc": 3984043750871,
+              "offsetMilliseconds": 45.029,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.5552063Z",
+              "qpc": 3984043760010,
+              "offsetMilliseconds": 45.9429,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.5562063Z",
+              "qpc": 3984043775103,
+              "offsetMilliseconds": 47.4522,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "79747094d967413bb9c4c7ab2061ae2d",
+          "operation": "Command",
+          "role": 14,
+          "milliseconds": 46.4043,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047926937,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047928277,
+              "offsetMilliseconds": 0.134,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047929604,
+              "offsetMilliseconds": 0.2667,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047930877,
+              "offsetMilliseconds": 0.394,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047930916,
+              "offsetMilliseconds": 0.3979,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047932065,
+              "offsetMilliseconds": 0.5128,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047933302,
+              "offsetMilliseconds": 0.6365,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:52.9715688Z",
+              "qpc": 3984047935460,
+              "offsetMilliseconds": 0.8523,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:53.0162319Z",
+              "qpc": 3984048374587,
+              "offsetMilliseconds": 44.765,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:53.0168334Z",
+              "qpc": 3984048380028,
+              "offsetMilliseconds": 45.3091,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:53.0168334Z",
+              "qpc": 3984048380369,
+              "offsetMilliseconds": 45.3432,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:53.0168334Z",
+              "qpc": 3984048383299,
+              "offsetMilliseconds": 45.6362,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 52640,
+              "utc": "2026-11-17T06:13:53.0168334Z",
+              "qpc": 3984048383885,
+              "offsetMilliseconds": 45.6948,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:53.0178374Z",
+              "qpc": 3984048388988,
+              "offsetMilliseconds": 46.2051,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 30724,
+              "utc": "2026-11-17T06:13:53.0178374Z",
+              "qpc": 3984048390980,
+              "offsetMilliseconds": 46.4043,
+              "detail": "Ok"
+            }
+          ]
+        }
+      ],
+      "planRetry": null
+    },
+    "fifty": {
+      "processes": [
+        {
+          "pid": 24704,
+          "serverGC": true,
+          "firstUtc": "2026-11-17T06:16:55.2965505Z",
+          "samples": 64,
+          "maxSamplerGapMilliseconds": 111.5521,
+          "maxServiceLoopGapMilliseconds": null,
+          "maxGatewayTickGapMilliseconds": 47.5118,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        },
+        {
+          "pid": 41928,
+          "serverGC": false,
+          "firstUtc": "2026-11-17T06:16:55.3818213Z",
+          "samples": 63,
+          "maxSamplerGapMilliseconds": 111.6412,
+          "maxServiceLoopGapMilliseconds": 2142.4269,
+          "maxGatewayTickGapMilliseconds": null,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        }
+      ],
+      "correlations": 3851,
+      "completeGatewayPaths": 3847,
+      "clientCompleted": 3847,
+      "slowRequests": [
+        {
+          "id": "5aeb171978e44f23a9e098935386430b",
+          "operation": "Register",
+          "role": 0,
+          "milliseconds": 100.3142,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:55.3713103Z",
+              "qpc": 3985871944823,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:55.4126045Z",
+              "qpc": 3985872358141,
+              "offsetMilliseconds": 41.3318,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4191066Z",
+              "qpc": 3985872422219,
+              "offsetMilliseconds": 47.7396,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:55.4191066Z",
+              "qpc": 3985872424111,
+              "offsetMilliseconds": 47.9288,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:55.4191066Z",
+              "qpc": 3985872424151,
+              "offsetMilliseconds": 47.9328,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4316164Z",
+              "qpc": 3985872550176,
+              "offsetMilliseconds": 60.5353,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4398273Z",
+              "qpc": 3985872628757,
+              "offsetMilliseconds": 68.3934,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4418289Z",
+              "qpc": 3985872645234,
+              "offsetMilliseconds": 70.0411,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4513771Z",
+              "qpc": 3985872742048,
+              "offsetMilliseconds": 79.7225,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4513771Z",
+              "qpc": 3985872744871,
+              "offsetMilliseconds": 80.0048,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4513771Z",
+              "qpc": 3985872750040,
+              "offsetMilliseconds": 80.5217,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4523666Z",
+              "qpc": 3985872758600,
+              "offsetMilliseconds": 81.3777,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:55.4523666Z",
+              "qpc": 3985872760138,
+              "offsetMilliseconds": 81.5315,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:55.4549104Z",
+              "qpc": 3985872783796,
+              "offsetMilliseconds": 83.8973,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:55.4714607Z",
+              "qpc": 3985872947965,
+              "offsetMilliseconds": 100.3142,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "da721fdaeeb54dbd8f59d191f372902d",
+          "operation": "Observe",
+          "role": 0,
+          "milliseconds": 50.5532,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:02.3692873Z",
+              "qpc": 3985941927232,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:02.3692873Z",
+              "qpc": 3985941928176,
+              "offsetMilliseconds": 0.0944,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.3692873Z",
+              "qpc": 3985941929930,
+              "offsetMilliseconds": 0.2698,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:02.3702861Z",
+              "qpc": 3985941931205,
+              "offsetMilliseconds": 0.3973,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:02.3702861Z",
+              "qpc": 3985941931237,
+              "offsetMilliseconds": 0.4005,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.3702861Z",
+              "qpc": 3985941932664,
+              "offsetMilliseconds": 0.5432,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.3702861Z",
+              "qpc": 3985941933988,
+              "offsetMilliseconds": 0.6756,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.3702861Z",
+              "qpc": 3985941936138,
+              "offsetMilliseconds": 0.8906,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.3932442Z",
+              "qpc": 3985942166249,
+              "offsetMilliseconds": 23.9017,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.4160958Z",
+              "qpc": 3985942392548,
+              "offsetMilliseconds": 46.5316,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.4160958Z",
+              "qpc": 3985942392928,
+              "offsetMilliseconds": 46.5696,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.4160958Z",
+              "qpc": 3985942396993,
+              "offsetMilliseconds": 46.9761,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:02.4160958Z",
+              "qpc": 3985942397186,
+              "offsetMilliseconds": 46.9954,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:02.4181024Z",
+              "qpc": 3985942409850,
+              "offsetMilliseconds": 48.2618,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:02.4201025Z",
+              "qpc": 3985942432764,
+              "offsetMilliseconds": 50.5532,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "a05de60894c84afca7691b553947fbb2",
+          "operation": "Command",
+          "role": 22,
+          "milliseconds": 47.1447,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:11.1445683Z",
+              "qpc": 3986029680651,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:11.1445683Z",
+              "qpc": 3986029681320,
+              "offsetMilliseconds": 0.0669,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1445683Z",
+              "qpc": 3986029682488,
+              "offsetMilliseconds": 0.1837,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:11.1445683Z",
+              "qpc": 3986029684324,
+              "offsetMilliseconds": 0.3673,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:11.1455864Z",
+              "qpc": 3986029684364,
+              "offsetMilliseconds": 0.3713,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1455864Z",
+              "qpc": 3986029685464,
+              "offsetMilliseconds": 0.4813,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1455864Z",
+              "qpc": 3986029686554,
+              "offsetMilliseconds": 0.5903,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1455864Z",
+              "qpc": 3986029688278,
+              "offsetMilliseconds": 0.7627,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1895182Z",
+              "qpc": 3986030131206,
+              "offsetMilliseconds": 45.0555,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1915182Z",
+              "qpc": 3986030144263,
+              "offsetMilliseconds": 46.3612,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1915182Z",
+              "qpc": 3986030144564,
+              "offsetMilliseconds": 46.3913,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1915182Z",
+              "qpc": 3986030146547,
+              "offsetMilliseconds": 46.5896,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:11.1915182Z",
+              "qpc": 3986030146788,
+              "offsetMilliseconds": 46.6137,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:11.1915182Z",
+              "qpc": 3986030150311,
+              "offsetMilliseconds": 46.966,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:11.1915182Z",
+              "qpc": 3986030152098,
+              "offsetMilliseconds": 47.1447,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "7231a37af52a4eb79f9e60ae8d9eb900",
+          "operation": "Command",
+          "role": 33,
+          "milliseconds": 37.3207,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002609982,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002611032,
+              "offsetMilliseconds": 0.105,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002612305,
+              "offsetMilliseconds": 0.2323,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002613407,
+              "offsetMilliseconds": 0.3425,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002613443,
+              "offsetMilliseconds": 0.3461,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002614843,
+              "offsetMilliseconds": 0.4861,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002616300,
+              "offsetMilliseconds": 0.6318,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4380925Z",
+              "qpc": 3986002618363,
+              "offsetMilliseconds": 0.8381,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4526038Z",
+              "qpc": 3986002759172,
+              "offsetMilliseconds": 14.919,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4744065Z",
+              "qpc": 3986002973509,
+              "offsetMilliseconds": 36.3527,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4744065Z",
+              "qpc": 3986002973722,
+              "offsetMilliseconds": 36.374,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4744065Z",
+              "qpc": 3986002976926,
+              "offsetMilliseconds": 36.6944,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:17:08.4744065Z",
+              "qpc": 3986002977033,
+              "offsetMilliseconds": 36.7051,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:08.4744065Z",
+              "qpc": 3986002981807,
+              "offsetMilliseconds": 37.1825,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:17:08.4754085Z",
+              "qpc": 3986002983189,
+              "offsetMilliseconds": 37.3207,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "7cdbd7fbd1a943cbb52e9a3f18037f15",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "milliseconds": 37.0835,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:57.5698225Z",
+              "qpc": 3985893926589,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:57.5698225Z",
+              "qpc": 3985893934135,
+              "offsetMilliseconds": 0.7546,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.5708223Z",
+              "qpc": 3985893935456,
+              "offsetMilliseconds": 0.8867,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:57.5708223Z",
+              "qpc": 3985893936562,
+              "offsetMilliseconds": 0.9973,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:57.5708223Z",
+              "qpc": 3985893936589,
+              "offsetMilliseconds": 1,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.5708223Z",
+              "qpc": 3985893942754,
+              "offsetMilliseconds": 1.6165,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.5708223Z",
+              "qpc": 3985893944201,
+              "offsetMilliseconds": 1.7612,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.5718224Z",
+              "qpc": 3985893950810,
+              "offsetMilliseconds": 2.4221,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.5918389Z",
+              "qpc": 3985894147010,
+              "offsetMilliseconds": 22.0421,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.6058722Z",
+              "qpc": 3985894289769,
+              "offsetMilliseconds": 36.318,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.6058722Z",
+              "qpc": 3985894290091,
+              "offsetMilliseconds": 36.3502,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.6058722Z",
+              "qpc": 3985894292085,
+              "offsetMilliseconds": 36.5496,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 24704,
+              "utc": "2026-11-17T06:16:57.6058722Z",
+              "qpc": 3985894292596,
+              "offsetMilliseconds": 36.6007,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:57.6068779Z",
+              "qpc": 3985894296013,
+              "offsetMilliseconds": 36.9424,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 41928,
+              "utc": "2026-11-17T06:16:57.6068779Z",
+              "qpc": 3985894297424,
+              "offsetMilliseconds": 37.0835,
+              "detail": "Ok"
+            }
+          ]
+        }
+      ],
+      "planRetry": null
+    },
+    "functionalDiagnostic": {
+      "processes": [
+        {
+          "pid": 27888,
+          "serverGC": false,
+          "firstUtc": "2026-11-17T06:20:28.7365294Z",
+          "samples": 37,
+          "maxSamplerGapMilliseconds": 111.8772,
+          "maxServiceLoopGapMilliseconds": 2121.6691,
+          "maxGatewayTickGapMilliseconds": null,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        },
+        {
+          "pid": 41340,
+          "serverGC": false,
+          "firstUtc": "2026-11-17T06:21:18.2417406Z",
+          "samples": 3,
+          "maxSamplerGapMilliseconds": 114.5527,
+          "maxServiceLoopGapMilliseconds": 2101.8375,
+          "maxGatewayTickGapMilliseconds": null,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        },
+        {
+          "pid": 47380,
+          "serverGC": true,
+          "firstUtc": "2026-11-17T06:20:28.6500897Z",
+          "samples": 49,
+          "maxSamplerGapMilliseconds": 119.5064,
+          "maxServiceLoopGapMilliseconds": null,
+          "maxGatewayTickGapMilliseconds": 61.7424,
+          "maxDropped": 0,
+          "hitFileStopThreshold": false,
+          "samplerGaps": []
+        }
+      ],
+      "correlations": 285,
+      "completeGatewayPaths": 268,
+      "clientCompleted": 279,
+      "slowRequests": [
+        {
+          "id": "f8956367305641dcb4faa4a250428564",
+          "operation": "Register",
+          "role": 0,
+          "milliseconds": 98.1714,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:28.7255121Z",
+              "qpc": 3988005505231,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:28.7678546Z",
+              "qpc": 3988005936004,
+              "offsetMilliseconds": 43.0773,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.7744997Z",
+              "qpc": 3988005998730,
+              "offsetMilliseconds": 49.3499,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:28.7744997Z",
+              "qpc": 3988006000845,
+              "offsetMilliseconds": 49.5614,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:28.7744997Z",
+              "qpc": 3988006000882,
+              "offsetMilliseconds": 49.5651,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.7875285Z",
+              "qpc": 3988006128954,
+              "offsetMilliseconds": 62.3723,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.7965317Z",
+              "qpc": 3988006215372,
+              "offsetMilliseconds": 71.0141,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.7980447Z",
+              "qpc": 3988006233319,
+              "offsetMilliseconds": 72.8088,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.8040441Z",
+              "qpc": 3988006291034,
+              "offsetMilliseconds": 78.5803,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.8040441Z",
+              "qpc": 3988006293971,
+              "offsetMilliseconds": 78.874,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.8046062Z",
+              "qpc": 3988006298244,
+              "offsetMilliseconds": 79.3013,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.8046062Z",
+              "qpc": 3988006304938,
+              "offsetMilliseconds": 79.9707,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:28.8046062Z",
+              "qpc": 3988006305974,
+              "offsetMilliseconds": 80.0743,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:28.8061275Z",
+              "qpc": 3988006315437,
+              "offsetMilliseconds": 81.0206,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:28.8232342Z",
+              "qpc": 3988006486945,
+              "offsetMilliseconds": 98.1714,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "197a8ec79e064ac7b300f522af4ab97f",
+          "operation": "Register",
+          "role": 0,
+          "milliseconds": 81.3102,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 41340,
+              "utc": "2026-11-17T06:21:18.2308243Z",
+              "qpc": 3988500563783,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 41340,
+              "utc": "2026-11-17T06:21:18.2724029Z",
+              "qpc": 3988500987112,
+              "offsetMilliseconds": 42.3329,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2799184Z",
+              "qpc": 3988501057284,
+              "offsetMilliseconds": 49.3501,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 41340,
+              "utc": "2026-11-17T06:21:18.2799184Z",
+              "qpc": 3988501059486,
+              "offsetMilliseconds": 49.5703,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 41340,
+              "utc": "2026-11-17T06:21:18.2799184Z",
+              "qpc": 3988501059537,
+              "offsetMilliseconds": 49.5754,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2799184Z",
+              "qpc": 3988501061027,
+              "offsetMilliseconds": 49.7244,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2799184Z",
+              "qpc": 3988501062410,
+              "offsetMilliseconds": 49.8627,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2809173Z",
+              "qpc": 3988501065421,
+              "offsetMilliseconds": 50.1638,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2944345Z",
+              "qpc": 3988501199913,
+              "offsetMilliseconds": 63.613,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2944345Z",
+              "qpc": 3988501204178,
+              "offsetMilliseconds": 64.0395,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2944345Z",
+              "qpc": 3988501204518,
+              "offsetMilliseconds": 64.0735,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2944345Z",
+              "qpc": 3988501206803,
+              "offsetMilliseconds": 64.302,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:21:18.2944345Z",
+              "qpc": 3988501207157,
+              "offsetMilliseconds": 64.3374,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 41340,
+              "utc": "2026-11-17T06:21:18.2944345Z",
+              "qpc": 3988501209608,
+              "offsetMilliseconds": 64.5825,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 41340,
+              "utc": "2026-11-17T06:21:18.3121163Z",
+              "qpc": 3988501376885,
+              "offsetMilliseconds": 81.3102,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "9bc2e5a0418445009ab5be32ca7bc496",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "milliseconds": 24.5168,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8967171Z",
+              "qpc": 3988027217548,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8967171Z",
+              "qpc": 3988027220644,
+              "offsetMilliseconds": 0.3096,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8967171Z",
+              "qpc": 3988027221819,
+              "offsetMilliseconds": 0.4271,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8967171Z",
+              "qpc": 3988027222949,
+              "offsetMilliseconds": 0.5401,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8967171Z",
+              "qpc": 3988027222977,
+              "offsetMilliseconds": 0.5429,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8967171Z",
+              "qpc": 3988027225840,
+              "offsetMilliseconds": 0.8292,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8977205Z",
+              "qpc": 3988027226911,
+              "offsetMilliseconds": 0.9363,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8977205Z",
+              "qpc": 3988027230390,
+              "offsetMilliseconds": 1.2842,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.9102303Z",
+              "qpc": 3988027353673,
+              "offsetMilliseconds": 13.6125,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.9207340Z",
+              "qpc": 3988027456983,
+              "offsetMilliseconds": 23.9435,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.9207340Z",
+              "qpc": 3988027457233,
+              "offsetMilliseconds": 23.9685,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.9207340Z",
+              "qpc": 3988027459236,
+              "offsetMilliseconds": 24.1688,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.9207340Z",
+              "qpc": 3988027459727,
+              "offsetMilliseconds": 24.2179,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.9207340Z",
+              "qpc": 3988027461410,
+              "offsetMilliseconds": 24.3862,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.9207340Z",
+              "qpc": 3988027462716,
+              "offsetMilliseconds": 24.5168,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "dfa02827854747928b80019526e17ee2",
+          "operation": "Preflight",
+          "role": 0,
+          "milliseconds": 18.8626,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8771917Z",
+              "qpc": 3988027027394,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8781902Z",
+              "qpc": 3988027033382,
+              "offsetMilliseconds": 0.5988,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8781902Z",
+              "qpc": 3988027035176,
+              "offsetMilliseconds": 0.7782,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8781902Z",
+              "qpc": 3988027036570,
+              "offsetMilliseconds": 0.9176,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8781902Z",
+              "qpc": 3988027036603,
+              "offsetMilliseconds": 0.9209,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8781902Z",
+              "qpc": 3988027040588,
+              "offsetMilliseconds": 1.3194,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8791909Z",
+              "qpc": 3988027042091,
+              "offsetMilliseconds": 1.4697,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8791909Z",
+              "qpc": 3988027046486,
+              "offsetMilliseconds": 1.9092,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8942141Z",
+              "qpc": 3988027192972,
+              "offsetMilliseconds": 16.5578,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8952137Z",
+              "qpc": 3988027210301,
+              "offsetMilliseconds": 18.2907,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8952137Z",
+              "qpc": 3988027210559,
+              "offsetMilliseconds": 18.3165,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8962112Z",
+              "qpc": 3988027212177,
+              "offsetMilliseconds": 18.4783,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:30.8962112Z",
+              "qpc": 3988027212960,
+              "offsetMilliseconds": 18.5566,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8962112Z",
+              "qpc": 3988027214785,
+              "offsetMilliseconds": 18.7391,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:30.8962112Z",
+              "qpc": 3988027216020,
+              "offsetMilliseconds": 18.8626,
+              "detail": "Ok"
+            }
+          ]
+        },
+        {
+          "id": "a000d9eeb84c4ece9cfd713c697e2570",
+          "operation": "Command",
+          "role": 3,
+          "milliseconds": 18.781,
+          "result": "Ok",
+          "completeGatewayPath": true,
+          "stages": [
+            {
+              "stage": "client-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:43.1598484Z",
+              "qpc": 3988149850668,
+              "offsetMilliseconds": 0,
+              "detail": null
+            },
+            {
+              "stage": "client-write-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:43.1598484Z",
+              "qpc": 3988149853329,
+              "offsetMilliseconds": 0.2661,
+              "detail": null
+            },
+            {
+              "stage": "proxy-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1605328Z",
+              "qpc": 3988149858087,
+              "offsetMilliseconds": 0.7419,
+              "detail": null
+            },
+            {
+              "stage": "client-write-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:43.1605328Z",
+              "qpc": 3988149859509,
+              "offsetMilliseconds": 0.8841,
+              "detail": null
+            },
+            {
+              "stage": "client-response-begin",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:43.1605328Z",
+              "qpc": 3988149859546,
+              "offsetMilliseconds": 0.8878,
+              "detail": null
+            },
+            {
+              "stage": "proxy-forward-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1605328Z",
+              "qpc": 3988149860884,
+              "offsetMilliseconds": 1.0216,
+              "detail": null
+            },
+            {
+              "stage": "gateway-received",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1605328Z",
+              "qpc": 3988149862801,
+              "offsetMilliseconds": 1.2133,
+              "detail": null
+            },
+            {
+              "stage": "gateway-queued",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1605328Z",
+              "qpc": 3988149864548,
+              "offsetMilliseconds": 1.388,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1762556Z",
+              "qpc": 3988150019210,
+              "offsetMilliseconds": 16.8542,
+              "detail": null
+            },
+            {
+              "stage": "gateway-execute-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1762556Z",
+              "qpc": 3988150022890,
+              "offsetMilliseconds": 17.2222,
+              "detail": null
+            },
+            {
+              "stage": "gateway-send-begin",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1772644Z",
+              "qpc": 3988150023374,
+              "offsetMilliseconds": 17.2706,
+              "detail": "Ok"
+            },
+            {
+              "stage": "gateway-send-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1772644Z",
+              "qpc": 3988150026210,
+              "offsetMilliseconds": 17.5542,
+              "detail": "Ok"
+            },
+            {
+              "stage": "proxy-forward-end",
+              "pid": 47380,
+              "utc": "2026-11-17T06:20:43.1772644Z",
+              "qpc": 3988150026948,
+              "offsetMilliseconds": 17.628,
+              "detail": null
+            },
+            {
+              "stage": "client-response-headers",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:43.1782740Z",
+              "qpc": 3988150036654,
+              "offsetMilliseconds": 18.5986,
+              "detail": null
+            },
+            {
+              "stage": "client-end",
+              "pid": 27888,
+              "utc": "2026-11-17T06:20:43.1782740Z",
+              "qpc": 3988150038478,
+              "offsetMilliseconds": 18.781,
+              "detail": "Ok"
+            }
+          ]
+        }
+      ],
+      "planRetry": {
+        "milliseconds": 4934.3949,
+        "begin": {
+          "stage": "fixture-until-begin",
+          "id": null,
+          "operation": null,
+          "role": 0,
+          "detail": "explicit plan retries busy role startup without permanent suppression",
+          "pid": 47380,
+          "thread": 1,
+          "qpc": 3988266363733,
+          "utc": "2026-11-17T06:20:54.8110141Z"
+        },
+        "end": {
+          "stage": "fixture-until-end",
+          "id": null,
+          "operation": null,
+          "role": 0,
+          "detail": "explicit plan retries busy role startup without permanent suppression",
+          "pid": 47380,
+          "thread": 1,
+          "qpc": 3988315707682,
+          "utc": "2026-11-17T06:20:59.7453110Z"
+        }
+      }
+    }
+  },
+  "historicalTimeouts": {
+    "planStartup": "Not reproduced; first instrumented retry 14671ms within original 20000ms gate. Historical timeout cause remains unconfirmed.",
+    "tenPlayerGap": "Historical 55368ms gap not reproduced; current ten passes. No historical CLR suspend/resume or external OS sample available."
+  },
+  "fiftyFailure": {
+    "role": 10,
+    "chain": [
+      {
+        "sequence": 7,
+        "result": "Blocked",
+        "goal": [
+          21,
+          21
+        ],
+        "target": 65,
+        "beginFixtureMs": 19962,
+        "endFixtureMs": 30605,
+        "finalPosition": [
+          9,
+          8
+        ]
+      },
+      {
+        "sequence": 8,
+        "result": "Unreachable",
+        "goal": [
+          9,
+          12
+        ],
+        "target": 92,
+        "beginFixtureMs": 33486,
+        "endFixtureMs": 40484,
+        "finalPosition": [
+          9,
+          10
+        ]
+      },
+      {
+        "sequence": 9,
+        "result": "TimedOut",
+        "goal": [
+          20,
+          12
+        ],
+        "target": 217,
+        "beginFixtureMs": 49305,
+        "endFixtureMs": 66396,
+        "finalPosition": [
+          18,
+          8
+        ]
+      }
+    ],
+    "trigger": "Original three consecutive gameplay rejection stop",
+    "uniqueNavigationRootCause": "Not established",
+    "clock": "All begin/end/observation times here use combat-trace elapsedMs fixture clock, not metrics observation duration.",
+    "targetEvidence": [
+      {
+        "target": 65,
+        "observations": [
+          {
+            "fixtureElapsedMs": 19948,
+            "observerRole": 10,
+            "x": 21,
+            "y": 21
+          },
+          {
+            "fixtureElapsedMs": 21867,
+            "observerRole": 20,
+            "x": 21,
+            "y": 21
+          },
+          {
+            "fixtureElapsedMs": 26518,
+            "observerRole": 16,
+            "x": 21,
+            "y": 21
+          },
+          {
+            "fixtureElapsedMs": 29828,
+            "observerRole": 33,
+            "x": 22,
+            "y": 22
+          },
+          {
+            "fixtureElapsedMs": 32234,
+            "observerRole": 24,
+            "x": 22,
+            "y": 22
+          },
+          {
+            "fixtureElapsedMs": 34965,
+            "observerRole": 11,
+            "x": 22,
+            "y": 22
+          },
+          {
+            "fixtureElapsedMs": 40455,
+            "observerRole": 9,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 40656,
+            "observerRole": 16,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 42821,
+            "observerRole": 22,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 43630,
+            "observerRole": 48,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 43752,
+            "observerRole": 52,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 45839,
+            "observerRole": 8,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 45918,
+            "observerRole": 11,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 46654,
+            "observerRole": 33,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 49724,
+            "observerRole": 21,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 50157,
+            "observerRole": 36,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 51933,
+            "observerRole": 35,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 55232,
+            "observerRole": 30,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 55404,
+            "observerRole": 38,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 55779,
+            "observerRole": 52,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 55933,
+            "observerRole": 7,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 56072,
+            "observerRole": 13,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 56404,
+            "observerRole": 25,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 57082,
+            "observerRole": 45,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 57222,
+            "observerRole": 50,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "fixtureElapsedMs": 57909,
+            "observerRole": 16,
+            "x": 22,
+            "y": 22
+          },
+          {
+            "fixtureElapsedMs": 58502,
+            "observerRole": 37,
+            "x": 22,
+            "y": 22
+          },
+          {
+            "fixtureElapsedMs": 59081,
+            "observerRole": 6,
+            "x": 21,
+            "y": 21
+          },
+          {
+            "fixtureElapsedMs": 59485,
+            "observerRole": 18,
+            "x": 21,
+            "y": 21
+          },
+          {
+            "fixtureElapsedMs": 60245,
+            "observerRole": 41,
+            "x": 21,
+            "y": 20
+          },
+          {
+            "fixtureElapsedMs": 60710,
+            "observerRole": 53,
+            "x": 21,
+            "y": 20
+          },
+          {
+            "fixtureElapsedMs": 60965,
+            "observerRole": 8,
+            "x": 21,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 61260,
+            "observerRole": 15,
+            "x": 21,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 61682,
+            "observerRole": 31,
+            "x": 21,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 61966,
+            "observerRole": 43,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 62042,
+            "observerRole": 46,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 62535,
+            "observerRole": 9,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 63409,
+            "observerRole": 34,
+            "x": 20,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 63580,
+            "observerRole": 36,
+            "x": 20,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 64066,
+            "observerRole": 50,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 64317,
+            "observerRole": 54,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 64549,
+            "observerRole": 13,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 64922,
+            "observerRole": 22,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 65141,
+            "observerRole": 30,
+            "x": 20,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 65373,
+            "observerRole": 35,
+            "x": 20,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 65652,
+            "observerRole": 45,
+            "x": 20,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 65963,
+            "observerRole": 50,
+            "x": 20,
+            "y": 19
+          },
+          {
+            "fixtureElapsedMs": 66740,
+            "observerRole": 16,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 67112,
+            "observerRole": 24,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 67985,
+            "observerRole": 47,
+            "x": 21,
+            "y": 18
+          },
+          {
+            "fixtureElapsedMs": 68298,
+            "observerRole": 5,
+            "x": 21,
+            "y": 18
+          }
+        ]
+      },
+      {
+        "target": 92,
+        "observations": [
+          {
+            "fixtureElapsedMs": 15417,
+            "observerRole": 6,
+            "x": 11,
+            "y": 17
+          },
+          {
+            "fixtureElapsedMs": 16750,
+            "observerRole": 9,
+            "x": 11,
+            "y": 17
+          },
+          {
+            "fixtureElapsedMs": 16938,
+            "observerRole": 10,
+            "x": 11,
+            "y": 17
+          },
+          {
+            "fixtureElapsedMs": 18305,
+            "observerRole": 8,
+            "x": 11,
+            "y": 17
+          },
+          {
+            "fixtureElapsedMs": 19995,
+            "observerRole": 11,
+            "x": 10,
+            "y": 16
+          },
+          {
+            "fixtureElapsedMs": 20073,
+            "observerRole": 14,
+            "x": 10,
+            "y": 16
+          },
+          {
+            "fixtureElapsedMs": 20820,
+            "observerRole": 38,
+            "x": 10,
+            "y": 16
+          },
+          {
+            "fixtureElapsedMs": 20991,
+            "observerRole": 44,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21225,
+            "observerRole": 48,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21241,
+            "observerRole": 49,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21255,
+            "observerRole": 50,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21271,
+            "observerRole": 51,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21286,
+            "observerRole": 52,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21318,
+            "observerRole": 54,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21333,
+            "observerRole": 5,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21676,
+            "observerRole": 15,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21724,
+            "observerRole": 18,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 21929,
+            "observerRole": 22,
+            "x": 9,
+            "y": 15
+          },
+          {
+            "fixtureElapsedMs": 22054,
+            "observerRole": 29,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "fixtureElapsedMs": 22258,
+            "observerRole": 32,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "fixtureElapsedMs": 22319,
+            "observerRole": 35,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "fixtureElapsedMs": 22459,
+            "observerRole": 41,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "fixtureElapsedMs": 22490,
+            "observerRole": 43,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "fixtureElapsedMs": 22867,
+            "observerRole": 7,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "fixtureElapsedMs": 23927,
+            "observerRole": 37,
+            "x": 9,
+            "y": 13
+          },
+          {
+            "fixtureElapsedMs": 24177,
+            "observerRole": 40,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 24237,
+            "observerRole": 42,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 24283,
+            "observerRole": 45,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 24316,
+            "observerRole": 46,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 24657,
+            "observerRole": 6,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 24737,
+            "observerRole": 9,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 25111,
+            "observerRole": 20,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 25142,
+            "observerRole": 21,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 25376,
+            "observerRole": 27,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 25438,
+            "observerRole": 31,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 25626,
+            "observerRole": 39,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 26205,
+            "observerRole": 8,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 26252,
+            "observerRole": 11,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 26596,
+            "observerRole": 20,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 26968,
+            "observerRole": 31,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 27434,
+            "observerRole": 47,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 27980,
+            "observerRole": 14,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 28120,
+            "observerRole": 22,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 28445,
+            "observerRole": 36,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 29207,
+            "observerRole": 15,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 30108,
+            "observerRole": 44,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 30278,
+            "observerRole": 48,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 31878,
+            "observerRole": 12,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 32143,
+            "observerRole": 21,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 32189,
+            "observerRole": 23,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 32312,
+            "observerRole": 26,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 32558,
+            "observerRole": 30,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 33472,
+            "observerRole": 10,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 33719,
+            "observerRole": 16,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 33750,
+            "observerRole": 17,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 34153,
+            "observerRole": 30,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 34454,
+            "observerRole": 40,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 34685,
+            "observerRole": 51,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 34731,
+            "observerRole": 52,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 35644,
+            "observerRole": 28,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 35689,
+            "observerRole": 30,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 35738,
+            "observerRole": 32,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 35920,
+            "observerRole": 34,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 36012,
+            "observerRole": 38,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 36635,
+            "observerRole": 7,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 36837,
+            "observerRole": 13,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 37211,
+            "observerRole": 24,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 37258,
+            "observerRole": 25,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 37476,
+            "observerRole": 30,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 37553,
+            "observerRole": 33,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 37632,
+            "observerRole": 36,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 37802,
+            "observerRole": 42,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 38255,
+            "observerRole": 6,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 38767,
+            "observerRole": 20,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 39338,
+            "observerRole": 30,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 39477,
+            "observerRole": 33,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 39817,
+            "observerRole": 43,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 40113,
+            "observerRole": 49,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 40222,
+            "observerRole": 54,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 40238,
+            "observerRole": 5,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 40517,
+            "observerRole": 11,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 40766,
+            "observerRole": 19,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 40798,
+            "observerRole": 20,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 41218,
+            "observerRole": 31,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 41265,
+            "observerRole": 33,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 41375,
+            "observerRole": 39,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 41422,
+            "observerRole": 41,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 41734,
+            "observerRole": 47,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 41966,
+            "observerRole": 50,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 42494,
+            "observerRole": 12,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 42712,
+            "observerRole": 18,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 42777,
+            "observerRole": 21,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 43163,
+            "observerRole": 33,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 43209,
+            "observerRole": 35,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 43335,
+            "observerRole": 40,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 43583,
+            "observerRole": 45,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 43598,
+            "observerRole": 46,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 44466,
+            "observerRole": 23,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 45714,
+            "observerRole": 53,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 45871,
+            "observerRole": 9,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 46075,
+            "observerRole": 14,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 46106,
+            "observerRole": 15,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 46248,
+            "observerRole": 19,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 46358,
+            "observerRole": 26,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 47121,
+            "observerRole": 51,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 47506,
+            "observerRole": 10,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 47769,
+            "observerRole": 16,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 47802,
+            "observerRole": 17,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 48143,
+            "observerRole": 27,
+            "x": 9,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 48158,
+            "observerRole": 28,
+            "x": 9,
+            "y": 12
+          }
+        ]
+      },
+      {
+        "target": 217,
+        "observations": [
+          {
+            "fixtureElapsedMs": 47432,
+            "observerRole": 8,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 47506,
+            "observerRole": 10,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 47769,
+            "observerRole": 16,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 47802,
+            "observerRole": 17,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 48113,
+            "observerRole": 26,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 48143,
+            "observerRole": 27,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 48158,
+            "observerRole": 28,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 48872,
+            "observerRole": 49,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 49230,
+            "observerRole": 7,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 49260,
+            "observerRole": 8,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 50018,
+            "observerRole": 30,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 50157,
+            "observerRole": 36,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 50794,
+            "observerRole": 52,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 50838,
+            "observerRole": 54,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 51132,
+            "observerRole": 13,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 51558,
+            "observerRole": 24,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 51699,
+            "observerRole": 29,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 51856,
+            "observerRole": 33,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 52151,
+            "observerRole": 39,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 52257,
+            "observerRole": 44,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 52319,
+            "observerRole": 48,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 52692,
+            "observerRole": 8,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 53018,
+            "observerRole": 19,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 54580,
+            "observerRole": 9,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 54656,
+            "observerRole": 12,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 54934,
+            "observerRole": 21,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 55264,
+            "observerRole": 31,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 55390,
+            "observerRole": 37,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 55483,
+            "observerRole": 41,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 55810,
+            "observerRole": 53,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 55903,
+            "observerRole": 6,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 56136,
+            "observerRole": 15,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 56404,
+            "observerRole": 25,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 56773,
+            "observerRole": 35,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 57501,
+            "observerRole": 5,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 57641,
+            "observerRole": 11,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 58033,
+            "observerRole": 22,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 58252,
+            "observerRole": 25,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 58360,
+            "observerRole": 31,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 58719,
+            "observerRole": 43,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 58799,
+            "observerRole": 46,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 59234,
+            "observerRole": 11,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 59516,
+            "observerRole": 20,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 59669,
+            "observerRole": 25,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 59855,
+            "observerRole": 30,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 60088,
+            "observerRole": 36,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 60396,
+            "observerRole": 45,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 60631,
+            "observerRole": 50,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 60899,
+            "observerRole": 7,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 61135,
+            "observerRole": 13,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 62591,
+            "observerRole": 11,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 62856,
+            "observerRole": 16,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 63148,
+            "observerRole": 25,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 63286,
+            "observerRole": 30,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 64861,
+            "observerRole": 20,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 64984,
+            "observerRole": 24,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 65452,
+            "observerRole": 37,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 65544,
+            "observerRole": 39,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 65716,
+            "observerRole": 47,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 66291,
+            "observerRole": 6,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 66412,
+            "observerRole": 11,
+            "x": 20,
+            "y": 12
+          },
+          {
+            "fixtureElapsedMs": 66800,
+            "observerRole": 18,
+            "x": 20,
+            "y": 12
+          }
+        ]
+      }
+    ],
+    "interpretation": "Target 65 moved from (21,21) to (22,22) before the first rejection. Target 92 was repeatedly observed at (9,12) through the second rejection; target 217 repeatedly remained at (20,12) throughout the third attempt. Static-goal navigation alone does not explain all three failures. No per-step route expansions/blocker identities were captured; do not infer one unique pathfinding or collision cause."
+  },
+  "observerCoverage": {
+    "ten": "258 records, max polling gap 332.1571ms",
+    "fifty": "Partial only; first sample 2026-11-17T06:17:42.9939741Z, runtime began near 06:16:55Z",
+    "functionalDiagnostic": "Started late and did not cover plan-start window"
+  },
+  "limitations": [
+    "Opt-in trace writer allocates and serializes records; timings include diagnostic overhead.",
+    "16 MiB is a flush-batch stop threshold, not an exact byte cap; queue is capped at 8192 entries.",
+    "Managed sampler gap and GC collection deltas do not prove GC suspension.",
+    "External observer reads thread state without debugger attach or suspension; sampling still costs CPU and timings are local diagnostics.",
+    "CLR GC ETW logman start was denied access; no CLR suspension/restart events captured."
+  ],
+  "functionalSlowWindow": "Heartbeat 4122.0343ms and subsequent List 2868.2491ms both completed Ok. Both processes have second-scale sampler gaps; service-loop and gateway-tick gaps corroborate lack of timely progress. GC counters did not increase during this slow window and thread-pool availability remained ample. The sampler can itself be delayed by writer/I/O; without CLR suspension or external thread samples covering this window, the underlying cause remains unknown.",
+  "artifactSemantics": "CompleteGatewayPaths is structural event coverage for that correlation, not zero loss. Draining/rejected requests and killed processes can lack stages. Fifty observer is partial; functionalDiagnostic observer missed plan window."
+}

@@ -1,0 +1,7 @@
+PS5 AST PASS: tests\dummy-player\Test-GcRuntime.ps1
+PS5 AST PASS: tests\dummy-player\Run-GameplayTests.ps1
+PS5 AST PASS: tests\dummy-player\Test-BotPackage.ps1
+PS5 AST PASS: build\Build-BotService.ps1
+EXPECTED REJECTION: tests\dummy-player\Test-GcRuntime.ps1 Workstation
+EXPECTED REJECTION: tests\dummy-player\Run-GameplayTests.ps1 Default
+EXPECTED REJECTION: tests\dummy-player\Run-GameplayTests.ps1 Workstation

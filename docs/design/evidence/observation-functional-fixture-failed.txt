@@ -1,0 +1,225 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-bdd17ae7c59b41239e2a26280b2fc83a\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-bdd17ae7c59b41239e2a26280b2fc83a\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-bdd17ae7c59b41239e2a26280b2fc83a\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-bdd17ae7c59b41239e2a26280b2fc83a\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-bdd17ae7c59b41239e2a26280b2fc83a\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-bdd17ae7c59b41239e2a26280b2fc83a
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok shipped example passes structural validation: bots.example.json
+ok shipped example passes structural validation: bots.gameplay.example.json
+ok cyclic NPC graph fails preflight
+ok ordinary internal NPC loop rejects calls without approved context
+ok NPC GiveGold cannot become farming income
+ok receipt NpcOpen
+ok runtime blocks changed unauthorized NPC actions before gift
+ok actual ordinary NPC loop detects repeat within approved context
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok approved ordinary NPC fee executes state=Succeeded code=Ok
+ok NPC fee debits ordinary gold
+ok receipt NpcOpen
+ok approved fee and explicit-route NPC teleport execute state=Succeeded code=Ok
+ok ordinary teleport reaches approved point with one fee
+ok server enforces hunt map quota even if controller bypasses scheduler
+ok receipt Equip
+ok ordinary warrior equipment state=Succeeded code=Ok
+ok receipt MoveTo
+ok bounded ordinary movement to 5,4 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok approved shop entry uses real NPC call state=Succeeded code=Ok
+ok receipt Sell
+ok changed stack cannot be sold using stale item ref
+ok ordinary NPC sale succeeds state=Succeeded code=Ok
+ok same sale envelope returns original receipt state=Succeeded code=Ok
+ok duplicate sale creates no gold or item delta
+ok changed body with identical command ID rejected
+ok receipt Sell
+ok locked sale item preserved
+ok configured supply is beyond first 32 shop goods
+ok bounded snapshot retains configured supplies regardless of shop order
+ok receipt Buy
+ok ordinary supply purchase state=Succeeded code=Ok
+ok supply item and gold deltas match ordinary price
+ok receipt Buy
+ok stale NPC quote rejected
+ok receipt MoveTo
+ok bounded ordinary movement to 5,5 state=Succeeded code=Ok
+ok receipt NpcOpen
+ok open real repair page state=Succeeded code=Ok
+ok receipt Repair
+ok ordinary repair succeeds state=Succeeded code=Ok
+ok repair uses ordinary durability and gold rules
+ok receipt Consign
+ok ordinary market consignment state=Succeeded code=Ok
+ok consign transfers actual inventory quantity
+ok receipt CancelConsign
+ok partial own listing cancellation state=Succeeded code=Ok
+ok listing remainder preserved
+ok real socket human buyer spawns
+ok management counts socket humans separately from internal bots
+ok observation connections are not counted as additional player entities
+ok disconnected observers leave management population counts
+ok ordinary human NPC entry remains available without bot traversal context
+ok human buys bot listing through ordinary market path
+ok receipt CollectMail
+ok bot collects ordinary market sale mail state=Succeeded code=Ok
+ok market proceeds reach spendable gold after ordinary tax
+ok receipt Consign
+ok listing for full-bag cancellation state=Succeeded code=Ok
+ok full inventory cannot receive canceled listing
+ok receipt CancelConsign
+ok ordinary full-bag cancel succeeds via mail state=Succeeded code=Ok
+ok canceled listing transfers exactly once to ordinary mail
+ok receipt CancelConsign
+ok removed listing cannot create a second cancellation mail
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok crowded candidate fixture spawn
+ok distant candidate coexists with crowded local drops
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok nearby candidates remain visible across partial distant slices
+ok local and rotating discovery do not duplicate candidates
+ok candidate snapshot remains bounded
+ok rotating crowded-cell cursor eventually includes every candidate
+System.Exception: FAIL: local priority preserves distant rotating discovery under crowding
+   在 GameplayTests.Assert(Boolean b, String message) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 33
+   在 GameplayTests.BoundsAndRecovery() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 220
+   在 GameplayTests.Main(String[] args) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 537
+[2026年11月17日 2:04:45]: Bot checkpoint: snapshot=6ms commit+backup=7ms
+[2026年11月17日 2:04:45]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 2:04:45]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 2:04:45]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 2:04:45]: [Connection] IP Address:127.0.0.1
+[2026年11月17日 2:04:45]: [Connection] IP Address:127.0.0.1
+Gameplay fixture failed.
+At E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1:54 char:32
++     if ($LASTEXITCODE -ne 0) { throw 'Gameplay fixture failed.' }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Gameplay fixture failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Gameplay fixture failed.
+ 

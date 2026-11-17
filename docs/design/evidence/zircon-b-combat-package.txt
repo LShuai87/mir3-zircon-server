@@ -1,0 +1,14 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-19726a2b9a7c4d22b2bdb5057cf5190e\BotService\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-19726a2b9a7c4d22b2bdb5057cf5190e\BotService\BotService.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-19726a2b9a7c4d22b2bdb5057cf5190e\Server\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-19726a2b9a7c4d22b2bdb5057cf5190e\Server\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-19726a2b9a7c4d22b2bdb5057cf5190e\Server\Server.exe
+
+  GcRuntimeProbe -> C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-19726a2b9a7c4d22b2bdb5057cf5190e\Diagnostics\GcRuntimeProbe.exe
+Package root: C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-19726a2b9a7c4d22b2bdb5057cf5190e

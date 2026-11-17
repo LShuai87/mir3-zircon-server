@@ -1,0 +1,152 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6d3736b9d4e44783a4a525d5bc8f2ba4\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6d3736b9d4e44783a4a525d5bc8f2ba4\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6d3736b9d4e44783a4a525d5bc8f2ba4\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6d3736b9d4e44783a4a525d5bc8f2ba4\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6d3736b9d4e44783a4a525d5bc8f2ba4\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6d3736b9d4e44783a4a525d5bc8f2ba4
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok combat configuration preflights: 
+ok combat configuration activates
+ok combat independent service registers
+ok combat independent service activates configuration
+ok 50 combat brains and ordinary roles online
+COMBAT WINDOW: elapsedMs=15002 kills=8 pickedUp=6
+COMBAT WINDOW: elapsedMs=30009 kills=37 pickedUp=35
+System.InvalidOperationException: 使用 JSON JavaScriptSerializer 进行序列化或反序列化时出错。字符串的长度超过了为 maxJsonLength 属性设置的值。
+   在 System.Web.Script.Serialization.JavaScriptSerializer.Serialize(Object obj, StringBuilder output, SerializationFormat serializationFormat)
+   在 System.Web.Script.Serialization.JavaScriptSerializer.Serialize(Object obj, SerializationFormat serializationFormat)
+   在 GameplayTests.CombatLoad() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\CombatLoadTests.cs:行号 190
+   在 GameplayTests.Main(String[] args) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 679
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=5ms commit+backup=7ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+PROXY ERROR: System.Net.WebException: 基础连接已经关闭: 接收时发生错误。 ---> System.IO.IOException: 无法从传输连接中读取数据: 远程主机强迫关闭了一个现有的连接。。 ---> System.Net.Sockets.SocketException: 远程主机强迫关闭了一个现有的连接。
+   在 System.Net.Sockets.NetworkStream.Read(Byte[] buffer, Int32 offset, Int32 size)
+   --- 内部异常堆栈跟踪的结尾 ---
+   在 System.Net.Sockets.NetworkStream.Read(Byte[] buffer, Int32 offset, Int32 size)
+   在 System.Net.PooledStream.Read(Byte[] buffer, Int32 offset, Int32 size)
+   在 System.Net.Connection.SyncRead(HttpWebRequest request, Boolean userRetrievedStream, Boolean probeRead)
+   --- 内部异常堆栈跟踪的结尾 ---
+   在 System.Net.HttpWebRequest.GetResponse()
+   在 GameplayTests.FaultProxy.Loop() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 541
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=4ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=153ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=87ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=51ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=4ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=18ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:01]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=4ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=10ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 3:51:02]: Bot checkpoint: snapshot=0ms commit+backup=6ms
+Gameplay fixture failed.
+At E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1:54 char:32
++     if ($LASTEXITCODE -ne 0) { throw 'Gameplay fixture failed.' }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Gameplay fixture failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Gameplay fixture failed.
+ 

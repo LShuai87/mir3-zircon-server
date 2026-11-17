@@ -1,0 +1,4 @@
+ServerGC=False CPUs=16 CLR=4.0.30319.42000
+GC gen=0 elapsedMs=0.10490000000000001
+GC gen=1 elapsedMs=0.044700000000000004
+GC gen=2 elapsedMs=0.0329

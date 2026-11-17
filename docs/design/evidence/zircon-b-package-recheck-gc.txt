@@ -1,0 +1,4 @@
+VALID STRUCTURE: bots.example.json
+VALID STRUCTURE: bots.gameplay.example.json
+BotService assembly references: mscorlib, BotContracts, System, System.Core, System.Configuration, System.Web.Extensions
+PASS: independent references, paired contracts, executable and policy assets.

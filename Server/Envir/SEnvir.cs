@@ -529,6 +529,7 @@ namespace Server.Envir
 
         public static DBCollection<AccountInfo> AccountInfoList;
         public static DBCollection<CharacterInfo> CharacterInfoList;
+        public static DBCollection<BotCharacterInfo> BotCharacterInfoList;
         public static DBCollection<CharacterBeltLink> BeltLinkList;
         public static DBCollection<AutoPotionLink> AutoPotionLinkList;
         public static DBCollection<UserItem> UserItemList;
@@ -641,6 +642,8 @@ namespace Server.Envir
 
             AccountInfoList = Session.GetCollection<AccountInfo>();
             CharacterInfoList = Session.GetCollection<CharacterInfo>();
+            BotCharacterInfoList = Session.GetCollection<BotCharacterInfo>();
+            Server.Bots.BotIdentity.ReconcileLoaded();
             BeltLinkList = Session.GetCollection<CharacterBeltLink>();
             AutoPotionLinkList = Session.GetCollection<AutoPotionLink>();
             UserItemList = Session.GetCollection<UserItem>();
@@ -1029,7 +1032,7 @@ namespace Server.Envir
             Now = DateTime.MinValue;
 
             Session = null;
-
+            BotCharacterInfoList = null;
 
             MapInfoList = null;
             SafeZoneInfoList = null;
@@ -1081,6 +1084,7 @@ namespace Server.Envir
             StartWebServer();
 
             Started = NetworkStarted;
+            if (Started) Server.Bots.BotHost.Start();
             
             int count = 0, loopCount = 0;
             DateTime nextCount = Now.AddSeconds(1), UserCountTime = Now.AddMinutes(5), saveTime;
@@ -1101,6 +1105,7 @@ namespace Server.Envir
 
                 try
                 {
+                    Server.Bots.BotHost.Pump();
                     SConnection connection;
                     while (!NewConnections.IsEmpty)
                     {
@@ -1240,6 +1245,8 @@ namespace Server.Envir
                         {
                             if (!WebCommandQueue.TryDequeue(out WebCommand webCommand)) continue;
 
+                            if (webCommand.Account == null || webCommand.Account.ControlMode != AccountControlMode.Human) continue;
+
                             switch (webCommand.Command)
                             {
                                 case CommandType.None:
@@ -1314,6 +1321,9 @@ namespace Server.Envir
                 }
             }
 
+            Server.Bots.BotHost.BeginDrain();
+            while (Saving) Thread.Sleep(1); // Finish any existing save before bot cleanup mutates player state.
+            Server.Bots.BotHost.Stop(); // Revoke and drain before final user-data snapshot.
             StopWebServer();
             StopNetwork();
 
@@ -1326,6 +1336,23 @@ namespace Server.Envir
             StopEnvir();
         }
         
+        // Provisioning checkpoints serialize with the ordinary snapshot/commit worker.
+        internal static bool BotCheckpoint()
+        {
+            if (Session == null || Saving) return false;
+            Saving = true;
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            try
+            {
+                Session.Save(false);
+                long snapshot = watch.ElapsedMilliseconds;
+                Session.Commit(); // Includes the normal MirDB backup when enabled.
+                Log("Bot checkpoint: snapshot=" + snapshot + "ms commit+backup=" + (watch.ElapsedMilliseconds - snapshot) + "ms");
+                return true;
+            }
+            finally { Saving = false; }
+        }
+
         private static void Save()
         {
             if (Session == null) return;
@@ -2783,7 +2810,7 @@ namespace Server.Envir
             }
 
 
-            if (account == null)
+            if (account == null || account.ControlMode != AccountControlMode.Human)
             {
                 con.Enqueue(new S.Login { Result = LoginResult.AccountNotExists });
                 return;
@@ -3027,7 +3054,7 @@ namespace Server.Envir
                 }
 
 
-            if (account == null)
+            if (account == null || account.ControlMode != AccountControlMode.Human)
             {
                 con.Enqueue(new S.ChangePassword { Result = ChangePasswordResult.AccountNotFound });
                 return;
@@ -3097,7 +3124,7 @@ namespace Server.Envir
                     break;
                 }
 
-            if (account == null)
+            if (account == null || account.ControlMode != AccountControlMode.Human)
             {
                 con.Enqueue(new S.RequestPasswordReset { Result = RequestPasswordResetResult.AccountNotFound });
                 return;
@@ -3142,7 +3169,7 @@ namespace Server.Envir
                     break;
                 }
             
-            if (account == null)
+            if (account == null || account.ControlMode != AccountControlMode.Human)
             {
                 con.Enqueue(new S.ResetPassword { Result = ResetPasswordResult.AccountNotFound });
                 return;
@@ -3179,7 +3206,7 @@ namespace Server.Envir
                     break;
                 }
 
-            if (account == null)
+            if (account == null || account.ControlMode != AccountControlMode.Human)
             {
                 con.Enqueue(new S.Activation { Result = ActivationResult.AccountNotFound });
                 return;
@@ -3214,7 +3241,7 @@ namespace Server.Envir
                     break;
                 }
 
-            if (account == null)
+            if (account == null || account.ControlMode != AccountControlMode.Human)
             {
                 con.Enqueue(new S.RequestActivationKey { Result = RequestActivationKeyResult.AccountNotFound });
                 return;
@@ -3238,6 +3265,7 @@ namespace Server.Envir
 
         public static void NewCharacter(C.NewCharacter p, SConnection con)
         {
+            if (con.Account == null || con.Account.ControlMode != AccountControlMode.Human) return;
             if (!Config.AllowNewCharacter)
             {
                 con.Enqueue(new S.NewCharacter { Result = NewCharacterResult.Disabled });
@@ -3395,6 +3423,7 @@ namespace Server.Envir
         }
         public static void DeleteCharacter(C.DeleteCharacter p, SConnection con)
         {
+            if (con.Account == null || con.Account.ControlMode != AccountControlMode.Human) return;
             if (!Config.AllowDeleteCharacter)
             {
                 con.Enqueue(new S.DeleteCharacter { Result = DeleteCharacterResult.Disabled });
@@ -3422,6 +3451,7 @@ namespace Server.Envir
         }
         public static void StartGame(C.StartGame p, SConnection con)
         {
+            if (con.Account == null || con.Account.ControlMode != AccountControlMode.Human) return;
             if (!Config.AllowStartGame)
             {
                 con.Enqueue(new S.StartGame { Result = StartGameResult.Disabled });

@@ -1,0 +1,45 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-0374dc844c054bd6bcc83e32ab0c4e07\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-0374dc844c054bd6bcc83e32ab0c4e07\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-0374dc844c054bd6bcc83e32ab0c4e07\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-0374dc844c054bd6bcc83e32ab0c4e07\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-0374dc844c054bd6bcc83e32ab0c4e07\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-0374dc844c054bd6bcc83e32ab0c4e07
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok combat configuration preflights: 
+ok combat configuration activates
+ok combat independent service registers
+ok combat independent service activates configuration
+ok 1 combat brains and ordinary roles online
+COMBAT WINDOW: elapsedMs=15013 kills=2 pickedUp=2
+COMBAT WINDOW: elapsedMs=30005 kills=3 pickedUp=3
+COMBAT WINDOW: elapsedMs=45001 kills=5 pickedUp=5
+ok every combat role makes repeated ordinary kills
+ok every combat role picks up repeated real combat drops
+ok every combat role completes at least two distinct successful loot commands
+ok every combat role kills and picks up in second half of observation period
+ok synthetic player/monster/gateway slices meet local p95 50ms and max 1000ms guard (not target SLO)
+ok synthetic HTTP p95 meets local 1000ms guard
+ok combat full isolated MirDB checkpoint
+ok combat service unregisters and exits
+ok combat ordinary roles clean up after unregister
+ok combat independent service exits with code zero
+COMBAT METRICS: {"status":"passed","failure":null,"httpMetricsScope":"whole control session including startup and cleanup","roles":1,"requestedSeconds":60,"mode":"synthetic-sustained-ordinary-combat","serverGC":true,"durationMilliseconds":60010,"includingCleanupMilliseconds":62145,"spawned":8,"kills":7,"lastHalfKills":4,"perRole":[{"CharacterId":5,"Kills":7,"PickedUp":8,"PickupActions":7,"LastPickupActionMilliseconds":52779,"InventoryCount":8,"LastKillMilliseconds":52437,"LastPickupMilliseconds":52779}],"killWindows":[2,1,2,2],"requests":299,"responseBytes":361174,"maxResponseBytes":2783,"p95RoundTripMilliseconds":16.9007,"p95PlayerMonsterGatewaySliceMilliseconds":0.29050000000000004,"maxPlayerMonsterGatewaySliceMilliseconds":22.0085,"hostCpuMilliseconds":4171.875,"botCpuMilliseconds":359.375,"hostWorkingSet":164700160,"botWorkingSet":32362496,"gen0Collections":1,"gen1Collections":0,"gen2Collections":0,"checkpointMilliseconds":5.5680000000000005,"cleanExit":true,"cleanRoles":true,"limitations":"24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."}
+PASS: 25 B gameplay assertions using isolated real maps, rules and assets.
+Isolated fixture retained: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-0374dc844c054bd6bcc83e32ab0c4e07

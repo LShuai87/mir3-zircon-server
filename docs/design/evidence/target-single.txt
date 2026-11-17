@@ -1,0 +1,55 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6e58473d91e04da89eb80820c296e766\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6e58473d91e04da89eb80820c296e766\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6e58473d91e04da89eb80820c296e766\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6e58473d91e04da89eb80820c296e766\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6e58473d91e04da89eb80820c296e766\service\BotService.exe
+Gameplay fixture GC mode: Server; requestedGCNoAffinitize: True; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-6e58473d91e04da89eb80820c296e766
+FIXTURE RUNTIME: serverGC=True processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok combat configuration preflights: 
+ok combat configuration activates
+ok combat independent service registers
+ok combat independent service activates configuration
+ok 1 combat brains and ordinary roles online
+COMBAT WINDOW: elapsedMs=15011 kills=2 pickedUp=2
+COMBAT WINDOW: elapsedMs=30005 kills=3 pickedUp=3
+COMBAT WINDOW: elapsedMs=45008 kills=3 pickedUp=3
+COMBAT WINDOW: elapsedMs=60000 kills=3 pickedUp=3
+ok every combat role makes repeated ordinary kills
+ok every combat role picks up repeated real combat drops
+ok every combat role completes at least two distinct successful loot commands
+COMBAT METRICS: {"status":"failed","failure":"System.Exception: FAIL: every combat role kills and picks up in second half of observation period\r\n   在 GameplayTests.Assert(Boolean b, String message) 位置 E:\\workspace\\mir3-zircon-server\\tests\\dummy-player\\GameplayTests.cs:行号 33\r\n   在 GameplayTests.CombatLoad() 位置 E:\\workspace\\mir3-zircon-server\\tests\\dummy-player\\CombatLoadTests.cs:行号 171","failureArtifact":"combat-failure.log","httpMetricsScope":"whole control session including startup and cleanup","roles":1,"requestedSeconds":60,"mode":"synthetic-sustained-ordinary-combat","serverGC":true,"durationMilliseconds":60015,"includingCleanupMilliseconds":60047,"spawned":4,"kills":3,"lastHalfKills":0,"perRole":[{"CharacterId":5,"Kills":3,"PickedUp":3,"PickupActions":3,"LastPickupActionMilliseconds":20766,"InventoryCount":3,"LastKillMilliseconds":20704,"LastPickupMilliseconds":20765}],"killWindows":[2,1,0,0,0],"requests":1040,"responseBytes":1648794,"maxResponseBytes":2783,"p95RoundTripMilliseconds":17.238300000000002,"p95PlayerMonsterGatewaySliceMilliseconds":1.1349,"maxPlayerMonsterGatewaySliceMilliseconds":23.4483,"hostCpuMilliseconds":6078.125,"botCpuMilliseconds":781.25,"hostWorkingSet":207507456,"botWorkingSet":32403456,"gen0Collections":4,"gen1Collections":1,"gen2Collections":0,"checkpointMilliseconds":0,"cleanExit":false,"cleanRoles":false,"limitations":"24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."}
+System.Exception: FAIL: every combat role kills and picks up in second half of observation period
+   在 GameplayTests.Assert(Boolean b, String message) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 33
+   在 GameplayTests.CombatLoad() 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\CombatLoadTests.cs:行号 179
+   在 GameplayTests.Main(String[] args) 位置 E:\workspace\mir3-zircon-server\tests\dummy-player\GameplayTests.cs:行号 744
+[2026年11月17日 5:17:37]: Bot checkpoint: snapshot=5ms commit+backup=7ms
+[2026年11月17日 5:17:37]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 5:17:37]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 5:17:37]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 5:17:37]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+[2026年11月17日 5:17:37]: Bot checkpoint: snapshot=0ms commit+backup=5ms
+[2026年11月17日 5:17:39]: Bot checkpoint: snapshot=0ms commit+backup=7ms
+Gameplay fixture failed.
+At E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1:54 char:32
++     if ($LASTEXITCODE -ne 0) { throw 'Gameplay fixture failed.' }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Gameplay fixture failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Gameplay fixture failed.
+ 

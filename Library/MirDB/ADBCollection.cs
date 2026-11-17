@@ -20,6 +20,7 @@ namespace Library.MirDB
 
         internal abstract void Load(byte[] data, DBMapping mapping);
         internal abstract void SaveObjects();
+        internal abstract void DiscardSaveSnapshot();
         internal abstract byte[] GetSaveData();
         internal abstract void Delete(DBObject ob);
 

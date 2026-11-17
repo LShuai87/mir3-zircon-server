@@ -1,0 +1,21 @@
+
+  GcRuntimeProbe -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGcProbe-f0a1d4389b6e4391b20e3fee6fb565d9\bin\GcRuntimeProbe.exe
+ServerGC=True CPUs=16 CLR=4.0.30319.42000
+
+{
+  "fixture": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-f0a1d4389b6e4391b20e3fee6fb565d9",
+  "maxPauseMilliseconds": 1000,
+  "timeoutSeconds": 1,
+  "results": [
+    {
+      "requestedMode": "Server",
+      "actualModeMatches": true,
+      "completed": false,
+      "exitCode": -1,
+      "passed": false,
+      "pauses": [],
+      "stdout": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-f0a1d4389b6e4391b20e3fee6fb565d9\\Server.stdout.log",
+      "stderr": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-f0a1d4389b6e4391b20e3fee6fb565d9\\Server.stderr.log"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-c156111ea90949a09025d8b6cad19e90\bin\BotContracts.dll
+  Library -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-c156111ea90949a09025d8b6cad19e90\bin\Library.dll
+E:\workspace\mir3-zircon-server\Server\Views\MapViewer.Designer.cs(237,51): warning CS0108: “MapViewer.CancelButton”隐藏继承的成员“Form.CancelButton”。如果是有意隐藏，请使用关键字 new。 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6653,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(6718,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+E:\workspace\mir3-zircon-server\Server\Models\PlayerObject.cs(8681,25): warning CS0162: 检测到无法访问的代码 [E:\workspace\mir3-zircon-server\Server\Server.csproj]
+  Server -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-c156111ea90949a09025d8b6cad19e90\bin\Server.exe
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-c156111ea90949a09025d8b6cad19e90\service\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-c156111ea90949a09025d8b6cad19e90\service\BotService.exe
+Gameplay fixture GC mode: Workstation; root: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-c156111ea90949a09025d8b6cad19e90
+FIXTURE RUNTIME: serverGC=False processors=16 CLR=4.0.30319.42000
+ok real map loader reads temporary terrain
+ok real NPC spawn FixtureMerchant
+ok real NPC spawn FixtureSmith
+ok gameplay config validates real maps/NPC/goods: 
+ok gameplay config activated
+ok provision alpha
+ok provision beta
+ok register gameplay controller
+ok acquire gameplay role
+ok receipt Spawn
+ok spawn ordinary internal player state=Succeeded code=Ok
+ok 100-role tier rejected by explicit 64-instance policy, without starting roles
+ok capacity 10 configuration preflights
+ok capacity configuration activates
+ok capacity service registers
+ok 10 ordinary internal roles online through independent service
+ok 10 leases survive renewal window with ordinary player processing
+ok 10 roles have no session/renewal/transport failures
+ok capacity full isolated MirDB checkpoint
+CAPACITY METRICS: {"roles":10,"serverGC":false,"gen0Collections":10,"gen1Collections":1,"gen2Collections":1,"mode":"idle-online-observe-renew","durationMilliseconds":12022,"requests":79,"maxResponseBytes":6462,"responseBytes":79693,"p95RoundTripMilliseconds":18.785600000000002,"p95PlayerAndGatewaySliceMilliseconds":0.4063,"maxPlayerAndGatewaySliceMilliseconds":18.759700000000002,"hostCpuMilliseconds":437.5,"botCpuMilliseconds":78.125,"hostWorkingSet":67588096,"botWorkingSet":31129600,"checkpointMilliseconds":7.2383000000000006}
+ok capacity process unregisters cleanly
+ok capacity roles clean up after unregister
+ok capacity 50 configuration preflights
+ok capacity configuration activates
+ok capacity service registers
+ok 50 ordinary internal roles online through independent service
+ok 50 leases survive renewal window with ordinary player processing
+ok 50 roles have no session/renewal/transport failures
+ok capacity full isolated MirDB checkpoint
+CAPACITY METRICS: {"roles":50,"serverGC":false,"gen0Collections":58,"gen1Collections":2,"gen2Collections":1,"mode":"idle-online-observe-renew","durationMilliseconds":12022,"requests":414,"maxResponseBytes":17507,"responseBytes":416566,"p95RoundTripMilliseconds":16.4527,"p95PlayerAndGatewaySliceMilliseconds":2.4323,"maxPlayerAndGatewaySliceMilliseconds":5.763,"hostCpuMilliseconds":1734.375,"botCpuMilliseconds":156.25,"hostWorkingSet":71000064,"botWorkingSet":31842304,"checkpointMilliseconds":8.8597}
+ok capacity process unregisters cleanly
+ok capacity roles clean up after unregister
+PASS: 29 B gameplay assertions using isolated real maps, rules and assets.
+Isolated fixture retained: C:\Users\shuai\AppData\Local\Temp\ZirconBotGameplayTests-c156111ea90949a09025d8b6cad19e90

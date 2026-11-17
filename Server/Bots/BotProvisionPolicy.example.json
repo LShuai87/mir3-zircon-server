@@ -1,0 +1,19 @@
+{
+  "AllowCreation": false,
+  "ServiceId": "local-bots",
+  "MaxBots": 16,
+  "MaxLevel": 10,
+  "MaxGold": 10000,
+  "MaxSeedQuantity": 200,
+  "MaxPotionThreshold": 10000,
+  "ItemIds": [],
+  "MagicIds": [],
+  "MapIds": [],
+  "BindIds": [],
+  "AllowGameplay": false,
+  "NpcIds": [],
+  "NpcPageIds": [],
+  "SaleItemIds": [],
+  "MaxMarketPrice": 1000000,
+  "MaxMapBots": 16
+}

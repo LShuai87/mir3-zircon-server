@@ -40,6 +40,19 @@ namespace Server.Envir
 
         public StringMessages Language;
 
+        // Created only by the game-thread bot adapter after identity/ownership checks.
+        internal SConnection(AccountInfo account) : base()
+        {
+            if (account == null || account.ControlMode != AccountControlMode.SystemBot || account.Connection != null ||
+                account.Characters.Count != 1 || !Server.Bots.BotIdentity.Controllable(account.Characters[0].Index, Config.BotServiceId))
+                throw new InvalidOperationException("Internal session requires an unbound SystemBot account.");
+            Language = (StringMessages)ConfigReader.ConfigObjects[typeof(EnglishMessages)];
+            SessionID = ++SessionCount;
+            Stage = GameStage.Select;
+            Account = account;
+            account.Connection = this;
+        }
+
         public SConnection(TcpClient client) : base(client)
         {
             IPAddress = client.Client.RemoteEndPoint.ToString().Split(':')[0];
@@ -69,6 +82,9 @@ namespace Server.Envir
         {
             if (!Connected) return;
 
+            // Retain a failed internal cleanup for retry; never release ownership early.
+            if (IsInternal) { CleanUp(); base.Disconnect(); return; }
+
             base.Disconnect();
 
             CleanUp();
@@ -84,6 +100,7 @@ namespace Server.Envir
 
         public override void SendDisconnect(Packet p)
         {
+            if (IsInternal) { TryDisconnect(); return; }
             base.SendDisconnect(p);
 
             CleanUp();
@@ -101,7 +118,7 @@ namespace Server.Envir
                 if (!Disconnecting)
                 {
                     Disconnecting = true;
-                    TimeOutTime = Time.Now.AddSeconds(10);
+                    TimeOutTime = (IsInternal ? SEnvir.Now : Time.Now).AddSeconds(10);
                 }
 
                 if (SEnvir.Now <= TimeOutTime) return;
@@ -123,7 +140,7 @@ namespace Server.Envir
                 {
                     base.SendDisconnect(p);
 
-                    TimeOutTime = Time.Now.AddSeconds(10);
+                    TimeOutTime = (IsInternal ? SEnvir.Now : Time.Now).AddSeconds(10);
                 }
 
                 if (SEnvir.Now <= TimeOutTime) return;
@@ -151,6 +168,16 @@ namespace Server.Envir
         }
         public void CleanUp()
         {
+            if (IsInternal)
+            {
+                Player?.StopInternalIntentions(); // Include invitations received during combat logout grace.
+                Player?.StopGame();
+                Player = null;
+                if (Account?.Connection == this) Account.Connection = null;
+                Account = null;
+                Stage = GameStage.Disconnected;
+                return;
+            }
             Stage = GameStage.Disconnected;
 
             if (Account != null && Account.Connection == this)
@@ -171,6 +198,7 @@ namespace Server.Envir
         }
         public override void Process()
         {
+            if (IsInternal) return;
             if (SEnvir.Now >= PingTime && !PingSent && Stage != GameStage.None)
             {
                 PingTime = SEnvir.Now;
@@ -196,6 +224,7 @@ namespace Server.Envir
 
         public override void Enqueue(Packet p)
         {
+            if (IsInternal) return;
             base.Enqueue(p);
 
             if (p == null || !p.ObserverPacket) return;
@@ -660,11 +689,13 @@ namespace Server.Envir
 
         public void Process(C.ObserverRequest p)
         {
+            if (Account != null && Account.ControlMode != AccountControlMode.Human) return;
             if (!Config.AllowObservation && (Account == null || (!Account.TempAdmin && !Account.Observer))) return;
 
             PlayerObject player = SEnvir.GetPlayerByCharacter(p.Name);
 
             if (player == null || player == Player) return;
+            if (player.Character.Account.ControlMode != AccountControlMode.Human) return;
 
             if (!player.Character.Observable && (Account == null || (!Account.TempAdmin && !Account.Observer))) return;
 

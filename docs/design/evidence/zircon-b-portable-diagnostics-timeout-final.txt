@@ -1,0 +1,49 @@
+GC probe: mode=Server; iteration=1; requestedGCNoAffinitize=False; pid=18236
+ServerGC=True CPUs=16 CLR=4.0.30319.42000
+
+{
+    "fixture":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-b87f1884970d4af690e756b748865648",
+    "timestampUtc":  "2026-11-17T00:49:43.1803758Z",
+    "host":  {
+                 "computerName":  "DESKTOP-G4122CQ",
+                 "os":  "Microsoft Windows NT 10.0.26300.0",
+                 "logicalProcessors":  16,
+                 "diagnosticShell":  "5.1.26100.9818",
+                 "probeSha256":  "3b99f0f51d58cb5d1e8461a1cc4b4fe48e87b3bfe6ce2463c8a0f77804ccf108",
+                 "osCaption":  "Microsoft Windows 11 专业版",
+                 "osBuild":  "26300",
+                 "dotNetFullRelease":  534296,
+                 "clrFileVersion":  "4.8.10008.0 built by: d5c29ab0c000001"
+             },
+    "maxPauseMilliseconds":  1000,
+    "timeoutSeconds":  1,
+    "iterations":  1,
+    "requestedGCNoAffinitize":  false,
+    "affinityVerification":  "Requested via EXE runtime configuration; actual GC affinity policy is not introspected.",
+    "results":  [
+                    {
+                        "requestedMode":  "Server",
+                        "iteration":  1,
+                        "requestedGCNoAffinitize":  false,
+                        "processId":  18236,
+                        "actualModeMatches":  true,
+                        "completed":  false,
+                        "exitCode":  -1,
+                        "passed":  false,
+                        "pauses":  [
+
+                                   ],
+                        "stdout":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-b87f1884970d4af690e756b748865648\\Server-1.stdout.log",
+                        "stderr":  "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGcProbe-b87f1884970d4af690e756b748865648\\Server-1.stderr.log"
+                    }
+                ]
+}
+GC runtime check failed; evidence: C:\Users\shuai\AppData\Local\Temp\ZirconBotGcProbe-b87f1884970d4af690e756b748865648
+At C:\Users\shuai\AppData\Local\Temp\ZirconBotPackage-f7e5bd07649e4805947181a23bded223\Diagnostics\Test-GcRuntime.ps1:9
+4 char:62
++ ... ount -gt 0) { throw ('GC runtime check failed; evidence: ' + $root) }
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (GC runtime chec...0e756b748865648:String) [], RuntimeException
+    + FullyQualifiedErrorId : GC runtime check failed; evidence: C:\Users\shuai\AppData\Local\Temp\ZirconBotGcProbe-b8 
+   7f1884970d4af690e756b748865648
+ 

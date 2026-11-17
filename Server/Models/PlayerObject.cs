@@ -631,27 +631,45 @@ namespace Server.Models
                 NameColour = Color.Yellow;
         }
 
-        public void StartGame()
+        public bool StartGame()
         {
             if (!SetBindPoint())
             {
                 SEnvir.Log($"[Failed to spawn Character] Index: {Character.Index}, Name: {Character.CharacterName}, Failed to reset bind point.");
                 Enqueue(new S.StartGame { Result = StartGameResult.UnableToSpawn });
-                Connection = null;
-                Character = null;
-                return;
+                if (!Connection.IsInternal) { Connection = null; Character = null; }
+                return false;
             }
 
             if (!Spawn(Character.CurrentMap, CurrentLocation) && !Spawn(Character.BindPoint.BindRegion))
             {
                 SEnvir.Log($"[Failed to spawn Character] Index: {Character.Index}, Name: {Character.CharacterName}");
                 Enqueue(new S.StartGame { Result = StartGameResult.UnableToSpawn });
-                Connection = null;
-                Character = null;
-                return;
+                if (!Connection.IsInternal) { Connection = null; Character = null; }
+                return false;
             }
-
+            return true;
         }
+        // Cancel intentions, retaining already launched damage and normal incoming combat.
+        internal void StopInternalIntentions()
+        {
+            if (!Connection.IsInternal) throw new InvalidOperationException("Internal session required.");
+            ActionList.RemoveAll(a => a.Type == ActionType.Turn || a.Type == ActionType.Harvest ||
+                a.Type == ActionType.Move || a.Type == ActionType.Magic || a.Type == ActionType.Mining ||
+                a.Type == ActionType.Attack || a.Type == ActionType.Mount);
+            PacketWaiting = false;
+            TradeClose();
+            NPC = null; NPCPage = null;
+            TradePartnerRequest = null; GroupInvitation = null; GuildInvitation = null; MarriageInvitation = null;
+            foreach (PlayerObject other in SEnvir.Players)
+            {
+                if (other.TradePartnerRequest == this) other.TradePartnerRequest = null;
+                if (other.GroupInvitation == this) other.GroupInvitation = null;
+                if (other.GuildInvitation == this) other.GuildInvitation = null;
+                if (other.MarriageInvitation == this) other.MarriageInvitation = null;
+            }
+        }
+
         public void StopGame()
         {
             Character.LastLogin = SEnvir.Now;
@@ -701,8 +719,18 @@ namespace Server.Models
                 Character.Partner.Player.Enqueue(new S.MarriageOnlineChanged());
 
 
-            Despawn();
-
+            if (Node != null) Despawn(); // Also covers a failed spawn before world insertion.
+            else
+            {
+                if (Connection.IsInternal)
+                {
+                    // A prior Despawn may have removed Node before an OnDespawned failure.
+                    SEnvir.Players.Remove(this);
+                    SEnvir.ActiveObjects.Remove(this);
+                    Activated = false;
+                }
+                CleanUp();
+            }
 
             Connection.Player = null;
             Character.Player = null;
@@ -728,7 +756,8 @@ namespace Server.Models
 
             //Broadcast Appearance(?)
 
-            Enqueue(new S.StartGame { Result = StartGameResult.Success, StartInformation = GetStartInformation() });
+            if (!Connection.IsInternal)
+                Enqueue(new S.StartGame { Result = StartGameResult.Success, StartInformation = GetStartInformation() });
             //Send Items
 
             Connection.ReceiveChat(Connection.Language.Welcome, MessageType.Announcement);
@@ -848,6 +877,7 @@ namespace Server.Models
         }
         public void SetUpObserver(SConnection con)
         {
+            if (Connection.IsInternal || con.IsInternal || Character.Account.ControlMode == AccountControlMode.SystemBot || con.Account?.ControlMode == AccountControlMode.SystemBot) return;
             con.Stage = GameStage.Observer;
             con.Observed = Connection;
             Connection.Observers.Add(con);
@@ -16284,6 +16314,7 @@ namespace Server.Models
         public override bool CanAttackTarget(MapObject ob)
         {
             if (ob?.Node == null || ob == this || ob.Dead || !ob.Visible || ob is Guard) return false;
+            if (Character.Account.ControlMode == AccountControlMode.SystemBot && (!(ob is MonsterObject) || ((MonsterObject)ob).PetOwner != null)) return false;
             
             switch (ob.Race)
             {

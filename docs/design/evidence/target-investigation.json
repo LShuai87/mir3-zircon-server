@@ -1,0 +1,554 @@
+{
+  "timeScope": "elapsedMs uses fixture clock; per-role Last* metrics use observation clock. Do not subtract without measured window start.",
+  "previousFifty": {
+    "eventRef": "cadenceIteration.events.startupFifty",
+    "role37": [
+      {
+        "seq": 1,
+        "action": "Spawn",
+        "from": 8972,
+        "to": 8972,
+        "goal": [
+          null,
+          null
+        ],
+        "terminal": [
+          "Succeeded/Ok"
+        ],
+        "targetNearEnd": []
+      },
+      {
+        "seq": 2,
+        "action": "Equip",
+        "from": 9002,
+        "to": 9002,
+        "goal": [
+          0,
+          0
+        ],
+        "target": 0,
+        "terminal": [
+          "Succeeded/Ok"
+        ],
+        "targetNearEnd": []
+      },
+      {
+        "seq": 3,
+        "action": "MoveTo",
+        "from": 11350,
+        "to": 18356,
+        "goal": [
+          12,
+          12
+        ],
+        "target": 0,
+        "terminal": [
+          "Succeeded/Ok"
+        ],
+        "targetNearEnd": []
+      },
+      {
+        "seq": 4,
+        "action": "MoveTo",
+        "from": 19727,
+        "to": 27208,
+        "goal": [
+          12,
+          13
+        ],
+        "target": 70,
+        "terminal": [
+          "Rejected/Blocked"
+        ],
+        "targetNearEnd": [
+          {
+            "at": 24894,
+            "ObjectId": 70,
+            "Kind": "Monster",
+            "X": 13,
+            "Y": 13,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 27129,
+            "ObjectId": 70,
+            "Kind": "Monster",
+            "X": 13,
+            "Y": 14,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 27610,
+            "ObjectId": 70,
+            "Kind": "Monster",
+            "X": 13,
+            "Y": 14,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 27895,
+            "ObjectId": 70,
+            "Kind": "Monster",
+            "X": 12,
+            "Y": 13,
+            "ItemId": 0,
+            "Quantity": 0
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "action": "Attack",
+        "from": 33289,
+        "to": 34555,
+        "goal": [
+          0,
+          0
+        ],
+        "target": 76,
+        "terminal": [
+          "Succeeded/Ok"
+        ],
+        "targetNearEnd": [
+          {
+            "at": 33321,
+            "ObjectId": 76,
+            "Kind": "Monster",
+            "X": 9,
+            "Y": 13,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 33368,
+            "ObjectId": 76,
+            "Kind": "Monster",
+            "X": 9,
+            "Y": 13,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 33526,
+            "ObjectId": 76,
+            "Kind": "Monster",
+            "X": 9,
+            "Y": 13,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 33556,
+            "ObjectId": 76,
+            "Kind": "Monster",
+            "X": 9,
+            "Y": 13,
+            "ItemId": 0,
+            "Quantity": 0
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "action": "Loot",
+        "from": 34595,
+        "to": 34595,
+        "goal": [
+          0,
+          0
+        ],
+        "target": 143,
+        "terminal": [
+          "Succeeded/Ok"
+        ],
+        "targetNearEnd": [
+          {
+            "at": 34581,
+            "ObjectId": 143,
+            "Kind": "Item",
+            "X": 9,
+            "Y": 13,
+            "ItemId": 2,
+            "Quantity": 1
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "action": "MoveTo",
+        "from": 36002,
+        "to": 47253,
+        "goal": [
+          10,
+          20
+        ],
+        "target": 127,
+        "terminal": [
+          "Rejected/Blocked"
+        ],
+        "targetNearEnd": [
+          {
+            "at": 46719,
+            "ObjectId": 127,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 20,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 47301,
+            "ObjectId": 127,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 20,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 47928,
+            "ObjectId": 127,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 20,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 48038,
+            "ObjectId": 127,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 20,
+            "ItemId": 0,
+            "Quantity": 0
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "action": "MoveTo",
+        "from": 50979,
+        "to": 61521,
+        "goal": [
+          18,
+          15
+        ],
+        "target": 248,
+        "terminal": [
+          "Rejected/Blocked"
+        ],
+        "targetNearEnd": [
+          {
+            "at": 61321,
+            "ObjectId": 248,
+            "Kind": "Monster",
+            "X": 17,
+            "Y": 16,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 61803,
+            "ObjectId": 248,
+            "Kind": "Monster",
+            "X": 17,
+            "Y": 16,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 62022,
+            "ObjectId": 248,
+            "Kind": "Monster",
+            "X": 17,
+            "Y": 16,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 62473,
+            "ObjectId": 248,
+            "Kind": "Monster",
+            "X": 17,
+            "Y": 16,
+            "ItemId": 0,
+            "Quantity": 0
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "action": "MoveTo",
+        "from": 63870,
+        "to": 69680,
+        "goal": [
+          10,
+          18
+        ],
+        "target": 396,
+        "terminal": [
+          "Succeeded/Ok"
+        ],
+        "targetNearEnd": [
+          {
+            "at": 69556,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 69664,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 69696,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 69853,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          }
+        ]
+      },
+      {
+        "seq": 10,
+        "action": "Attack",
+        "from": 69712,
+        "to": 69712,
+        "goal": [
+          0,
+          0
+        ],
+        "target": 396,
+        "terminal": [
+          "Running/Ok"
+        ],
+        "targetNearEnd": [
+          {
+            "at": 69556,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 69664,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 69696,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          },
+          {
+            "at": 69853,
+            "ObjectId": 396,
+            "Kind": "Monster",
+            "X": 10,
+            "Y": 18,
+            "ItemId": 0,
+            "Quantity": 0
+          }
+        ]
+      }
+    ],
+    "limitations": "Sightings by other actors establish moving targets, but do not prove the target became adjacent to role37. Focused regression proves stale-coordinate defect; static target127 congestion remains a distinct unresolved condition."
+  },
+  "stageOneSingle": {
+    "eventRef": "targetArrivalIteration.events.single",
+    "lastCommand": {
+      "elapsedMs": 25504,
+      "operation": "Command",
+      "role": 5,
+      "sequence": 13,
+      "action": "MoveTo",
+      "payload": "{\"MapId\":1,\"X\":12,\"Y\":12,\"Range\":6,\"TargetId\":0,\"Magic\":null,\"RouteKey\":null,\"GoodId\":0,\"Quantity\":0,\"EquipmentSlot\":0,\"Price\":0,\"ListingId\":0,\"MailId\":0}",
+      "code": "Ok",
+      "results": [
+        {
+          "State": "Succeeded",
+          "Code": "Ok",
+          "Observation": {
+            "CharacterId": 5,
+            "State": "Online",
+            "Revision": 86,
+            "ObjectId": 4,
+            "MapId": 1,
+            "X": 18,
+            "Y": 7,
+            "HP": 1000,
+            "Dead": false,
+            "Gameplay": null
+          }
+        }
+      ],
+      "observations": null
+    },
+    "lastObservation": {
+      "elapsedMs": 64413,
+      "operation": "Observe",
+      "role": 0,
+      "sequence": 0,
+      "action": null,
+      "payload": null,
+      "code": "Ok",
+      "results": null,
+      "observations": [
+        {
+          "CharacterId": 5,
+          "State": "Online",
+          "Revision": 712,
+          "ObjectId": 4,
+          "MapId": 1,
+          "X": 18,
+          "Y": 7,
+          "HP": 1000,
+          "Dead": false,
+          "Gameplay": {
+            "Listings": [],
+            "Mail": [],
+            "Goods": [],
+            "MaxHP": 1000,
+            "MP": 100,
+            "Gold": 500,
+            "FreeSlots": 47,
+            "SafeZone": false,
+            "PvPThreat": false,
+            "Activity": null,
+            "Reason": null,
+            "NpcId": 0,
+            "PageId": 0,
+            "AttackReadyMs": 0,
+            "MoveReadyMs": 0,
+            "CandidatesTruncated": true,
+            "CandidateCursor": 81277,
+            "Candidates": [],
+            "Items": [
+              {
+                "Ref": {
+                  "InstanceId": "5",
+                  "Container": "Inventory",
+                  "Slot": 0,
+                  "ExpectedAvailableQuantity": 3,
+                  "OperationQuantity": 1,
+                  "AttributeRevision": "8+HIeK83Jpeznm8mnba8YK16sLeEqdvgtjCrx7Q+zzI="
+                },
+                "ItemId": 3,
+                "Quantity": 3,
+                "Durability": 0,
+                "MaxDurability": 0,
+                "Locked": false,
+                "SalePrice": 3,
+                "RepairCost": 0
+              },
+              {
+                "Ref": {
+                  "InstanceId": "7",
+                  "Container": "Inventory",
+                  "Slot": 1,
+                  "ExpectedAvailableQuantity": 3,
+                  "OperationQuantity": 1,
+                  "AttributeRevision": "Qr5gY9L5iHXILxNyyYJNLX0y1M5VhwGhgPYR00TaRKs="
+                },
+                "ItemId": 2,
+                "Quantity": 3,
+                "Durability": 3000,
+                "MaxDurability": 0,
+                "Locked": false,
+                "SalePrice": 10,
+                "RepairCost": 0
+              },
+              {
+                "Ref": {
+                  "InstanceId": "6",
+                  "Container": "Equipment",
+                  "Slot": 0,
+                  "ExpectedAvailableQuantity": 1,
+                  "OperationQuantity": 1,
+                  "AttributeRevision": "TMkgw1yQLPqREizpZqYbTv8jGZ9J1F2TFhWkpEFgJVk="
+                },
+                "ItemId": 4,
+                "Quantity": 1,
+                "Durability": 9997,
+                "MaxDurability": 10000,
+                "Locked": false,
+                "SalePrice": 1999,
+                "RepairCost": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "deficit": {
+      "durationMilliseconds": 60015,
+      "kills": 3,
+      "pickedUp": 3,
+      "loot": 3,
+      "zeroKills": [],
+      "perRoleDeficits": [
+        {
+          "CharacterId": 5,
+          "Kills": 3,
+          "PickedUp": 3,
+          "PickupActions": 3,
+          "LastPickupActionMilliseconds": 20766,
+          "InventoryCount": 3,
+          "LastKillMilliseconds": 20704,
+          "LastPickupMilliseconds": 20765
+        }
+      ],
+      "httpP95": 17.238300000000002,
+      "sliceP95": 1.1349,
+      "sliceMax": 23.4483,
+      "cleanExit": false,
+      "cleanRoles": false
+    },
+    "limitations": "NoCandidatesInSnapshot at edge plus remaining live ordinary monster supports missing recovery path; no claim the single sample is a quantified effect of early arrival."
+  },
+  "finalIteration": {
+    "functionalRef": "targetArrivalIteration.events.startupDiagnosticFunctional",
+    "singleRef": "targetArrivalIteration.events.recenterSingle",
+    "tenRef": "targetArrivalIteration.events.recenterTen",
+    "proxyGapMilliseconds": 55368,
+    "lastSuccessfulCommandElapsedMilliseconds": 8911,
+    "observeBeginElapsedMilliseconds": 8911,
+    "observeTimeoutElapsedMilliseconds": 64279,
+    "combatWindowElapsedMilliseconds": 58813,
+    "limitations": "The proxy gap and gateway timings do not establish GC as the cause. No power event was returned by one bounded query, which does not rule out external suspension. Final ten has no valid full60s sample; fifty not run. A prior functional plan-start timeout is not explained by the later successful Busy retry timeline.",
+    "nextStep": "Add correlated timing at both transport ends plus runtime pause evidence, then diagnose the ten-role request gap and unexplained plan-start timeout before repeating functional -> 1 -> 10 -> 50. Do not enter C or accept T20 from these results."
+  }
+}

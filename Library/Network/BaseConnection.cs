@@ -15,6 +15,7 @@ namespace Library.Network
         public static Dictionary<Type, MethodInfo> PacketMethods = new Dictionary<Type, MethodInfo>();
         public static bool Monitor;
 
+        public bool IsInternal { get; }
         public bool Connected { get; set; }
         protected bool Sending { get; set; }
 
@@ -48,6 +49,16 @@ namespace Library.Network
         private byte[] _rawData = new byte[0];
 
         public EventHandler<Exception> OnException;
+
+        // Explicit socketless mode. Network callers must still supply a TcpClient.
+        protected BaseConnection()
+        {
+            IsInternal = true;
+            Connected = true;
+            TimeConnected = Time.Now;
+            SendList = null;
+            ReceiveList = null;
+        }
 
         protected BaseConnection(TcpClient client)
         {
@@ -150,7 +161,7 @@ namespace Library.Network
         }
         public virtual void Enqueue(Packet p)
         {
-            if (!Connected || p == null) return;
+            if (IsInternal || !Connected || p == null) return;
 
             SendList.Enqueue(p);
         }
@@ -167,7 +178,7 @@ namespace Library.Network
             ReceiveList = null;
             _rawData = null;
 
-            Client.Client.Dispose();
+            Client?.Close();
             Client = null;
         }
 
@@ -175,6 +186,7 @@ namespace Library.Network
 
         public virtual void SendDisconnect(Packet p)
         {
+            if (IsInternal) { TryDisconnect(); return; }
             if (!Connected || Disconnecting)
             {
                 Disconnecting = true;
@@ -222,6 +234,7 @@ namespace Library.Network
 
         public virtual void Process()
         {
+            if (IsInternal) return;
             if (Client == null || !Client.Connected)
             {
                 TryDisconnect();

@@ -25,6 +25,7 @@ namespace Server.Models
             while (true)
             {
                 if (page == null) return;
+                Server.Bots.BotNpcContext.Check(ob, page);
 
                 NPCPage failPage;
                 if (!CheckPage(ob, page, out failPage))

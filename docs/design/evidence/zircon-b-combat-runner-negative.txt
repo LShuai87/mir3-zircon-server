@@ -1,0 +1,44 @@
+PASS rejected before build: -CombatOnly -CapacityOnly
+Choose only one of CapacityOnly, FunctionalOnly or CombatOnly.
+At E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1:5 char:95
++ ... y) -gt 1) { throw 'Choose only one of CapacityOnly, FunctionalOnly or ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Choose only one... or CombatOnly.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Choose only one of CapacityOnly, FunctionalOnly or CombatOnly.
+ 
+
+PASS rejected before build: -CombatRoles 1
+CombatRoles and CombatSeconds require CombatOnly.
+At E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1:6 char:126
++ ... conds'))) { throw 'CombatRoles and CombatSeconds require CombatOnly.' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (CombatRoles and...ire CombatOnly.:String) [], RuntimeException
+    + FullyQualifiedErrorId : CombatRoles and CombatSeconds require CombatOnly.
+ 
+
+PASS rejected before build: -CombatOnly -CombatRoles 0
+E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1 : Cannot validate argument on parameter 'Comba
+tRoles'. The 0 argument is less than the minimum allowed range of 1. Supply an argument that is greater than or equal t
+o 1 and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [Run-GameplayTests.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Run-GameplayTests.ps1
+ 
+
+PASS rejected before build: -CombatOnly -CombatSeconds 301
+E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1 : Cannot validate argument on parameter 'Comba
+tSeconds'. The 301 argument is greater than the maximum allowed range of 300. Supply an argument that is less than or e
+qual to 300 and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [Run-GameplayTests.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Run-GameplayTests.ps1
+ 
+
+PASS rejected before build: -CombatOnly -GcMode Workstation -DisableServerGcAffinity
+GC affinity control requires explicit -GcMode Server.
+At E:\workspace\mir3-zircon-server\tests\dummy-player\Run-GameplayTests.ps1:4 char:59
++ ... 'Server') { throw 'GC affinity control requires explicit -GcMode Serv ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (GC affinity con...-GcMode Server.:String) [], RuntimeException
+    + FullyQualifiedErrorId : GC affinity control requires explicit -GcMode Server.
+ 
+
+PASS no fixture directories created.

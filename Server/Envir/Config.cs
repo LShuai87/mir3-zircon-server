@@ -18,6 +18,18 @@ namespace Server.Envir
         public static TimeSpan PacketBanTime { get; set; } = TimeSpan.FromMinutes(5);
 
 
+        [ConfigSection("BotGateway")]
+        public static bool BotGatewayEnabled { get; set; } = false;
+        public static string BotGatewayPrefix { get; set; } = "http://127.0.0.1:7081/bot/v1/";
+        public static string BotServiceId { get; set; } = "local-bots";
+        public static string BotTokenEnvironment { get; set; } = "ZIRCON_BOT_TOKEN";
+        public static int BotQueueCapacity { get; set; } = 128;
+        public static int BotWorkPerTick { get; set; } = 16;
+        public static int BotServiceTimeoutMs { get; set; } = 10000;
+        public static int BotLeaseTimeoutMs { get; set; } = 10000;
+        // An absent policy disables remote provisioning. This path is never supplied by BotService.
+        public static string BotProvisionPolicyPath { get; set; } = @".\BotProvisionPolicy.json";
+
         [ConfigSection("System")]
         public static bool CheckVersion { get; set; } = true;
         public static string VersionPath { get; set; } = @".\Zircon.exe";
