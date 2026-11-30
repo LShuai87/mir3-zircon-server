@@ -1110,11 +1110,7 @@ namespace Client.Scenes
             if (AutoCombat?.Active != true) AutoSkills?.Tick(AutoPotionBox.ReadCombatSettings(), false);
             MapControl.ProcessInput();
 
-            foreach (MapObject ob in MapControl.Objects)
-                ob.Process();
-
-            for (int i = MapControl.Effects.Count - 1; i >= 0; i--)
-                MapControl.Effects[i].Process();
+            ProcessMapObjectsAndEffects();
 
             if (ItemLabel != null && !ItemLabel.IsDisposed)
             {
@@ -1169,6 +1165,21 @@ namespace Client.Scenes
                 MonsterBox.Clear();
             else
                 MonsterBox.UpdateTarget(AutoCombat?.Active == true ? AutoCombat.Target : MouseObject, AutoCombat?.Active == true ? null : FocusObject);
+        }
+
+        private void ProcessMapObjectsAndEffects()
+        {
+            foreach (MapObject ob in MapControl.Objects)
+                ob.Process();
+
+            // Resolve every screen position after the camera owner's movement update.
+            UserObject user = User;
+            Point camera = user.MovingOffSet;
+            foreach (MapObject ob in MapControl.Objects)
+                ob.UpdateDrawLocation(user, camera);
+
+            for (int i = MapControl.Effects.Count - 1; i >= 0; i--)
+                MapControl.Effects[i].Process();
         }
 
         public override void OnMouseDown(MouseEventArgs e)

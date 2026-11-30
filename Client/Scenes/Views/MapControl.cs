@@ -287,16 +287,17 @@ namespace Client.Scenes.Views
 
         private void DrawObjects()
         {
+            Point camera = User.MovingOffSet;
             int minX = Math.Max(0, User.CurrentLocation.X - OffSetX - 4), maxX = Math.Min(Width - 1, User.CurrentLocation.X + OffSetX + 4);
             int minY = Math.Max(0, User.CurrentLocation.Y - OffSetY - 4), maxY = Math.Min(Height - 1, User.CurrentLocation.Y + OffSetY + 25);
 
             for (int y = minY; y <= maxY; y++)
             {
-                int drawY = (y - User.CurrentLocation.Y + OffSetY + 1)*CellHeight - User.MovingOffSet.Y;
+                int drawY = (y - User.CurrentLocation.Y + OffSetY + 1)*CellHeight - camera.Y;
 
                 for (int x = minX; x <= maxX; x++)
                 {
-                    int drawX = (x - User.CurrentLocation.X + OffSetX)*CellWidth - User.MovingOffSet.X;
+                    int drawX = (x - User.CurrentLocation.X + OffSetX)*CellWidth - camera.X;
 
                     Cell cell = Cells[x, y];
 
@@ -1215,6 +1216,7 @@ namespace Client.Scenes.Views
             {
                 base.OnClearTexture();
 
+                Point camera = User.MovingOffSet;
                 int minX = Math.Max(0, User.CurrentLocation.X - OffSetX - 4), maxX = Math.Min(GameScene.Game.MapControl.Width - 1, User.CurrentLocation.X + OffSetX + 4);
                 int minY = Math.Max(0, User.CurrentLocation.Y - OffSetY - 4), maxY = Math.Min(GameScene.Game.MapControl.Height - 1, User.CurrentLocation.Y + OffSetY + 4);
 
@@ -1223,14 +1225,14 @@ namespace Client.Scenes.Views
                     if (y < 0) continue;
                     if (y >= GameScene.Game.MapControl.Height) break;
 
-                    int drawY = (y - User.CurrentLocation.Y + OffSetY) * CellHeight - User.MovingOffSet.Y;
+                    int drawY = (y - User.CurrentLocation.Y + OffSetY) * CellHeight - camera.Y;
 
                     for (int x = minX; x <= maxX; x++)
                     {
                         if (x < 0) continue;
                         if (x >= GameScene.Game.MapControl.Width) break;
 
-                        int drawX = (x - User.CurrentLocation.X + OffSetX) * CellWidth - User.MovingOffSet.X;
+                        int drawX = (x - User.CurrentLocation.X + OffSetX) * CellWidth - camera.X;
 
                         Cell tile = GameScene.Game.MapControl.Cells[x, y];
 
@@ -1250,11 +1252,11 @@ namespace Client.Scenes.Views
 
                 for (int y = minY; y <= maxY; y++)
                 {
-                    int drawY = (y - User.CurrentLocation.Y + OffSetY + 1) * CellHeight - User.MovingOffSet.Y;
+                    int drawY = (y - User.CurrentLocation.Y + OffSetY + 1) * CellHeight - camera.Y;
 
                     for (int x = minX; x <= maxX; x++)
                     {
-                        int drawX = (x - User.CurrentLocation.X + OffSetX) * CellWidth - User.MovingOffSet.X;
+                        int drawX = (x - User.CurrentLocation.X + OffSetX) * CellWidth - camera.X;
 
                         Cell cell = GameScene.Game.MapControl.Cells[x, y];
 
@@ -1329,6 +1331,7 @@ namespace Client.Scenes.Views
                     return;
                 }
 
+                Point camera = User.MovingOffSet;
                 DXManager.SetBlend(true);
                 DXManager.Device.SetRenderState(RenderState.SourceBlend, Blend.SourceAlpha);
 
@@ -1373,8 +1376,8 @@ namespace Client.Scenes.Views
                     {
                         float scale = baseSize + ob.Light * 2 * lightScale;
 
-                        fX = (OffSetX + ob.CurrentLocation.X - User.CurrentLocation.X) * CellWidth + ob.MovingOffSet.X - User.MovingOffSet.X + CellWidth / 2;
-                        fY = (OffSetY + ob.CurrentLocation.Y - User.CurrentLocation.Y) * CellHeight + ob.MovingOffSet.Y - User.MovingOffSet.Y;
+                        fX = (OffSetX + ob.CurrentLocation.X - User.CurrentLocation.X) * CellWidth + ob.MovingOffSet.X - camera.X + CellWidth / 2;
+                        fY = (OffSetY + ob.CurrentLocation.Y - User.CurrentLocation.Y) * CellHeight + ob.MovingOffSet.Y - camera.Y;
 
                         fX -= (DXManager.LightWidth * scale) / 2;
                         fY -= (DXManager.LightHeight * scale) / 2;
@@ -1423,14 +1426,14 @@ namespace Client.Scenes.Views
                     if (y < 0) continue;
                     if (y >= GameScene.Game.MapControl.Height) break;
 
-                    int drawY = (y - User.CurrentLocation.Y + OffSetY)*CellHeight - User.MovingOffSet.Y;
+                    int drawY = (y - User.CurrentLocation.Y + OffSetY)*CellHeight - camera.Y;
 
                     for (int x = minX; x <= maxX; x++)
                     {
                         if (x < 0) continue;
                         if (x >= GameScene.Game.MapControl.Width) break;
 
-                        int drawX = (x - User.CurrentLocation.X + OffSetX)*CellWidth - User.MovingOffSet.X;
+                        int drawX = (x - User.CurrentLocation.X + OffSetX)*CellWidth - camera.X;
 
                         Cell tile = GameScene.Game.MapControl.Cells[x, y];
 

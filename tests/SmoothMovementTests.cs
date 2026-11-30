@@ -174,6 +174,58 @@ internal static class SmoothMovementTests
         Update(user, 125, false);
         ExpectOffset(-56, user, "observed user follows remote speedup");
         Check(user.FrameIndex == -1 && user.ActionQueue.Count == 2, "off-tick observed user only updates offset");
+        CameraProjection(map, user);
         Console.WriteLine("SmoothMovement: PASS ({0} checks).", _checks);
+    }
+
+    private static void CameraProjection(MapControl map, UserObject user)
+    {
+        var scene = GameScene.Game;
+        scene.Observer = false;
+        user.DamageList = new List<DamageInfo>();
+        user.Buffs = new List<ClientBuffInfo>();
+        typeof(UserObject).GetField("_Stats", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(user, new Stats());
+        user.ActionQueue.Clear();
+        MapControl.OffSetX = 10;
+        MapControl.OffSetY = 8;
+
+        var process = typeof(GameScene).GetMethod("ProcessMapObjectsAndEffects", BindingFlags.Instance | BindingFlags.NonPublic);
+        foreach (bool smooth in new[] { false, true })
+        {
+            Config.SmoothMovement = smooth;
+            var mover = StartMove();
+            mover.Direction = MirDirection.DownRight;
+            user.SetFrame(Move(2));
+            user.Direction = MirDirection.DownRight;
+            user.MovingOffSet = new Point(7, 11); // Previous frame's camera, intentionally different.
+
+            var fixedObject = new FixtureObject { CurrentLocation = new Point(1, 1) };
+            map.Objects = new List<MapObject> { mover, fixedObject, user };
+            map.Effects = new List<MirEffect>();
+            var attached = new MirEffect(0, 6, TimeSpan.FromMilliseconds(100), default(LibraryFile), 0, 0, Color.White)
+            {
+                Target = mover,
+                AdditionalOffSet = new Point(3, -4)
+            };
+            var ground = new MirEffect(0, 6, TimeSpan.FromMilliseconds(100), default(LibraryFile), 0, 0, Color.White)
+            {
+                MapTarget = fixedObject.CurrentLocation
+            };
+
+            CEnvir.Now = Start.AddMilliseconds(smooth ? 125 : 200);
+            scene.MoveFrame = !smooth;
+            process.Invoke(scene, null);
+
+            Point camera = smooth ? new Point(-76, -50) : new Point(-48, -32);
+            Check(user.MovingOffSet == camera, "camera update runs in the first phase");
+            Check(user.DrawX == 480 && user.DrawY == 256, "camera owner stays centered");
+            Check(mover.DrawX == 576 && mover.DrawY == 256, "same-direction mover before the camera owner stays aligned");
+            Check(fixedObject.DrawX == 528 - camera.X && fixedObject.DrawY == 288 - camera.Y,
+                "stationary object uses the current camera in both axes");
+            Check(attached.DrawX == mover.DrawX + 3 && attached.DrawY == mover.DrawY - 4,
+                "attached effect uses the same-frame object position");
+            Check(ground.DrawX == fixedObject.DrawX && ground.DrawY == fixedObject.DrawY,
+                "map-targeted effect and stationary object use the same camera");
+        }
     }
 }

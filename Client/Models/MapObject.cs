@@ -324,19 +324,6 @@ namespace Client.Models
             }
             UpdateFrame();
 
-            DrawX = CurrentLocation.X - User.CurrentLocation.X + MapControl.OffSetX;
-            DrawY = CurrentLocation.Y - User.CurrentLocation.Y + MapControl.OffSetY;
-
-            DrawX *= MapControl.CellWidth;
-            DrawY *= MapControl.CellHeight;
-            
-
-            if (this != User)
-            {
-                DrawX += MovingOffSet.X - User.MovingOffSet.X;
-                DrawY += MovingOffSet.Y - User.MovingOffSet.Y;
-            }
-
             DrawColour = DefaultColour;
 
             if ((Poison & PoisonType.Red) == PoisonType.Red)
@@ -458,6 +445,17 @@ namespace Client.Models
                 FrostBiteEnd();
 
         }
+        internal void UpdateDrawLocation(UserObject user, Point camera)
+        {
+            DrawX = (CurrentLocation.X - user.CurrentLocation.X + MapControl.OffSetX) * CellWidth;
+            DrawY = (CurrentLocation.Y - user.CurrentLocation.Y + MapControl.OffSetY) * CellHeight;
+
+            if (this == user) return;
+
+            DrawX += MovingOffSet.X - camera.X;
+            DrawY += MovingOffSet.Y - camera.Y;
+        }
+
         public virtual void UpdateFrame()
         {
             if (Frames == null || CurrentFrame == null) return;
