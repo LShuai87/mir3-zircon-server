@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -39,6 +40,8 @@ namespace Client.Envir
         private static DateTime _FPSTime;
         private static int FPSCounter;
         private static int FPSCount;
+        private static GameScene _movementTraceScene;
+        internal static MovementTrace CurrentMovementTrace { get; private set; }
 
         public static int DPSCounter;
         private static int DPSCount;
@@ -259,20 +262,38 @@ namespace Client.Envir
         }
         private static void RenderGame()
         {
-            if (GameUiOperationsBlocked) return;
+            if (GameUiOperationsBlocked)
+            {
+                StopMovementTrace();
+                return;
+            }
             try
             {
                 if (Target.ClientSize.Width == 0 || Target.ClientSize.Height == 0)
                 {
+                    StopMovementTrace();
                     Thread.Sleep(1);
                     return;
                 }
 
                 if (DXManager.DeviceLost)
                 {
+                    StopMovementTrace();
                     DXManager.AttemptReset();
                     Thread.Sleep(1);
                     return;
+                }
+
+                if (Config.MovementTrace)
+                {
+                    GameScene scene = DXControl.ActiveScene as GameScene;
+                    if (_movementTraceScene != scene)
+                    {
+                        StopMovementTrace();
+                        _movementTraceScene = scene;
+                        if (scene != null) CurrentMovementTrace = new MovementTrace();
+                    }
+                    CurrentMovementTrace?.BeginFrame();
                 }
 
                 DXManager.Device.Clear(ClearFlags.Target, Color.Black, 1, 0);
@@ -284,11 +305,19 @@ namespace Client.Envir
                 DXManager.Sprite.End();
                 DXManager.Device.EndScene();
 
-                DXManager.Device.Present();
+                var present = DXManager.Device.Present();
                 FPSCounter++;
+                if (CurrentMovementTrace != null)
+                {
+                    if (present.IsSuccess)
+                        WriteMovementTrace(CurrentMovementTrace.Presented(Stopwatch.GetTimestamp()));
+                    else
+                        StopMovementTrace();
+                }
             }
             catch (Direct3D9Exception error)
             {
+                StopMovementTrace();
                 // Device loss follows the existing reset path. Other D3D faults in
                 // an installed Official scene require the same stop/restart policy.
                 if (error.ResultCode.Code == ResultCode.DeviceLost.Code || error.ResultCode.Code == ResultCode.DeviceNotReset.Code)
@@ -300,9 +329,36 @@ namespace Client.Envir
             }
             catch (Exception ex)
             {
+                StopMovementTrace();
                 if (!HandleGameUiFailure(ex)) SaveError(ex.ToString());
 
                 DXManager.AttemptRecovery();
+            }
+        }
+
+        internal static void StopMovementTrace()
+        {
+            MovementTrace trace = CurrentMovementTrace;
+            CurrentMovementTrace = null;
+            _movementTraceScene = null;
+            if (trace != null) WriteMovementTrace(trace.Flush());
+        }
+
+        private static void WriteMovementTrace(string report)
+        {
+            if (report == null) return;
+
+            try
+            {
+                File.AppendAllText(@".\MovementTrace.log", $"{DateTime.UtcNow:O} {report}{Environment.NewLine}");
+            }
+            catch (IOException error)
+            {
+                SaveError("MovementTrace: " + error.Message);
+            }
+            catch (UnauthorizedAccessException error)
+            {
+                SaveError("MovementTrace: " + error.Message);
             }
         }
 

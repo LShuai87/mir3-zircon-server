@@ -81,6 +81,7 @@
     <Compile Include="Envir\ItemListStorage.cs" />
     <Compile Include="Envir\CConnection.cs" />
     <Compile Include="Envir\CEnvir.cs" />
+    <Compile Include="Envir\MovementTrace.cs" />
     <Compile Include="Envir\GameUiLayoutStore.cs" />
     <Compile Include="Envir\GameUiChatStore.cs" />
     <Compile Include="Envir\GameUiLayoutCoordinator.cs" />

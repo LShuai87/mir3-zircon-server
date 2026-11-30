@@ -59,6 +59,7 @@ namespace Client
                     }
                     finally
                     {
+                        CEnvir.StopMovementTrace();
                         // Stop scene consumers before the application package lease
                         // leaves its using scope; D3D remains alive for texture release.
                         try { DXControl.ActiveScene?.Dispose(); }

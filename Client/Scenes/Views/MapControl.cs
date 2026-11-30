@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -1202,8 +1203,12 @@ namespace Client.Scenes.Views
             #region Methods
             public void CheckTexture()
             {
-                if (!TextureValid)
-                    CreateTexture();
+                if (TextureValid) return;
+
+                MovementTrace trace = CEnvir.CurrentMovementTrace;
+                long start = trace != null ? Stopwatch.GetTimestamp() : 0;
+                CreateTexture();
+                if (trace != null) trace.RecordFloor(Stopwatch.GetTimestamp() - start);
             }
             
             protected override void OnClearTexture()
@@ -1308,7 +1313,10 @@ namespace Client.Scenes.Views
 
             public void CheckTexture()
             {
+                MovementTrace trace = CEnvir.CurrentMovementTrace;
+                long start = trace != null ? Stopwatch.GetTimestamp() : 0;
                 CreateTexture();
+                if (trace != null) trace.RecordLight(Stopwatch.GetTimestamp() - start);
             }
 
             protected override void OnClearTexture()
