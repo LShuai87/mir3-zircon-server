@@ -266,6 +266,9 @@ namespace Client.Models
         public MirAnimation CurrentAnimation;
         public Frame CurrentFrame;
         public DateTime FrameStart;
+        // Null for actions that stay on the stepped movement path.
+        private TimeSpan? _smoothMoveDuration;
+        private bool _usingSmoothMovementOffset;
         public Dictionary<MirAnimation, Frame> Frames;
         public Color DrawColour;
 
@@ -464,21 +467,62 @@ namespace Client.Models
             {
                 case MirAction.Moving:
                 case MirAction.Pushed:
-                    if (!GameScene.Game.MoveFrame) return;
+                    if (!GameScene.Game.MoveFrame)
+                    {
+                        if (!TryUpdateSmoothMovementOffset() && _usingSmoothMovementOffset)
+                        {
+                            // A live switch back to the old path updates the offset only.
+                            UpdateSteppedMovementOffset(Math.Min(GetAnimationFrame(), CurrentFrame.FrameCount - 1));
+                        }
+                        return;
+                    }
                     break;
             }
-            
-            int frame = CurrentFrame.GetFrame(FrameStart, CEnvir.Now, (this != User || GameScene.Game.Observer) && ActionQueue.Count > 1);
+
+            int frame = GetAnimationFrame();
 
             if (frame == CurrentFrame.FrameCount || (Interupt && ActionQueue.Count > 0))
             {
                 DoNextAction();
-                frame = CurrentFrame.GetFrame(FrameStart, CEnvir.Now, (this != User || GameScene.Game.Observer) && ActionQueue.Count > 1);
+                frame = GetAnimationFrame();
                 if (frame == CurrentFrame.FrameCount)
                     frame -= 1;
             }
             
-            int x = 0, y =0;
+            // DoNextAction may have changed the action, its frame and its duration.
+            if (!TryUpdateSmoothMovementOffset()) UpdateSteppedMovementOffset(frame);
+
+            if (CurrentFrame.Reversed)
+                frame = CurrentFrame.FrameCount - frame - 1;
+
+            if (Race == ObjectType.Player && CurrentAction == MirAction.Pushed)
+                frame = 0;
+
+            FrameIndex = frame;
+            DrawFrame = FrameIndex + CurrentFrame.StartIndex + CurrentFrame.OffSet * (int)Direction;
+        }
+
+        private bool QueueCanSpeedUp => (this != User || GameScene.Game.Observer) && ActionQueue.Count > 1;
+
+        private int GetAnimationFrame() => CurrentFrame.GetFrame(FrameStart, CEnvir.Now, QueueCanSpeedUp);
+
+        private bool TryUpdateSmoothMovementOffset()
+        {
+            if (!Config.SmoothMovement || !_smoothMoveDuration.HasValue) return false;
+
+            TimeSpan elapsed = CEnvir.Now - FrameStart;
+            if (QueueCanSpeedUp && !CurrentFrame.StaticSpeed) elapsed += elapsed;
+
+            Point direction = Functions.Move(Point.Empty, Direction);
+            MovingOffSet = MovementOffset.Compute(direction.X, direction.Y, MoveDistance, CellWidth, CellHeight,
+                                                  elapsed, _smoothMoveDuration.Value, CurrentFrame.Reversed);
+            _usingSmoothMovementOffset = true;
+            return true;
+        }
+
+        private void UpdateSteppedMovementOffset(int frame)
+        {
+            int x = 0, y = 0;
             switch (CurrentAction)
             {
                 case MirAction.Moving:
@@ -525,19 +569,21 @@ namespace Client.Models
 
             if (CurrentFrame.Reversed)
             {
-                frame = CurrentFrame.FrameCount - frame - 1;
                 x *= -1;
                 y *= -1;
             }
-            
+
             MovingOffSet = new Point(x, y);
+            _usingSmoothMovementOffset = false;
+        }
 
-            if (Race == ObjectType.Player && CurrentAction == MirAction.Pushed)
-                frame = 0;
+        internal void CancelSmoothMovement()
+        {
+            if (!_smoothMoveDuration.HasValue) return;
 
-            FrameIndex = frame;
-            DrawFrame = FrameIndex + CurrentFrame.StartIndex + CurrentFrame.OffSet * (int)Direction;
-
+            // Retire the in-flight visual segment, not the action or its timer.
+            _smoothMoveDuration = TimeSpan.Zero;
+            if (Config.SmoothMovement) MovingOffSet = Point.Empty;
         }
 
         public abstract void SetAnimation(ObjectAction action);
@@ -548,6 +594,15 @@ namespace Client.Models
             FrameIndex = -1;
             CurrentAction = action.Action;
             FrameStart = CEnvir.Now;
+            _smoothMoveDuration = null;
+            if (action.Action == MirAction.Moving && (MagicType)action.Extra[1] == MagicType.None && CurrentFrame != null
+                && CurrentAnimation != MirAnimation.HorseWalking && CurrentAnimation != MirAnimation.HorseRunning
+                && CurrentAnimation != MirAnimation.CreepWalkSlow && CurrentAnimation != MirAnimation.CreepWalkFast)
+            {
+                long ticks = 0;
+                foreach (TimeSpan delay in CurrentFrame.Delays) ticks += delay.Ticks;
+                _smoothMoveDuration = TimeSpan.FromTicks(ticks);
+            }
 
             switch (action.Action)
             {

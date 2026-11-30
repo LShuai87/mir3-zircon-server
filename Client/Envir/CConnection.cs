@@ -802,6 +802,7 @@ namespace Client.Envir
         }
         public void Process(S.MapChanged p)
         {
+            MapObject.User.CancelSmoothMovement();
             GameScene.Game.MonsterBox.Suppress(GameScene.Game.MouseObject, GameScene.Game.FocusObject);
             var nextMap = Globals.MapInfoList.Binding.FirstOrDefault(x => x.Index == p.MapIndex);
             if (GameScene.Game.MapControl.MapInfo == nextMap) GameScene.Game.Navigation?.MapChanged();
