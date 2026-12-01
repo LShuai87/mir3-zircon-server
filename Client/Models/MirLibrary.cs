@@ -12,6 +12,8 @@ using SlimDX.Direct3D9;
 
 namespace Client.Envir
 {
+    internal enum MapShadowMode { Original, Verified, Trial, VerifiedBaked }
+
     public sealed class MirLibrary : IDisposable
     {
         public readonly object LoadLocker = new object();
@@ -236,18 +238,25 @@ namespace Client.Envir
         }
         public void Draw(int index, float x, float y, Color4 colour, bool useOffSet, float opacity, ImageType type)
         {
+            Draw(index, x, y, colour, useOffSet, opacity, type, MapShadowMode.Original);
+        }
+
+        internal void Draw(int index, float x, float y, Color4 colour, bool useOffSet, float opacity, ImageType type,
+            MapShadowMode mapShadowMode, bool drawConvertedShadow = true)
+        {
             if (!CheckImage(index)) return;
 
             MirImage image = Images[index];
             
-            Texture texture;
+            Texture texture, alphaShadow = null;
 
             float oldOpacity = DXManager.Opacity;
             switch (type)
             {
                 case ImageType.Image:
                     if (!image.ImageValid) image.CreateImage(_BReader);
-                    texture = image.Image;
+                    texture = mapShadowMode == MapShadowMode.Original ? image.Image
+                        : image.GetMapTileWithoutShadow(_BReader, mapShadowMode, _FStream.Name, index, out alphaShadow);
                     if (useOffSet)
                     {
                         x += image.OffSetX;
@@ -329,6 +338,11 @@ namespace Client.Envir
             
             DXManager.Sprite.Draw(texture, Vector3.Zero, new Vector3(x, y, 0), colour);
             CEnvir.DPSCounter++;
+            if (drawConvertedShadow && alphaShadow != null)
+            {
+                DXManager.Sprite.Draw(alphaShadow, Vector3.Zero, new Vector3(x, y, 0), colour);
+                CEnvir.DPSCounter++;
+            }
             
             DXManager.SetOpacity(oldOpacity);
 
@@ -452,6 +466,8 @@ namespace Client.Envir
         public short OffSetY;
         public byte ShadowType;
         public Texture Image;
+        private Texture _mapTileWithoutShadow, _alphaMapShadow;
+        private bool _noVerifiedMapShadow, _noTrialMapShadow;
         public bool ImageValid { get; private set; }
         public unsafe byte* ImageData;
         public int ImageDataSize
@@ -561,6 +577,12 @@ namespace Client.Envir
 
         public unsafe void DisposeTexture()
         {
+            if (_alphaMapShadow != null && !_alphaMapShadow.Disposed)
+                _alphaMapShadow.Dispose();
+            if (_mapTileWithoutShadow != null && _mapTileWithoutShadow != Image && !_mapTileWithoutShadow.Disposed)
+                _mapTileWithoutShadow.Dispose();
+            _alphaMapShadow = _mapTileWithoutShadow = null;
+
             if (Image != null && !Image.Disposed)
                 Image.Dispose();
 
@@ -613,6 +635,95 @@ namespace Client.Envir
             ExpireTime = CEnvir.Now + Config.CacheDuration;
             DXManager.TextureList.Add(this);
         }
+        internal Texture GetMapTileWithoutShadow(BinaryReader reader, MapShadowMode mode, string library, int index, out Texture alphaShadow)
+        {
+            // A library/index always uses its allowlisted mode when verified, otherwise Trial.
+            // Cache misses across texture eviction; the source art is immutable.
+            bool trial = mode == MapShadowMode.Trial;
+            if (_mapTileWithoutShadow == null && Image != null && !(trial ? _noTrialMapShadow : _noVerifiedMapShadow))
+            {
+                MovementTrace trace = CEnvir.CurrentMovementTrace;
+                long start = trace != null ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+                long extraBytes = CreateMapTileShadow(reader, mode);
+                if (extraBytes == 0)
+                {
+                    if (trial) _noTrialMapShadow = true;
+                    else _noVerifiedMapShadow = true;
+                }
+                if (trace != null)
+                    trace.RecordMapShadow(System.Diagnostics.Stopwatch.GetTimestamp() - start, trial, library, index, extraBytes);
+            }
+
+            alphaShadow = _alphaMapShadow;
+            return _mapTileWithoutShadow ?? Image;
+        }
+
+        private unsafe long CreateMapTileShadow(BinaryReader reader, MapShadowMode mode)
+        {
+            byte[] payload;
+            lock (reader)
+            {
+                reader.BaseStream.Seek(Position, SeekOrigin.Begin);
+                payload = reader.ReadBytes(ImageDataSize);
+            }
+            if (payload.Length != ImageDataSize) return 0;
+
+            int w = (Width + 3) & ~3, h = (Height + 3) & ~3;
+            var coverage = MapTileShadow.Extract(payload, w, h, out uint colour, requireStrongEvidence: mode == MapShadowMode.Trial);
+            uint[] baked = mode == MapShadowMode.VerifiedBaked ? MapTileShadow.SoftenBaked(payload, w, h, Width, Height) : null;
+            if (coverage == null && baked == null) return 0;
+
+            Texture tile = null, shadow = null;
+            try
+            {
+                tile = new Texture(DXManager.Device, w, h, 1, Usage.None, baked == null ? Format.Dxt1 : Format.A8R8G8B8, Pool.Managed);
+                var rect = tile.LockRectangle(0, LockFlags.None);
+                try
+                {
+                    if (baked == null) rect.Data.Write(payload, 0, payload.Length);
+                    else
+                    {
+                        var data = (byte*)rect.Data.DataPointer;
+                        for (int y = 0; y < h; y++)
+                        {
+                            var pixels = (uint*)(data + y * rect.Pitch);
+                            for (int x = 0; x < w; x++) pixels[x] = baked[y * w + x];
+                        }
+                    }
+                }
+                finally { tile.UnlockRectangle(0); rect.Data.Dispose(); }
+
+                if (coverage != null)
+                {
+                    shadow = new Texture(DXManager.Device, w, h, 1, Usage.None, Format.A8R8G8B8, Pool.Managed);
+                    rect = shadow.LockRectangle(0, LockFlags.None);
+                    try
+                    {
+                        var data = (byte*)rect.Data.DataPointer;
+                        for (int y = 0; y < h; y++)
+                        {
+                            var pixels = (uint*)(data + y * rect.Pitch);
+                            for (int x = 0; x < w; x++)
+                                pixels[x] = colour | (MapTileShadow.RenderAlpha(coverage[y * w + x]) << 24);
+                        }
+                    }
+                    finally { shadow.UnlockRectangle(0); rect.Data.Dispose(); }
+                }
+
+                _mapTileWithoutShadow = tile;
+                _alphaMapShadow = shadow;
+                return (baked == null ? 1L : 8L) * ImageDataSize + (shadow == null ? 0L : 8L) * ImageDataSize;
+            }
+            finally
+            {
+                if (_mapTileWithoutShadow == null)
+                {
+                    tile?.Dispose();
+                    shadow?.Dispose();
+                }
+            }
+        }
+
         public unsafe void CreateShadow(BinaryReader reader)
         {
             if (Position == 0) return;

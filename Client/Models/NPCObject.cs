@@ -105,9 +105,26 @@ namespace Client.Models
         {
             BodyLibrary.Draw(BodyFrame, DrawX, DrawY, Color.White, true, 0.5f, ImageType.Shadow);
         }
-        private void DrawBody()
+        private static MapShadowMode GetBodyShadowMode(int frame)
         {
-            BodyLibrary.Draw(BodyFrame, DrawX, DrawY, DrawColour, true, 1F, ImageType.Image);
+            if (!Config.SmoothMovement) return MapShadowMode.Original;
+
+            // Only the inspected NPC.Zl frames with dark/transparent dither. The map
+            // trial does not change NPC art or the separate/generated shadow pass.
+            bool verified = (frame >= 600 && frame <= 603) || (frame >= 1400 && frame <= 1403)
+                || (frame >= 5100 && frame <= 5103) || (frame >= 5200 && frame <= 5203)
+                || (frame >= 5900 && frame <= 5903) || (frame >= 11800 && frame <= 11805)
+                || (frame >= 11900 && frame <= 11905) || (frame >= 12000 && frame <= 12005)
+                || (frame >= 15600 && frame <= 15615) || (frame >= 20200 && frame <= 20203)
+                || frame == 21000 || frame == 21100 || frame == 21300 || frame == 23400;
+            return verified ? MapShadowMode.Verified : MapShadowMode.Original;
+        }
+
+        private void DrawBody(bool highlight = false)
+        {
+            int frame = BodyFrame;
+            BodyLibrary.Draw(frame, DrawX, DrawY, DrawColour, true, 1F, ImageType.Image,
+                GetBodyShadowMode(frame), drawConvertedShadow: !highlight);
         }
 
         public override void DrawBlend()
@@ -115,7 +132,7 @@ namespace Client.Models
             if (BodyLibrary == null) return;
             
             DXManager.SetBlend(true, 0.60F);
-            DrawBody();
+            DrawBody(highlight: true);
             DXManager.SetBlend(false);
         }
 

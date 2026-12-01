@@ -1,0 +1,9 @@
+2026-11-30T08:21:06.4668888Z Requested local fixture account.
+2026-11-30T08:21:08.4826195Z Scene area={Width=1024, Height=768} adapter=0 vsync=True smooth=False route=Up/Down x3
+2026-11-30T08:21:11.5104447Z Step 1 direction=Up local={X=165,Y=231} remote queue depth=1
+2026-11-30T08:21:12.2708468Z Step 2 direction=Down local={X=165,Y=233} remote queue depth=1
+2026-11-30T08:21:13.0352020Z Step 3 direction=Up local={X=165,Y=231} remote queue depth=1
+2026-11-30T08:21:13.8256403Z Step 4 direction=Down local={X=165,Y=233} remote queue depth=1
+2026-11-30T08:21:14.5818695Z Step 5 direction=Up local={X=165,Y=231} remote queue depth=1
+2026-11-30T08:21:15.3415089Z Step 6 direction=Down local={X=165,Y=233} remote queue depth=1
+2026-11-30T08:21:16.0314057Z PASS steps=6 sampledFrames=238 projectionErrors=0 phaseErrors=0 nonTickCameraChanges=0

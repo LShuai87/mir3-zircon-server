@@ -1,0 +1,9 @@
+2026-11-30T07:56:08.2734796Z Requested local fixture account.
+2026-11-30T07:56:10.3253143Z Entered settings area={Width=1024, Height=768} adapter=0 VSync=True map=0 spawn={X=165,Y=233} goldSprite={Width=16, Height=10}
+2026-11-30T07:56:10.6865683Z TRACE_OFF traceActive=False logExists=True
+2026-11-30T07:56:10.8540810Z TRACE_REOPEN freshWindow=True
+2026-11-30T07:56:11.0205050Z TRACE_WINDOWS 2 expected windows with 9 Present intervals / 9 light rebuilds; actual=2 pass=True
+2026-11-30T07:56:13.3370686Z ITEM_HIT point={X=442,Y=331} offset={X=-39,Y=0} drawnDropCell={X=165,Y=221} logicalCell={X=166,Y=221} selected=500000 groundSpriteValid=True
+2026-11-30T07:56:13.4874971Z HOT_REQUEST elapsedMs=508.3 frame=4 smoothOffset={X=-14,Y=0}
+2026-11-30T07:56:13.5035215Z HOT_OFF elapsedMs=523.8 moveTick=False frame=4 offset={X=-16,Y=0}
+2026-11-30T07:56:13.5125424Z PASS draws=180 runs=6 item=True hot=True trace=True

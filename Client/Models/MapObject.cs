@@ -269,6 +269,8 @@ namespace Client.Models
         // Null for actions that stay on the stepped movement path.
         private TimeSpan? _smoothMoveDuration;
         private bool _usingSmoothMovementOffset;
+        private Point _steppedMovementOffset;
+        internal bool IsSmoothRunning => CurrentAction == MirAction.Moving && CurrentAnimation == MirAnimation.Running && _smoothMoveDuration > TimeSpan.Zero;
         public Dictionary<MirAnimation, Frame> Frames;
         public Color DrawColour;
 
@@ -278,7 +280,9 @@ namespace Client.Models
         {
             get
             {
-                if (MovingOffSet.IsEmpty)
+                // Keep the existing foreground layer change on the animation tick.
+                Point depthOffset = _usingSmoothMovementOffset ? _steppedMovementOffset : MovingOffSet;
+                if (depthOffset.IsEmpty)
                     return CurrentLocation.Y;
 
                 switch (Direction)
@@ -467,10 +471,20 @@ namespace Client.Models
                 case MirAction.Pushed:
                     if (!GameScene.Game.MoveFrame)
                     {
-                        if (!TryUpdateSmoothMovementOffset() && _usingSmoothMovementOffset)
+                        if (TryUpdateSmoothMovementOffset())
                         {
-                            // A live switch back to the old path updates the offset only.
-                            UpdateSteppedMovementOffset(Math.Min(GetAnimationFrame(), CurrentFrame.FrameCount - 1));
+                            // A local run can start between ticks. Initialize its sprite, but
+                            // leave all later animation and queued actions on MoveFrame.
+                            if (FrameIndex == -1 && IsSmoothRunning && this == User && !GameScene.Game.Observer)
+                            {
+                                _steppedMovementOffset = GetSteppedMovementOffset(0);
+                                ApplyAnimationFrame(0);
+                            }
+                        }
+                        else if (_usingSmoothMovementOffset)
+                        {
+                            // Restore the old offset from its last tick, not the current wall-clock frame.
+                            UseSteppedMovementOffset();
                         }
                         return;
                     }
@@ -488,8 +502,13 @@ namespace Client.Models
             }
             
             // DoNextAction may have changed the action, its frame and its duration.
-            if (!TryUpdateSmoothMovementOffset()) UpdateSteppedMovementOffset(frame);
+            _steppedMovementOffset = GetSteppedMovementOffset(frame);
+            if (!TryUpdateSmoothMovementOffset()) UseSteppedMovementOffset();
+            ApplyAnimationFrame(frame);
+        }
 
+        private void ApplyAnimationFrame(int frame)
+        {
             if (CurrentFrame.Reversed)
                 frame = CurrentFrame.FrameCount - frame - 1;
 
@@ -518,7 +537,7 @@ namespace Client.Models
             return true;
         }
 
-        private void UpdateSteppedMovementOffset(int frame)
+        private Point GetSteppedMovementOffset(int frame)
         {
             int x = 0, y = 0;
             switch (CurrentAction)
@@ -571,7 +590,12 @@ namespace Client.Models
                 y *= -1;
             }
 
-            MovingOffSet = new Point(x, y);
+            return new Point(x, y);
+        }
+
+        private void UseSteppedMovementOffset()
+        {
+            MovingOffSet = _steppedMovementOffset;
             _usingSmoothMovementOffset = false;
         }
 
@@ -581,7 +605,11 @@ namespace Client.Models
 
             // Retire the in-flight visual segment, not the action or its timer.
             _smoothMoveDuration = TimeSpan.Zero;
-            if (Config.SmoothMovement) MovingOffSet = Point.Empty;
+            if (Config.SmoothMovement || _usingSmoothMovementOffset)
+            {
+                _steppedMovementOffset = Point.Empty;
+                MovingOffSet = Point.Empty;
+            }
         }
 
         public abstract void SetAnimation(ObjectAction action);

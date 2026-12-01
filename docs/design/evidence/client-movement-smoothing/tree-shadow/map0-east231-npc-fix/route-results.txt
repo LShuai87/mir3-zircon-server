@@ -1,0 +1,32 @@
+[shadow-trial-fixed-east231-allowlist]
+2026-12-01T04:27:18.7189097Z Continuous right-click path (synthetic held mouse state), smooth=True
+2026-12-01T04:27:23.1244862Z Reached audit site east231 {X=231,Y=233}
+2026-12-01T04:27:42.8055659Z PASS segments=11 actualMoves=11 captures=91
+
+[shadow-trial-fixed-east231-global]
+2026-12-01T04:27:53.7665895Z Continuous right-click path (synthetic held mouse state), smooth=True
+2026-12-01T04:27:58.1399751Z Reached audit site east231 {X=231,Y=233}
+2026-12-01T04:28:16.6671593Z PASS segments=11 actualMoves=11 captures=87
+
+[shadow-trial-fixed-east231-legacy]
+2026-12-01T04:28:28.0114604Z Continuous right-click path (synthetic held mouse state), smooth=False
+2026-12-01T04:28:32.4051498Z Reached audit site east231 {X=231,Y=233}
+2026-12-01T04:28:52.1113238Z PASS segments=11 actualMoves=11 captures=98
+
+[shadow-trial-gallery-before-east231-global]
+2026-12-01T04:24:04.4810165Z Continuous right-click path (synthetic held mouse state), smooth=True
+2026-12-01T04:24:14.1069192Z PASS segments=0 actualMoves=0 captures=124
+
+[shadow-trial-gallery-fixed-east231-global]
+2026-12-01T04:29:04.5132033Z Continuous right-click path (synthetic held mouse state), smooth=True
+2026-12-01T04:29:14.2612541Z PASS segments=0 actualMoves=0 captures=124
+
+[shadow-trial-stable-before-east231-allowlist]
+2026-12-01T04:22:37.8034555Z Continuous right-click path (synthetic held mouse state), smooth=True
+2026-12-01T04:22:42.1775011Z Reached audit site east231 {X=231,Y=233}
+2026-12-01T04:23:01.9016195Z PASS segments=11 actualMoves=11 captures=90
+
+[shadow-trial-stable-before-east231-global]
+2026-12-01T04:23:12.6509922Z Continuous right-click path (synthetic held mouse state), smooth=True
+2026-12-01T04:23:17.0597226Z Reached audit site east231 {X=231,Y=233}
+2026-12-01T04:23:36.1800853Z PASS segments=11 actualMoves=11 captures=89

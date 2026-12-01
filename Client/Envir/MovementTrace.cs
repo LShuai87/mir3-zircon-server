@@ -13,6 +13,9 @@ namespace Client.Envir
         private long _windowTicks;
         private int _floorCount, _lightCount, _frameFloorCount, _frameLightCount;
         private long _floorTicks, _lightTicks, _frameFloorTicks, _frameLightTicks;
+        private int _shadowChecks, _shadowHits, _trialChecks;
+        private long _shadowTicks, _shadowMaxTicks, _shadowBytes;
+        private readonly HashSet<string> _trialHits = new HashSet<string>();
 
         internal void BeginFrame()
         {
@@ -30,6 +33,18 @@ namespace Client.Envir
         {
             _frameLightCount++;
             _frameLightTicks += ticks;
+        }
+
+        internal void RecordMapShadow(long ticks, bool trial, string library, int index, long bytes)
+        {
+            _shadowChecks++;
+            _shadowTicks += ticks;
+            _shadowMaxTicks = Math.Max(_shadowMaxTicks, ticks);
+            if (trial) _trialChecks++;
+            if (bytes == 0) return;
+            _shadowHits++;
+            _shadowBytes += bytes;
+            if (trial) _trialHits.Add(System.IO.Path.GetFileNameWithoutExtension(library) + ":" + index.ToString(CultureInfo.InvariantCulture));
         }
 
         internal string Presented(long timestamp)
@@ -66,6 +81,16 @@ namespace Client.Envir
                 _floorCount, seconds > 0 ? _floorCount / seconds : 0, MeanMilliseconds(_floorTicks, _floorCount),
                 _lightCount, MeanMilliseconds(_lightTicks, _lightCount));
 
+            if (_shadowChecks != 0)
+            {
+                report += string.Format(CultureInfo.InvariantCulture,
+                    " mapShadowChecks={0} mapShadowHits={1} trialChecks={2} shadowCpuMs={3:F3} shadowMaxCpuMs={4:F3} shadowTextureBytesCreated={5} trialHits={6}",
+                    _shadowChecks, _shadowHits, _trialChecks, MeanMilliseconds(_shadowTicks, 1),
+                    MeanMilliseconds(_shadowMaxTicks, 1), _shadowBytes, string.Join(",", _trialHits));
+                _shadowChecks = _shadowHits = _trialChecks = 0;
+                _shadowTicks = _shadowMaxTicks = _shadowBytes = 0;
+                _trialHits.Clear();
+            }
             _intervals.Clear();
             _windowTicks = _floorTicks = _lightTicks = 0;
             _floorCount = _lightCount = 0;

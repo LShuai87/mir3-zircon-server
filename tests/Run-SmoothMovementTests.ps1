@@ -1,6 +1,6 @@
-# Exercises actual Client movement frame integration; no window, network or game login.
+# Exercises Client movement, cursor picking and trace lifecycle; no window, network or login.
 [CmdletBinding()]
-param([string]$CompilerPath, [string]$ClientDirectory)
+param([string]$CompilerPath, [string]$ClientDirectory, [ValidateSet("hot-switch", "item-hit", "occlusion", "run-cadence", "npc-shadow", "east-shelter-shadow")][string]$Case)
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 if (!$CompilerPath) {
@@ -18,11 +18,11 @@ try {
     Copy-Item -LiteralPath $client -Destination $testDirectory
     Get-ChildItem -LiteralPath $clientDirectory -Filter '*.dll' | Copy-Item -Destination $testDirectory
     $executable = Join-Path $testDirectory 'SmoothMovementTests.exe'
-    & $CompilerPath /nologo /target:exe /platform:x86 /warnaserror+ /r:System.Drawing.dll /r:System.Windows.Forms.dll ('/r:' + $client) ('/r:' + (Join-Path $clientDirectory 'Library.dll')) ('/r:' + (Join-Path $clientDirectory 'SlimDX.dll')) ('/out:' + $executable) (Join-Path $PSScriptRoot 'SmoothMovementTests.cs')
+    & $CompilerPath /nologo /target:exe /platform:x86 /unsafe+ /warnaserror+ /r:System.Drawing.dll /r:System.Windows.Forms.dll ('/r:' + $client) ('/r:' + (Join-Path $clientDirectory 'Library.dll')) ('/r:' + (Join-Path $clientDirectory 'SlimDX.dll')) ('/out:' + $executable) (Join-Path $PSScriptRoot 'SmoothMovementTests.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Smooth movement test compilation failed.' }
     Copy-Item -LiteralPath (Join-Path $repositoryRoot 'ImageManager\app.config') -Destination ($executable + '.config')
     Push-Location -LiteralPath $testDirectory
-    try { & $executable; if ($LASTEXITCODE -ne 0) { throw 'Smooth movement tests failed.' } }
+    try { if ($Case) { & $executable $Case } else { & $executable }; if ($LASTEXITCODE -ne 0) { throw 'Smooth movement tests failed.' } }
     finally { Pop-Location }
 } finally {
     $resolved = [IO.Path]::GetFullPath($testDirectory)

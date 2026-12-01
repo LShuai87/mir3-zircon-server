@@ -1,0 +1,9 @@
+before global captures 53 eligible 53 mixed odd/even {0: 32, 1: 21} checker count min/median/max 179 664 664 frames ['5100', '5101', '5102', '5103'] hover checker counts []
+fixed global captures 47 eligible 47 mixed odd/even {1: 20, 0: 27} checker count min/median/max 0 0 40 frames ['5100', '5101', '5102', '5103'] hover checker counts []
+fixed allowlist captures 71 eligible 71 mixed odd/even {1: 19, 0: 44} checker count min/median/max 0 0 45 frames ['5100', '5101', '5102', '5103'] hover checker counts [0, 0, 0, 0, 0, 0, 0, 0]
+fixed legacy captures 71 eligible 71 mixed odd/even {0: 64} checker count min/median/max 180 623.0 664 frames ['5100', '5101', '5102', '5103'] hover checker counts [611, 611, 611, 611, 611, 611, 611]
+same-camera positions 12
+same-camera median [663.5, 0.0]
+comparison camera ('8412', '7456')
+before global {'frame': '1', 'worldX': '8412', 'worldY': '7456', 'x': '176', 'y': '233', 'offX': '10', 'offY': '12', 'animation': '50', 'tick': 'False', 'floor': 'True', 'boardFrame': '5103', 'boardX': '468', 'boardY': '416', 'hover': 'False'}
+fixed global {'frame': '8', 'worldX': '8412', 'worldY': '7456', 'x': '174', 'y': '233', 'offX': '10', 'offY': '12', 'animation': '54', 'tick': 'True', 'floor': 'True', 'boardFrame': '5100', 'boardX': '468', 'boardY': '416', 'hover': 'False'}

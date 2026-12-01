@@ -37,6 +37,8 @@ namespace Client.Envir
         public static bool DebugLabel { get; set; } = false;
         public static bool MovementTrace { get; set; } = false;
         public static bool SmoothMovement { get; set; } = false;
+        // Opt-in detection on ordinary middle/front map tiles; requires SmoothMovement.
+        public static bool GlobalMapShadowTrial { get; set; } = false;
         public static float FontSizeMod { get; set; } = 0.0F;
         public static string Language { get; set; } = "English";
         public static bool Borderless { get; set; } = false;

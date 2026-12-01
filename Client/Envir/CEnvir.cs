@@ -284,17 +284,7 @@ namespace Client.Envir
                     return;
                 }
 
-                if (Config.MovementTrace)
-                {
-                    GameScene scene = DXControl.ActiveScene as GameScene;
-                    if (_movementTraceScene != scene)
-                    {
-                        StopMovementTrace();
-                        _movementTraceScene = scene;
-                        if (scene != null) CurrentMovementTrace = new MovementTrace();
-                    }
-                    CurrentMovementTrace?.BeginFrame();
-                }
+                BeginMovementTraceFrame(DXControl.ActiveScene as GameScene);
 
                 DXManager.Device.Clear(ClearFlags.Target, Color.Black, 1, 0);
                 DXManager.Device.BeginScene();
@@ -334,6 +324,18 @@ namespace Client.Envir
 
                 DXManager.AttemptRecovery();
             }
+        }
+
+        private static void BeginMovementTraceFrame(GameScene scene)
+        {
+            if (!Config.MovementTrace) scene = null;
+            if (_movementTraceScene != scene)
+            {
+                StopMovementTrace();
+                _movementTraceScene = scene;
+                if (scene != null) CurrentMovementTrace = new MovementTrace();
+            }
+            CurrentMovementTrace?.BeginFrame();
         }
 
         internal static void StopMovementTrace()

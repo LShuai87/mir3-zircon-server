@@ -1,0 +1,1 @@
+2026-12-01T02:11:28.8221773Z seconds=24.466 intervals=779 presentP50Ms=16.846 presentP95Ms=33.343 presentP99Ms=33.778 floorRebuilds=624 floorRebuildsPerSecond=25.50 floorMeanCpuMs=0.529 lightRebuilds=779 lightMeanCpuMs=0.152 mapShadowChecks=214 mapShadowHits=132 trialChecks=0 shadowCpuMs=32.769 shadowMaxCpuMs=1.795 shadowTextureBytesCreated=6614784 trialHits=

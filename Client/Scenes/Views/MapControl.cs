@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using Client.Controls;
 using Client.Envir;
 using Client.Models;
+using Client.Models.Automation;
 using Library;
 using Library.SystemModels;
 using SlimDX;
@@ -320,7 +321,9 @@ namespace Client.Scenes.Views
                         if ((s.Width != CellWidth || s.Height != CellHeight) && (s.Width != CellWidth*2 || s.Height != CellHeight*2))
                         {
                             if (!blend)
-                                library.Draw(index, drawX, drawY - s.Height, Color.White, false, 1F, ImageType.Image);
+                            {
+                                DrawMapTile(library, file, index, drawX, drawY - s.Height);
+                            }
                             else
                                 library.DrawBlend(index, drawX, drawY - s.Height, Color.White, false, 0.5F, ImageType.Image);
                         }
@@ -345,7 +348,7 @@ namespace Client.Scenes.Views
                         if ((s.Width != CellWidth || s.Height != CellHeight) && (s.Width != CellWidth*2 || s.Height != CellHeight*2))
                         {
                             if (!blend)
-                                library.Draw(index, drawX, drawY - s.Height, Color.White, false, 1F, ImageType.Image);
+                                DrawMapTile(library, file, index, drawX, drawY - s.Height);
                             else
                                 library.DrawBlend(index, drawX, drawY - s.Height, Color.White, false, 0.5F, ImageType.Image);
                         }
@@ -396,6 +399,67 @@ namespace Client.Scenes.Views
 
         }
 
+
+        private static void DrawMapTile(MirLibrary library, LibraryFile file, int index, int x, int y)
+        {
+            MapShadowMode shadowMode = GetMapShadowMode(file, index);
+            library.Draw(index, x, y, Color.White, false, 1F, ImageType.Image, shadowMode);
+        }
+
+        private static MapShadowMode GetMapShadowMode(LibraryFile file, int index)
+        {
+            // These specific shelter tiles also contain point-pattern shadows baked into opaque pixels.
+            if (Config.SmoothMovement && file == LibraryFile.Wood_SmObjectsc)
+            {
+                switch (index)
+                {
+                    case 2614: case 2615: case 2616: case 2617: case 2623: case 2624:
+                    case 2633: case 2637: case 2647: case 2648: case 2649: case 2655:
+                    case 2656: case 2657: case 2663: case 2669: case 2684: case 2685:
+                    case 2686: case 2687: case 2688:
+                        return MapShadowMode.VerifiedBaked;
+                }
+            }
+            if (UseAlphaMapShadow(file, index)) return MapShadowMode.Verified;
+            return Config.SmoothMovement && Config.GlobalMapShadowTrial && index >= 0 && file != LibraryFile.Tilesc
+                ? MapShadowMode.Trial : MapShadowMode.Original;
+        }
+
+        private static bool UseAlphaMapShadow(LibraryFile file, int index)
+        {
+            if (!Config.SmoothMovement) return false;
+
+            // Only inspect verified scenery sets. The texture decoder still requires
+            // dither evidence in each sprite before it changes any texels.
+            switch (file)
+            {
+                case LibraryFile.SmObjectsc:
+                    return (index >= 2998 && index <= 3006) || (index >= 3024 && index <= 3035)
+                        || (index >= 3963 && index <= 3972) // East grove.
+                        || (index >= 4012 && index <= 4021) || (index >= 4024 && index <= 4033) // Bichon trees near (184,219) and (178,240).
+                        || (index >= 4039 && index <= 4045) || (index >= 4255 && index <= 4258)
+                        || (index >= 4261 && index <= 4263) || index == 4379 || index == 4380
+                        || (index >= 4048 && index <= 4057) || (index >= 4732 && index <= 4734)
+                        || index == 5117 || index == 5119
+                        || index == 5207 || index == 5209 || index == 5210 || index == 5212 || index == 5213 // Blossom fringe by the east shelter.
+                        || index == 5217 || index == 5218 || index == 5220 || index == 5221 || index == 5223 || index == 5224 // Pine fringe by (231,233).
+                        || (index >= 5409 && index <= 5417) // Blossom tree south of spawn.
+                        || (index >= 5879 && index <= 5894) || index == 5914 || index == 5964
+                        || index == 6933 || index == 6935 || index == 6939 || index == 6943
+                        || index == 6974 || index == 6975;
+                case LibraryFile.Housesc:
+                    return (index >= 5926 && index <= 5928) // Northeast gate projection.
+                        || (index >= 7076 && index <= 7123) // West residence, including the floor tiles at its edge.
+                        || (index >= 7478 && index <= 7540)
+                        || (index >= 7604 && index <= 7648) || index == 9573; // Includes facade and ground projection near (178,240).
+                case LibraryFile.Wood_Housesc:
+                    return (index >= 4554 && index <= 4579) || index == 4607 || index == 4609;
+                case LibraryFile.Wood_SmObjectsc:
+                    return (index >= 2534 && index <= 2672) || (index >= 2675 && index <= 2689); // East timber shelter and path.
+                default:
+                    return false;
+            }
+        }
 
         private void LoadMap()
         {
@@ -617,63 +681,60 @@ namespace Client.Scenes.Views
 
         public void CheckCursor()
         {
-            MapObject deadObject = null, itemObject = null;
-            
+            MapObject deadObject = null, itemObject = null, visibleItem = null;
+            MapObject cellSelect = null, deferredActorHit = null;
+
             for (int d = 0; d < 4; d++)
             {
-                for (int y = MapLocation.Y - d; y <= MapLocation.Y + d; y++)
+                for (int y = Math.Max(0, MapLocation.Y - d); y <= MapLocation.Y + d && y < Height; y++)
                 {
-                    if (y >= Height) continue;
-                    if (y < 0) break;
-                    for (int x = MapLocation.X - d; x <= MapLocation.X + d; x++)
+                    for (int x = Math.Max(0, MapLocation.X - d); x <= MapLocation.X + d && x < Width; x++)
                     {
-                        if (x >= Width) continue;
-                        if (x < 0) break;
-
+                        // Only inspect the new ring; within a cell the most recently drawn item comes first.
+                        if (Math.Abs(x - MapLocation.X) != d && Math.Abs(y - MapLocation.Y) != d) continue;
                         List<MapObject> list = Cells[x, y].Objects;
                         if (list == null) continue;
 
-                        MapObject cellSelect = null;
+                        bool center = d == 0;
                         for (int i = list.Count - 1; i >= 0; i--)
                         {
                             MapObject ob = list[i];
+                            if (ob == User || ob.Race == ObjectType.Spell) continue;
 
-                            if (ob == MapObject.User || ob.Race == ObjectType.Spell || ((x != MapLocation.X || y != MapLocation.Y) && !ob.MouseOver(MouseLocation))) continue;
-
-                            if (ob.Dead || (ob.Race == ObjectType.Monster && ((MonsterObject)ob).CompanionObject != null))
-                            {
-                                if (deadObject == null)
-                                    deadObject = ob;
-                                continue;
-                            }
                             if (ob.Race == ObjectType.Item)
                             {
-                                if (itemObject == null)
-                                    itemObject = ob;
+                                if (visibleItem == null && ob.MouseOver(MouseLocation)) visibleItem = ob;
+                                if (center && itemObject == null) itemObject = ob;
                                 continue;
                             }
-                            if (x == MapLocation.X && y == MapLocation.Y && !ob.MouseOver(MouseLocation))
-                            {
-                                if (cellSelect == null)
-                                    cellSelect = ob;
-                            }
-                            else
-                            {
-                                MapObject.MouseObject = ob;
-                                return;
-                            }
-                        }
 
-                        if (cellSelect != null)
-                        {
-                            MapObject.MouseObject = cellSelect;
-                            return;
+                            bool hit = ob.MouseOver(MouseLocation);
+                            if (!center && !hit) continue;
+                            if (ob.Dead || (ob.Race == ObjectType.Monster && ((MonsterObject)ob).CompanionObject != null))
+                            {
+                                if (deadObject == null) deadObject = ob;
+                                continue;
+                            }
+                            if (hit)
+                            {
+                                if (center || cellSelect == null)
+                                {
+                                    MapObject.MouseObject = ob;
+                                    return;
+                                }
+                                if (deferredActorHit == null) deferredActorHit = ob;
+                            }
+                            else if (cellSelect == null)
+                            {
+                                cellSelect = ob;
+                            }
                         }
                     }
                 }
             }
 
-            MapObject mouseOb = deadObject ?? itemObject;
+            // Keep the legacy cell preference except when it would hide a visible drop.
+            MapObject mouseOb = visibleItem != null ? deferredActorHit ?? visibleItem : cellSelect ?? deadObject ?? itemObject;
 
             if (mouseOb == null)
             {
@@ -730,8 +791,9 @@ namespace Client.Scenes.Views
 
             if (GameScene.Game.AutoRun)
             {
-                if (!GameScene.Game.MoveFrame || (User.Poison & PoisonType.WraithGrip) == PoisonType.WraithGrip) return;
-                Run(direction);
+                if ((User.Poison & PoisonType.WraithGrip) == PoisonType.WraithGrip) return;
+                if (GameScene.Game.MoveFrame) Run(direction);
+                else TryContinueRun(direction);
                 return;
             }
 
@@ -814,7 +876,12 @@ namespace Client.Scenes.Views
                         Mining = false;
                         if (MapObject.MouseObject is PlayerObject && MapObject.MouseObject != MapObject.User && CEnvir.Ctrl) break;
 
-                        if (!GameScene.Game.MoveFrame || (User.Poison & PoisonType.WraithGrip) == PoisonType.WraithGrip) break;
+                        if ((User.Poison & PoisonType.WraithGrip) == PoisonType.WraithGrip) break;
+                        if (!GameScene.Game.MoveFrame)
+                        {
+                            if (!Functions.InRange(MapLocation, User.CurrentLocation, 2) && TryContinueRun(direction)) return;
+                            break;
+                        }
                         
                         if (Functions.InRange(MapLocation, MapObject.User.CurrentLocation, 2))
                         {
@@ -873,16 +940,26 @@ namespace Client.Scenes.Views
                 MapObject.User.AttemptAction(new ObjectAction(MirAction.Moving, direction, Functions.Move(MapObject.User.CurrentLocation, direction), 1, MagicType.None));
         }
 
+        private bool CanContinueRun(MirDirection direction)
+        {
+            // Only an already-running local player can request another two-cell run
+            // between ticks. Walking, blocked fallback and turns in place keep the old path.
+            var user = User;
+            return Config.SmoothMovement && user.IsSmoothRunning &&
+                CEnvir.Now >= user.NextActionTime && CEnvir.Now >= user.MoveTime && CEnvir.Now >= user.ServerTime &&
+                user.ActionQueue.Count == 0 && user.Horse == HorseType.None && !user.VisibleBuffs.Contains(BuffType.Cloak) &&
+                NavigationStepLimit == 2 && CanMove(direction, 2);
+        }
+
+        private bool TryContinueRun(MirDirection direction)
+        {
+            if (!CanContinueRun(direction)) return false;
+            return SubmitRun(direction, 2) == ActionSubmission.Sent;
+        }
+
         public void Run(MirDirection direction)
         {
-            int steps = 1;
-
-            if (CEnvir.Now >= User.NextRunTime && User.BagWeight <= User.Stats[Stat.BagWeight] && User.WearWeight <= User.Stats[Stat.WearWeight])
-            {
-                steps++;
-                if (User.Horse != HorseType.None)
-                    steps++;
-            }
+            int steps = NavigationStepLimit;
 
             for (int i = 1; i <= steps; i++)
             {
@@ -909,8 +986,11 @@ namespace Client.Scenes.Views
                 break;
             }
 
-            MapObject.User.AttemptAction(new ObjectAction(MirAction.Moving, direction, Functions.Move(MapObject.User.CurrentLocation, direction, steps), steps, MagicType.None));
+            SubmitRun(direction, steps);
         }
+
+        private ActionSubmission SubmitRun(MirDirection direction, int steps) =>
+            User.TryAttemptAction(new ObjectAction(MirAction.Moving, direction, Functions.Move(User.CurrentLocation, direction, steps), steps, MagicType.None));
 
         public MirDirection MouseDirectionBest(MirDirection dir, int distance) //22.5 = 16
         {
@@ -1196,6 +1276,8 @@ namespace Client.Scenes.Views
 
         public sealed class Floor : DXControl
         {
+            private bool _smoothMovement, _globalMapShadowTrial;
+
             public Floor()
             {
                 IsControl = false;
@@ -1204,11 +1286,15 @@ namespace Client.Scenes.Views
             #region Methods
             public void CheckTexture()
             {
-                if (TextureValid) return;
+                bool smoothMovement = Config.SmoothMovement;
+                bool trial = smoothMovement && Config.GlobalMapShadowTrial;
+                if (TextureValid && _smoothMovement == smoothMovement && _globalMapShadowTrial == trial) return;
 
                 MovementTrace trace = CEnvir.CurrentMovementTrace;
                 long start = trace != null ? Stopwatch.GetTimestamp() : 0;
                 CreateTexture();
+                _smoothMovement = smoothMovement;
+                _globalMapShadowTrial = trial;
                 if (trace != null) trace.RecordFloor(Stopwatch.GetTimestamp() - start);
             }
             
@@ -1273,7 +1359,7 @@ namespace Client.Scenes.Views
                             Size s = library.GetSize(index);
 
                             if ((s.Width == CellWidth && s.Height == CellHeight) || (s.Width == CellWidth*2 && s.Height == CellHeight*2))
-                                library.Draw(index, drawX, drawY - CellHeight, Color.White, false, 1F, ImageType.Image);
+                                DrawMapTile(library, file, index, drawX, drawY - CellHeight);
                         }
 
                         
@@ -1287,7 +1373,7 @@ namespace Client.Scenes.Views
                                 Size s = library.GetSize(index);
 
                             if ((s.Width == CellWidth && s.Height == CellHeight) || (s.Width == CellWidth*2 && s.Height == CellHeight*2))
-                                library.Draw(index, drawX, drawY - CellHeight, Color.White, false, 1F, ImageType.Image);
+                                DrawMapTile(library, file, index, drawX, drawY - CellHeight);
                         }
                     }
                 }

@@ -1,0 +1,5 @@
+2026-11-30T07:26:37.2183965Z Requested local fixture account.
+2026-11-30T07:26:39.3549629Z Entered map=0 area={Width=1024, Height=768} vsync=True limitFps=True ui=OfficialV1 adapterOrdinal=0 smooth=True spawn={X=165,Y=233}
+2026-11-30T07:26:39.3655017Z Route (each run is 2 cells): Up,Up,Up,Up,Up,Right,Left,Down,Down,Down,Down,Down
+2026-11-30T07:26:53.5233946Z BEGIN warmupMs=14168 warmupSegments=24 at={X=165,Y=233}
+2026-11-30T07:27:23.5426059Z END elapsedMs=30020 runSegments=50 end={X=165,Y=229}

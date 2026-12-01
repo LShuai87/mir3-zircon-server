@@ -1,0 +1,1 @@
+2026-11-30T06:46:07.3822446Z seconds=30.001 intervals=1800 presentP50Ms=16.664 presentP95Ms=18.191 presentP99Ms=19.421 floorRebuilds=306 floorRebuildsPerSecond=10.20 floorMeanCpuMs=0.480 lightRebuilds=1800 lightMeanCpuMs=0.170

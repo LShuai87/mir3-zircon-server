@@ -1,0 +1,4 @@
+2026-12-01T00:47:52.0464398Z Requested local fixture account.
+2026-12-01T00:47:54.0642433Z Continuous right-click path (synthetic held mouse state), smooth=False
+2026-12-01T00:48:01.7458487Z Reached reported tile: {X=165,Y=249}
+2026-12-01T00:48:24.6194460Z PASS segments=14

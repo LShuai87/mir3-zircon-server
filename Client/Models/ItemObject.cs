@@ -109,50 +109,48 @@ namespace Client.Models
                 CurrentFrame = Frame.EmptyFrame;
         }
 
+        private int GroundImageIndex()
+        {
+            ItemInfo info = Item.Info;
+            if (info.Effect == ItemEffect.Gold)
+            {
+                if (Item.Count < 100) return 120;
+                if (Item.Count < 200) return 121;
+                if (Item.Count < 500) return 122;
+                if (Item.Count < 1000) return 123;
+                if (Item.Count < 1000000) return 124;
+                if (Item.Count < 5000000) return 125;
+                return Item.Count < 10000000 ? 126 : 127;
+            }
+
+            if (info.Effect == ItemEffect.ItemPart)
+                info = Globals.ItemInfoList.Binding.First(x => x.Index == Item.AddedStats[Stat.ItemIndex]);
+            return info.Image;
+        }
+
+        private Rectangle GroundImageBounds(int index)
+        {
+            Size size = BodyLibrary.GetSize(index);
+            return new Rectangle(DrawX + (CellWidth - size.Width) / 2, DrawY + (CellHeight - size.Height) / 2,
+                size.Width, size.Height);
+        }
+
         public override void Draw()
         {
             if (BodyLibrary == null) return;
 
-            int drawIndex;
-
-            if (Item.Info.Effect == ItemEffect.Gold)
-            {
-                if (Item.Count < 100)
-                    drawIndex = 120;
-                else if (Item.Count < 200)
-                    drawIndex = 121;
-                else if (Item.Count < 500)
-                    drawIndex = 122;
-                else if (Item.Count < 1000)
-                    drawIndex = 123;
-                else if (Item.Count < 1000000) //1 Million
-                    drawIndex = 124;
-                else if (Item.Count < 5000000) //5 Million
-                    drawIndex = 125;
-                else if (Item.Count < 10000000) //10 Million
-                    drawIndex = 126;
-                else
-                    drawIndex = 127;
-            }
-            else
-            {
-                ItemInfo info = Item.Info;
-
-                if (info.Effect == ItemEffect.ItemPart)
-                    info = Globals.ItemInfoList.Binding.First(x => x.Index == Item.AddedStats[Stat.ItemIndex]);
-
-                drawIndex = info.Image;
-            }
-
-            Size size = BodyLibrary.GetSize(drawIndex);
-
-            BodyLibrary.Draw(drawIndex, DrawX + (CellWidth - size.Width)/2, DrawY + (CellHeight - size.Height)/2, DrawColour, false, 1F, ImageType.Image);
-
+            int index = GroundImageIndex();
+            Rectangle bounds = GroundImageBounds(index);
+            BodyLibrary.Draw(index, bounds.X, bounds.Y, DrawColour, false, 1F, ImageType.Image);
         }
 
         public override bool MouseOver(Point p)
         {
-            return false;
+            if (BodyLibrary == null) return false;
+
+            int index = GroundImageIndex();
+            Rectangle bounds = GroundImageBounds(index);
+            return bounds.Contains(p) && BodyLibrary.VisiblePixel(index, new Point(p.X - bounds.X, p.Y - bounds.Y));
         }
 
         public override void NameChanged()

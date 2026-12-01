@@ -1,0 +1,5 @@
+Map=0 Region={X=175,Y=234} cellExists=True
+NPC 14 {X=168,Y=243} visible=True
+NPC 90 {X=175,Y=234} visible=True
+NPC 95 {X=180,Y=223} visible=True
+NPC 100 {X=172,Y=229} visible=True

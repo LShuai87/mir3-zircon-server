@@ -1,0 +1,4 @@
+GlobalMapShadowTrial=False
+MovementTrace=True
+SmoothMovement=True
+VSync=True

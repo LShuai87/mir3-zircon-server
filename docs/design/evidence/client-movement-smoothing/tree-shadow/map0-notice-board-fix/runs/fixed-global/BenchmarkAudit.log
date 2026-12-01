@@ -1,0 +1,6 @@
+2026-12-01T03:39:28.7085490Z Requested local fixture account.
+2026-12-01T03:39:29.9092496Z Requesting login.
+2026-12-01T03:39:32.3450450Z Continuous right-click path (synthetic held mouse state), smooth=True
+2026-12-01T03:39:38.5545113Z Reached audit site board176 {X=176,Y=233}
+2026-12-01T03:39:38.5745467Z Notice board object present at {X=175,Y=234} frame 5100 size {Width=128, Height=140}
+2026-12-01T03:39:57.8546418Z PASS segments=14
