@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kind": "T20.4-post-etw-cleanup-observation",
+  "observedAt": "2026-11-18T08:39:40.0677909+08:00",
+  "collectors": [
+    {
+      "manifest": "20261118-080735-ebf90f58",
+      "pid": 18264,
+      "running": false
+    },
+    {
+      "manifest": "20261118-081511-8e13eb2d",
+      "pid": 49568,
+      "running": false
+    }
+  ],
+  "matchingTaskProcesses": [],
+  "logmanExitCode": 0,
+  "matchingEtwSessionCount": 0,
+  "processMatch": "Named fixture/collector processes only, filtered by ZirconT204 or ZirconBotGameplayTests command line",
+  "scope": "Observation at this time; no processes or ETW sessions stopped by this check"
+}

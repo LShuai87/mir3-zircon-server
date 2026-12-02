@@ -1,0 +1,5 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotTests-5b54ee5443684c17876c874732d98883\package\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotTests-5b54ee5443684c17876c874732d98883\package\BotService.exe
+PASS: 72 assertions; isolated in-memory world, no game database or game listener opened.
+Isolated test output: C:\Users\shuai\AppData\Local\Temp\ZirconBotTests-5b54ee5443684c17876c874732d98883

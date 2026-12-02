@@ -178,7 +178,37 @@ internal static class InternalSessionTests
         Assert(observer.Observed == network && network.Observers.Contains(observer) && observer.Stage == GameStage.Observer, "human observer attachment remains supported");
         network.Enqueue(new S.ObjectStruck { ObjectID = person.ObjectID });
         Assert(observer.SendList.Any(p => p is S.ObjectStruck), "normal observer forwarding remains supported");
-        observer.EndObservation(); observer.Disconnect(); observer.Disconnect(); observerPeer.Close();
+        person.CombatTime = SEnvir.Now;
+        network.Process(new C.Logout());
+        Assert(!person.Dead && network.Stage == GameStage.Game && network.Player == person && !network.SendList.Any(p => p is S.GameLogout),
+            "a living player cannot return to character selection during recent combat");
+        VerifyDeathRecap(person, observer);
+        Assert(person.Dead && person.CombatTime == SEnvir.Now, "logout fixture died while still in the combat lock");
+        byte[] logoutRequest = new C.Logout().GetPacketBytes();
+        humanPeer.GetStream().Write(logoutRequest, 0, logoutRequest.Length);
+        Assert(SpinWait.SpinUntil(() => network.ReceiveList.TryPeek(out var packet) && packet is C.Logout, 5000),
+            "server decoded the real logout request from the socket");
+        network.Process();
+        humanPeer.ReceiveTimeout = 5000;
+        short logoutReplyId = BitConverter.ToInt16(new S.GameLogout { Characters = new List<SelectInfo>() }.GetPacketBytes(), 4);
+        S.GameLogout logout = null;
+        using (var reader = new BinaryReader(humanPeer.GetStream(), System.Text.Encoding.UTF8, true))
+        {
+            while (logout == null)
+            {
+                int length = reader.ReadInt32();
+                byte[] bytes = BitConverter.GetBytes(length).Concat(reader.ReadBytes(length - 4)).ToArray();
+                // Other queued world packets need client-side reference data to deserialize.
+                if (BitConverter.ToInt16(bytes, 4) == logoutReplyId)
+                    logout = (S.GameLogout)Packet.ReceivePacket(bytes, out _);
+            }
+        }
+        Assert(network.Connected && network.Stage == GameStage.Select && network.Player == null && human.Player == null && !map.Players.Contains(person) && observer.Observed == null &&
+            logout.Characters.Any(role => role.CharacterIndex == human.Index),
+            "a dead player immediately returns to character selection without disconnecting");
+        SEnvir.StartGame(new C.StartGame { CharacterIndex = human.Index }, network);
+        Assert(network.Stage == GameStage.Game && network.Player != null && !network.Player.Dead, "same connection can enter the character again after death logout");
+        observer.Disconnect(); observer.Disconnect(); observerPeer.Close();
         network.Disconnect(); network.Disconnect(); humanPeer.Close();
         Assert(SEnvir.Connections.Count == 0 && SEnvir.IPCount.Values.All(n => n == 0) && human.Player == null, "real socket logout and observer cleanup retain accounting");
         for (int cycle = 0; cycle < 12; cycle++) { Assert(world.Spawn(bot.Index), "repeat spawn " + cycle); Assert(world.Cleanup(bot.Index), "repeat logout " + cycle); }
@@ -205,6 +235,102 @@ internal static class InternalSessionTests
         SEnvir.SafeZoneInfoList.Binding.Add(bind); bot.BindPoint = bind; bot.CurrentMap = valid;
         bool threadRejected = Task.Run(() => { try { world.CanControl(bot.Index); return false; } catch (InvalidOperationException) { return true; } }).Result;
         Assert(threadRejected, "world rejects mutation/read from transport thread");
+    }
+
+    static void VerifyDeathRecap(PlayerObject victim, SConnection observer)
+    {
+        var connection = victim.Connection;
+        var attackerRole = Role("DeathAttacker", AccountControlMode.Human, 6);
+        TcpClient attackerPeer;
+        var attackerConnection = Network(attackerRole, out attackerPeer);
+        SEnvir.StartGame(new C.StartGame { CharacterIndex = attackerRole.Index }, attackerConnection);
+        var attacker = attackerRole.Player;
+        var monsterInfo = SEnvir.MonsterInfoList.CreateNewObject();
+        monsterInfo.MonsterName = "FixtureBeast"; monsterInfo.Level = 1; monsterInfo.Stats[Stat.Health] = 100;
+        var monster = MonsterObject.GetMonster(monsterInfo);
+        var fight = map.Info.Fight;
+        map.Info.Fight = FightSetting.Safe;
+        monster.Spawn(map.Info, new Point(7, 6));
+        Assert(attacker != null && monster.Node != null, "world fixtures for real damage and recap");
+
+        Action<MapObject, int> hit = (source, damage) =>
+        {
+            int hp = victim.CurrentHP;
+            for (int attempt = 0; attempt < 20 && victim.CurrentHP == hp; attempt++)
+                victim.Attacked(source, damage, Element.None, false, true, false, false);
+        };
+        Func<int, S.DeathRecap> recap = start =>
+        {
+            var packets = connection.SendList.Skip(start).Where(p => p is S.ObjectDied || p is S.DeathRecap).ToArray();
+            Assert(victim.Dead && packets.Length == 2 && packets[0] is S.ObjectDied && packets[1] is S.DeathRecap,
+                "exactly one death broadcast precedes the victim-only recap");
+            return (S.DeathRecap)packets[1];
+        };
+
+        victim.SetHP(2);
+        victim.Stats[Stat.ItemReviveTime] = 60;
+        int before = connection.SendList.Count;
+        victim.ChangeHP(-10, monster);
+        Assert(!victim.Dead && !connection.SendList.Skip(before).Any(p => p is S.ObjectDied || p is S.DeathRecap),
+            "equipment's instant protection does not produce a death or recap");
+        victim.Stats[Stat.ItemReviveTime] = 0;
+        victim.Stats[Stat.ProtectionRing] = 1;
+        victim.SetMP(100);
+        before = connection.SendList.Count;
+        victim.ChangeHP(-10, monster);
+        Assert(!victim.Dead && !connection.SendList.Skip(before).Any(p => p is S.ObjectDied || p is S.DeathRecap),
+            "fully absorbed damage does not produce a death or recap");
+        victim.Stats[Stat.ProtectionRing] = 0;
+
+        before = connection.SendList.Count;
+        hit(attacker, 10);
+        Assert(!victim.Dead && victim.CurrentHP < victim.Stats[Stat.Health], "nonlethal player hit applies");
+        victim.SetHP(0);
+        Assert(victim.Dead && connection.SendList.Skip(before).Any(p => p is S.ObjectDied) &&
+            !connection.SendList.Skip(before).Any(p => p is S.DeathRecap), "unknown death does not blame the previous nonlethal attacker");
+        connection.Process(new C.TownRevive());
+
+        before = connection.SendList.Count;
+        hit(attacker, 2000);
+        var report = recap(before);
+        Assert(report.SourceKind == S.DeathSourceKind.Player && report.SourceName == attackerRole.CharacterName, "direct player kill names the player");
+        connection.Process(new C.TownRevive());
+
+        before = connection.SendList.Count;
+        victim.SetHP(1);
+        victim.ApplyPoison(new Poison { Owner = attacker, Value = 10, Type = PoisonType.Green, TickTime = SEnvir.Now });
+        victim.ProcessPoison();
+        Assert(victim.CurrentHP == 1 && !victim.Dead, "existing nonlethal poison floor is preserved");
+        victim.ApplyPoison(new Poison { Owner = attacker, Value = 10, Type = PoisonType.Infection, TickTime = SEnvir.Now });
+        victim.ProcessPoison();
+        report = recap(before);
+        Assert(report.CauseKind == S.DeathCauseKind.DamageOverTime && report.EffectKind == PoisonType.Infection && report.SourceName == attackerRole.CharacterName,
+            "infection attributes the lethal tick to its real source");
+        connection.Process(new C.TownRevive());
+
+        monster.PetOwner = attacker;
+        before = connection.SendList.Count;
+        hit(monster, 2000);
+        report = recap(before);
+        Assert(report.SourceKind == S.DeathSourceKind.Pet && report.SourceName == monsterInfo.MonsterName && report.SourceOwnerName == attackerRole.CharacterName,
+            "pet recap names both the pet and its owner");
+        connection.Process(new C.TownRevive());
+
+        monster.PetOwner = null;
+        before = connection.SendList.Count;
+        hit(monster, 2000);
+        report = recap(before);
+        var decoded = Packet.ReceivePacket(report.GetPacketBytes(), out var trailing) as S.DeathRecap;
+        Assert(trailing.Length == 0 && decoded != null && decoded.ObjectID == victim.ObjectID && decoded.CauseKind == S.DeathCauseKind.DirectDamage &&
+            decoded.SourceKind == S.DeathSourceKind.Monster && decoded.SourceName == monsterInfo.MonsterName && decoded.MapName == map.Info.Description,
+            "monster recap roundtrips with the victim ID, source, and map");
+        Assert(observer.SendList.OfType<S.ObjectDied>().Any(p => p.ObjectID == victim.ObjectID) &&
+            attackerConnection.SendList.OfType<S.ObjectDied>().Any(p => p.ObjectID == victim.ObjectID) &&
+            !observer.SendList.Any(p => p is S.DeathRecap) && !attackerConnection.SendList.Any(p => p is S.DeathRecap),
+            "observers and other players see the death broadcast but never the recap");
+        monster.Despawn();
+        attackerConnection.Disconnect(); attackerPeer.Close();
+        map.Info.Fight = fight;
     }
     static void ProtocolLifecycle()
     {

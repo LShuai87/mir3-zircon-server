@@ -1,0 +1,450 @@
+{
+  "status": "diagnostics-completed",
+  "baseline": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.5-capacity\\20261120-081220-0eeb865b\\manifest.json",
+  "baselineDigest": {
+    "sha256": "bde8d3e9b2fdac0e9b3e898e4f91fab948ed584b21ab9cb8ae58ea208224d7df",
+    "bytes": 11082
+  },
+  "matrix": [
+    {
+      "id": "combat-baseline",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-probe",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    }
+  ],
+  "fixtureInputsVerified": true,
+  "runtimeTrace": true,
+  "acceptance": false,
+  "stopOnFirstFailure": false,
+  "collectorReadyTimeoutSeconds": 120,
+  "startUtc": "2026-11-21T12:55:28.458417+00:00",
+  "runs": [
+    {
+      "id": "combat-baseline",
+      "passed": true,
+      "slot": "game-01",
+      "exitCode": 0,
+      "wallSeconds": 70.553,
+      "capture": {
+        "session": "ZirconT204Stacks-26ad2f3837b943b7ae44e2fe0b4cdc1f",
+        "beginQpc": 767557703635,
+        "endQpc": 768287994432,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "targets": [
+        20444,
+        33992
+      ],
+      "decoded": true,
+      "captureVerified": true
+    },
+    {
+      "id": "combat-probe",
+      "passed": true,
+      "slot": "game-02",
+      "exitCode": 0,
+      "wallSeconds": 69.857,
+      "capture": {
+        "session": "ZirconT204Stacks-6f4c0831a8cd459495860b942a3bba69",
+        "beginQpc": 768288545070,
+        "endQpc": 769009165763,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "targets": [
+        13732,
+        20120
+      ],
+      "decoded": true,
+      "captureVerified": true
+    }
+  ],
+  "probePackage": {
+    "root": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT205Probe-ic7711qw\\fixture",
+    "fixtureInputs": {
+      "bin/BotContracts.dll": {
+        "sha256": "ca6481f2faa497bbc15aeb210b9cbc875ed998694ab3ce8824af88ce72e111b1",
+        "bytes": 49152
+      },
+      "bin/BotContracts.pdb": {
+        "sha256": "2baa92a512a2e2366ed5148e02f4bf46f4716410ec7218152abdca0f1b586e13",
+        "bytes": 146944
+      },
+      "bin/BotProvisionPolicy.example.json": {
+        "sha256": "99eeec347ee53bd2972c15275f884ee900f0138cdee2dddf737d08fbbea998a3",
+        "bytes": 389
+      },
+      "bin/DevExpress.BonusSkins.v24.2.dll": {
+        "sha256": "7288362ef51f3bdb3ba9ad614353e6271072a8594bb914af8629163b05867616",
+        "bytes": 22622880
+      },
+      "bin/DevExpress.Data.Desktop.v24.2.dll": {
+        "sha256": "f527594a008cfb5da930555266e7b61ce07c0fa2719b63144e843530850a3636",
+        "bytes": 1141408
+      },
+      "bin/DevExpress.Data.Desktop.v24.2.xml": {
+        "sha256": "f6828ae8f2b13c5dba4ad20680293a49172e3a27ff7007c503c5d93acccb438d",
+        "bytes": 92698
+      },
+      "bin/DevExpress.Data.v24.2.dll": {
+        "sha256": "1af35b33336f9403b7be5a0ccc9231f6d7a46cffc900f66199a689046cff2be0",
+        "bytes": 5723808
+      },
+      "bin/DevExpress.Data.v24.2.xml": {
+        "sha256": "17b7a09a7b359ec376e1149c9c772a68e973e286fa8ff1a20dd58f3d632b9fc0",
+        "bytes": 1325304
+      },
+      "bin/DevExpress.Drawing.v24.2.dll": {
+        "sha256": "1ee9d03459442bb228991201163451d0b4b385c721a8d7c6dbd60d05dd632703",
+        "bytes": 1051808
+      },
+      "bin/DevExpress.Drawing.v24.2.xml": {
+        "sha256": "d67c34b1a3b5b0ac04af62a37b9185603ce06b39218ba6ad0ba8516e95f0af96",
+        "bytes": 225731
+      },
+      "bin/DevExpress.Office.v24.2.Core.dll": {
+        "sha256": "bf093ba229d3779fbc87e82b35e4e83ca1a25fa35c9efb5e136972653c87bb63",
+        "bytes": 3715232
+      },
+      "bin/DevExpress.Office.v24.2.Core.xml": {
+        "sha256": "e2c909a1167b4ee432ca5ee49e20d23771f4fa87a0e2837fab0759a8abc707db",
+        "bytes": 117220
+      },
+      "bin/DevExpress.Pdf.v24.2.Core.dll": {
+        "sha256": "0c509be1532ab48b48eaa4bee59d6574888a05c0f19536bb87552d0399c371e6",
+        "bytes": 5235360
+      },
+      "bin/DevExpress.Pdf.v24.2.Core.xml": {
+        "sha256": "52276fdba1be16f9329f240f5b132a5802d2dd498082a1f9b3e0730fe80962a4",
+        "bytes": 697846
+      },
+      "bin/DevExpress.Pdf.v24.2.Drawing.dll": {
+        "sha256": "d578b113c52f427a1e4828ac85ea128a08464d3fc23ce0a643da6d674b8e6b6e",
+        "bytes": 568480
+      },
+      "bin/DevExpress.Pdf.v24.2.Drawing.xml": {
+        "sha256": "307e73134f92b4a8d904afaf4a048200c23001fe5a840ef28147bb3dea642ce5",
+        "bytes": 114062
+      },
+      "bin/DevExpress.Printing.v24.2.Core.dll": {
+        "sha256": "241d8f744f8798cc653ab843f5a7c8d2446445cfc51aa057def3bba92eb5bdbd",
+        "bytes": 4621472
+      },
+      "bin/DevExpress.Printing.v24.2.Core.xml": {
+        "sha256": "bfdf0b86e9a8388540978025ed97843ff9bc27fc3cca9f59c0515dd8b2cb6aff",
+        "bytes": 1729309
+      },
+      "bin/DevExpress.RichEdit.v24.2.Core.dll": {
+        "sha256": "2c169bd80d0d53a1b688635c2b11b27cbe1491a7b6eb5a2f232cac4ae92e3efd",
+        "bytes": 9352352
+      },
+      "bin/DevExpress.RichEdit.v24.2.Core.xml": {
+        "sha256": "6eaa8d8c4818ac5531e27560f7b4180eb8f23300bc3b65c9e7e5f145712fe32f",
+        "bytes": 2480007
+      },
+      "bin/DevExpress.Sparkline.v24.2.Core.dll": {
+        "sha256": "2a9777d73f12bf75ccb8fe155853e275d8a444176099b102cb8dd9b0f2fcd915",
+        "bytes": 96416
+      },
+      "bin/DevExpress.Sparkline.v24.2.Core.xml": {
+        "sha256": "8ff1e58fc2aaf020cb412330471e00ce0268b0773b4ad65cd99b4fb2eedc7c79",
+        "bytes": 25431
+      },
+      "bin/DevExpress.Utils.v24.2.dll": {
+        "sha256": "ab82bde2dda4276a64022c9de2cd1d26b9b5f87aba095bc0ca4bbdd108b4f4e6",
+        "bytes": 20528800
+      },
+      "bin/DevExpress.Utils.v24.2.xml": {
+        "sha256": "ae2d2c28803163fdcbb0d3ff280c7dbe8459485cd9a98072cd58f0677fbd06b7",
+        "bytes": 1271482
+      },
+      "bin/DevExpress.XtraBars.v24.2.dll": {
+        "sha256": "5a7368fc1000670a00b5d73ee64f760d17831aaf354641cc4e570ec1064beb15",
+        "bytes": 7048864
+      },
+      "bin/DevExpress.XtraBars.v24.2.xml": {
+        "sha256": "5a68e1f357ff7aac9afef20cf75806ca76c812c1c1dab001520f5621afe6038b",
+        "bytes": 2645409
+      },
+      "bin/DevExpress.XtraEditors.v24.2.dll": {
+        "sha256": "99b02be7a5cb32dea772983b166c3c114fd661b4471ab52167c132c997f83227",
+        "bytes": 8353952
+      },
+      "bin/DevExpress.XtraEditors.v24.2.xml": {
+        "sha256": "b7784da53d840083e5d43e5ce3d2725fa6adf0c0a0212051d76870fa2e69a43d",
+        "bytes": 2677337
+      },
+      "bin/DevExpress.XtraGrid.v24.2.dll": {
+        "sha256": "e4769f81599c9b4d235cce3922aee3088ec9fc1df8dc824bc8fad15ed59fd328",
+        "bytes": 3859616
+      },
+      "bin/DevExpress.XtraGrid.v24.2.xml": {
+        "sha256": "6ffd63f69b43bb0c1669e6e464ffa974f6ae0b01b0c825ad4f2760fa1f8dba24",
+        "bytes": 1815530
+      },
+      "bin/DevExpress.XtraLayout.v24.2.dll": {
+        "sha256": "b05d593845ed608f350241de8d4c5fb7a4be82bb8a1732a624c4d3b8e5854e1e",
+        "bytes": 2187424
+      },
+      "bin/DevExpress.XtraLayout.v24.2.xml": {
+        "sha256": "51986f5e64d578b8717f25924a24105bf8b02fa060b1da53258ea1043a678a1f",
+        "bytes": 412499
+      },
+      "bin/DevExpress.XtraNavBar.v24.2.dll": {
+        "sha256": "7e33b6fe5a75d5cd53627acf98035b417b70ede75e781c7821089a5f7ca20e81",
+        "bytes": 451744
+      },
+      "bin/DevExpress.XtraNavBar.v24.2.xml": {
+        "sha256": "af9f7e442470ddf3d346aba4462d8500c64e90b1a17622eaee53aa5943bdf2fd",
+        "bytes": 181694
+      },
+      "bin/DevExpress.XtraPrinting.v24.2.dll": {
+        "sha256": "f9cae0775ec7822df3cbc4e470058af0d85fe857f39236e536dec5013bb5271e",
+        "bytes": 1154208
+      },
+      "bin/DevExpress.XtraPrinting.v24.2.xml": {
+        "sha256": "b3ac3e1273b28a32a4be1b15196fa88bce31eec4e45e0b04474a32835c0316dd",
+        "bytes": 219205
+      },
+      "bin/DevExpress.XtraTreeList.v24.2.dll": {
+        "sha256": "30ff45f2af1be0e51f0851b480c6683c7786d6dc28da84eb9678d4b4f8f48b6c",
+        "bytes": 1711264
+      },
+      "bin/DevExpress.XtraTreeList.v24.2.xml": {
+        "sha256": "0f6fe317fd920c6bcdaddb1728240e2e8bdc7decec1e4925bea32f4a1872c1d1",
+        "bytes": 772805
+      },
+      "bin/Library.dll": {
+        "sha256": "3b2d9111306cff50a5e1bf62af226684063ddab12fb451c8b7fd4905441ddc35",
+        "bytes": 371712
+      },
+      "bin/Library.pdb": {
+        "sha256": "6a6eedda31561838ce5c5cdaaa195d967662dd51a9efe2235b47c28179dde99f",
+        "bytes": 951808
+      },
+      "bin/Server.exe": {
+        "sha256": "cc21563854de4dbcdc10ba459f4947d1a54cdc7de2fc3294e6139b039cf373c2",
+        "bytes": 1565696
+      },
+      "bin/Server.exe.config": {
+        "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+        "bytes": 136
+      },
+      "bin/Server.pdb": {
+        "sha256": "00a3690e96f2766477bc0c5c16cafa0b95b3400c4454ae355bdcdd47dfb57cb5",
+        "bytes": 2375168
+      },
+      "bin/SlimDX.dll": {
+        "sha256": "ba8f80cab13a87e10ecf659e6b3f98c56c51c0a792c104e7b681a81fb86f43fa",
+        "bytes": 3718656
+      },
+      "bots.example.json": {
+        "sha256": "a4c04e88989da216dfd6d74f44910c8ca7efc0961b7ff1799fb0c64b589d7660",
+        "bytes": 1252
+      },
+      "bots.gameplay.example.json": {
+        "sha256": "0aa5617730e0d3101f99974dc97602c74f41b89e999f39205b2717646b37112c",
+        "bytes": 3140
+      },
+      "service/BotContracts.dll": {
+        "sha256": "d608ef998555afb7c3a65c1ee5154612acccb135afe97bea04aa8e678b25ce49",
+        "bytes": 49152
+      },
+      "service/BotContracts.pdb": {
+        "sha256": "b57bf782871489570073c4984b083c98d52e71a98c6a999e07ff6364eaa4df3a",
+        "bytes": 146944
+      },
+      "service/bots.example.json": {
+        "sha256": "a4c04e88989da216dfd6d74f44910c8ca7efc0961b7ff1799fb0c64b589d7660",
+        "bytes": 1252
+      },
+      "service/bots.gameplay.example.json": {
+        "sha256": "0aa5617730e0d3101f99974dc97602c74f41b89e999f39205b2717646b37112c",
+        "bytes": 3140
+      },
+      "service/BotService.exe": {
+        "sha256": "c3ca74cc8bce6efdb5f2afd33164310977599110c4eacc91ab1cdcf243698008",
+        "bytes": 66560
+      },
+      "service/BotService.exe.config": {
+        "sha256": "6f3221e171fd2b95d3a773ddbd99b62289d40a57646fa414cf026b51e60f8cd7",
+        "bytes": 415
+      },
+      "service/BotService.pdb": {
+        "sha256": "e27ad1b8306c651d6726b7ab7677442574b48db7a59bf3963d889078a0da763c",
+        "bytes": 91648
+      }
+    },
+    "changedInputs": [
+      "bin/Server.exe",
+      "bin/Server.pdb"
+    ]
+  },
+  "tool": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT205Etw-q3jnef2e\\etw\\EtwTool.exe",
+  "collectorPid": 22964,
+  "calibration": {
+    "schedulerAndGc": {
+      "passed": true,
+      "bothArchitectures": true,
+      "eventsLost": 0,
+      "processes": [
+        {
+          "pid": 14600,
+          "tid": 24612,
+          "pointerBytes": 4,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 767449518046,
+              "pid": 14600,
+              "tid": 24612,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 767449540182,
+              "pid": 14600,
+              "tid": 24612,
+              "cpu": 1,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 767449541019,
+              "inQpc": 767453158845,
+              "readyQpc": 767453157371,
+              "milliseconds": 361.7826,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 361.6352,
+              "readyMilliseconds": 0.1474
+            },
+            "lock": {
+              "outQpc": 767453174619,
+              "inQpc": 767456759917,
+              "readyQpc": 767456759839,
+              "milliseconds": 358.5298,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 358.522,
+              "readyMilliseconds": 0.0078
+            }
+          }
+        },
+        {
+          "pid": 31544,
+          "tid": 33308,
+          "pointerBytes": 8,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 767441042631,
+              "pid": 31544,
+              "tid": 33308,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 767441050325,
+              "pid": 31544,
+              "tid": 33308,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 767441051043,
+              "inQpc": 767444561822,
+              "readyQpc": 767444561136,
+              "milliseconds": 351.0779,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 351.0093,
+              "readyMilliseconds": 0.0686
+            },
+            "lock": {
+              "outQpc": 767444579229,
+              "inQpc": 767448147556,
+              "readyQpc": 767448147377,
+              "milliseconds": 356.8327,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 356.8148,
+              "readyMilliseconds": 0.0179
+            }
+          }
+        }
+      ]
+    },
+    "stacks": [
+      {
+        "pointerBytes": 4,
+        "tid": 24612,
+        "phase": "sleep",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 24612,
+        "phase": "lock",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 8,
+        "tid": 33308,
+        "phase": "sleep",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 8,
+        "tid": 33308,
+        "phase": "lock",
+        "matchingStacks": 1
+      }
+    ]
+  },
+  "unexecuted": [],
+  "endUtc": "2026-11-21T13:02:59.263513+00:00"
+}

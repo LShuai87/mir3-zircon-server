@@ -22,6 +22,7 @@ try {
     foreach ($name in @('orb','commands','readouts','experience')) { $expected += $name + '|' + ($layoutInput.owners.$name.size -join ',') }
     foreach ($node in $layoutInput.nodes | Where-Object { $_.owner -in @('orb','commands','readouts','experience') -and $_.binding -and $_.id -notlike 'commands.alert.*' }) { $expected += $node.binding + '|' + $node.owner + '|' + ($node.rect -join ',') }
     foreach ($name in @('health','mana')) { $node=$byId['orb.fill.'+$name]; $expected += (Get-Culture).TextInfo.ToTitleCase($name) + 'Bar|orb|' + ($node.rect -join ',') }
+    $expected += 'WeightBar|orb|' + ($byId['orb.weight'].rect -join ',')
     $fixture = Join-Path $testDirectory 'expected-layout.txt'
     [IO.File]::WriteAllLines($fixture,$expected,[Text.Encoding]::UTF8)
     Copy-Item -LiteralPath $client -Destination $testDirectory

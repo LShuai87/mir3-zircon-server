@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "scope": "Offline T20.4 evidence and retained T20.1-3 regressions; no new gameplay execution",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_affinity.py",
+        "--manifest",
+        "docs/design/evidence/t20.4-affinity/20261118-091708-3b4af72e/manifest.json",
+        "--check"
+      ],
+      "start": "2026-11-18T10:45:58.534344+08:00",
+      "end": "2026-11-18T10:46:04.573757+08:00",
+      "seconds": 6.036000999971293,
+      "exitCode": 0,
+      "stdout": "VERIFIED affinity evidence and deterministic report\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_startup_etw.py",
+        "--export",
+        "docs/design/evidence/t20.4-startup-etw-analysis/20261118-085412-18fcc50e/manifest.json",
+        "--check"
+      ],
+      "start": "2026-11-18T10:46:04.575049+08:00",
+      "end": "2026-11-18T10:46:23.567678+08:00",
+      "seconds": 18.99284760002047,
+      "exitCode": 0,
+      "stdout": "PASS startup ETW sealed evidence and deterministic reports\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_etw.py",
+        "--check"
+      ],
+      "start": "2026-11-18T10:46:23.568880+08:00",
+      "end": "2026-11-18T10:47:42.984803+08:00",
+      "seconds": 79.41677429998526,
+      "exitCode": 0,
+      "stdout": "PASS calibrated ETW frozen evidence and deterministic reports\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/replay_dummy_player_t20_fix.py",
+        "--check"
+      ],
+      "start": "2026-11-18T10:47:42.985626+08:00",
+      "end": "2026-11-18T10:48:03.876706+08:00",
+      "seconds": 20.891320000053383,
+      "exitCode": 0,
+      "stdout": "CHECKED docs/design/evidence/t20.1-role-causality.json (7893280 bytes)\nCHECKED docs/design/dummy-player-t20.1-role-causality.md (109233 bytes)\nPASS: 12 roles, 170 fresh observations, 3823 request joins, 48 Loot-origin witnesses; immutable inputs verified\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-tz6nkfv9\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-tz6nkfv9\\control-bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.2 deterministic evidence byte check passed.\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-tnv6njd4\\before-gate\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.3.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-tnv6njd4\\before-safety\\bin\\T20.3.Replay.exe\nT20.3 safety checks passed: 76; failed: 6\nFAILED: pending movement expires exactly at 3000ms\nFAILED: Accepted and Running do not renew movement ownership\nFAILED: nearby peer can attack after moving advisory claim expires\nFAILED: MoveTo requests unsent claim follows action lifetime\nFAILED: MoveTo elapsed unsent claim follows action lifetime\nFAILED: MoveTo maintenance unsent claim follows action lifetime\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-tnv6njd4\\after-gate\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\n\n  T20.3.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-tnv6njd4\\after-safety\\bin\\T20.3.Replay.exe\nT20.3 safety checks passed: 82; failed: 0\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.3 safety checks passed: 82; failed: 0\nT20.3 evidence byte check passed.\n",
+      "stderr": "CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\nCURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/verify_dummy_player_t20_history.py"
+      ],
+      "start": "2026-11-18T10:48:03.877696+08:00",
+      "end": "2026-11-18T10:48:10.433261+08:00",
+      "seconds": 6.5556547999731265,
+      "exitCode": 0,
+      "stdout": "CHECKED docs/design/evidence/t20.1-role-causality.json (7893280 bytes)\nCHECKED docs/design/dummy-player-t20.1-role-causality.md (109233 bytes)\nPASS: 12 roles, 170 fresh observations, 3823 request joins, 48 Loot-origin witnesses; immutable inputs verified\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-fquuirnr\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-fquuirnr\\control-bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.2 deterministic evidence byte check passed.\n{\"baseline\": \"66a9fcd3afb8fcfeeca60a00f8bb3f16096b4838\", \"historicalSourcesRestoredByExactHash\": true, \"t20_1ByteCheck\": true, \"t20_2ByteCheck\": true, \"historicalProgressGateExitCode\": 2, \"historicalArtifactsRewritten\": false}\n",
+      "stderr": "CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_wait_stacks.py",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-wait-stacks\\20261118-100248-520f13de\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-wait-stacks\\20261118-100335-b3741953\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-wait-stacks\\20261118-100828-fca8505d\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-101432-99ebd9d4\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-101639-1f9396b8\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-103356-5c50aaaa\\manifest.json",
+        "--recovery",
+        "docs\\design\\evidence\\t20.4-wait-decode-recovery\\20261118-102432-b3b92dae\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-102453-771082b6\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-102703-a4501129\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-104630-9055fcfa\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-104651-f64563df\\manifest.json",
+        "--check"
+      ],
+      "start": "2026-11-18T10:53:50.954180+08:00",
+      "end": "2026-11-18T10:56:26.787856+08:00",
+      "seconds": 155.58724030002486,
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\summarize_dummy_player_t20_wait_stacks.py\", line 291, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ~~~~^^\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\summarize_dummy_player_t20_wait_stacks.py\", line 284, in main\n    assert capture.read(out)==data\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "resolution": "Generated analyzer path used forward slashes while deterministic Windows rebuild uses backslashes. Only the generated analyzer.path was corrected; analyzer source hash and sealed evidence unchanged. Recheck follows."
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_wait_stacks.py",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-wait-stacks\\20261118-100248-520f13de\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-wait-stacks\\20261118-100335-b3741953\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-wait-stacks\\20261118-100828-fca8505d\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-101432-99ebd9d4\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-101639-1f9396b8\\manifest.json",
+        "--manifest",
+        "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-103356-5c50aaaa\\manifest.json",
+        "--recovery",
+        "docs\\design\\evidence\\t20.4-wait-decode-recovery\\20261118-102432-b3b92dae\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-102453-771082b6\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-102703-a4501129\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-104630-9055fcfa\\manifest.json",
+        "--symbols",
+        "docs\\design\\evidence\\t20.4-wait-symbols\\20261118-104651-f64563df\\manifest.json",
+        "--check"
+      ],
+      "start": "2026-11-18T10:58:05.866039+08:00",
+      "end": "2026-11-18T11:00:29.921609+08:00",
+      "seconds": 144.05711739999242,
+      "exitCode": 0,
+      "stdout": "PASS: frozen stack evidence and report match\n",
+      "stderr": "",
+      "rechecksFailedCheck": 5
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "import ast; from pathlib import Path; files=['tools/analysis/investigate_dummy_player_t20_wait_stacks.py', 'tools/analysis/investigate_dummy_player_t20_wait_stacks_functional.py', 'tools/analysis/export_dummy_player_t20_wait_symbols.py', 'tools/analysis/recover_dummy_player_t20_wait_decode.py', 'tools/analysis/summarize_dummy_player_t20_wait_stacks.py']; [ast.parse(Path(p).read_text(encoding='utf-8-sig'),filename=p) for p in files]; print('PASS: five wait-stack tools syntax')"
+      ],
+      "start": "2026-11-18T10:56:41.507027+08:00",
+      "end": "2026-11-18T10:56:41.632178+08:00",
+      "seconds": 0.1251347999786958,
+      "exitCode": 0,
+      "stdout": "PASS: five wait-stack tools syntax\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start": "2026-11-18T10:56:41.632242+08:00",
+      "end": "2026-11-18T10:56:41.790900+08:00",
+      "seconds": 0.15868789999512956,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "verifiedAt": "2026-11-18T11:00:29.922344+08:00",
+  "finalRequiredChecksPassed": true,
+  "retainedFailedCheckCount": 1
+}

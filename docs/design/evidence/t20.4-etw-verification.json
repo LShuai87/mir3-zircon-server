@@ -1,0 +1,135 @@
+{
+  "kind": "T20.4-offline-verification",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_etw.py",
+        "--check"
+      ],
+      "startUtc": "2026-11-18T00:43:12.880386+00:00",
+      "endUtc": "2026-11-18T00:44:03.379696+00:00",
+      "exitCode": 0,
+      "stdout": "PASS calibrated ETW frozen evidence and deterministic reports\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_passive.py",
+        "--check"
+      ],
+      "startUtc": "2026-11-18T00:43:12.880609+00:00",
+      "endUtc": "2026-11-18T00:43:13.537759+00:00",
+      "exitCode": 0,
+      "stdout": "PASS passive/clone frozen evidence and deterministic reports\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_paired_snapshots.py",
+        "--check"
+      ],
+      "startUtc": "2026-11-18T00:43:12.880819+00:00",
+      "endUtc": "2026-11-18T00:43:19.047334+00:00",
+      "exitCode": 0,
+      "stdout": "PASS paired evidence digests and deterministic report\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_functional_snapshots.py",
+        "--manifest",
+        "docs/design/evidence/t20.4-functional-snapshots/20261117-220638-45e18cda/manifest.json",
+        "--check"
+      ],
+      "startUtc": "2026-11-18T00:43:12.881342+00:00",
+      "endUtc": "2026-11-18T00:43:16.449076+00:00",
+      "exitCode": 0,
+      "stdout": "{\n  \"exitCode\": 0,\n  \"wallMilliseconds\": 62818.032999988645,\n  \"reportedAssertions\": 478,\n  \"rawOkLines\": 479,\n  \"waitCount\": 26,\n  \"longestWait\": {\n    \"id\": 24,\n    \"label\": \"wait-long-24\",\n    \"description\": \"killed independent service loses lease and role is cleaned\",\n    \"beginQpc\": 4268626854945,\n    \"endQpc\": 4268726095027,\n    \"passed\": true,\n    \"thresholdMilliseconds\": 16000,\n    \"servicePid\": 38488,\n    \"milliseconds\": 9924.0082\n  },\n  \"historicalRestartWait\": {\n    \"id\": 23,\n    \"label\": \"wait-startup-23\",\n    \"description\": \"explicit run can restart stopped role\",\n    \"beginQpc\": 4268605682914,\n    \"endQpc\": 4268626767756,\n    \"passed\": true,\n    \"thresholdMilliseconds\": 4000,\n    \"servicePid\": 38488,\n    \"milliseconds\": 2108.4842\n  },\n  \"completeTracedRequests\": 268\n}\nCHECKED E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-functional-snapshot-investigation.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/analysis/replay_dummy_player_t20_fix.py",
+        "--check"
+      ],
+      "startUtc": "2026-11-18T00:43:13.537791+00:00",
+      "endUtc": "2026-11-18T00:43:30.756537+00:00",
+      "exitCode": 0,
+      "stdout": "CHECKED docs/design/evidence/t20.1-role-causality.json (7893280 bytes)\nCHECKED docs/design/dummy-player-t20.1-role-causality.md (109233 bytes)\nPASS: 12 roles, 170 fresh observations, 3823 request joins, 48 Loot-origin witnesses; immutable inputs verified\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-8yy_drz5\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-8yy_drz5\\control-bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.2 deterministic evidence byte check passed.\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9r3gnoe6\\before-gate\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.3.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9r3gnoe6\\before-safety\\bin\\T20.3.Replay.exe\nT20.3 safety checks passed: 76; failed: 6\nFAILED: pending movement expires exactly at 3000ms\nFAILED: Accepted and Running do not renew movement ownership\nFAILED: nearby peer can attack after moving advisory claim expires\nFAILED: MoveTo requests unsent claim follows action lifetime\nFAILED: MoveTo elapsed unsent claim follows action lifetime\nFAILED: MoveTo maintenance unsent claim follows action lifetime\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9r3gnoe6\\after-gate\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\n\n  T20.3.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9r3gnoe6\\after-safety\\bin\\T20.3.Replay.exe\nT20.3 safety checks passed: 82; failed: 0\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.3 safety checks passed: 82; failed: 0\nT20.3 evidence byte check passed.\n",
+      "stderr": "CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\nCURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\n"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/analysis/verify_dummy_player_t20_history.py"
+      ],
+      "startUtc": "2026-11-18T00:43:16.449108+00:00",
+      "endUtc": "2026-11-18T00:43:29.846666+00:00",
+      "exitCode": 0,
+      "stdout": "CHECKED docs/design/evidence/t20.1-role-causality.json (7893280 bytes)\nCHECKED docs/design/dummy-player-t20.1-role-causality.md (109233 bytes)\nPASS: 12 roles, 170 fresh observations, 3823 request joins, 48 Loot-origin witnesses; immutable inputs verified\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-bg4u7lcm\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-bg4u7lcm\\control-bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.2 deterministic evidence byte check passed.\n{\"baseline\": \"66a9fcd3afb8fcfeeca60a00f8bb3f16096b4838\", \"historicalSourcesRestoredByExactHash\": true, \"t20_1ByteCheck\": true, \"t20_2ByteCheck\": true, \"historicalProgressGateExitCode\": 2, \"historicalArtifactsRewritten\": false}\n",
+      "stderr": "CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "startUtc": "2026-11-18T00:43:19.047370+00:00",
+      "endUtc": "2026-11-18T00:43:19.131807+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'docs/design/dummy-player-system-implementation-plan.md', LF will be replaced by CRLF the next time Git touches it\n"
+    }
+  ],
+  "files": {
+    "docs/design/dummy-player-t20.4-etw-investigation.md": {
+      "sha256": "a4a55463cc0c7112a7b3996eabf3386a38df79efc26be6e54921db60d7857170",
+      "bytes": 15209
+    },
+    "docs/design/evidence/t20.4-etw-investigation.json": {
+      "sha256": "0dc449f3d7c50fa716a0619f1903e31759e854aa01e68b19915261a5f524d7d8",
+      "bytes": 342497
+    },
+    "tools/analysis/summarize_dummy_player_t20_etw.py": {
+      "sha256": "172331f25b37ec6856bcdbe9fb1311d3001d4447999b66c23e20e3f2a2758c1c",
+      "bytes": 19302
+    },
+    "tools/analysis/summarize_dummy_player_t20_etw_scheduler.py": {
+      "sha256": "184bbd0df7c620a83eac961ec725a591c01fc93f76881cf8d53b703f07274c53",
+      "bytes": 5986
+    },
+    "tools/analysis/investigate_dummy_player_t20_etw.py": {
+      "sha256": "fdc9d598a2520b4c2ac93ea46fa35f6682d5ff38e6493d4e844861274ec98f77",
+      "bytes": 13730
+    },
+    "tools/analysis/export_dummy_player_t20_etw_scheduler.py": {
+      "sha256": "37213d28d5838668bbb3ed50f90f8f27cf643e8cf87e723dd084f019559f5b8b",
+      "bytes": 2508
+    },
+    "tools/analysis/t20_4_etw/SchedulerDecode.cs": {
+      "sha256": "c54cb471165508bfd00c5c96a548b64fa8b1091861efed50af03bb90fd97d959",
+      "bytes": 1787
+    }
+  },
+  "allPassed": true,
+  "gameLaunchedByVerification": false,
+  "t205Executed": false
+}

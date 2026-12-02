@@ -360,7 +360,7 @@ namespace Server.Envir
                     break;
                 case GameStage.Game:
 
-                    if (SEnvir.Now < Player.CombatTime.AddSeconds(10)) return;
+                    if (!Player.Dead && SEnvir.Now < Player.CombatTime.AddSeconds(10)) return;
 
                     Player.StopGame();
 

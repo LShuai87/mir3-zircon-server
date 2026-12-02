@@ -16271,7 +16271,7 @@ namespace Server.Models
 
 
             LastHitter = attacker;
-            ChangeHP(-power);
+            ChangeHP(-power, attacker);
             LastHitter = null;
 
             if (canReflect && CanAttackTarget(attacker) && attacker.Race != ObjectType.Player)
@@ -16807,7 +16807,9 @@ namespace Server.Models
             }
         }
 
-        public override void Die()
+        public override void Die() => DieFromDamage(null, PoisonType.None);
+
+        protected override void DieFromDamage(MapObject source, PoisonType effect)
         {
             RevivalTime = SEnvir.Now + Config.AutoReviveDelay;
 
@@ -16823,6 +16825,24 @@ namespace Server.Models
             TaggedMonsters.Clear();
 
             base.Die();
+
+            if (Connection != null && !Connection.IsInternal && (source != null || effect != PoisonType.None))
+            {
+                var monster = source as MonsterObject;
+                var petOwner = monster?.PetOwner;
+                Enqueue(new S.DeathRecap
+                {
+                    ObjectID = ObjectID,
+                    CauseKind = effect == PoisonType.None ? S.DeathCauseKind.DirectDamage : S.DeathCauseKind.DamageOverTime,
+                    SourceKind = petOwner != null ? S.DeathSourceKind.Pet :
+                        monster != null ? S.DeathSourceKind.Monster :
+                        source is PlayerObject ? S.DeathSourceKind.Player : S.DeathSourceKind.Unknown,
+                    SourceName = monster?.MonsterInfo.MonsterName ?? source?.Name,
+                    SourceOwnerName = petOwner?.Name,
+                    EffectKind = effect,
+                    MapName = CurrentMap?.Info.Description,
+                });
+            }
 
             for (int i = SpellList.Count - 1; i >= 0; i--)
                 SpellList[i].Despawn();

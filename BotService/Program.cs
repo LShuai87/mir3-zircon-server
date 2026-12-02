@@ -13,6 +13,15 @@ namespace BotService
     internal static partial class Program
     {
         static readonly ManualResetEvent Quit = new ManualResetEvent(false);
+        static readonly AutoResetEvent InputReady = new AutoResetEvent(false);
+        static readonly WaitHandle[] LoopSignals = { Quit, InputReady };
+        sealed class Activation
+        {
+            internal BotConfiguration Configuration;
+            internal string Path, Digest;
+        }
+        static Activation pendingActivation;
+        static long nextActivationQuery;
         static string endpoint, token, identity, process = Guid.NewGuid().ToString("N");
         static Response active;
         static BotConfiguration configuration;
@@ -42,7 +51,7 @@ namespace BotService
                     catch (WebException) { Console.WriteLine("NotConnected: game server unavailable."); return 2; }
                 }
                 var input = new System.Collections.Concurrent.ConcurrentQueue<string>();
-                new Thread(() => { string line; while ((line = Console.ReadLine()) != null) { input.Enqueue(line); if (line == "quit") return; } }) { IsBackground = true }.Start();
+                new Thread(() => { string line; while ((line = Console.ReadLine()) != null) { input.Enqueue(line); InputReady.Set(); if (line == "quit") return; } }) { IsBackground = true }.Start();
                 Console.WriteLine("BotService starting; gameplay: run ID, stop ID, bots, plan-start KEY [COUNT], plan-stop KEY, plans, stop-all; commands: status, list, preflight [PATH], reload [PATH], provision KEY, pause ID, resume ID, acquire ID, renew ID, release ID, spawn ID, despawn ID, inspect ID, observe ID, results ID, quit.");
                 Request registration = NewRegistration();
                 int failures = 0;
@@ -56,7 +65,7 @@ namespace BotService
                         {
                             Response response = Send(registration); registration.RegistrationRetry = true;
                             if (response.Code == Codes.Ok)
-                            { active = response; Leases.Clear(); Sequences.Clear(); Brains.Clear(); Batches.Clear(); PendingGameplayStarts.Clear(); nextRenewal.Clear(); nextHeartbeat = 0; failures = 0; Console.WriteLine("Registered: " + active.ServerRunId + " / " + active.ServiceSessionId); configurationDigest = null; ListBindings(); }
+                            { active = response; Leases.Clear(); Sequences.Clear(); Brains.Clear(); Batches.Clear(); PendingGameplayStarts.Clear(); pendingActivation = null; nextRenewal.Clear(); nextHeartbeat = 0; failures = 0; Console.WriteLine("Registered: " + active.ServerRunId + " / " + active.ServiceSessionId); configurationDigest = null; ListBindings(); }
                             else
                             {
                                 Console.WriteLine("Registration: " + response.Code);
@@ -74,9 +83,13 @@ namespace BotService
                         {
                             var heartbeat = active;
                             if (uptime.ElapsedMilliseconds >= nextHeartbeat) { heartbeat = Send(SessionRequest("Heartbeat")); if (heartbeat.Code == Codes.Ok) nextHeartbeat = uptime.ElapsedMilliseconds + 2000; }
-                            if (heartbeat.Code != Codes.Ok || heartbeat.ServerRunId != active.ServerRunId)
-                            { Console.WriteLine("Session lost: " + heartbeat.Code); active = null; Leases.Clear(); Sequences.Clear(); Brains.Clear(); Batches.Clear(); PendingGameplayStarts.Clear(); nextRenewal.Clear(); nextHeartbeat = 0; registration = NewRegistration(); continue; }
-                            else failures = 0;
+                            if (heartbeat.Code == Codes.SessionExpired || heartbeat.Code == Codes.Ok &&
+                                (heartbeat.ServerRunId != active.ServerRunId || heartbeat.ServiceSessionId != active.ServiceSessionId))
+                            { Console.WriteLine("Session lost: " + heartbeat.Code); active = null; Leases.Clear(); Sequences.Clear(); Brains.Clear(); Batches.Clear(); PendingGameplayStarts.Clear(); pendingActivation = null; nextRenewal.Clear(); nextHeartbeat = 0; registration = NewRegistration(); continue; }
+                            if (heartbeat.Code == Codes.Unauthorized || heartbeat.Code == Codes.Forbidden) return 3;
+                            if (heartbeat.Code != Codes.Ok)
+                                throw new WebException("Heartbeat outcome uncertain: " + heartbeat.Code, WebExceptionStatus.ReceiveFailure);
+                            failures = 0;
                             // Heartbeat and role renewal are separate requests with independent deadlines.
                             int renewalBudget = 8;
                             foreach (long roleId in new List<long>(Leases.Keys))
@@ -91,6 +104,7 @@ namespace BotService
                                 else if (renewed.Code == Codes.LeaseExpired)
                                 { SuppressBatchRole(roleId); Brains.Remove(roleId); Leases.Remove(roleId); Sequences.Remove(lease.FencingToken); nextRenewal.Remove(lease.FencingToken); Console.WriteLine("Lease lost: " + roleId); }
                             }
+                            TickActivation();
                             string line;
                             long commandSlice = uptime.ElapsedMilliseconds;
                             for (int i = 0; i < 8 && uptime.ElapsedMilliseconds - commandSlice < 250 && input.TryDequeue(out line); i++)
@@ -113,7 +127,10 @@ namespace BotService
                         if (ex.Response is HttpWebResponse && (((HttpWebResponse)ex.Response).StatusCode == HttpStatusCode.Unauthorized || ((HttpWebResponse)ex.Response).StatusCode == HttpStatusCode.Forbidden)) return 3;
                     }
                     catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
-                    if (!Quit.WaitOne(GameplayCadence.Delay(Leases.Count > 0 || PendingGameplayStarts.Count > 0, failures, uptime.ElapsedMilliseconds - iterationStarted))) continue;
+                    int delay = GameplayCadence.Delay(Leases.Count > 0 || PendingGameplayStarts.Count > 0 ||
+                        Batches.Count > 0 || pendingActivation != null || !input.IsEmpty, failures,
+                        uptime.ElapsedMilliseconds - iterationStarted, active != null);
+                    WaitHandle.WaitAny(LoopSignals, delay);
                 }
                 if (active != null) { try { Show(Send(SessionRequest("Unregister"))); } catch (WebException) { Console.WriteLine("Exit without acknowledgement; server deadline will revoke control."); } }
                 return 0;
@@ -194,15 +211,20 @@ namespace BotService
                 var request = SessionRequest("Preflight"); request.Configuration = candidate;
                 var preflight = Send(request); Show(preflight);
                 if (preflight.Code != Codes.Ok || verb == "preflight") return true;
+                if (pendingActivation != null && pendingActivation.Digest != preflight.ConfigurationDigest)
+                    throw new ArgumentException("Retry the same pending configuration before activating a different digest.");
                 request.Operation = "ActivateConfiguration"; request.ConfigurationDigest = preflight.ConfigurationDigest;
+                // Save intent before I/O. Only an explicit same-digest reload can retry an uncertain activation.
+                pendingActivation = new Activation { Configuration = candidate, Path = selectedPath, Digest = preflight.ConfigurationDigest };
+                nextActivationQuery = 0;
                 var activated = Send(request); Show(activated);
-                if (activated.Code == Codes.Ok && activated.ConfigurationDigest == preflight.ConfigurationDigest)
-                { configuration = candidate; configurationPath = selectedPath; configurationDigest = activated.ConfigurationDigest; Console.WriteLine("Configuration active: " + candidate.Version + " / " + configurationDigest); }
+                if (!ConfirmActivation(activated) && activated.Code != Codes.Unknown && activated.Code != Codes.Ok)
+                    pendingActivation = null;
                 return true;
             }
             if (verb == "provision")
             {
-                if (configuration == null || configurationDigest == null) throw new ArgumentException("Run reload PATH to activate configuration first.");
+                if (pendingActivation != null || configuration == null || configurationDigest == null) throw new ArgumentException("Run reload PATH and wait for confirmed activation first.");
                 var instance = Array.Find(configuration.Instances, x => x.Key == argument);
                 if (instance == null) throw new ArgumentException("Unknown instance key.");
                 var request = SessionRequest("Provision"); request.InstanceKey = instance.Key; request.ProvisioningRequestId = instance.ProvisioningRequestId;
@@ -221,6 +243,24 @@ namespace BotService
                 return true;
             }
             return false;
+        }
+        static bool ConfirmActivation(Response response)
+        {
+            var pending = pendingActivation;
+            // List exposes accepted configuration only after the synchronous checkpoint succeeds.
+            if (pending == null || response.Code != Codes.Ok || active == null ||
+                response.ServerRunId != active.ServerRunId || response.ServiceSessionId != active.ServiceSessionId ||
+                response.ConfigurationDigest != pending.Digest || response.ConfigurationVersion != pending.Configuration.Version) return false;
+            configuration = pending.Configuration; configurationPath = pending.Path; configurationDigest = pending.Digest;
+            pendingActivation = null;
+            Console.WriteLine("Configuration active: " + configuration.Version + " / " + configurationDigest);
+            return true;
+        }
+        static void TickActivation()
+        {
+            if (pendingActivation == null || uptime.ElapsedMilliseconds < nextActivationQuery || GameplayMaintenanceDue()) return;
+            nextActivationQuery = uptime.ElapsedMilliseconds + 250;
+            ConfirmActivation(Send(SessionRequest("List")));
         }
         static Response Send(Request request)
         {
@@ -261,18 +301,26 @@ namespace BotService
             using (response)
             using (var stream = response.GetResponseStream())
             using (var reader = new StreamReader(stream))
+                return ReadResponse(reader);
+        }
+        static Response ReadResponse(TextReader reader)
+        {
+            const int MaxResponseCharacters = 65536;
+            var buffer = new char[1024];
+            var body = new StringBuilder();
+            int count;
+            while ((count = reader.Read(buffer, 0, Math.Min(buffer.Length, MaxResponseCharacters - body.Length + 1))) > 0)
             {
-                char[] buffer = new char[65537]; int length = 0, count;
-                while (length < buffer.Length && (count = reader.Read(buffer, length, buffer.Length - length)) > 0) length += count;
-                if (length == buffer.Length) throw new InvalidOperationException("Gateway response exceeds protocol limit.");
-                try
-                {
-                    var reply = Protocol.Json().Deserialize<Response>(new string(buffer, 0, length));
-                    if (reply == null || string.IsNullOrEmpty(reply.Code)) throw new ArgumentException("Missing response envelope.");
-                    return reply;
-                }
-                catch (ArgumentException ex) { throw new WebException("Incomplete gateway response; retain command identity.", ex, WebExceptionStatus.ReceiveFailure, null); }
+                if (count > MaxResponseCharacters - body.Length) throw new InvalidOperationException("Gateway response exceeds protocol limit.");
+                body.Append(buffer, 0, count);
             }
+            try
+            {
+                var reply = Protocol.Json().Deserialize<Response>(body.ToString());
+                if (reply == null || string.IsNullOrEmpty(reply.Code)) throw new ArgumentException("Missing response envelope.");
+                return reply;
+            }
+            catch (ArgumentException ex) { throw new WebException("Incomplete gateway response; retain command identity.", ex, WebExceptionStatus.ReceiveFailure, null); }
         }
         static void Show(Response response) { Console.WriteLine(Protocol.Json().Serialize(response)); }
     }

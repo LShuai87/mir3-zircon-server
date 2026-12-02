@@ -1,0 +1,77 @@
+{
+  "capturedAt": "2026-11-18T11:29:45.9664759+08:00",
+  "sources": [
+    {
+      "path": "BotService/Program.cs",
+      "sha256": "9ab752168177ac6f9b9df220acb11a4912c2d2c8b60ea1e57d71f28e97371a69"
+    },
+    {
+      "path": "BotService/GameplayScheduler.cs",
+      "sha256": "71692fc4b9ce2f7b0501d1928af7c4febd72199ab05d5928da399c438e9c1935"
+    },
+    {
+      "path": "BotService/GameplayDispatch.cs",
+      "sha256": "8edf63d5f33fe2f410293541ce397417aa0b4303ff3c1000c3fa1a7eb831555a"
+    },
+    {
+      "path": "BotService/BatchScheduler.cs",
+      "sha256": "e9c06ca7cb617cb8ec4de84267dd8cee6552882b4b55d74127c7113493bdddac"
+    },
+    {
+      "path": "BotService/GameplayBrain.cs",
+      "sha256": "f6a92a650d2c074f02f6b0cc2eea87d4689545e02fc724a1fefeb591f2da9c0e"
+    },
+    {
+      "path": "BotService/PlanBatch.cs",
+      "sha256": "070db6fac3d387ea430a26a29a45e01b5cdc3b91bf44b3a66fbee5e9267fa173"
+    },
+    {
+      "path": "BotService/BotService.csproj",
+      "sha256": "799b886f1c1c29c3f81de46340592b8c8c3c6ee0020e196d253917a63494c821"
+    },
+    {
+      "path": "BotService/App.config",
+      "sha256": "6f3221e171fd2b95d3a773ddbd99b62289d40a57646fa414cf026b51e60f8cd7"
+    },
+    {
+      "path": "tests/dummy-player/GameplayTests.cs",
+      "sha256": "1dd49517bb06107b9698d4427f30462d3147645b2eaad94cafbe377a497c674a"
+    },
+    {
+      "path": "tests/dummy-player/InternalSessionTests.cs",
+      "sha256": "6f5a9c78a6cddd1219fee8a0a117e1ddb4ddb47b6270043d2a7d5fbbd2236e5c"
+    },
+    {
+      "path": "tests/dummy-player/CombatLoadTests.cs",
+      "sha256": "a2c0bd795b85c6f6a093edc6d295fa8b105e6b3e2eece96680b57a5a6c36dd29"
+    },
+    {
+      "path": "tests/dummy-player/Run-GameplayTests.ps1",
+      "sha256": "4af1b5e3e5f85ae15ebde7ce92f770b48f845c8457f2f34cd13ecd1090eaea73"
+    },
+    {
+      "path": "tests/dummy-player/Run-BotGatewayTests.ps1",
+      "sha256": "c6bc9e78f1c35af4c911efc36a27f1465d34e0783d379b27b5152ac95421897f"
+    },
+    {
+      "path": "Server/Bots/BotManagement.cs",
+      "sha256": "4b73f98163d50cd0f20e16883b0be4f1f0f876dd01cd47a432f524c0ae6e160a"
+    },
+    {
+      "path": "Server/Bots/BotCoordinator.cs",
+      "sha256": "0aa3bf6067dfb2591b2be4498064a90c0f5de143024081ad99243b74a87bb3e2"
+    },
+    {
+      "path": "Server/Bots/BotGateway.cs",
+      "sha256": "7c77d5a96c91b9b9f9566ef22dd9bb1a4922d3745e22426188b8ffa1de024221"
+    },
+    {
+      "path": "Server/App.config",
+      "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa"
+    },
+    {
+      "path": "diagnostics/BotRuntimeTrace.cs",
+      "sha256": "09165af76a8355185006827979daed75cd312d7ddb1b6192c5f91cc680125642"
+    }
+  ]
+}

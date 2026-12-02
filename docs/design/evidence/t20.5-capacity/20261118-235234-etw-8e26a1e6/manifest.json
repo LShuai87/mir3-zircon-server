@@ -1,0 +1,39 @@
+{
+  "status": "incomplete",
+  "baseline": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.5-capacity\\20261118-222832-e53b9e12\\manifest.json",
+  "baselineDigest": {
+    "sha256": "c50a36184bce3a582e36f6426c83401a442b9932d6f4ae3a8e89a4576f7dfa12",
+    "bytes": 11015
+  },
+  "matrix": [
+    {
+      "id": "functional-01",
+      "roles": 0,
+      "args": [
+        "--functional-only"
+      ]
+    },
+    {
+      "id": "functional-02",
+      "roles": 0,
+      "args": [
+        "--functional-only"
+      ]
+    },
+    {
+      "id": "functional-03",
+      "roles": 0,
+      "args": [
+        "--functional-only"
+      ]
+    }
+  ],
+  "fixtureInputsVerified": true,
+  "runtimeTrace": true,
+  "acceptance": false,
+  "startUtc": "2026-11-18T15:52:34.283152+00:00",
+  "runs": [],
+  "tool": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT205Etw-5wb7dajb\\etw\\EtwTool.exe",
+  "error": "Traceback (most recent call last):\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\diagnose_dummy_player_t20_capacity.py\", line 64, in main\n    pid = capture.launch_collector(exe, trace, slots)\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\retest_dummy_player_t20_recovery.py\", line 83, in launch_collector\n    result = subprocess.run(['powershell.exe', '-NoProfile', '-Command', ps], env=env,\n                            capture_output=True, text=True, errors='replace', timeout=60)\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 556, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 1220, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 1663, in _communicate\n    raise TimeoutExpired(self.args, orig_timeout)\nsubprocess.TimeoutExpired: Command '['powershell.exe', '-NoProfile', '-Command', '$ErrorActionPreference=\\'Stop\\'; $p=Start-Process -FilePath $env:ZIRCON_T204_ETW_TOOL -ArgumentList @(\\'sequence\\', (\\'\"\\'+$env:ZIRCON_T204_ETW_DIR+\\'\"\\')) -Verb RunAs -WindowStyle Hidden -PassThru; $p.Id']' timed out after 60 seconds\n",
+  "endUtc": "2026-11-18T15:53:45.840787+00:00"
+}

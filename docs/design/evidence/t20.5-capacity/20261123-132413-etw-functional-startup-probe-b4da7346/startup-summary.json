@@ -1,0 +1,3047 @@
+{
+  "manifestDigest": {
+    "sha256": "35cd9bf47b6973da10d7cafc8d4aec0982424da8c45b1810c357d01118e8d4fe",
+    "bytes": 15028
+  },
+  "fixtureRunDigest": {
+    "sha256": "93d449e7cf85c30b8aec7fde2dd93b705883f79d19ce60a07a215bad47095f5b",
+    "bytes": 3085
+  },
+  "etwInputs": {
+    "ready.json": {
+      "sha256": "8e60e180a53ba1c29ffa0919d7de581e77bc14c3614628336ab61461554cc658",
+      "bytes": 204
+    },
+    "capture.json": {
+      "sha256": "c0bdecf9e603bdfce1a7ec4662fc076e15def632107f44d4695bd107ac5705e6",
+      "bytes": 165
+    },
+    "decode.json": {
+      "sha256": "efa5f77d690745dda17ca27e8d27a7b01d18b67fc1f9e065bb4e7c23b4bc7804",
+      "bytes": 850
+    },
+    "stack-decode.json": {
+      "sha256": "9c3a8cf6f1e50128c94da80f0f075e5760a8f1785aab42b7c8eafdcad450fc51",
+      "bytes": 801
+    },
+    "events.jsonl": {
+      "sha256": "2625350620a82c1e355aca048dcd7e4a46a37c1d079f66fb92bfe979fcd78115",
+      "bytes": 31826626
+    },
+    "wait-stacks.jsonl": {
+      "sha256": "be4e4ee77df0893171613f389d812cee2f93a90521c00a9e90a82dace0bdcdef",
+      "bytes": 56345562
+    },
+    "trace.etl": {
+      "sha256": "4ebccc6bc746c1e2d0db3152c6a972e001cd8256057efee104aec7fe12c2c8cb",
+      "bytes": 263782400
+    }
+  },
+  "passed": true,
+  "assertionsPassed": 505,
+  "wallSeconds": 43.214,
+  "failure": null,
+  "startupPhases": [
+    {
+      "phase": "explicit plan retries busy role startup without permanent suppression",
+      "status": "recorded",
+      "beginQpc": 2224543898108,
+      "endQpc": 2224565699309,
+      "milliseconds": 2180.1201,
+      "overlappingClientErrors": []
+    },
+    {
+      "phase": "explicit plan reenable restarts reviewed role",
+      "status": "recorded",
+      "beginQpc": 2224603776797,
+      "endQpc": 2224604858187,
+      "milliseconds": 108.139,
+      "overlappingClientErrors": []
+    },
+    {
+      "phase": "plan can be explicitly enabled after offline cleanup",
+      "status": "recorded",
+      "beginQpc": 2224605335784,
+      "endQpc": 2224606441343,
+      "milliseconds": 110.5559,
+      "overlappingClientErrors": []
+    },
+    {
+      "phase": "explicit run can restart stopped role",
+      "status": "recorded",
+      "beginQpc": 2224606897263,
+      "endQpc": 2224611116225,
+      "milliseconds": 421.8962,
+      "overlappingClientErrors": []
+    }
+  ],
+  "clientErrors": [
+    {
+      "id": "10a083d281984a78aa41a4a950ba4434",
+      "operation": "ActivateConfiguration",
+      "detail": "ReceiveFailure",
+      "beginQpc": 2224293963660,
+      "endQpc": 2224294332418,
+      "milliseconds": 36.8758,
+      "stages": [
+        {
+          "stage": "client-begin",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224293963660,
+          "utc": "2026-11-23T05:24:35.8546509Z"
+        },
+        {
+          "stage": "client-write-begin",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224293967908,
+          "utc": "2026-11-23T05:24:35.8546509Z"
+        },
+        {
+          "stage": "proxy-received",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224293969763,
+          "utc": "2026-11-23T05:24:35.8546509Z"
+        },
+        {
+          "stage": "client-write-end",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224293971195,
+          "utc": "2026-11-23T05:24:35.8546509Z"
+        },
+        {
+          "stage": "client-response-begin",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224293971235,
+          "utc": "2026-11-23T05:24:35.8546509Z"
+        },
+        {
+          "stage": "proxy-forward-begin",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224293975437,
+          "utc": "2026-11-23T05:24:35.8556512Z"
+        },
+        {
+          "stage": "gateway-received",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 21,
+          "qpc": 2224293977157,
+          "utc": "2026-11-23T05:24:35.8556512Z"
+        },
+        {
+          "stage": "gateway-queued",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 21,
+          "qpc": 2224293981897,
+          "utc": "2026-11-23T05:24:35.8556512Z"
+        },
+        {
+          "stage": "gateway-execute-begin",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 1,
+          "qpc": 2224294095612,
+          "utc": "2026-11-23T05:24:35.8676869Z"
+        },
+        {
+          "stage": "gateway-execute-end",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 1,
+          "qpc": 2224294211091,
+          "utc": "2026-11-23T05:24:35.8788722Z"
+        },
+        {
+          "stage": "gateway-send-begin",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": null,
+          "role": 0,
+          "detail": "Ok",
+          "pid": 3596,
+          "thread": 12,
+          "qpc": 2224294211454,
+          "utc": "2026-11-23T05:24:35.8788722Z"
+        },
+        {
+          "stage": "gateway-send-end",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": null,
+          "role": 0,
+          "detail": "Ok",
+          "pid": 3596,
+          "thread": 12,
+          "qpc": 2224294213822,
+          "utc": "2026-11-23T05:24:35.8788722Z"
+        },
+        {
+          "stage": "proxy-forward-end",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224294214289,
+          "utc": "2026-11-23T05:24:35.8788722Z"
+        },
+        {
+          "stage": "client-response-headers",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224294217493,
+          "utc": "2026-11-23T05:24:35.8798709Z"
+        },
+        {
+          "stage": "client-error",
+          "id": "10a083d281984a78aa41a4a950ba4434",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": "ReceiveFailure",
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224294332418,
+          "utc": "2026-11-23T05:24:35.8908719Z"
+        }
+      ]
+    },
+    {
+      "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+      "operation": "ActivateConfiguration",
+      "detail": "ReceiveFailure",
+      "beginQpc": 2224323221379,
+      "endQpc": 2224323234961,
+      "milliseconds": 1.3582,
+      "stages": [
+        {
+          "stage": "client-begin",
+          "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224323221379,
+          "utc": "2026-11-23T05:24:38.7800102Z"
+        },
+        {
+          "stage": "client-write-begin",
+          "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224323225425,
+          "utc": "2026-11-23T05:24:38.7800102Z"
+        },
+        {
+          "stage": "proxy-received",
+          "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224323227498,
+          "utc": "2026-11-23T05:24:38.7810104Z"
+        },
+        {
+          "stage": "client-write-end",
+          "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224323229081,
+          "utc": "2026-11-23T05:24:38.7810104Z"
+        },
+        {
+          "stage": "client-response-begin",
+          "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224323229114,
+          "utc": "2026-11-23T05:24:38.7810104Z"
+        },
+        {
+          "stage": "client-response-headers",
+          "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224323233427,
+          "utc": "2026-11-23T05:24:38.7810104Z"
+        },
+        {
+          "stage": "client-error",
+          "id": "d5563fc03a1e401b8ba53f51cd099dcb",
+          "operation": "ActivateConfiguration",
+          "role": 0,
+          "detail": "ReceiveFailure",
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224323234961,
+          "utc": "2026-11-23T05:24:38.7810104Z"
+        }
+      ]
+    },
+    {
+      "id": "25f0abb9794f47748012966f1b89c196",
+      "operation": "Command",
+      "detail": "ReceiveFailure",
+      "beginQpc": 2224461983567,
+      "endQpc": 2224462129148,
+      "milliseconds": 14.5581,
+      "stages": [
+        {
+          "stage": "client-begin",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224461983567,
+          "utc": "2026-11-23T05:24:52.6559638Z"
+        },
+        {
+          "stage": "client-write-begin",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224461985358,
+          "utc": "2026-11-23T05:24:52.6559638Z"
+        },
+        {
+          "stage": "proxy-received",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224461987481,
+          "utc": "2026-11-23T05:24:52.6569633Z"
+        },
+        {
+          "stage": "client-write-end",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224461988799,
+          "utc": "2026-11-23T05:24:52.6569633Z"
+        },
+        {
+          "stage": "client-response-begin",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224461988835,
+          "utc": "2026-11-23T05:24:52.6569633Z"
+        },
+        {
+          "stage": "proxy-forward-begin",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224461990666,
+          "utc": "2026-11-23T05:24:52.6569633Z"
+        },
+        {
+          "stage": "gateway-received",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 22,
+          "qpc": 2224461992609,
+          "utc": "2026-11-23T05:24:52.6569633Z"
+        },
+        {
+          "stage": "gateway-queued",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 22,
+          "qpc": 2224461995822,
+          "utc": "2026-11-23T05:24:52.6569633Z"
+        },
+        {
+          "stage": "gateway-execute-begin",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 1,
+          "qpc": 2224462100478,
+          "utc": "2026-11-23T05:24:52.6680000Z"
+        },
+        {
+          "stage": "gateway-execute-end",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 1,
+          "qpc": 2224462112978,
+          "utc": "2026-11-23T05:24:52.6687581Z"
+        },
+        {
+          "stage": "gateway-send-begin",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": null,
+          "role": 0,
+          "detail": "Ok",
+          "pid": 3596,
+          "thread": 9,
+          "qpc": 2224462113797,
+          "utc": "2026-11-23T05:24:52.6687581Z"
+        },
+        {
+          "stage": "gateway-send-end",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": null,
+          "role": 0,
+          "detail": "Ok",
+          "pid": 3596,
+          "thread": 9,
+          "qpc": 2224462117788,
+          "utc": "2026-11-23T05:24:52.6698022Z"
+        },
+        {
+          "stage": "proxy-forward-end",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224462118626,
+          "utc": "2026-11-23T05:24:52.6698022Z"
+        },
+        {
+          "stage": "client-response-headers",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224462126475,
+          "utc": "2026-11-23T05:24:52.6708035Z"
+        },
+        {
+          "stage": "client-error",
+          "id": "25f0abb9794f47748012966f1b89c196",
+          "operation": "Command",
+          "role": 3,
+          "detail": "ReceiveFailure",
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224462129148,
+          "utc": "2026-11-23T05:24:52.6708035Z"
+        }
+      ]
+    },
+    {
+      "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+      "operation": "Release",
+      "detail": "ReceiveFailure",
+      "beginQpc": 2224479355044,
+      "endQpc": 2224479363853,
+      "milliseconds": 0.8809,
+      "stages": [
+        {
+          "stage": "client-begin",
+          "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224479355044,
+          "utc": "2026-11-23T05:24:54.3931122Z"
+        },
+        {
+          "stage": "client-write-begin",
+          "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224479356174,
+          "utc": "2026-11-23T05:24:54.3938108Z"
+        },
+        {
+          "stage": "proxy-received",
+          "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224479358357,
+          "utc": "2026-11-23T05:24:54.3938108Z"
+        },
+        {
+          "stage": "client-write-end",
+          "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224479359793,
+          "utc": "2026-11-23T05:24:54.3938108Z"
+        },
+        {
+          "stage": "client-response-begin",
+          "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224479359844,
+          "utc": "2026-11-23T05:24:54.3938108Z"
+        },
+        {
+          "stage": "client-response-headers",
+          "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224479362326,
+          "utc": "2026-11-23T05:24:54.3938108Z"
+        },
+        {
+          "stage": "client-error",
+          "id": "b406c1f3b5044534acc25cbfe3d0c3e8",
+          "operation": "Release",
+          "role": 3,
+          "detail": "ReceiveFailure",
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224479363853,
+          "utc": "2026-11-23T05:24:54.3938108Z"
+        }
+      ]
+    },
+    {
+      "id": "92364e554ebf43fd96c5699c81049cff",
+      "operation": "Release",
+      "detail": "ReceiveFailure",
+      "beginQpc": 2224606606535,
+      "endQpc": 2224606759354,
+      "milliseconds": 15.2819,
+      "stages": [
+        {
+          "stage": "client-begin",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224606606535,
+          "utc": "2026-11-23T05:25:07.1185142Z"
+        },
+        {
+          "stage": "client-write-begin",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224606607597,
+          "utc": "2026-11-23T05:25:07.1185142Z"
+        },
+        {
+          "stage": "proxy-received",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224606608868,
+          "utc": "2026-11-23T05:25:07.1185142Z"
+        },
+        {
+          "stage": "client-write-end",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224606610118,
+          "utc": "2026-11-23T05:25:07.1185142Z"
+        },
+        {
+          "stage": "client-response-begin",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224606610155,
+          "utc": "2026-11-23T05:25:07.1185142Z"
+        },
+        {
+          "stage": "proxy-forward-begin",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224606611793,
+          "utc": "2026-11-23T05:25:07.1185142Z"
+        },
+        {
+          "stage": "gateway-received",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": null,
+          "role": 0,
+          "detail": null,
+          "pid": 3596,
+          "thread": 25,
+          "qpc": 2224606613070,
+          "utc": "2026-11-23T05:25:07.1195156Z"
+        },
+        {
+          "stage": "gateway-queued",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 25,
+          "qpc": 2224606615183,
+          "utc": "2026-11-23T05:25:07.1195156Z"
+        },
+        {
+          "stage": "gateway-execute-begin",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 1,
+          "qpc": 2224606751939,
+          "utc": "2026-11-23T05:25:07.1328039Z"
+        },
+        {
+          "stage": "gateway-execute-end",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 1,
+          "qpc": 2224606752714,
+          "utc": "2026-11-23T05:25:07.1335483Z"
+        },
+        {
+          "stage": "gateway-send-begin",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": null,
+          "role": 0,
+          "detail": "Ok",
+          "pid": 3596,
+          "thread": 10,
+          "qpc": 2224606753130,
+          "utc": "2026-11-23T05:25:07.1335483Z"
+        },
+        {
+          "stage": "gateway-send-end",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": null,
+          "role": 0,
+          "detail": "Ok",
+          "pid": 3596,
+          "thread": 10,
+          "qpc": 2224606754935,
+          "utc": "2026-11-23T05:25:07.1335483Z"
+        },
+        {
+          "stage": "proxy-forward-end",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 3596,
+          "thread": 3,
+          "qpc": 2224606755454,
+          "utc": "2026-11-23T05:25:07.1335483Z"
+        },
+        {
+          "stage": "client-response-headers",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": null,
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224606757794,
+          "utc": "2026-11-23T05:25:07.1335483Z"
+        },
+        {
+          "stage": "client-error",
+          "id": "92364e554ebf43fd96c5699c81049cff",
+          "operation": "Release",
+          "role": 3,
+          "detail": "ReceiveFailure",
+          "pid": 51752,
+          "thread": 1,
+          "qpc": 2224606759354,
+          "utc": "2026-11-23T05:25:07.1335483Z"
+        }
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "pid": 3596,
+      "image": "Server.exe",
+      "mainTid": 22256,
+      "startQpc": 2224276383271,
+      "endQpc": 2224708253834,
+      "longestSampleGap": {
+        "stage": "runtime-sample",
+        "pid": 3596,
+        "qpc": 2224688363609,
+        "utc": "2026-11-23T05:25:15.2945216Z",
+        "gapMilliseconds": 250.9757,
+        "gc0": 2,
+        "gc1": 1,
+        "gc2": 0,
+        "cpuMilliseconds": 2500,
+        "workers": 32766,
+        "io": 1000,
+        "dropped": 0
+      },
+      "gcPauses": [
+        {
+          "beginQpc": 2224688369718,
+          "endQpc": 2224689632856,
+          "milliseconds": 126.3138,
+          "reason": "SuspendForGC",
+          "clrInstance": "6",
+          "events": [
+            {
+              "qpc": 2224688369718,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "2",
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224688369791,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224688377588,
+              "pid": 3596,
+              "tid": 45688,
+              "cpu": 15,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "3",
+                "Reason": "AllocSmall",
+                "Depth": "0",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "6",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224689632573,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224689632736,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "3",
+                "Depth": "0",
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224689632773,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224689632856,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "heapThreads": [
+            11048,
+            11832,
+            15424,
+            31864,
+            32980,
+            45480,
+            45688,
+            49236,
+            49684,
+            50472,
+            50968,
+            51552,
+            52004,
+            52544,
+            53152,
+            53816
+          ],
+          "joinEvents": 460,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0073,
+            "suspendedToGCStart": 0.7797,
+            "gcStartToStop": 125.5148,
+            "stopToRestart": 0.012
+          },
+          "collection": {
+            "Count": "3",
+            "Reason": "AllocSmall",
+            "Depth": "0",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "6",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "10485760",
+              "NumHeaps": "16",
+              "CondemnedGeneration": "0",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocSmall",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+              "ClrInstanceID": "6",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "0",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224706728977,
+          "endQpc": 2224707467026,
+          "milliseconds": 73.8049,
+          "reason": "SuspendForShutdown",
+          "clrInstance": "6",
+          "events": [
+            {
+              "qpc": 2224706728977,
+              "pid": 3596,
+              "tid": 22256,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForShutdown",
+                "Count": "-1",
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224707466934,
+              "pid": 3596,
+              "tid": 22256,
+              "cpu": 1,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224707466943,
+              "pid": 3596,
+              "tid": 22256,
+              "cpu": 1,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224707467026,
+              "pid": 3596,
+              "tid": 22256,
+              "cpu": 1,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0
+        },
+        {
+          "beginQpc": 2224413733612,
+          "endQpc": 2224413784035,
+          "milliseconds": 5.0423,
+          "reason": "SuspendForGC",
+          "clrInstance": "6",
+          "events": [
+            {
+              "qpc": 2224413733612,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "1",
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224413733667,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224413739760,
+              "pid": 3596,
+              "tid": 50968,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "2",
+                "Reason": "AllocSmall",
+                "Depth": "1",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "6",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224413783721,
+              "pid": 3596,
+              "tid": 52004,
+              "cpu": 1,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "1",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "83",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224413783867,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "2",
+                "Depth": "1",
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224413783899,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224413784035,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "heapThreads": [
+            11048,
+            11832,
+            15424,
+            31864,
+            32980,
+            45480,
+            45688,
+            49236,
+            49684,
+            50472,
+            50968,
+            51552,
+            52004,
+            52544,
+            53152,
+            53816
+          ],
+          "joinEvents": 479,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0055,
+            "suspendedToGCStart": 0.6093,
+            "gcStartToStop": 4.4107,
+            "stopToRestart": 0.0168
+          },
+          "collection": {
+            "Count": "2",
+            "Reason": "AllocSmall",
+            "Depth": "1",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "6",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "10485760",
+              "NumHeaps": "16",
+              "CondemnedGeneration": "1",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocSmall",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+              "ClrInstanceID": "6",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "83",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224288635730,
+          "endQpc": 2224288667754,
+          "milliseconds": 3.2024,
+          "reason": "SuspendForGC",
+          "clrInstance": "6",
+          "events": [
+            {
+              "qpc": 2224288635730,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224288635785,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224288636631,
+              "pid": 3596,
+              "tid": 49236,
+              "cpu": 5,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "1",
+                "Reason": "AllocSmall",
+                "Depth": "0",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "6",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224288667202,
+              "pid": 3596,
+              "tid": 53816,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224288667388,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "1",
+                "Depth": "0",
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224288667424,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            },
+            {
+              "qpc": 2224288667754,
+              "pid": 3596,
+              "tid": 53152,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "heapThreads": [
+            11048,
+            11832,
+            15424,
+            31864,
+            32980,
+            45480,
+            45688,
+            49236,
+            49684,
+            50472,
+            50968,
+            51552,
+            52004,
+            52544,
+            53152,
+            53816
+          ],
+          "joinEvents": 460,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0055,
+            "suspendedToGCStart": 0.0846,
+            "gcStartToStop": 3.0757,
+            "stopToRestart": 0.0366
+          },
+          "collection": {
+            "Count": "1",
+            "Reason": "AllocSmall",
+            "Depth": "0",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "6",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "10485760",
+              "NumHeaps": "16",
+              "CondemnedGeneration": "0",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocSmall",
+              "GlobalMechanisms": "Compaction, Promotion, CardBundles",
+              "ClrInstanceID": "6",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "0",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        }
+      ],
+      "mainWaitsAtLeast100MsInWindows": []
+    },
+    {
+      "pid": 51752,
+      "image": "BotService.exe",
+      "mainTid": 50672,
+      "startQpc": 2224290944995,
+      "endQpc": 2224611137347,
+      "longestSampleGap": {
+        "stage": "runtime-sample",
+        "pid": 51752,
+        "qpc": 2224293934927,
+        "utc": "2026-11-23T05:24:35.8516506Z",
+        "gapMilliseconds": 114.6497,
+        "gc0": 0,
+        "gc1": 0,
+        "gc2": 0,
+        "cpuMilliseconds": 234.375,
+        "workers": 2047,
+        "io": 1000,
+        "dropped": 0
+      },
+      "gcPauses": [
+        {
+          "beginQpc": 2224352849664,
+          "endQpc": 2224352863704,
+          "milliseconds": 1.404,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224352849664,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 14,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224352849737,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 14,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224352849903,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 14,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224352863547,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 14,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "6123512",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224352863568,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 14,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "1",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224352863588,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 14,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224352863704,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 14,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0073,
+            "suspendedToGCStart": 0.0166,
+            "gcStartToStop": 1.3665,
+            "stopToRestart": 0.0136
+          },
+          "collection": {
+            "Count": "1",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "6123512",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224554721223,
+          "endQpc": 2224554733110,
+          "milliseconds": 1.1887,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224554721223,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "10",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224554721300,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224554721418,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "11",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224554732971,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5249684",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224554733005,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "11",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224554733030,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224554733110,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0077,
+            "suspendedToGCStart": 0.0118,
+            "gcStartToStop": 1.1587,
+            "stopToRestart": 0.0105
+          },
+          "collection": {
+            "Count": "11",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5249684",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224365408609,
+          "endQpc": 2224365419655,
+          "milliseconds": 1.1046,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224365408609,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "1",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224365408671,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224365408757,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "2",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224365419548,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5798056",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224365419573,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "2",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224365419591,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224365419655,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0062,
+            "suspendedToGCStart": 0.0086,
+            "gcStartToStop": 1.0816,
+            "stopToRestart": 0.0082
+          },
+          "collection": {
+            "Count": "2",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5798056",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224432689426,
+          "endQpc": 2224432699695,
+          "milliseconds": 1.0269,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224432689426,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "6",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224432689501,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224432689598,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "7",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224432699626,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5295532",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224432699656,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "7",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224432699674,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224432699695,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0075,
+            "suspendedToGCStart": 0.0097,
+            "gcStartToStop": 1.0058,
+            "stopToRestart": 0.0039
+          },
+          "collection": {
+            "Count": "7",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5295532",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224392341862,
+          "endQpc": 2224392352093,
+          "milliseconds": 1.0231,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224392341862,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "3",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224392341958,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224392342102,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "4",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224392352021,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5471980",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224392352050,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "4",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224392352072,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224392352093,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0096,
+            "suspendedToGCStart": 0.0144,
+            "gcStartToStop": 0.9948,
+            "stopToRestart": 0.0043
+          },
+          "collection": {
+            "Count": "4",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5471980",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224607061773,
+          "endQpc": 2224607071863,
+          "milliseconds": 1.009,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224607061773,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "11",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224607061835,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224607061941,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "12",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224607071793,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5246164",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224607071816,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "12",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224607071832,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224607071863,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0062,
+            "suspendedToGCStart": 0.0106,
+            "gcStartToStop": 0.9875,
+            "stopToRestart": 0.0047
+          },
+          "collection": {
+            "Count": "12",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5246164",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224378551350,
+          "endQpc": 2224378560930,
+          "milliseconds": 0.958,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224378551350,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224378551433,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224378551551,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "3",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224378560867,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5595480",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224378560891,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "3",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224378560911,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224378560930,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 0,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0083,
+            "suspendedToGCStart": 0.0118,
+            "gcStartToStop": 0.934,
+            "stopToRestart": 0.0039
+          },
+          "collection": {
+            "Count": "3",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5595480",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224461331535,
+          "endQpc": 2224461340239,
+          "milliseconds": 0.8704,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224461331535,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "8",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224461331622,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224461331749,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "9",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224461340185,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5262828",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224461340206,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "9",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224461340223,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224461340239,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0087,
+            "suspendedToGCStart": 0.0127,
+            "gcStartToStop": 0.8457,
+            "stopToRestart": 0.0033
+          },
+          "collection": {
+            "Count": "9",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5262828",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224419934685,
+          "endQpc": 2224419943339,
+          "milliseconds": 0.8654,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224419934685,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "5",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224419934751,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224419934845,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "6",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224419943275,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5330804",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224419943303,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "6",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224419943320,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224419943339,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0066,
+            "suspendedToGCStart": 0.0094,
+            "gcStartToStop": 0.8458,
+            "stopToRestart": 0.0036
+          },
+          "collection": {
+            "Count": "6",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5330804",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        },
+        {
+          "beginQpc": 2224447536050,
+          "endQpc": 2224447544484,
+          "milliseconds": 0.8434,
+          "reason": "SuspendForGC",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224447536050,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "7",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224447536115,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224447536217,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Start",
+              "payload": {
+                "Count": "8",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              }
+            },
+            {
+              "qpc": 2224447544411,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/GlobalHeapHistory",
+              "payload": {
+                "FinalYoungestDesired": "5275488",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            },
+            {
+              "qpc": 2224447544441,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/Stop",
+              "payload": {
+                "Count": "8",
+                "Depth": "2",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224447544463,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224447544484,
+              "pid": 51752,
+              "tid": 50672,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0,
+          "phasesMilliseconds": {
+            "suspendEE": 0.0065,
+            "suspendedToGCStart": 0.0102,
+            "gcStartToStop": 0.8224,
+            "stopToRestart": 0.0043
+          },
+          "collection": {
+            "Count": "8",
+            "Reason": "AllocLarge",
+            "Depth": "2",
+            "Type": "NonConcurrentGC",
+            "ClrInstanceID": "7",
+            "ClientSequenceNumber": "0"
+          },
+          "heapHistory": [
+            {
+              "FinalYoungestDesired": "5275488",
+              "NumHeaps": "1",
+              "CondemnedGeneration": "2",
+              "Gen0ReductionCount": "0",
+              "Reason": "AllocLarge",
+              "GlobalMechanisms": "Compaction, Promotion, Demotion",
+              "ClrInstanceID": "7",
+              "PauseMode": "Interactive",
+              "MemoryPressure": "4",
+              "CondemnReasons0": "",
+              "CondemnReasons1": "",
+              "Count": ""
+            }
+          ]
+        }
+      ],
+      "mainWaitsAtLeast100MsInWindows": [
+        {
+          "outQpc": 2224531382819,
+          "inQpc": 2224543898439,
+          "readyQpc": 2224543898366,
+          "milliseconds": 1251.562,
+          "waitReason": "UserRequest",
+          "state": "Wait",
+          "waitMilliseconds": 1251.5547,
+          "readyMilliseconds": 0.0073,
+          "blockingFrames": [
+            {
+              "address": "0xfffff805b4f4a323",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b4f4adb4",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b4f4bc64",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b50198bd",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b50193f6",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b52c1d39",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b52c16c6",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b4e989c4",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b4f203ce",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b4f1cc18",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b5473bf9",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b55cafaa",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0xfffff805b52cd025",
+              "module": "c:\\windows\\system32\\ntoskrnl.exe",
+              "method": ""
+            },
+            {
+              "address": "0x77b71f83",
+              "module": "c:\\windows\\system32\\wow64cpu.dll",
+              "method": ""
+            },
+            {
+              "address": "0x77b71add",
+              "module": "c:\\windows\\system32\\wow64cpu.dll",
+              "method": ""
+            },
+            {
+              "address": "0x77b71789",
+              "module": "c:\\windows\\system32\\wow64cpu.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7ffb2147282d",
+              "module": "c:\\windows\\system32\\wow64.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7ffb21471ff2",
+              "module": "c:\\windows\\system32\\wow64.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7ffb2225474e",
+              "module": "c:\\windows\\system32\\ntdll.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7ffb22252c28",
+              "module": "c:\\windows\\system32\\ntdll.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7ffb22252a12",
+              "module": "c:\\windows\\system32\\ntdll.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7ffb222aff6e",
+              "module": "c:\\windows\\system32\\ntdll.dll",
+              "method": ""
+            },
+            {
+              "address": "0x77bf890c",
+              "module": "c:\\windows\\syswow64\\ntdll.dll",
+              "method": ""
+            },
+            {
+              "address": "0x757f117f",
+              "module": "c:\\windows\\syswow64\\kernelbase.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7317be34",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7317ba2b",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7317bb05",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x734c5e76",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x71fe8856",
+              "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\mscorlib\\85d0f952e73d64dc0b89ce69d117ffd1\\mscorlib.ni.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7285ae2d",
+              "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\mscorlib\\85d0f952e73d64dc0b89ce69d117ffd1\\mscorlib.ni.dll",
+              "method": ""
+            },
+            {
+              "address": "0x730b2536",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x730be4d9",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x730bf1a7",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x731ad737",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7314d4b1",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7314d326",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7314d734",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7314d67a",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7319e0ac",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7405a36e",
+              "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\mscoreei.dll",
+              "method": ""
+            },
+            {
+              "address": "0x7467fbae",
+              "module": "c:\\windows\\syswow64\\mscoree.dll",
+              "method": ""
+            },
+            {
+              "address": "0x74685788",
+              "module": "c:\\windows\\syswow64\\mscoree.dll",
+              "method": ""
+            },
+            {
+              "address": "0x77bec88b",
+              "module": "c:\\windows\\syswow64\\ntdll.dll",
+              "method": ""
+            },
+            {
+              "address": "0x77bec811",
+              "module": "c:\\windows\\syswow64\\ntdll.dll",
+              "method": ""
+            }
+          ],
+          "nearbyHardFaults": [],
+          "nearbyPagingReads": []
+        }
+      ]
+    },
+    {
+      "pid": 51964,
+      "image": "BotService.exe",
+      "mainTid": 52748,
+      "startQpc": 2224693225699,
+      "endQpc": 2224704799447,
+      "longestSampleGap": {
+        "stage": "runtime-sample",
+        "pid": 51964,
+        "qpc": 2224700403962,
+        "utc": "2026-11-23T05:25:16.4985133Z",
+        "gapMilliseconds": 103.9058,
+        "gc0": 0,
+        "gc1": 0,
+        "gc2": 0,
+        "cpuMilliseconds": 203.125,
+        "workers": 2047,
+        "io": 1000,
+        "dropped": 0
+      },
+      "gcPauses": [
+        {
+          "beginQpc": 2224704765425,
+          "endQpc": 2224704765514,
+          "milliseconds": 0.0089,
+          "reason": "SuspendForShutdown",
+          "clrInstance": "7",
+          "events": [
+            {
+              "qpc": 2224704765425,
+              "pid": 51964,
+              "tid": 52748,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForShutdown",
+                "Count": "-1",
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224704765473,
+              "pid": 51964,
+              "tid": 52748,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224704765478,
+              "pid": 51964,
+              "tid": 52748,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStart",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            },
+            {
+              "qpc": 2224704765514,
+              "pid": 51964,
+              "tid": 52748,
+              "cpu": 10,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "heapThreads": [],
+          "joinEvents": 0
+        }
+      ],
+      "mainWaitsAtLeast100MsInWindows": []
+    }
+  ]
+}

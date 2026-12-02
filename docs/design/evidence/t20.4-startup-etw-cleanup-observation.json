@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-18T09:01:06.0138168+08:00",
+  "knownPids": [
+    41900,
+    7356,
+    31780,
+    18548,
+    38692
+  ],
+  "knownPidObservations": [],
+  "matchingTaskProcesses": [],
+  "taskProcessCount": 0,
+  "etwQueryExitCode": 0,
+  "etwMatchingSessions": [],
+  "etwMatchingSessionCount": 0,
+  "etwQueryOutput": [
+    "",
+    "Data Collector Set                      Type                          Status",
+    "-------------------------------------------------------------------------------",
+    "MSDTC_TRACE_SESSION                     Trace                         Running ",
+    "",
+    "The command completed successfully."
+  ],
+  "processesTerminatedByThisCheck": 0,
+  "limitation": "Read-only point-in-time process/session observation; not gameplay save/normal-exit acceptance."
+}

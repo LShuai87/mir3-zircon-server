@@ -1,0 +1,180 @@
+{
+  "rawManifest": {
+    "path": "docs\\design\\evidence\\t20.4-recovery-matrix\\20261118-130926-etw-recovery\\manifest.json",
+    "sha256": "3f03149781d50b211147186f290c848a5ffd71bbbe1d58d53dd27181793c632f",
+    "bytes": 45231
+  },
+  "startUtc": "2026-11-18T05:17:11.439992+00:00",
+  "status": "decoded",
+  "decodeTimeoutSeconds": 900,
+  "runs": [
+    {
+      "slot": "game-02",
+      "targets": [
+        56492,
+        43188
+      ]
+    },
+    {
+      "slot": "game-03",
+      "targets": [
+        47944,
+        53084
+      ]
+    },
+    {
+      "slot": "game-04",
+      "targets": [
+        47720,
+        9252
+      ]
+    }
+  ],
+  "endUtc": "2026-11-18T05:22:39.716339+00:00",
+  "evidenceFiles": {
+    "game-02\\capture.json": {
+      "sha256": "27053bdaf49b73105cb8207169fdabc4673ed11c382e667466ff8125ac524c9d",
+      "bytes": 165
+    },
+    "game-02\\conversion.txt": {
+      "sha256": "9ccb4769dd7bb3c50a997ab7f27835f3b35eb0d22b9fef2617ac643d71697347",
+      "bytes": 155997
+    },
+    "game-02\\decode.json": {
+      "sha256": "cc6b9f6fd7804cf82b89c0a08845871047656101aefef06be974b315190cda44",
+      "bytes": 722
+    },
+    "game-02\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game-02\\events.jsonl": {
+      "sha256": "00ea337841d49012b700b27a3b08b9971b04a05a48d4f1f250a8220a2f4d1067",
+      "bytes": 36254984
+    },
+    "game-02\\ready.json": {
+      "sha256": "efa671f5b9bc5119db1f1a48624c12fde6c71bfb1c2012aef410208d76c99a01",
+      "bytes": 204
+    },
+    "game-02\\stack-decode.json": {
+      "sha256": "b498c38fe3b3d7a90f3ab439018a9a0191c7bf471e00db2f78adce91d7adcc8c",
+      "bytes": 672
+    },
+    "game-02\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game-02\\targets.json": {
+      "sha256": "634f4a617bc3fe991858a83e901c4c3376dfde85bd043e5aa08a23cc75400f2e",
+      "bytes": 25
+    },
+    "game-02\\trace.etl": {
+      "sha256": "fb45e3eb92d6dfa998744bdb4b366281e9e576c7eaaae6ac2592b276a588f60a",
+      "bytes": 443088896
+    },
+    "game-02\\trace.etlx": {
+      "sha256": "fda7e128ad9083971994005c8aa0c5ea0c2b88521d5aff9005019085f87086db",
+      "bytes": 1149232045
+    },
+    "game-02\\wait-stacks.jsonl": {
+      "sha256": "135c8b909075e5870edb00bdd2810e626b13b4f59b275448cee95f4217dc911f",
+      "bytes": 127708275
+    },
+    "game-03\\capture.json": {
+      "sha256": "5b65703721141d4c70d7d15eae502495f4d0c2326e3d95e171b20e4c7e46772a",
+      "bytes": 165
+    },
+    "game-03\\conversion.txt": {
+      "sha256": "aa930c82cbfc26d8caac0851de9d6edbde1e107f9abd78b0e260fcff2d4d080d",
+      "bytes": 72058
+    },
+    "game-03\\decode.json": {
+      "sha256": "f90e18fd143c3bdb002815eef11743f534402f14cde03528931091e4f652a16c",
+      "bytes": 656
+    },
+    "game-03\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game-03\\events.jsonl": {
+      "sha256": "5c7a5a0b25f4a8b9f2d8e2309368e05484887044876e636f83243812b9d0308f",
+      "bytes": 12856983
+    },
+    "game-03\\ready.json": {
+      "sha256": "c8d96a0fd7e9ed276291c5a1ab2a64ae5db21c5251ad94f0adeff157d6a270bc",
+      "bytes": 204
+    },
+    "game-03\\stack-decode.json": {
+      "sha256": "f52664ea771d178dacc9d1acceb2a9d999b28ce57f390bcf48bb7364aa89271f",
+      "bytes": 605
+    },
+    "game-03\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game-03\\targets.json": {
+      "sha256": "c5473c88f54247589202d81c87fc9d777a8080b958d193b55c5b060ebdeef7ca",
+      "bytes": 25
+    },
+    "game-03\\trace.etl": {
+      "sha256": "6279541b5fae8274ec62a3232d8ab9d4a7b9a1d76ac6554b11b2013e93663e1b",
+      "bytes": 154075136
+    },
+    "game-03\\trace.etlx": {
+      "sha256": "d67c450e84328041be51978ed28ab9ff10142b5f3f39028579b1b1d00174b4a2",
+      "bytes": 393262429
+    },
+    "game-03\\wait-stacks.jsonl": {
+      "sha256": "49fc3c9df507bc5d90a7ecf0299055da0aca6b1380a7e6f5e2313f36e23a2ade",
+      "bytes": 26339247
+    },
+    "game-04\\capture.json": {
+      "sha256": "ce72110e5331e63f253f8bfb7e3e60310239676a466a59de3e7cdf041fa330d9",
+      "bytes": 165
+    },
+    "game-04\\conversion.txt": {
+      "sha256": "61053ae6708199f27b1f083c5c06088b4994013f4d3d3f599d65a6f5adef862c",
+      "bytes": 46733
+    },
+    "game-04\\decode.json": {
+      "sha256": "e3aafb0c4a118353e9b19cac22209ad145f0e25f6cc2b63d1003a83fa24a1fac",
+      "bytes": 650
+    },
+    "game-04\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game-04\\events.jsonl": {
+      "sha256": "8a57ca799d953ba000293b969bd6c014f8a508d9ca4166fce9da1bbd12fa13a6",
+      "bytes": 12583204
+    },
+    "game-04\\ready.json": {
+      "sha256": "b38c3d2c885958f4f96ba7d137cf854b815f8fae3a01616bbc17fa71b402182d",
+      "bytes": 204
+    },
+    "game-04\\stack-decode.json": {
+      "sha256": "645d5e753765d5b219f5a30475478cdf2c7294e742d302b9cedc5a80a18b1661",
+      "bytes": 599
+    },
+    "game-04\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game-04\\targets.json": {
+      "sha256": "0321b9e31e0f269efe437341ad190116bdaedc5c6f7ae1434b6fd798bb9835d9",
+      "bytes": 24
+    },
+    "game-04\\trace.etl": {
+      "sha256": "a159e1fc60ade6b47795fdb82572090f369184e60c00b118e465ab4dd93500a1",
+      "bytes": 125632512
+    },
+    "game-04\\trace.etlx": {
+      "sha256": "231cdad61aed16d84f8c0a744a97467bb66dc346a5cbaefcf1dd592e06bd87af",
+      "bytes": 301350216
+    },
+    "game-04\\wait-stacks.jsonl": {
+      "sha256": "d68537b8772f5b41b327275dbf448b250722f95275c98f650e501247106c5e3d",
+      "bytes": 23503994
+    }
+  }
+}

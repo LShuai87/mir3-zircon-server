@@ -1,0 +1,743 @@
+{
+  "observationsOnly": true,
+  "manifest": {
+    "sha256": "34605e7ed9a96d7797f4fd9f00e8bd48d20587c43f17b0e0d26fa1c10193bebd",
+    "bytes": 10588
+  },
+  "applicationSummary": {
+    "sha256": "2724b3bba658412f18c1048acc4aad118049a48ccb722135bb918bb25c53779c",
+    "bytes": 25139
+  },
+  "eventLoss": {
+    "decode": 0,
+    "stacks": 0
+  },
+  "processes": [
+    {
+      "name": "BotService",
+      "startQpc": 4267927914001,
+      "stopQpc": 4268535052056,
+      "mainTid": 31000,
+      "managedMainIndexVerified": true
+    },
+    {
+      "name": "Server",
+      "startQpc": 4267920874063,
+      "stopQpc": 4268605866211,
+      "mainTid": 49856,
+      "managedMainIndexVerified": true
+    }
+  ],
+  "preHeaderWindows": [
+    {
+      "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+      "fromQpc": 4268268324806,
+      "toQpc": 4268268583854,
+      "terminalStage": "client-response-headers",
+      "milliseconds": 25.9048,
+      "threads": {
+        "proxyReadThread": {
+          "pid": 45884,
+          "managedIndex": 17,
+          "tid": 23744,
+          "mapping": "CLR ThreadCreated index mapping, cross-checked on main thread",
+          "offCpuWithAtLeast1MsOverlap": [
+            {
+              "outQpc": 4268268326835,
+              "inQpc": 4268268580731,
+              "readyQpc": 4268268580622,
+              "milliseconds": 25.3896,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 25.3787,
+              "readyMilliseconds": 0.0109,
+              "blockingStack": [
+                {
+                  "address": "0xfffff805bfac1d39",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfac16c6",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bf6989c4",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bf7203ce",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bf71e2fe",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfc737ff",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfc7372a",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfacd025",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe91556464",
+                  "module": "c:\\windows\\system32\\ntdll.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe8e9f427f",
+                  "module": "c:\\windows\\system32\\kernelbase.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe65877eba",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe65877e5b",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe65877dc3",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe65877d17",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe65941e98",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe65941657",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe659ef333",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6594eb26",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6586a488",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe625c1141",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6257660f",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe06273ed2",
+                  "module": "c:\\windows\\microsoft.net\\assembly\\gac_msil\\system.web.extensions\\v4.0_4.0.0.0__31bf3856ad364e35\\system.web.extensions.dll",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.CheckScriptIgnoreAttribute(class System.Reflection.MemberInfo)"
+                },
+                {
+                  "address": "0x7ffe06273d4f",
+                  "module": "c:\\windows\\microsoft.net\\assembly\\gac_msil\\system.web.extensions\\v4.0_4.0.0.0__31bf3856ad364e35\\system.web.extensions.dll",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeCustomObject(class System.Object,class System.Text.StringBuilder,int32,class System.Collections.Hashtable,value class SerializationFormat)"
+                },
+                {
+                  "address": "0x7ffe062739ab",
+                  "module": "c:\\windows\\microsoft.net\\assembly\\gac_msil\\system.web.extensions\\v4.0_4.0.0.0__31bf3856ad364e35\\system.web.extensions.dll",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeValueInternal(class System.Object,class System.Text.StringBuilder,int32,class System.Collections.Hashtable,value class SerializationFormat,class System.Reflection.MemberInfo)"
+                },
+                {
+                  "address": "0x7ffe062731c6",
+                  "module": "c:\\windows\\microsoft.net\\assembly\\gac_msil\\system.web.extensions\\v4.0_4.0.0.0__31bf3856ad364e35\\system.web.extensions.dll",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeValue(class System.Object,class System.Text.StringBuilder,int32,class System.Collections.Hashtable,value class SerializationFormat,class System.Reflection.MemberInfo)"
+                },
+                {
+                  "address": "0x7ffe0627305e",
+                  "module": "c:\\windows\\microsoft.net\\assembly\\gac_msil\\system.web.extensions\\v4.0_4.0.0.0__31bf3856ad364e35\\system.web.extensions.dll",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.Serialize(class System.Object,class System.Text.StringBuilder,value class SerializationFormat)"
+                },
+                {
+                  "address": "0x7ffe06272ffa",
+                  "module": "c:\\windows\\microsoft.net\\assembly\\gac_msil\\system.web.extensions\\v4.0_4.0.0.0__31bf3856ad364e35\\system.web.extensions.dll",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.Serialize(class System.Object,value class SerializationFormat)"
+                },
+                {
+                  "address": "0x7ffe06a4514a",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\bin\\server.exe",
+                  "method": "GameplayTests+<>c__DisplayClass67_0.<CombatLoad>b__7(class BotContracts.Request,class BotContracts.Response)"
+                },
+                {
+                  "address": "0x7ffe06a349ac",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\bin\\server.exe",
+                  "method": "GameplayTests+FaultProxy.Loop()"
+                },
+                {
+                  "address": "0x7ffe625b1eb7",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe625166a0",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe62516525",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe625b2171",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe625b1871",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6253c966",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe659e1b63",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6589e34b",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6585682a",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6585654a",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe658b702b",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe658b6f4f",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe658b6e1b",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe658b6d8f",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6598dc5a",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6593e5fd",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe6593e3b9",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe659c643a",
+                  "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe8fbedda7",
+                  "module": "c:\\windows\\system32\\kernel32.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe914b9c6c",
+                  "module": "c:\\windows\\system32\\ntdll.dll",
+                  "method": ""
+                }
+              ]
+            }
+          ]
+        },
+        "clientThread": {
+          "pid": 30464,
+          "managedIndex": 1,
+          "tid": 31000,
+          "mapping": "fixture sole synchronous request main thread / CLR Runtime/Start",
+          "offCpuWithAtLeast1MsOverlap": [
+            {
+              "outQpc": 4268268177561,
+              "inQpc": 4268268583372,
+              "readyQpc": 4268268583282,
+              "milliseconds": 40.5811,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 40.5721,
+              "readyMilliseconds": 0.009,
+              "blockingStack": [
+                {
+                  "address": "0xfffff805bfac1d39",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfac16c6",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bf6989c4",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bf7203ce",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bf71e2fe",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfc737ff",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfc7372a",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0xfffff805bfacd025",
+                  "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                  "method": ""
+                },
+                {
+                  "address": "0x77751f83",
+                  "module": "c:\\windows\\system32\\wow64cpu.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x77751de4",
+                  "module": "c:\\windows\\system32\\wow64cpu.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x77751789",
+                  "module": "c:\\windows\\system32\\wow64cpu.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe9064282d",
+                  "module": "c:\\windows\\system32\\wow64.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe90641ff2",
+                  "module": "c:\\windows\\system32\\wow64.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe9147474e",
+                  "module": "c:\\windows\\system32\\ntdll.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe91472c28",
+                  "module": "c:\\windows\\system32\\ntdll.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe91472a12",
+                  "module": "c:\\windows\\system32\\ntdll.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7ffe914cff6e",
+                  "module": "c:\\windows\\system32\\ntdll.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x777d837c",
+                  "module": "c:\\windows\\syswow64\\ntdll.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x6d30d305",
+                  "module": "c:\\windows\\syswow64\\mswsock.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x6d31f90c",
+                  "module": "c:\\windows\\syswow64\\mswsock.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x75ce6cd4",
+                  "module": "c:\\windows\\syswow64\\ws2_32.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70df04cc",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70d892d5",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70d88eef",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70d87c84",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70d87b52",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70d88421",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70da4d13",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70d9b04b",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x70d8310d",
+                  "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_32\\system\\153e2e9bae2ba8de5d9548c91a41382a\\system.ni.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x18b41fb",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\service\\botservice.exe",
+                  "method": "BotService.Program.SendCore(class BotContracts.Request,class System.String)"
+                },
+                {
+                  "address": "0x18b3928",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\service\\botservice.exe",
+                  "method": "BotService.Program.Send(class BotContracts.Request)"
+                },
+                {
+                  "address": "0x6ca8946",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\service\\botservice.exe",
+                  "method": "BotService.Program+<>c__DisplayClass41_0.<TickBrains>b__1(class BotContracts.Request)"
+                },
+                {
+                  "address": "0x6ca83cc",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\service\\botservice.exe",
+                  "method": "BotService.GameplayDispatch.Receipt(class BotService.GameplayBrain,class System.Func`2<class BotContracts.Request,class BotContracts.Response>,class System.Func`1<value class System.DateTime>)"
+                },
+                {
+                  "address": "0x6ca7d23",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\service\\botservice.exe",
+                  "method": "BotService.GameplayDispatch.Visit(class BotService.GameplayBrain,class BotContracts.Request,class System.Func`2<class BotContracts.Request,class BotContracts.Response>,class System.Func`2<class BotContracts.Request,class BotContracts.Request>,class System.Func`1<class System.Collections.Generic.ISet`1<unsigned int32>>,class System.Func`1<value class System.DateTime>)"
+                },
+                {
+                  "address": "0x6ca5f84",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\service\\botservice.exe",
+                  "method": "BotService.Program.TickBrains()"
+                },
+                {
+                  "address": "0x18b20fd",
+                  "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-s1r_wwoe\\service\\botservice.exe",
+                  "method": "BotService.Program.Main(class System.String[])"
+                },
+                {
+                  "address": "0x72fa2536",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x72fae4d9",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x72faf1a7",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7309d737",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7303d4b1",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7303d326",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7303d734",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7303d67a",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7308e0ac",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\clr.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x737ba36e",
+                  "module": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\mscoreei.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x7393fbae",
+                  "module": "c:\\windows\\syswow64\\mscoree.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x73945788",
+                  "module": "c:\\windows\\syswow64\\mscoree.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x777cc88b",
+                  "module": "c:\\windows\\syswow64\\ntdll.dll",
+                  "method": ""
+                },
+                {
+                  "address": "0x777cc811",
+                  "module": "c:\\windows\\syswow64\\ntdll.dll",
+                  "method": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "overlappingClrPauses": {
+        "BotService": [],
+        "Server": [
+          {
+            "beginQpc": 4268268326936,
+            "endQpc": 4268268570955,
+            "milliseconds": 24.4019,
+            "reason": "SuspendForGC",
+            "clrInstance": "6",
+            "events": [
+              {
+                "qpc": 4268268326936,
+                "pid": 45884,
+                "tid": 61520,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "2",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 4268268326989,
+                "pid": 45884,
+                "tid": 61520,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 4268268393132,
+                "pid": 45884,
+                "tid": 60752,
+                "cpu": 9,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "3",
+                  "Reason": "AllocSmall",
+                  "Depth": "0",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "6",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 4268268465985,
+                "pid": 45884,
+                "tid": 61520,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "10485760",
+                  "NumHeaps": "16",
+                  "CondemnedGeneration": "0",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocSmall",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                  "ClrInstanceID": "6",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "0",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 4268268570847,
+                "pid": 45884,
+                "tid": 61520,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "3",
+                  "Depth": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 4268268570904,
+                "pid": 45884,
+                "tid": 61520,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 4268268570955,
+                "pid": 45884,
+                "tid": 61520,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              }
+            ],
+            "heapThreads": [
+              26280,
+              29468,
+              30948,
+              35492,
+              36264,
+              44264,
+              58120,
+              60080,
+              60752,
+              61520,
+              62056,
+              63408,
+              65636,
+              67420,
+              67964,
+              68352
+            ],
+            "joinEvents": 429,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0053,
+              "suspendedToGCStart": 6.6143,
+              "gcStartToStop": 17.7715,
+              "stopToRestart": 0.0108
+            },
+            "collection": {
+              "Count": "3",
+              "Reason": "AllocSmall",
+              "Depth": "0",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "6",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "limitation": "CLR, scheduling and blocking stacks do not trace individual HTTP.sys or TCP packets. A same-window wait is not by itself a transport cause."
+}

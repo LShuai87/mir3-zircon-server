@@ -49,6 +49,7 @@ namespace Client.Envir
         }
         public override void Disconnect()
         {
+            if (CEnvir.Connection == this) GameScene.Game?.ClearDeath();
             GameScene.Game?.AutoCombat?.Stop(AutoCombatStopReason.Disconnected, "连接已断开，挂机已停止");
             GameScene.Game?.Navigation?.Interrupt("连接断开，寻路已停止");
             base.Disconnect();
@@ -79,6 +80,7 @@ namespace Client.Envir
         public void Process(G.Disconnect p)
         {
             Disconnecting = true;
+            if (CEnvir.Connection == this) GameScene.Game?.ClearDeath();
             GameScene.Game?.AutoCombat?.Stop(AutoCombatStopReason.Disconnected, "连接已断开，挂机已停止");
             GameScene.Game?.Navigation?.Interrupt("连接断开，寻路已停止");
             GameScene.Game?.MonsterBox?.Clear();
@@ -1228,27 +1230,31 @@ namespace Client.Envir
         }
         public void Process(S.ObjectDied p)
         {
-            GameScene.Game.AutoCombat?.ObjectsChanged();
-            if (p.ObjectID == MapObject.User?.ObjectID)
+            var scene = GameScene.Game;
+            if (scene == null) return;
+            scene.AutoCombat?.ObjectsChanged();
+            if (!scene.Observer && p.ObjectID == scene.User?.ObjectID)
             {
-                GameScene.Game.AutoCombat?.Stop(AutoCombatStopReason.Dead, "角色死亡，挂机已停止");
-                GameScene.Game.Navigation?.Interrupt("角色死亡，寻路已停止");
+                scene.AutoCombat?.Stop(AutoCombatStopReason.Dead, "角色死亡，挂机已停止");
+                scene.Navigation?.Interrupt("角色死亡，寻路已停止");
             }
-            foreach (MapObject ob in GameScene.Game.MapControl.Objects)
+            foreach (MapObject ob in scene.MapControl.Objects)
             {
                 if (ob.ObjectID != p.ObjectID) continue;
+                bool firstLocalDeath = !scene.Observer && ob == scene.User && !ob.Dead;
 
                 ob.Dead = true;
-                if (GameScene.Game.MonsterBox.Monster == ob)
-                    GameScene.Game.MonsterBox.RefreshHealth();
+                if (scene.MonsterBox.Monster == ob)
+                    scene.MonsterBox.RefreshHealth();
                 ob.ActionQueue.Add(new ObjectAction(MirAction.Die, p.Direction, p.Location));
 
-                if (ob == MapObject.User)
-                    GameScene.Game.ReceiveChat(MessageAction.Revive);
+                if (firstLocalDeath) scene.ShowDeath();
 
                 return;
             }
         }
+        public void Process(S.DeathRecap p) => GameScene.Game?.ApplyDeathRecap(p);
+
         public void Process(S.ObjectHarvested p)
         {
             foreach (MapObject ob in GameScene.Game.MapControl.Objects)
@@ -1691,6 +1697,7 @@ namespace Client.Envir
                 if (ob.ObjectID != p.ObjectID) continue;
 
                 ob.Dead = false;
+                if (ob == GameScene.Game.User) GameScene.Game.ClearDeath();
 
                 ob.ActionQueue.Add(new ObjectAction(MirAction.Standing, ob.Direction, p.Location));
 

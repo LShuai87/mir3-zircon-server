@@ -1,0 +1,192 @@
+{
+  "kind": "T20.4-offline-scheduler-export",
+  "status": "complete",
+  "sources": {
+    "EtwTool.cs": {
+      "path": "tools/analysis/t20_4_etw/SchedulerDecode.cs",
+      "sha256": "c54cb471165508bfd00c5c96a548b64fa8b1091861efed50af03bb90fd97d959",
+      "bytes": 1787
+    },
+    "EtwTool.csproj": {
+      "path": "tools/analysis/t20_4_etw/EtwTool.csproj",
+      "sha256": "6e61a1d59a04a0d04537e31387e5fa496edce7c39d19fe9f99f383fa1302c3fd",
+      "bytes": 578
+    },
+    "packages.lock.json": {
+      "path": "tools/analysis/t20_4_etw/packages.lock.json",
+      "sha256": "1b019bb3fa4968d12c4d004ec6d6b9a31876a53194271af8a97794ba7c8b7989",
+      "bytes": 6073
+    }
+  },
+  "inputs": [
+    {
+      "manifest": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\manifest.json",
+        "sha256": "e798a06ff557a94a9d612fe7aa1314272aeb516303bf1db6c7a00523a89b3dee",
+        "bytes": 67243
+      },
+      "trace": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\game\\trace.etl",
+        "sha256": "e8db0b676fd60e917487d4e220d89a7245a6fec01f96c0b2cf13b671e45e327f",
+        "bytes": 177405952
+      },
+      "runId": "01-full-functional-etw",
+      "directory": "01-01",
+      "windows": [
+        {
+          "beginQpc": 4629010923474,
+          "endQpc": 4629066100811
+        }
+      ],
+      "decode": {
+        "command": [
+          "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Scheduler-build-j3j_i9nb\\tool\\EtwTool.exe",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\game\\trace.etl",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw-scheduler\\20261118-082536-9db34cfc\\01-01\\windows.json",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw-scheduler\\20261118-082536-9db34cfc\\01-01\\switches.jsonl"
+        ],
+        "startUtc": "2026-11-18T00:25:48.921365+00:00",
+        "endUtc": "2026-11-18T00:25:51.433676+00:00",
+        "exitCode": 0
+      }
+    },
+    {
+      "manifest": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-081511-8e13eb2d\\manifest.json",
+        "sha256": "4f98d776f2f540f5e531d86b1276350c6d4c63e3c664422b329bc0157131e1d4",
+        "bytes": 73326
+      },
+      "trace": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-081511-8e13eb2d\\game-01\\trace.etl",
+        "sha256": "e736bab824653948eef1f959e33ce19092581956a01cce87b621b9ca45174ae4",
+        "bytes": 95551488
+      },
+      "runId": "01-full-functional-etw",
+      "directory": "02-01",
+      "windows": [
+        {
+          "beginQpc": 4633264524491,
+          "endQpc": 4633409711449
+        }
+      ],
+      "decode": {
+        "command": [
+          "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Scheduler-build-j3j_i9nb\\tool\\EtwTool.exe",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-081511-8e13eb2d\\game-01\\trace.etl",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw-scheduler\\20261118-082536-9db34cfc\\02-01\\windows.json",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw-scheduler\\20261118-082536-9db34cfc\\02-01\\switches.jsonl"
+        ],
+        "startUtc": "2026-11-18T00:25:51.634010+00:00",
+        "endUtc": "2026-11-18T00:25:54.827646+00:00",
+        "exitCode": 0
+      }
+    },
+    {
+      "manifest": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-081511-8e13eb2d\\manifest.json",
+        "sha256": "4f98d776f2f540f5e531d86b1276350c6d4c63e3c664422b329bc0157131e1d4",
+        "bytes": 73326
+      },
+      "trace": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-081511-8e13eb2d\\game-02\\trace.etl",
+        "sha256": "886d96d006cb04d555ea7271321647e5572637f86fb15aafe56228a492b9b347",
+        "bytes": 147521536
+      },
+      "runId": "02-full-functional-etw",
+      "directory": "02-02",
+      "windows": [
+        {
+          "beginQpc": 4633784889546,
+          "endQpc": 4633825779386
+        },
+        {
+          "beginQpc": 4634001646148,
+          "endQpc": 4634125652364
+        }
+      ],
+      "decode": {
+        "command": [
+          "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Scheduler-build-j3j_i9nb\\tool\\EtwTool.exe",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-081511-8e13eb2d\\game-02\\trace.etl",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw-scheduler\\20261118-082536-9db34cfc\\02-02\\windows.json",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw-scheduler\\20261118-082536-9db34cfc\\02-02\\switches.jsonl"
+        ],
+        "startUtc": "2026-11-18T00:25:55.150493+00:00",
+        "endUtc": "2026-11-18T00:25:59.516763+00:00",
+        "exitCode": 0
+      }
+    }
+  ],
+  "build": {
+    "command": [
+      "dotnet",
+      "build",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Scheduler-build-j3j_i9nb\\source\\EtwTool.csproj",
+      "-c",
+      "Release",
+      "-o",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Scheduler-build-j3j_i9nb\\tool",
+      "-p:RestoreLockedMode=true",
+      "--nologo",
+      "--verbosity",
+      "minimal"
+    ],
+    "startUtc": "2026-11-18T00:25:36.086983+00:00",
+    "endUtc": "2026-11-18T00:25:48.536336+00:00",
+    "exitCode": 0
+  },
+  "artifacts": {
+    "01-01\\decode.txt": {
+      "sha256": "166f91e29e21732e54aedd0ff97efc486c1c976f47f5c96bb6d4da1f2847f041",
+      "bytes": 33
+    },
+    "01-01\\switches.jsonl": {
+      "sha256": "08b74baef9926c5987721d0358882b981f49f48683ef6b188c2a39b24eb7901d",
+      "bytes": 140511432
+    },
+    "01-01\\windows.json": {
+      "sha256": "dd3d1123499b41528f2ab8ee6204538ca9eaaa611e933bea846c45abba20f5fa",
+      "bytes": 77
+    },
+    "02-01\\decode.txt": {
+      "sha256": "b5594cf3ed26b8a570c3714a1da204edc0c2066310fb8300d9e7c0edcece53a4",
+      "bytes": 33
+    },
+    "02-01\\switches.jsonl": {
+      "sha256": "d8cb12bab92b1be5120d11e9af9f41096c99aa369a17fed1c22295e00a23e133",
+      "bytes": 300338807
+    },
+    "02-01\\windows.json": {
+      "sha256": "edbd10b9fdc7b0e3629949479f6d954401f71987da0af3fb24970ecc16534164",
+      "bytes": 77
+    },
+    "02-02\\decode.txt": {
+      "sha256": "ee6af5c48304755a4b3338201bbc1ac958f85ed9a5545a4f004367072b677596",
+      "bytes": 33
+    },
+    "02-02\\switches.jsonl": {
+      "sha256": "c69ca1a848fe3ec4521b48f4f0346c521c7cdcaa483cba05a22a290a75f9e94c",
+      "bytes": 427354081
+    },
+    "02-02\\windows.json": {
+      "sha256": "21e9ec6a2c1575f69e688b7511dde166a6310dccfbdf139d575ecaf14689a39d",
+      "bytes": 149
+    },
+    "build.txt": {
+      "sha256": "c2059d41945bea28574899b982e63ec7c9cb86acf39ac65468fad787b37e6d99",
+      "bytes": 348
+    },
+    "executed-sources\\EtwTool.cs": {
+      "sha256": "c54cb471165508bfd00c5c96a548b64fa8b1091861efed50af03bb90fd97d959",
+      "bytes": 1787
+    },
+    "executed-sources\\EtwTool.csproj": {
+      "sha256": "6e61a1d59a04a0d04537e31387e5fa496edce7c39d19fe9f99f383fa1302c3fd",
+      "bytes": 578
+    },
+    "executed-sources\\packages.lock.json": {
+      "sha256": "1b019bb3fa4968d12c4d004ec6d6b9a31876a53194271af8a97794ba7c8b7989",
+      "bytes": 6073
+    }
+  }
+}

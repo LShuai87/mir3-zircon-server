@@ -105,6 +105,7 @@ namespace Client.Envir
         {
             if (snapshot == null || !Resolutions.Contains(new Size(snapshot.width,snapshot.height)) || snapshot.groups == null || snapshot.groups.Length > 64)
                 throw new InvalidDataException("Invalid chat resolution or group list.");
+            var dock = GameUiOfficialV1ChatSet.DockedHistory(new Size(snapshot.width, snapshot.height));
             var ids = new HashSet<string>(StringComparer.Ordinal); int primaryCount = 0, tabCount = 0;
             foreach (var g in snapshot.groups)
             {
@@ -114,8 +115,13 @@ namespace Client.Envir
                     g.width < 106 || g.height < 81 || g.x < 0 || g.y < 0 || (long)g.x + g.width > snapshot.width || (long)g.y + g.height > snapshot.height ||
                     (!g.primary && !g.floating)) throw new InvalidDataException("Invalid chat group identity, selection or geometry.");
                 if (g.primary) primaryCount++;
-                if (!g.floating && (g.width != 574 || g.height != 106 || g.x != (snapshot.width - 574) / 2 || g.y != snapshot.height - 138))
-                    throw new InvalidDataException("Invalid docked primary chat geometry.");
+                if (!g.floating)
+                {
+                    // Accept both previous dock sizes at their original position, not arbitrary saved bounds.
+                    bool previousDock = g.y == snapshot.height - 138 && (g.height == 106 || g.height == 108);
+                    if (g.x != dock.X || g.width != dock.Width || (!previousDock && (g.y != dock.Y || g.height != dock.Height)))
+                        throw new InvalidDataException("Invalid docked primary chat geometry.");
+                }
                 foreach (var tab in g.tabs)
                 {
                     if (tab == null || tab.name == null || tab.name.Length > 256 || tab.flags < 0 || tab.flags > 4095)

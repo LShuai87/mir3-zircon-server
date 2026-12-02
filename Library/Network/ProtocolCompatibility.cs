@@ -12,7 +12,7 @@ namespace Library.Network
     /// </summary>
     public static class ProtocolCompatibility
     {
-        public const int Revision = 2;
+        public const int Revision = 3;
         private const int ExecutableHashLength = 16;
         private static readonly byte[] Signature = CreateSignature();
 

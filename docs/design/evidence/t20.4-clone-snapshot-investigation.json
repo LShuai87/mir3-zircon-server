@@ -1,0 +1,3689 @@
+{
+  "schemaVersion": 1,
+  "kind": "T20.4-clone-snapshot-investigation",
+  "attempts": [
+    {
+      "kind": "T20.4-PSS-clone-calibration-and-functional",
+      "status": "stopped-at-calibration",
+      "error": null,
+      "calibrationGate": {
+        "maximumCreationMilliseconds": 250,
+        "maximumWorkerMilliseconds": 1500,
+        "requiredStacks": [
+          "WaitForPairedCalibrationLock",
+          "System.Threading.Thread.Sleep"
+        ]
+      },
+      "calibrationVerified": {
+        "passed": false,
+        "failures": [
+          "clone-02-Server.jsonl: missing known stack"
+        ],
+        "captures": [
+          {
+            "stage": "clone-result",
+            "qpc": 4294031406821,
+            "beginQpc": 4294027723480,
+            "pid": 19216,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294017605457,
+              "Pid": 19216,
+              "ThreadId": 1208,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 368.3615,
+            "output": "clone-01-Server.jsonl"
+          },
+          {
+            "stage": "clone-result",
+            "qpc": 4294035184976,
+            "beginQpc": 4294031422928,
+            "pid": 50196,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294017605457,
+              "Pid": 19216,
+              "ThreadId": 1208,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 376.2155,
+            "output": "clone-01-BotService.jsonl"
+          },
+          {
+            "stage": "clone-result",
+            "qpc": 4294097475441,
+            "beginQpc": 4294093864517,
+            "pid": 19216,
+            "role": "Server",
+            "capture": 2,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 6,
+              "ChangedQpc": 4294083244722,
+              "Pid": 19216,
+              "ThreadId": 1208,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 361.0979,
+            "output": "clone-02-Server.jsonl"
+          }
+        ]
+      },
+      "calibrationEvidenceReused": null,
+      "runs": [],
+      "sourcesUnchanged": true,
+      "limitations": [
+        "PSS briefly suspends the original process; creation latency measured in calibration and game.",
+        "Sequential Server/BotService clones are not simultaneous; no scheduler or CLR event stream.",
+        "No retry after calibration or game failure. One diagnostic is not acceptance."
+      ],
+      "id": "20261117-225027-b8fed6bc",
+      "manifest": "docs\\design\\evidence\\t20.4-clones\\20261117-225027-b8fed6bc\\manifest.json",
+      "manifestDigest": {
+        "sha256": "ec72d45f78ddb3e2d7aeed96ec6288060e9e4330dbf974ea74a7e1b7c9c9114f",
+        "bytes": 8741
+      },
+      "verifiedArtifacts": 18,
+      "originalCalibrationCoversRealTargetArchitectures": false,
+      "captures": [
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294031406821,
+            "beginQpc": 4294027723480,
+            "pid": 19216,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294017605457,
+              "Pid": 19216,
+              "ThreadId": 1208,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 368.3615,
+            "output": "clone-01-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294028717787,
+              "pid": 19216,
+              "role": "Server",
+              "startTimeUtc": "2026-11-17T14:50:29.5250111Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294029250732,
+              "creationMilliseconds": 23.4322,
+              "role": "Server",
+              "pid": 19216
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294031024947,
+              "pid": 19216,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 1208,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 16772376,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 16772696,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 16772776,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame_1OBJ]"
+                },
+                {
+                  "InstructionPointer": 140707629374545,
+                  "StackPointer": 16773024,
+                  "kind": "ManagedMethod",
+                  "method": "PairedCalibration.WaitForPairedCalibrationLock()",
+                  "display": "PairedCalibration.WaitForPairedCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140707629371054,
+                  "StackPointer": 16773104,
+                  "kind": "ManagedMethod",
+                  "method": "PairedCalibration.Main(System.String[])",
+                  "display": "PairedCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 16773688,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294031145874,
+              "pid": 19216,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 26324,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 475724040,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294031169508,
+              "pid": 19216,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 23152,
+              "managedThreadId": 3,
+              "state": "33730592",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 483324744,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629374314,
+                  "StackPointer": 483324992,
+                  "kind": "ManagedMethod",
+                  "method": "PairedCalibration.HoldPairedCalibrationLock()",
+                  "display": "PairedCalibration.HoldPairedCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 483325088,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 483325296,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 483325344,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 483325424,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 483325968,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 483326840,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294031189213,
+              "pid": 19216,
+              "role": "Server",
+              "elapsedMilliseconds": 217.2803
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294035184976,
+            "beginQpc": 4294031422928,
+            "pid": 50196,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294017605457,
+              "Pid": 19216,
+              "ThreadId": 1208,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 376.2155,
+            "output": "clone-01-BotService.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294032455634,
+              "pid": 50196,
+              "role": "BotService",
+              "startTimeUtc": "2026-11-17T14:50:29.5705331Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294032996711,
+              "creationMilliseconds": 24.4644,
+              "role": "BotService",
+              "pid": 50196
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294034838767,
+              "pid": 50196,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 27468,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 12577464,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 12577784,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 12577864,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame_1OBJ]"
+                },
+                {
+                  "InstructionPointer": 140707629240993,
+                  "StackPointer": 12578112,
+                  "kind": "ManagedMethod",
+                  "method": "PairedCalibration.WaitForPairedCalibrationLock()",
+                  "display": "PairedCalibration.WaitForPairedCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140707629239581,
+                  "StackPointer": 12578192,
+                  "kind": "ManagedMethod",
+                  "method": "PairedCalibration.Main(System.String[])",
+                  "display": "PairedCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 12578776,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294034964815,
+              "pid": 50196,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 45244,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 471070632,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294034988675,
+              "pid": 50196,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 11664,
+              "managedThreadId": 3,
+              "state": "33730592",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 479523000,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629240762,
+                  "StackPointer": 479523248,
+                  "kind": "ManagedMethod",
+                  "method": "PairedCalibration.HoldPairedCalibrationLock()",
+                  "display": "PairedCalibration.HoldPairedCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 479523344,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 479523552,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 479523600,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 479523680,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 479524224,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 479525096,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294035008196,
+              "pid": 50196,
+              "role": "BotService",
+              "elapsedMilliseconds": 225.6129
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294097475441,
+            "beginQpc": 4294093864517,
+            "pid": 19216,
+            "role": "Server",
+            "capture": 2,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 6,
+              "ChangedQpc": 4294083244722,
+              "Pid": 19216,
+              "ThreadId": 1208,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 361.0979,
+            "output": "clone-02-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294094847417,
+              "pid": 19216,
+              "role": "Server",
+              "startTimeUtc": "2026-11-17T14:50:29.5250111Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294095399818,
+              "creationMilliseconds": 24.6538,
+              "role": "Server",
+              "pid": 19216
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294097162068,
+              "pid": 19216,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 1208,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 16772856,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629371111,
+                  "StackPointer": 16773104,
+                  "kind": "ManagedMethod",
+                  "method": "PairedCalibration.Main(System.String[])",
+                  "display": "PairedCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 16773688,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294097285495,
+              "pid": 19216,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 26324,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 475724040,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294097286199,
+              "pid": 19216,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 0,
+              "managedThreadId": 3,
+              "state": "235552",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": false,
+              "frames": [],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294097303947,
+              "pid": 19216,
+              "role": "Server",
+              "elapsedMilliseconds": 215.0666
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "kind": "T20.4-PSS-clone-calibration-and-functional",
+      "status": "stopped-at-calibration",
+      "error": null,
+      "calibrationGate": {
+        "maximumCreationMilliseconds": 250,
+        "maximumWorkerMilliseconds": 1500,
+        "requiredStacks": [
+          "WaitForPairedCalibrationLock",
+          "WaitForCloneCalibrationSleep"
+        ]
+      },
+      "calibrationVerified": {
+        "passed": false,
+        "failures": [
+          "clone-01-Server.jsonl: missing known stack",
+          "clone-01-BotService.jsonl: missing known stack"
+        ],
+        "captures": [
+          {
+            "stage": "clone-result",
+            "qpc": 4294904517809,
+            "beginQpc": 4294900828447,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 368.9587,
+            "output": "clone-01-Server.jsonl"
+          },
+          {
+            "stage": "clone-result",
+            "qpc": 4294908305975,
+            "beginQpc": 4294904533603,
+            "pid": 36968,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 377.2541,
+            "output": "clone-01-BotService.jsonl"
+          },
+          {
+            "stage": "clone-result",
+            "qpc": 4294970042081,
+            "beginQpc": 4294966493216,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 2,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 6,
+              "ChangedQpc": 4294955918753,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 354.8922,
+            "output": "clone-02-Server.jsonl"
+          }
+        ]
+      },
+      "calibrationEvidenceReused": null,
+      "runs": [],
+      "sourcesUnchanged": true,
+      "limitations": [
+        "PSS briefly suspends the original process; creation latency measured in calibration and game.",
+        "Sequential Server/BotService clones are not simultaneous; no scheduler or CLR event stream.",
+        "No retry after calibration or game failure. One diagnostic is not acceptance."
+      ],
+      "id": "20261117-225152-2dfb9935",
+      "manifest": "docs\\design\\evidence\\t20.4-clones\\20261117-225152-2dfb9935\\manifest.json",
+      "manifestDigest": {
+        "sha256": "aad664e74560b2b7c3c885edfb41a275202c67e9eda13dc94b5cc872bb0e1a4a",
+        "bytes": 10807
+      },
+      "verifiedArtifacts": 22,
+      "originalCalibrationCoversRealTargetArchitectures": false,
+      "captures": [
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294904517809,
+            "beginQpc": 4294900828447,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 368.9587,
+            "output": "clone-01-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294901845356,
+              "pid": 2592,
+              "role": "Server",
+              "startTimeUtc": "2026-11-17T14:51:56.8099111Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294902399755,
+              "creationMilliseconds": 25.2301,
+              "role": "Server",
+              "pid": 2592
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294904183916,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 39188,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 10480392,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 10480712,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 10480792,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame_1OBJ]"
+                },
+                {
+                  "InstructionPointer": 140707629439985,
+                  "StackPointer": 10481040,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.WaitForCloneCalibrationLock()",
+                  "display": "CloneCalibration.WaitForCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140707629436542,
+                  "StackPointer": 10481120,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.Main(System.String[])",
+                  "display": "CloneCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 10481704,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294904308285,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 26112,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 468646728,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294904331447,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 24060,
+              "managedThreadId": 3,
+              "state": "33730592",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 476968056,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629439754,
+                  "StackPointer": 476968304,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.HoldCloneCalibrationLock()",
+                  "display": "CloneCalibration.HoldCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 476968400,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 476968608,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 476968656,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 476968736,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 476969280,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 476970152,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294904350739,
+              "pid": 2592,
+              "role": "Server",
+              "elapsedMilliseconds": 220.3284
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294908305975,
+            "beginQpc": 4294904533603,
+            "pid": 36968,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 377.2541,
+            "output": "clone-01-BotService.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294905463524,
+              "pid": 36968,
+              "role": "BotService",
+              "startTimeUtc": "2026-11-17T14:51:56.8480728Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294906043408,
+              "creationMilliseconds": 25.2385,
+              "role": "BotService",
+              "pid": 36968
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294907970321,
+              "pid": 36968,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 18832,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 8578712,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 8579032,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 8579112,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame_1OBJ]"
+                },
+                {
+                  "InstructionPointer": 140707629437505,
+                  "StackPointer": 8579360,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.WaitForCloneCalibrationLock()",
+                  "display": "CloneCalibration.WaitForCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140707629436141,
+                  "StackPointer": 8579440,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.Main(System.String[])",
+                  "display": "CloneCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 8580024,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294908091394,
+              "pid": 36968,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 43964,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 468581448,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294908114723,
+              "pid": 36968,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 57372,
+              "managedThreadId": 3,
+              "state": "33730592",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 477621896,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629437274,
+                  "StackPointer": 477622144,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.HoldCloneCalibrationLock()",
+                  "display": "CloneCalibration.HoldCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 477622240,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 477622448,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 477622496,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 477622576,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 477623120,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 477623992,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294908133616,
+              "pid": 36968,
+              "role": "BotService",
+              "elapsedMilliseconds": 234.2593
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294970042081,
+            "beginQpc": 4294966493216,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 2,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 6,
+              "ChangedQpc": 4294955918753,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 354.8922,
+            "output": "clone-02-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294967412090,
+              "pid": 2592,
+              "role": "Server",
+              "startTimeUtc": "2026-11-17T14:51:56.8099111Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294967994564,
+              "creationMilliseconds": 24.4759,
+              "role": "Server",
+              "pid": 2592
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294969717996,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 39188,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 10480824,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629440110,
+                  "StackPointer": 10481072,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.WaitForCloneCalibrationSleep()",
+                  "display": "CloneCalibration.WaitForCloneCalibrationSleep()"
+                },
+                {
+                  "InstructionPointer": 140707629436594,
+                  "StackPointer": 10481120,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.Main(System.String[])",
+                  "display": "CloneCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 10481704,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294969846559,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 26112,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 468646728,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294969847310,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 0,
+              "managedThreadId": 3,
+              "state": "235552",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": false,
+              "frames": [],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294969864307,
+              "pid": 2592,
+              "role": "Server",
+              "elapsedMilliseconds": 211.4501
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "kind": "T20.4-PSS-clone-calibration-and-functional",
+      "status": "stopped-on-failure",
+      "error": null,
+      "calibrationGate": {
+        "maximumCreationMilliseconds": 250,
+        "maximumWorkerMilliseconds": 1500,
+        "requiredStacks": [
+          "WaitForCloneCalibrationLock",
+          "WaitForCloneCalibrationSleep"
+        ]
+      },
+      "calibrationVerified": {
+        "passed": true,
+        "failures": [],
+        "captures": [
+          {
+            "stage": "clone-result",
+            "qpc": 4294904517809,
+            "beginQpc": 4294900828447,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 368.9587,
+            "output": "clone-01-Server.jsonl"
+          },
+          {
+            "stage": "clone-result",
+            "qpc": 4294908305975,
+            "beginQpc": 4294904533603,
+            "pid": 36968,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 377.2541,
+            "output": "clone-01-BotService.jsonl"
+          },
+          {
+            "stage": "clone-result",
+            "qpc": 4294970042081,
+            "beginQpc": 4294966493216,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 2,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 6,
+              "ChangedQpc": 4294955918753,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 354.8922,
+            "output": "clone-02-Server.jsonl"
+          }
+        ]
+      },
+      "calibrationEvidenceReused": {
+        "path": "docs\\design\\evidence\\t20.4-clones\\20261117-225152-2dfb9935",
+        "sha256": "aad664e74560b2b7c3c885edfb41a275202c67e9eda13dc94b5cc872bb0e1a4a",
+        "bytes": 10807,
+        "reason": "Corrected expected lock name; no calibration rerun. CloneTool and calibration source identical."
+      },
+      "runs": [
+        {
+          "id": "01-full-functional-clone",
+          "root": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636",
+          "command": [
+            "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636\\bin\\Server.exe",
+            "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636",
+            "cffebbcd228f4f0fbfe365e194a2c7a5",
+            "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636\\service\\BotService.exe",
+            "--functional-only"
+          ],
+          "startUtc": "2026-11-17T14:54:40.385006+00:00",
+          "watchdogExpired": false,
+          "observerReadyUtc": "2026-11-17T14:54:40.500095+00:00",
+          "fixtureLaunchUtc": "2026-11-17T14:54:40.500656+00:00",
+          "pid": 6708,
+          "exitCode": 1,
+          "wallMilliseconds": 27983.517699991353,
+          "observerExitCode": 0,
+          "binariesAndConfigs": {
+            "bin/Server.exe": {
+              "sha256": "007f01b54313649976844cece9389c5fd9b3f4d95efa71b8b42793dec2183ef1",
+              "bytes": 1565184
+            },
+            "bin/Server.exe.config": {
+              "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+              "bytes": 136
+            },
+            "service/BotService.exe": {
+              "sha256": "1527e9af3c971a136d36446ea3076388ac9467997d77bf5f653fd8ea3647b3fa",
+              "bytes": 64512
+            },
+            "service/BotService.exe.config": {
+              "sha256": "2b1b296e6de1f6863edca36601b75ac50e2ce1639133cc7191b36054692193b3",
+              "bytes": 216
+            }
+          },
+          "endUtc": "2026-11-17T14:55:08.502237+00:00",
+          "failure": {
+            "exceptionType": "System.NullReferenceException",
+            "message": "System.NullReferenceException: 未将对象引用设置到对象的实例。",
+            "stack": [
+              "   在 GameplayTests.<>c.<Processes>b__59_10() 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 707",
+              "   在 GameplayTests.Until(Action pump, Func`1 done, String description, Service service) 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 616",
+              "   在 GameplayTests.Processes() 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 707",
+              "   在 GameplayTests.Main(String[] args) 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 817"
+            ],
+            "consoleLine": 452,
+            "isUntilTimeout": false
+          },
+          "waits": [
+            {
+              "id": 1,
+              "label": "wait-startup-1",
+              "description": "independent gameplay process registers after server",
+              "beginQpc": 4296536582566,
+              "endQpc": 4296538315612,
+              "passed": true,
+              "thresholdMilliseconds": 4000,
+              "servicePid": 4548,
+              "milliseconds": 173.3046
+            },
+            {
+              "id": 2,
+              "label": "wait-long-2",
+              "description": "independent process activates B configuration",
+              "beginQpc": 4296538319245,
+              "endQpc": 4296559440795,
+              "passed": true,
+              "thresholdMilliseconds": 16000,
+              "servicePid": 4548,
+              "milliseconds": 2112.155
+            },
+            {
+              "id": 3,
+              "label": "wait-startup-3",
+              "description": "explicit run retains startup intent across List and Acquire Busy then spawns B role over HTTP",
+              "beginQpc": 4296559441133,
+              "endQpc": 4296583587702,
+              "passed": true,
+              "thresholdMilliseconds": 4000,
+              "servicePid": 4548,
+              "milliseconds": 2414.6569
+            },
+            {
+              "id": 4,
+              "label": "wait-long-4",
+              "description": "independent process travels and kills actual wild monster",
+              "beginQpc": 4296583593273,
+              "endQpc": 4296648652068,
+              "passed": true,
+              "thresholdMilliseconds": 16000,
+              "servicePid": 4548,
+              "milliseconds": 6505.8795
+            },
+            {
+              "id": 5,
+              "label": "wait-long-5",
+              "description": "independent process picks ordinary combat drop",
+              "beginQpc": 4296648652170,
+              "endQpc": 4296649121940,
+              "passed": true,
+              "thresholdMilliseconds": 16000,
+              "servicePid": 4548,
+              "milliseconds": 46.977
+            },
+            {
+              "id": 6,
+              "label": "wait-long-6",
+              "description": "low HP causes independent return to town",
+              "beginQpc": 4296649123299,
+              "endQpc": 4296798492433,
+              "passed": false,
+              "thresholdMilliseconds": 16000,
+              "servicePid": 4548,
+              "milliseconds": 14936.9134
+            }
+          ],
+          "criticalRestartReached": false,
+          "maximumStalenessSample": {
+            "stage": "sample",
+            "beginQpc": 4296797974890,
+            "endQpc": 4296797974937,
+            "gapMilliseconds": 62.6039,
+            "live": {
+              "Sequence": 48,
+              "ChangedQpc": 4296649123299,
+              "Pid": 6708,
+              "ThreadId": 47088,
+              "InsideTimingProbe": false,
+              "Label": "wait-long-6"
+            },
+            "progressQpc": 4296651149783,
+            "progressAgeMilliseconds": 14682.5107,
+            "step": 2,
+            "servicePid": 4548
+          },
+          "progressMetrics": {
+            "qpcFrequency": 10000000,
+            "Calls": 2197,
+            "TotalQpc": 18846,
+            "MaxQpc": 353
+          },
+          "runtime": [
+            {
+              "path": "docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\01-full-functional-clone\\runtime-trace\\runtime-6708-c033b12b7678411ea8f5629092dd65d0.jsonl",
+              "pid": 6708,
+              "inputIntegrity": {
+                "path": "docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\01-full-functional-clone\\runtime-trace\\runtime-6708-c033b12b7678411ea8f5629092dd65d0.jsonl",
+                "validRecords": 2909,
+                "unterminatedFinalRecords": [
+                  {
+                    "line": 2910,
+                    "characters": 169,
+                    "sha256OfUtf8Line": "4dd58d46ba7239637583a9fa4ba9843ab56624e73a13ca890a20c2502358c478",
+                    "error": "Unterminated string starting at: line 1 column 165 (char 164)",
+                    "rawFinalLine": "{\"stage\":\"gateway-execute-end\",\"id\":\"d7a30c36842443ec9264f9c6e872e7ae\",\"operation\":\"Command\",\"role\":3,\"detail\":null,\"pid\":6708,\"thread\":1,\"qpc\":4296651149770,\"utc\":\"2026",
+                    "status": "unterminated-final-record-retained-not-analyzed"
+                  }
+                ],
+                "complete": false
+              },
+              "firstRecordedQpc": 4296532724718,
+              "lastRecordedQpc": 4296651148898,
+              "firstSampleQpc": 4296533745864,
+              "lastSampleQpc": 4296643459253,
+              "serverGC": true,
+              "eventCount": 2909,
+              "sampleCount": 11,
+              "maximumReportedSamplerGapMilliseconds": 110.4472,
+              "largestRecordedSampleInterval": {
+                "milliseconds": 1101.8052,
+                "before": {
+                  "stage": "runtime-sample",
+                  "pid": 6708,
+                  "qpc": 4296588610199,
+                  "utc": "2026-11-17T14:54:46.7105630Z",
+                  "gapMilliseconds": 110.3847,
+                  "gc0": 0,
+                  "gc1": 0,
+                  "gc2": 0,
+                  "cpuMilliseconds": 1046.875,
+                  "workers": 32763,
+                  "io": 1000,
+                  "dropped": 0
+                },
+                "after": {
+                  "stage": "runtime-sample",
+                  "pid": 6708,
+                  "qpc": 4296599628251,
+                  "utc": "2026-11-17T14:54:47.8123263Z",
+                  "gapMilliseconds": 109.1707,
+                  "gc0": 0,
+                  "gc1": 0,
+                  "gc2": 0,
+                  "cpuMilliseconds": 1046.875,
+                  "workers": 32764,
+                  "io": 1000,
+                  "dropped": 0
+                },
+                "cpuDeltaMilliseconds": 0.0,
+                "gcCountDelta": {
+                  "gc0": 0,
+                  "gc1": 0,
+                  "gc2": 0
+                }
+              }
+            },
+            {
+              "path": "docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\01-full-functional-clone\\runtime-trace\\runtime-4548-51dd30fba70b433f92e19be9ff2de572.jsonl",
+              "pid": 4548,
+              "inputIntegrity": {
+                "path": "docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\01-full-functional-clone\\runtime-trace\\runtime-4548-51dd30fba70b433f92e19be9ff2de572.jsonl",
+                "validRecords": 981,
+                "unterminatedFinalRecords": [],
+                "complete": true
+              },
+              "firstRecordedQpc": 4296537305676,
+              "lastRecordedQpc": 4296795779459,
+              "firstSampleQpc": 4296538788422,
+              "lastSampleQpc": 4296790940549,
+              "serverGC": false,
+              "eventCount": 981,
+              "sampleCount": 24,
+              "maximumReportedSamplerGapMilliseconds": 111.7903,
+              "largestRecordedSampleInterval": {
+                "milliseconds": 1101.3353,
+                "before": {
+                  "stage": "runtime-sample",
+                  "pid": 4548,
+                  "qpc": 4296604606012,
+                  "utc": "2026-11-17T14:54:48.3101227Z",
+                  "gapMilliseconds": 110.301,
+                  "gc0": 2,
+                  "gc1": 2,
+                  "gc2": 2,
+                  "cpuMilliseconds": 265.625,
+                  "workers": 2047,
+                  "io": 1000,
+                  "dropped": 0
+                },
+                "after": {
+                  "stage": "runtime-sample",
+                  "pid": 4548,
+                  "qpc": 4296615619365,
+                  "utc": "2026-11-17T14:54:49.4114336Z",
+                  "gapMilliseconds": 110.6562,
+                  "gc0": 2,
+                  "gc1": 2,
+                  "gc2": 2,
+                  "cpuMilliseconds": 296.875,
+                  "workers": 2047,
+                  "io": 1000,
+                  "dropped": 0
+                },
+                "cpuDeltaMilliseconds": 31.25,
+                "gcCountDelta": {
+                  "gc0": 0,
+                  "gc1": 0,
+                  "gc2": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "sourcesUnchanged": true,
+      "limitations": [
+        "PSS briefly suspends the original process; creation latency measured in calibration and game.",
+        "Sequential Server/BotService clones are not simultaneous; no scheduler or CLR event stream.",
+        "No retry after calibration or game failure. One diagnostic is not acceptance."
+      ],
+      "id": "20261117-225438-2fd2d5f6",
+      "manifest": "docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\manifest.json",
+      "manifestDigest": {
+        "sha256": "f4d0200b9756c97447e066c4bd0466b98438c3686d070f5f8bf62b71e99b6d58",
+        "bytes": 14845
+      },
+      "verifiedArtifacts": 38,
+      "originalCalibrationCoversRealTargetArchitectures": false,
+      "captures": [
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294904517809,
+            "beginQpc": 4294900828447,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 368.9587,
+            "output": "clone-01-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294901845356,
+              "pid": 2592,
+              "role": "Server",
+              "startTimeUtc": "2026-11-17T14:51:56.8099111Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294902399755,
+              "creationMilliseconds": 25.2301,
+              "role": "Server",
+              "pid": 2592
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294904183916,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 39188,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 10480392,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 10480712,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 10480792,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame_1OBJ]"
+                },
+                {
+                  "InstructionPointer": 140707629439985,
+                  "StackPointer": 10481040,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.WaitForCloneCalibrationLock()",
+                  "display": "CloneCalibration.WaitForCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140707629436542,
+                  "StackPointer": 10481120,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.Main(System.String[])",
+                  "display": "CloneCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 10481704,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294904308285,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 26112,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 468646728,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294904331447,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 24060,
+              "managedThreadId": 3,
+              "state": "33730592",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 476968056,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629439754,
+                  "StackPointer": 476968304,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.HoldCloneCalibrationLock()",
+                  "display": "CloneCalibration.HoldCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 476968400,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 476968608,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 476968656,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 476968736,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 476969280,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 476970152,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294904350739,
+              "pid": 2592,
+              "role": "Server",
+              "elapsedMilliseconds": 220.3284
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294908305975,
+            "beginQpc": 4294904533603,
+            "pid": 36968,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4294890291656,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 377.2541,
+            "output": "clone-01-BotService.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294905463524,
+              "pid": 36968,
+              "role": "BotService",
+              "startTimeUtc": "2026-11-17T14:51:56.8480728Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294906043408,
+              "creationMilliseconds": 25.2385,
+              "role": "BotService",
+              "pid": 36968
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294907970321,
+              "pid": 36968,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 18832,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 8578712,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 8579032,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 8579112,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame_1OBJ]"
+                },
+                {
+                  "InstructionPointer": 140707629437505,
+                  "StackPointer": 8579360,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.WaitForCloneCalibrationLock()",
+                  "display": "CloneCalibration.WaitForCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140707629436141,
+                  "StackPointer": 8579440,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.Main(System.String[])",
+                  "display": "CloneCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 8580024,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294908091394,
+              "pid": 36968,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 43964,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 468581448,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294908114723,
+              "pid": 36968,
+              "role": "BotService",
+              "version": "4.8.10008.0",
+              "osThreadId": 57372,
+              "managedThreadId": 3,
+              "state": "33730592",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 477621896,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629437274,
+                  "StackPointer": 477622144,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.HoldCloneCalibrationLock()",
+                  "display": "CloneCalibration.HoldCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 477622240,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 477622448,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 477622496,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 477622576,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 477623120,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 477623992,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294908133616,
+              "pid": 36968,
+              "role": "BotService",
+              "elapsedMilliseconds": 234.2593
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4294970042081,
+            "beginQpc": 4294966493216,
+            "pid": 2592,
+            "role": "Server",
+            "capture": 2,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 6,
+              "ChangedQpc": 4294955918753,
+              "Pid": 2592,
+              "ThreadId": 39188,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 354.8922,
+            "output": "clone-02-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4294967412090,
+              "pid": 2592,
+              "role": "Server",
+              "startTimeUtc": "2026-11-17T14:51:56.8099111Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4294967994564,
+              "creationMilliseconds": 24.4759,
+              "role": "Server",
+              "pid": 2592
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294969717996,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 39188,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 10480824,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629440110,
+                  "StackPointer": 10481072,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.WaitForCloneCalibrationSleep()",
+                  "display": "CloneCalibration.WaitForCloneCalibrationSleep()"
+                },
+                {
+                  "InstructionPointer": 140707629436594,
+                  "StackPointer": 10481120,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.Main(System.String[])",
+                  "display": "CloneCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 10481704,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294969846559,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 26112,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 468646728,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4294969847310,
+              "pid": 2592,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 0,
+              "managedThreadId": 3,
+              "state": "235552",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": false,
+              "frames": [],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4294969864307,
+              "pid": 2592,
+              "role": "Server",
+              "elapsedMilliseconds": 211.4501
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "01-full-functional-clone",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4296670788556,
+            "beginQpc": 4296666741378,
+            "pid": 6708,
+            "role": "Server",
+            "capture": 1,
+            "reason": "stalled-progress",
+            "trigger": {
+              "Sequence": 48,
+              "ChangedQpc": 4296649123299,
+              "Pid": 6708,
+              "ThreadId": 47088,
+              "InsideTimingProbe": false,
+              "Label": "wait-long-6"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 404.7354,
+            "output": "clone-01-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4296667752276,
+              "pid": 6708,
+              "role": "Server",
+              "startTimeUtc": "2026-11-17T14:54:40.7069749Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4296668356679,
+              "creationMilliseconds": 30.9614,
+              "role": "Server",
+              "pid": 6708
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670347718,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 47088,
+              "managedThreadId": 1,
+              "state": "172064",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 846706237016,
+                  "kind": "Runtime",
+                  "method": "System.Threading.Thread.SleepInternal(Int32)",
+                  "display": "[HelperMethodFrame] (System.Threading.Thread.SleepInternal)"
+                },
+                {
+                  "InstructionPointer": 140709190888027,
+                  "StackPointer": 846706237264,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Thread.Sleep(Int32)",
+                  "display": "System.Threading.Thread.Sleep(Int32)"
+                },
+                {
+                  "InstructionPointer": 140707639462429,
+                  "StackPointer": 846706237312,
+                  "kind": "ManagedMethod",
+                  "method": "GameplayTests.Until(System.Action, System.Func`1<Boolean>, System.String, Service)",
+                  "display": "GameplayTests.Until(System.Action, System.Func`1<Boolean>, System.String, Service)"
+                },
+                {
+                  "InstructionPointer": 140707639438547,
+                  "StackPointer": 846706238048,
+                  "kind": "ManagedMethod",
+                  "method": "GameplayTests.Processes()",
+                  "display": "GameplayTests.Processes()"
+                },
+                {
+                  "InstructionPointer": 140707629522479,
+                  "StackPointer": 846706239888,
+                  "kind": "ManagedMethod",
+                  "method": "GameplayTests.Main(System.String[])",
+                  "display": "GameplayTests.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140707629502389,
+                  "StackPointer": 846706240384,
+                  "kind": "ManagedMethod",
+                  "method": "T204FunctionalEntry.Main(System.String[])",
+                  "display": "T204FunctionalEntry.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846706241192,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670469518,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 5956,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734554584,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670471006,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 20372,
+              "managedThreadId": 3,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734553336,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670472349,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 25376,
+              "managedThreadId": 4,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734553336,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670473795,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 56452,
+              "managedThreadId": 5,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734553336,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670475016,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 39852,
+              "managedThreadId": 6,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734553336,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670476044,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 56024,
+              "managedThreadId": 7,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734553336,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670477033,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 32628,
+              "managedThreadId": 8,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734553336,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670478464,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 16884,
+              "managedThreadId": 9,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846734553336,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670516012,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 54712,
+              "managedThreadId": 10,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 846784880472,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[InlinedCallFrame]"
+                },
+                {
+                  "InstructionPointer": 140705441409991,
+                  "StackPointer": 846784880472,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[InlinedCallFrame]"
+                },
+                {
+                  "InstructionPointer": 140705441409991,
+                  "StackPointer": 846784880400,
+                  "kind": "ManagedMethod",
+                  "method": "DomainBoundILStubClass.IL_STUB_PInvoke(System.Runtime.InteropServices.CriticalHandle, UInt64, UInt32, HTTP_REQUEST*, UInt32, UInt32*, System.Threading.NativeOverlapped*)",
+                  "display": "DomainBoundILStubClass.IL_STUB_PInvoke(System.Runtime.InteropServices.CriticalHandle, UInt64, UInt32, HTTP_REQUEST*, UInt32, UInt32*, System.Threading.NativeOverlapped*)"
+                },
+                {
+                  "InstructionPointer": 140705441836671,
+                  "StackPointer": 846784880608,
+                  "kind": "ManagedMethod",
+                  "method": "System.Net.HttpListener.GetContext()",
+                  "display": "System.Net.HttpListener.GetContext()"
+                },
+                {
+                  "InstructionPointer": 140707639452441,
+                  "StackPointer": 846784880800,
+                  "kind": "ManagedMethod",
+                  "method": "GameplayTests+FaultProxy.Loop()",
+                  "display": "GameplayTests+FaultProxy.Loop()"
+                },
+                {
+                  "InstructionPointer": 140709191294359,
+                  "StackPointer": 846784882976,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.Execute()",
+                  "display": "System.Threading.Tasks.Task.Execute()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 846784883040,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 846784883248,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709191295057,
+                  "StackPointer": 846784883296,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                  "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+                },
+                {
+                  "InstructionPointer": 140709191292753,
+                  "StackPointer": 846784883472,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                  "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190814054,
+                  "StackPointer": 846784883536,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                  "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846784884696,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670517650,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 30880,
+              "managedThreadId": 11,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846784883696,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670519159,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 12208,
+              "managedThreadId": 12,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846784883696,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670520297,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 57212,
+              "managedThreadId": 13,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846784883696,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670535773,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 49016,
+              "managedThreadId": 14,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712740,
+                  "StackPointer": 846801660536,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[InlinedCallFrame]"
+                },
+                {
+                  "InstructionPointer": 140709191549064,
+                  "StackPointer": 846801660536,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[InlinedCallFrame]"
+                },
+                {
+                  "InstructionPointer": 140709191549064,
+                  "StackPointer": 846801660480,
+                  "kind": "ManagedMethod",
+                  "method": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)",
+                  "display": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)"
+                },
+                {
+                  "InstructionPointer": 140709190660018,
+                  "StackPointer": 846801660704,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)",
+                  "display": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)"
+                },
+                {
+                  "InstructionPointer": 140709190659805,
+                  "StackPointer": 846801660800,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)",
+                  "display": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)"
+                },
+                {
+                  "InstructionPointer": 140709190659511,
+                  "StackPointer": 846801660912,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.FileStream.Read(Byte[], Int32, Int32)",
+                  "display": "System.IO.FileStream.Read(Byte[], Int32, Int32)"
+                },
+                {
+                  "InstructionPointer": 140709201919942,
+                  "StackPointer": 846801661008,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)",
+                  "display": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709201906725,
+                  "StackPointer": 846801661056,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()",
+                  "display": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()"
+                },
+                {
+                  "InstructionPointer": 140709191294359,
+                  "StackPointer": 846801661104,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.Execute()",
+                  "display": "System.Threading.Tasks.Task.Execute()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 846801661168,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 846801661376,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709191295057,
+                  "StackPointer": 846801661424,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                  "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+                },
+                {
+                  "InstructionPointer": 140709191292753,
+                  "StackPointer": 846801661600,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                  "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190814054,
+                  "StackPointer": 846801661664,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                  "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846801662824,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670548003,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 13464,
+              "managedThreadId": 15,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712740,
+                  "StackPointer": 846805853560,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[InlinedCallFrame]"
+                },
+                {
+                  "InstructionPointer": 140709191549064,
+                  "StackPointer": 846805853560,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[InlinedCallFrame]"
+                },
+                {
+                  "InstructionPointer": 140709191549064,
+                  "StackPointer": 846805853504,
+                  "kind": "ManagedMethod",
+                  "method": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)",
+                  "display": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)"
+                },
+                {
+                  "InstructionPointer": 140709190660018,
+                  "StackPointer": 846805853728,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)",
+                  "display": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)"
+                },
+                {
+                  "InstructionPointer": 140709190659805,
+                  "StackPointer": 846805853824,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)",
+                  "display": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)"
+                },
+                {
+                  "InstructionPointer": 140709190659511,
+                  "StackPointer": 846805853936,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.FileStream.Read(Byte[], Int32, Int32)",
+                  "display": "System.IO.FileStream.Read(Byte[], Int32, Int32)"
+                },
+                {
+                  "InstructionPointer": 140709201919942,
+                  "StackPointer": 846805854032,
+                  "kind": "ManagedMethod",
+                  "method": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)",
+                  "display": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709201906725,
+                  "StackPointer": 846805854080,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()",
+                  "display": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()"
+                },
+                {
+                  "InstructionPointer": 140709191294359,
+                  "StackPointer": 846805854128,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.Execute()",
+                  "display": "System.Threading.Tasks.Task.Execute()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 846805854192,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 846805854400,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709191295057,
+                  "StackPointer": 846805854448,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                  "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+                },
+                {
+                  "InstructionPointer": 140709191292753,
+                  "StackPointer": 846805854624,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                  "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190814054,
+                  "StackPointer": 846805854688,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                  "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846805855848,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670549408,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 22868,
+              "managedThreadId": 16,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846805854848,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670550211,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 36220,
+              "managedThreadId": 17,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846805854848,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670550970,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 8812,
+              "managedThreadId": 18,
+              "state": "16945696",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846805854848,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670551777,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 424,
+              "managedThreadId": 19,
+              "state": "16949792",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846805854848,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670577094,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 42452,
+              "managedThreadId": 20,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 846822893016,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140709190629015,
+                  "StackPointer": 846822893312,
+                  "kind": "ManagedMethod",
+                  "method": "System.Collections.Generic.Dictionary`2[[System.__Canon, mscorlib],[System.__Canon, mscorlib]].Initialize(Int32)",
+                  "display": "System.Collections.Generic.Dictionary`2[[System.__Canon, mscorlib],[System.__Canon, mscorlib]].Initialize(Int32)"
+                },
+                {
+                  "InstructionPointer": 140709190626575,
+                  "StackPointer": 846822893376,
+                  "kind": "ManagedMethod",
+                  "method": "System.Collections.Generic.Dictionary`2[[System.__Canon, mscorlib],[System.__Canon, mscorlib]]..ctor(Int32, System.Collections.Generic.IEqualityComparer`1<System.__Canon>)",
+                  "display": "System.Collections.Generic.Dictionary`2[[System.__Canon, mscorlib],[System.__Canon, mscorlib]]..ctor(Int32, System.Collections.Generic.IEqualityComparer`1<System.__Canon>)"
+                },
+                {
+                  "InstructionPointer": 140709191356469,
+                  "StackPointer": 846822893440,
+                  "kind": "ManagedMethod",
+                  "method": "System.Attribute.InternalGetCustomAttributes(System.Reflection.PropertyInfo, System.Type, Boolean)",
+                  "display": "System.Attribute.InternalGetCustomAttributes(System.Reflection.PropertyInfo, System.Type, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709191050767,
+                  "StackPointer": 846822893552,
+                  "kind": "ManagedMethod",
+                  "method": "System.Attribute.GetCustomAttribute(System.Reflection.MemberInfo, System.Type, Boolean)",
+                  "display": "System.Attribute.GetCustomAttribute(System.Reflection.MemberInfo, System.Type, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140707629788642,
+                  "StackPointer": 846822893600,
+                  "kind": "ManagedMethod",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.CheckScriptIgnoreAttribute(System.Reflection.MemberInfo)",
+                  "display": "System.Web.Script.Serialization.JavaScriptSerializer.CheckScriptIgnoreAttribute(System.Reflection.MemberInfo)"
+                },
+                {
+                  "InstructionPointer": 140707629788255,
+                  "StackPointer": 846822893664,
+                  "kind": "ManagedMethod",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeCustomObject(System.Object, System.Text.StringBuilder, Int32, System.Collections.Hashtable, SerializationFormat)",
+                  "display": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeCustomObject(System.Object, System.Text.StringBuilder, Int32, System.Collections.Hashtable, SerializationFormat)"
+                },
+                {
+                  "InstructionPointer": 140707629786295,
+                  "StackPointer": 846822893856,
+                  "kind": "ManagedMethod",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeValueInternal(System.Object, System.Text.StringBuilder, Int32, System.Collections.Hashtable, SerializationFormat, System.Reflection.MemberInfo)",
+                  "display": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeValueInternal(System.Object, System.Text.StringBuilder, Int32, System.Collections.Hashtable, SerializationFormat, System.Reflection.MemberInfo)"
+                },
+                {
+                  "InstructionPointer": 140707629784268,
+                  "StackPointer": 846822894032,
+                  "kind": "ManagedMethod",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeValue(System.Object, System.Text.StringBuilder, Int32, System.Collections.Hashtable, SerializationFormat, System.Reflection.MemberInfo)",
+                  "display": "System.Web.Script.Serialization.JavaScriptSerializer.SerializeValue(System.Object, System.Text.StringBuilder, Int32, System.Collections.Hashtable, SerializationFormat, System.Reflection.MemberInfo)"
+                },
+                {
+                  "InstructionPointer": 140707629783902,
+                  "StackPointer": 846822894144,
+                  "kind": "ManagedMethod",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.Serialize(System.Object, System.Text.StringBuilder, SerializationFormat)",
+                  "display": "System.Web.Script.Serialization.JavaScriptSerializer.Serialize(System.Object, System.Text.StringBuilder, SerializationFormat)"
+                },
+                {
+                  "InstructionPointer": 140707629783802,
+                  "StackPointer": 846822894240,
+                  "kind": "ManagedMethod",
+                  "method": "System.Web.Script.Serialization.JavaScriptSerializer.Serialize(System.Object, SerializationFormat)",
+                  "display": "System.Web.Script.Serialization.JavaScriptSerializer.Serialize(System.Object, SerializationFormat)"
+                },
+                {
+                  "InstructionPointer": 140707638002312,
+                  "StackPointer": 846822894336,
+                  "kind": "ManagedMethod",
+                  "method": "BotDiagnostics.BotRuntimeTrace.WriteLoop()",
+                  "display": "BotDiagnostics.BotRuntimeTrace.WriteLoop()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 846822894960,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 846822895168,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 846822895216,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 846822895296,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846822895840,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846822896712,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670578402,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 20172,
+              "managedThreadId": 21,
+              "state": "134386208",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846822895360,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670579207,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 40892,
+              "managedThreadId": 22,
+              "state": "134386208",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846822895360,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670591743,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 43124,
+              "managedThreadId": 23,
+              "state": "33731104",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 846852252360,
+                  "kind": "Runtime",
+                  "method": "System.Threading.WaitHandle.WaitMultiple(System.Threading.WaitHandle[], Int32, Boolean, Boolean)",
+                  "display": "[HelperMethodFrame_1OBJ] (System.Threading.WaitHandle.WaitMultiple)"
+                },
+                {
+                  "InstructionPointer": 140709191303232,
+                  "StackPointer": 846852252672,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.WaitHandle.WaitAny(System.Threading.WaitHandle[], Int32, Boolean)",
+                  "display": "System.Threading.WaitHandle.WaitAny(System.Threading.WaitHandle[], Int32, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140705435944806,
+                  "StackPointer": 846852252768,
+                  "kind": "ManagedMethod",
+                  "method": "System.Net.TimerThread.ThreadProc()",
+                  "display": "System.Net.TimerThread.ThreadProc()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 846852252944,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 846852253152,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 846852253200,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 846852253280,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846852253824,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846852254696,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4296670592692,
+              "pid": 6708,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 2072,
+              "managedThreadId": 24,
+              "state": "134386208",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 846852253344,
+                  "kind": "ManagedMethod",
+                  "method": null,
+                  "display": null
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4296670614218,
+              "pid": 6708,
+              "role": "Server",
+              "elapsedMilliseconds": 256.7155
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "01-full-functional-clone",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4296672311543,
+            "beginQpc": 4296670804489,
+            "pid": 4548,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "stalled-progress",
+            "trigger": {
+              "Sequence": 48,
+              "ChangedQpc": 4296649123299,
+              "Pid": 6708,
+              "ThreadId": 47088,
+              "InsideTimingProbe": false,
+              "Label": "wait-long-6"
+            },
+            "ok": false,
+            "timedOut": false,
+            "elapsedMilliseconds": 150.7129,
+            "output": "clone-01-BotService.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4296671713872,
+              "pid": 4548,
+              "role": "BotService",
+              "startTimeUtc": "2026-11-17T14:54:41.4666646Z"
+            },
+            {
+              "stage": "clone-error",
+              "qpc": 4296672153307,
+              "pid": 4548,
+              "role": "BotService",
+              "error": "System.InvalidOperationException: Mismatched architecture between this process and the target process.\r\n   at Microsoft.Diagnostics.Runtime.WindowsProcessDataReader..ctor(Int32 processId, WindowsProcessDataReaderMode mode)\r\n   at Microsoft.Diagnostics.Runtime.DataTarget.CreateSnapshotAndAttach(Int32 processId)\r\n   at CloneTool.Capture(String root, Int32 pid, String role, String output) in E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\instrumented-sources\\SnapshotTool.cs:line 20"
+            }
+          ],
+          "errors": [
+            "System.InvalidOperationException: Mismatched architecture between this process and the target process.\r\n   at Microsoft.Diagnostics.Runtime.WindowsProcessDataReader..ctor(Int32 processId, WindowsProcessDataReaderMode mode)\r\n   at Microsoft.Diagnostics.Runtime.DataTarget.CreateSnapshotAndAttach(Int32 processId)\r\n   at CloneTool.Capture(String root, Int32 pid, String role, String output) in E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\instrumented-sources\\SnapshotTool.cs:line 20"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "T20.4-PSS-clone-calibration-and-functional",
+      "status": "stopped-at-calibration",
+      "error": null,
+      "calibrationGate": {
+        "maximumCreationMilliseconds": 250,
+        "maximumWorkerMilliseconds": 1500,
+        "requiredStacks": [
+          "WaitForCloneCalibrationLock",
+          "WaitForCloneCalibrationSleep"
+        ]
+      },
+      "calibrationVerified": {
+        "passed": false,
+        "failures": [
+          "expected x64 Server + x86 BotService lock and Sleep captures",
+          "clone-01-BotService.jsonl: missing known stack",
+          "clone-01-BotService.jsonl: capture overhead gate"
+        ],
+        "captures": [
+          {
+            "stage": "clone-result",
+            "qpc": 4299680899687,
+            "beginQpc": 4299677110118,
+            "pid": 8524,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4299666451120,
+              "Pid": 8524,
+              "ThreadId": 42180,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 378.9779,
+            "output": "clone-01-Server.jsonl"
+          },
+          {
+            "stage": "clone-result",
+            "qpc": 4299761654426,
+            "beginQpc": 4299680916066,
+            "pid": 24100,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4299666451120,
+              "Pid": 8524,
+              "ThreadId": 42180,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": false,
+            "timedOut": true,
+            "elapsedMilliseconds": 8073.8364,
+            "output": "clone-01-BotService.jsonl"
+          }
+        ]
+      },
+      "calibrationEvidenceReused": null,
+      "runs": [],
+      "sourcesUnchanged": true,
+      "limitations": [
+        "PSS briefly suspends the original process; creation latency measured in calibration and game.",
+        "Sequential Server/BotService clones are not simultaneous; no scheduler or CLR event stream.",
+        "No retry after calibration or game failure. One diagnostic is not acceptance."
+      ],
+      "id": "20261117-225950-15a395a6",
+      "manifest": "docs\\design\\evidence\\t20.4-clones\\20261117-225950-15a395a6\\manifest.json",
+      "manifestDigest": {
+        "sha256": "f2ae2a0275abda2ae02b5106fb18c5409bfe08dec33a3af75f14ce148bf0a714",
+        "bytes": 11980
+      },
+      "verifiedArtifacts": 23,
+      "originalCalibrationCoversRealTargetArchitectures": true,
+      "captures": [
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4299680899687,
+            "beginQpc": 4299677110118,
+            "pid": 8524,
+            "role": "Server",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4299666451120,
+              "Pid": 8524,
+              "ThreadId": 42180,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": true,
+            "timedOut": false,
+            "elapsedMilliseconds": 378.9779,
+            "output": "clone-01-Server.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4299678232113,
+              "pid": 8524,
+              "role": "Server",
+              "targetArchitecture": "x64",
+              "workerArchitecture": "x64",
+              "startTimeUtc": "2026-11-17T14:59:54.4201275Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4299678708483,
+              "creationMilliseconds": 16.9428,
+              "role": "Server",
+              "pid": 8524
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4299680557965,
+              "pid": 8524,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 42180,
+              "managedThreadId": 1,
+              "state": "33726496",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 23062552,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 23062872,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709890715444,
+                  "StackPointer": 23062952,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame_1OBJ]"
+                },
+                {
+                  "InstructionPointer": 140707629308929,
+                  "StackPointer": 23063200,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.WaitForCloneCalibrationLock()",
+                  "display": "CloneCalibration.WaitForCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140707629305475,
+                  "StackPointer": 23063280,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.Main(System.String[])",
+                  "display": "CloneCalibration.Main(System.String[])"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 23063864,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4299680691440,
+              "pid": 8524,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 56808,
+              "managedThreadId": 2,
+              "state": "176672",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": true,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890712676,
+                  "StackPointer": 482932808,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-thread",
+              "qpc": 4299680714788,
+              "pid": 8524,
+              "role": "Server",
+              "version": "4.8.10008.0",
+              "osThreadId": 38808,
+              "managedThreadId": 3,
+              "state": "33730592",
+              "gcMode": "Preemptive",
+              "IsGc": false,
+              "IsFinalizer": false,
+              "IsAlive": true,
+              "frames": [
+                {
+                  "InstructionPointer": 140709890714212,
+                  "StackPointer": 492499672,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[HelperMethodFrame]"
+                },
+                {
+                  "InstructionPointer": 140707629308698,
+                  "StackPointer": 492499920,
+                  "kind": "ManagedMethod",
+                  "method": "CloneCalibration.HoldCloneCalibrationLock()",
+                  "display": "CloneCalibration.HoldCloneCalibrationLock()"
+                },
+                {
+                  "InstructionPointer": 140709190657696,
+                  "StackPointer": 492500016,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657317,
+                  "StackPointer": 492500224,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+                },
+                {
+                  "InstructionPointer": 140709190657269,
+                  "StackPointer": 492500272,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                  "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+                },
+                {
+                  "InstructionPointer": 140709190895861,
+                  "StackPointer": 492500352,
+                  "kind": "ManagedMethod",
+                  "method": "System.Threading.ThreadHelper.ThreadStart()",
+                  "display": "System.Threading.ThreadHelper.ThreadStart()"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 492500896,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[GCFrame]"
+                },
+                {
+                  "InstructionPointer": 140709231401827,
+                  "StackPointer": 492501768,
+                  "kind": "Runtime",
+                  "method": null,
+                  "display": "[DebuggerU2MCatchHandlerFrame]"
+                }
+              ],
+              "error": null
+            },
+            {
+              "stage": "clone-complete",
+              "qpc": 4299680734477,
+              "pid": 8524,
+              "role": "Server",
+              "elapsedMilliseconds": 219.5422
+            }
+          ],
+          "errors": []
+        },
+        {
+          "directory": "calibration",
+          "result": {
+            "stage": "clone-result",
+            "qpc": 4299761654426,
+            "beginQpc": 4299680916066,
+            "pid": 24100,
+            "role": "BotService",
+            "capture": 1,
+            "reason": "calibration",
+            "trigger": {
+              "Sequence": 4,
+              "ChangedQpc": 4299666451120,
+              "Pid": 8524,
+              "ThreadId": 42180,
+              "InsideTimingProbe": false,
+              "Label": "wait-critical-calibration-lock"
+            },
+            "ok": false,
+            "timedOut": true,
+            "elapsedMilliseconds": 8073.8364,
+            "output": "clone-01-BotService.jsonl"
+          },
+          "clone": [
+            {
+              "stage": "clone-begin",
+              "qpc": 4299684721163,
+              "pid": 24100,
+              "role": "BotService",
+              "targetArchitecture": "x86",
+              "workerArchitecture": "x86",
+              "startTimeUtc": "2026-11-17T14:59:54.4598734Z"
+            },
+            {
+              "stage": "clone-created",
+              "qpc": 4299686337265,
+              "creationMilliseconds": 84.7636,
+              "role": "BotService",
+              "pid": 24100
+            }
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "causalClosure": false,
+  "t205Executed": false,
+  "productionBehaviorOrConfigurationChanged": false
+}

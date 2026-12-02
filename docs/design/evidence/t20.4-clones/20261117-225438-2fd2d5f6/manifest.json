@@ -1,0 +1,378 @@
+{
+  "kind": "T20.4-PSS-clone-calibration-and-functional",
+  "status": "stopped-on-failure",
+  "startUtc": "2026-11-17T14:54:38.403085+00:00",
+  "baseManifest": {
+    "path": "docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\manifest.json",
+    "sha256": "74278d776b42919895b0b49635fe54026ed14e0b05082884c4f507616009882d",
+    "bytes": 282493
+  },
+  "sourceFiles": {
+    "tools/analysis/investigate_dummy_player_t20_clones.py": {
+      "sha256": "87b7e7d24efaeef63309de122371e01f2b99c7746ea926ebd07db0230d3eb6b7",
+      "bytes": 7555
+    },
+    "tools/analysis/t20_4_paired/CloneTool.cs": {
+      "sha256": "044da733e6ee513def46fb6dbcfdd9ded835ecb389908f977e162ef7c0e4e0d1",
+      "bytes": 7289
+    },
+    "tools/analysis/t20_4_paired/CloneCalibration.cs": {
+      "sha256": "1fa64f4c333e805bf7ca2bd8c234ca44d9b20dc53b2b2483f55c9cf294938fe1",
+      "bytes": 1620
+    },
+    "tools/analysis/t20_4_paired/PairedProgress.cs": {
+      "sha256": "f573ee322e5ac3a097e15cbb35baa4327b477df7c1d9b9eca14a712fd2be19e8",
+      "bytes": 1206
+    },
+    "tools/analysis/t20_4_snapshot/LiveInitialization.cs": {
+      "sha256": "2990d5b6614af46b9b7781f5700aaf940f4c5aede994217e57d236a6f1196daf",
+      "bytes": 2566
+    },
+    "tools/analysis/investigate_dummy_player_t20_snapshots.py": {
+      "sha256": "e8b0c5634c4bef4e8b113cd0854e1b9882f4a52ed49dbe96b526ac54e12341e5",
+      "bytes": 14151
+    },
+    "tools/analysis/investigate_dummy_player_t20_startup.py": {
+      "sha256": "578d87ca35e9673b385059eca4e6b95a3a1b6efac62204c0985f79e71ea42be6",
+      "bytes": 11186
+    }
+  },
+  "matrixDeclaredBeforeExecution": [
+    {
+      "id": "01-full-functional-clone",
+      "mode": "--functional-only"
+    }
+  ],
+  "calibrationGate": {
+    "maximumCreationMilliseconds": 250,
+    "maximumWorkerMilliseconds": 1500,
+    "requiredStacks": [
+      "WaitForCloneCalibrationLock",
+      "WaitForCloneCalibrationSleep"
+    ]
+  },
+  "runs": [
+    {
+      "id": "01-full-functional-clone",
+      "root": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636",
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636\\bin\\Server.exe",
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636",
+        "cffebbcd228f4f0fbfe365e194a2c7a5",
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4029b372d5fe40df88a08d6e7032e636\\service\\BotService.exe",
+        "--functional-only"
+      ],
+      "startUtc": "2026-11-17T14:54:40.385006+00:00",
+      "watchdogExpired": false,
+      "observerReadyUtc": "2026-11-17T14:54:40.500095+00:00",
+      "fixtureLaunchUtc": "2026-11-17T14:54:40.500656+00:00",
+      "pid": 6708,
+      "exitCode": 1,
+      "wallMilliseconds": 27983.517699991353,
+      "observerExitCode": 0,
+      "binariesAndConfigs": {
+        "bin/Server.exe": {
+          "sha256": "007f01b54313649976844cece9389c5fd9b3f4d95efa71b8b42793dec2183ef1",
+          "bytes": 1565184
+        },
+        "bin/Server.exe.config": {
+          "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+          "bytes": 136
+        },
+        "service/BotService.exe": {
+          "sha256": "1527e9af3c971a136d36446ea3076388ac9467997d77bf5f653fd8ea3647b3fa",
+          "bytes": 64512
+        },
+        "service/BotService.exe.config": {
+          "sha256": "2b1b296e6de1f6863edca36601b75ac50e2ce1639133cc7191b36054692193b3",
+          "bytes": 216
+        }
+      },
+      "endUtc": "2026-11-17T14:55:08.502237+00:00"
+    }
+  ],
+  "noDump": true,
+  "gcMode": "Default",
+  "limitations": [
+    "PSS briefly suspends the original process; creation latency measured in calibration and game.",
+    "Sequential Server/BotService clones are not simultaneous; no scheduler or CLR event stream.",
+    "No retry after calibration or game failure. One diagnostic is not acceptance."
+  ],
+  "build": {
+    "command": [
+      "dotnet",
+      "build",
+      "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-clones\\20261117-225438-2fd2d5f6\\instrumented-sources\\SnapshotTool.csproj",
+      "--configuration",
+      "Release",
+      "--output",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Clone-tool-_z6cr6t6\\tools",
+      "-p:RestoreLockedMode=true",
+      "-p:BaseIntermediateOutputPath=C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Clone-tool-_z6cr6t6\\obj/",
+      "--nologo",
+      "--verbosity",
+      "minimal"
+    ],
+    "startUtc": "2026-11-17T14:54:38.414855+00:00",
+    "endUtc": "2026-11-17T14:54:40.051017+00:00",
+    "exitCode": 0
+  },
+  "calibrationEvidenceReused": {
+    "path": "docs\\design\\evidence\\t20.4-clones\\20261117-225152-2dfb9935",
+    "sha256": "aad664e74560b2b7c3c885edfb41a275202c67e9eda13dc94b5cc872bb0e1a4a",
+    "bytes": 10807,
+    "reason": "Corrected expected lock name; no calibration rerun. CloneTool and calibration source identical."
+  },
+  "calibrationRun": {
+    "root": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-1d6c19ba09cf420f9ec8cda7cbabeb29",
+    "command": [
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-1d6c19ba09cf420f9ec8cda7cbabeb29\\bin\\Server.exe",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-1d6c19ba09cf420f9ec8cda7cbabeb29",
+      "6b2b22e869f8409ea26a402b2ca941d0"
+    ],
+    "startUtc": "2026-11-17T14:51:56.695948+00:00",
+    "watchdogExpired": false,
+    "observerReadyUtc": "2026-11-17T14:51:56.806538+00:00",
+    "fixtureLaunchUtc": "2026-11-17T14:51:56.807295+00:00",
+    "pid": 2592,
+    "exitCode": 0,
+    "wallMilliseconds": 9204.999399953522,
+    "observerExitCode": 0,
+    "binariesAndConfigs": {
+      "bin/Server.exe": {
+        "sha256": "50e53ac7c2f12cee19637d32d91df00d20d258882766caa72900c41ed9dc8d9e",
+        "bytes": 10240
+      },
+      "service/BotService.exe": {
+        "sha256": "50e53ac7c2f12cee19637d32d91df00d20d258882766caa72900c41ed9dc8d9e",
+        "bytes": 10240
+      }
+    },
+    "endUtc": "2026-11-17T14:52:06.017512+00:00"
+  },
+  "calibrationVerified": {
+    "passed": true,
+    "failures": [],
+    "captures": [
+      {
+        "stage": "clone-result",
+        "qpc": 4294904517809,
+        "beginQpc": 4294900828447,
+        "pid": 2592,
+        "role": "Server",
+        "capture": 1,
+        "reason": "calibration",
+        "trigger": {
+          "Sequence": 4,
+          "ChangedQpc": 4294890291656,
+          "Pid": 2592,
+          "ThreadId": 39188,
+          "InsideTimingProbe": false,
+          "Label": "wait-critical-calibration-lock"
+        },
+        "ok": true,
+        "timedOut": false,
+        "elapsedMilliseconds": 368.9587,
+        "output": "clone-01-Server.jsonl"
+      },
+      {
+        "stage": "clone-result",
+        "qpc": 4294908305975,
+        "beginQpc": 4294904533603,
+        "pid": 36968,
+        "role": "BotService",
+        "capture": 1,
+        "reason": "calibration",
+        "trigger": {
+          "Sequence": 4,
+          "ChangedQpc": 4294890291656,
+          "Pid": 2592,
+          "ThreadId": 39188,
+          "InsideTimingProbe": false,
+          "Label": "wait-critical-calibration-lock"
+        },
+        "ok": true,
+        "timedOut": false,
+        "elapsedMilliseconds": 377.2541,
+        "output": "clone-01-BotService.jsonl"
+      },
+      {
+        "stage": "clone-result",
+        "qpc": 4294970042081,
+        "beginQpc": 4294966493216,
+        "pid": 2592,
+        "role": "Server",
+        "capture": 2,
+        "reason": "calibration",
+        "trigger": {
+          "Sequence": 6,
+          "ChangedQpc": 4294955918753,
+          "Pid": 2592,
+          "ThreadId": 39188,
+          "InsideTimingProbe": false,
+          "Label": "wait-critical-calibration"
+        },
+        "ok": true,
+        "timedOut": false,
+        "elapsedMilliseconds": 354.8922,
+        "output": "clone-02-Server.jsonl"
+      }
+    ]
+  },
+  "endUtc": "2026-11-17T14:55:08.506835+00:00",
+  "sourcesUnchanged": true,
+  "artifactDigests": {
+    "01-full-functional-clone\\clone-01-BotService.jsonl": {
+      "sha256": "d954cf8858523ac6a1f181225a734ceb0dd04f8fe4d4a287dc64c662dfb4758a",
+      "bytes": 751
+    },
+    "01-full-functional-clone\\clone-01-Server.jsonl": {
+      "sha256": "fda70ec02a70055f95b04cbf318b135928bd0ce4bb1b0ffecee166be21c9e3b2",
+      "bytes": 28539
+    },
+    "01-full-functional-clone\\configs\\bin\\Server.exe.config": {
+      "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+      "bytes": 136
+    },
+    "01-full-functional-clone\\configs\\service\\BotService.exe.config": {
+      "sha256": "2b1b296e6de1f6863edca36601b75ac50e2ce1639133cc7191b36054692193b3",
+      "bytes": 216
+    },
+    "01-full-functional-clone\\console.txt": {
+      "sha256": "583a7306cd0f1fe6b6e0be3aa208fd8ba7f086778c6c0fcb34751b1fee121ea9",
+      "bytes": 25257
+    },
+    "01-full-functional-clone\\functional-waits.json": {
+      "sha256": "e7b8dc1f42368bec7e31c9eb52d990b0168bf90b16eeea04c9c40cf66856b2d9",
+      "bytes": 1333
+    },
+    "01-full-functional-clone\\live-events.json": {
+      "sha256": "cf0f1f696b2365866ffc2000e4fa3b795b291a974acecf1f45319d3c3112fe84",
+      "bytes": 3636
+    },
+    "01-full-functional-clone\\live-state.bin": {
+      "sha256": "d2ff20c20d9fa0c070f061655d3bc256b8d35ff27c97a888fe3c10314ab07556",
+      "bytes": 512
+    },
+    "01-full-functional-clone\\observer-console.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "01-full-functional-clone\\progress-metrics.json": {
+      "sha256": "ae9caad0aaeb77381a305d0ccda56d3dde10e1cb7823c2708277c8da59665c92",
+      "bytes": 68
+    },
+    "01-full-functional-clone\\proxy-timeline-008c1ea6d4f84fb1bffd1ac5e27120a0.log": {
+      "sha256": "a9636c716e88c25c691c86fe0c95307c0388584deb2664abc3a32c885870356e",
+      "bytes": 31747
+    },
+    "01-full-functional-clone\\run.json": {
+      "sha256": "49d0bc400be8424d7975457089a9d64df6a82ed1698b730768f45a97643aa764",
+      "bytes": 1527
+    },
+    "01-full-functional-clone\\runtime-trace\\runtime-4548-51dd30fba70b433f92e19be9ff2de572.jsonl": {
+      "sha256": "22d22d494d22f0fc626d515877a1869620bf58808d8b225d3d712b457f68abdc",
+      "bytes": 186708
+    },
+    "01-full-functional-clone\\runtime-trace\\runtime-6708-c033b12b7678411ea8f5629092dd65d0.jsonl": {
+      "sha256": "28fdbf3a984e710c9b308051f9e0757f1be4fad547bf96d2a84403b4a4a215d8",
+      "bytes": 729966
+    },
+    "01-full-functional-clone\\service-4548.log": {
+      "sha256": "7f284c0da68981a253bd09ee66afe5ed56f5830bc181231aa7867924787e029e",
+      "bytes": 5971
+    },
+    "01-full-functional-clone\\snapshots.jsonl": {
+      "sha256": "9c0529f191558cac24dce5ec5c7cd738ccaf1bdcda9f8940923f6f5a1674bca3",
+      "bytes": 133231
+    },
+    "01-full-functional-clone\\target.json": {
+      "sha256": "c0986c0ca4a9892c33b48c53ae021781ceecfd9e182489d4c21fac38d1d7d582",
+      "bytes": 21
+    },
+    "calibration\\clone-01-BotService.jsonl": {
+      "sha256": "ffaa1d97e8cc4180d9bee0dfaa7654292e3e9848eb86d77ca4e676dc43e02ae5",
+      "bytes": 3996
+    },
+    "calibration\\clone-01-Server.jsonl": {
+      "sha256": "f0a7b2e93d10875694ab4a8c163acceba3023c7c02b2e356c9c36b09b2f679d2",
+      "bytes": 3972
+    },
+    "calibration\\clone-02-Server.jsonl": {
+      "sha256": "385e4e3a6a18a8f303936b9543e90c804af95d2d67618a20087d3c8761e333dd",
+      "bytes": 1841
+    },
+    "calibration\\console.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration\\live-events.json": {
+      "sha256": "43913ced44d1d8131f12a360a8fefc5f18273e3bb94fc5fbb01e444c7b7a2370",
+      "bytes": 601
+    },
+    "calibration\\live-state.bin": {
+      "sha256": "e830184006bc18a1415455d6206e7dab882426c4acecc8c5777499db861bd751",
+      "bytes": 512
+    },
+    "calibration\\observer-console.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration\\run.json": {
+      "sha256": "03222b646ce394673aec3c7d7faa16d3f8b3e43ff4e7634643cb0cce9ee2a8ac",
+      "bytes": 1071
+    },
+    "calibration\\snapshots.jsonl": {
+      "sha256": "40d77011b3e13ce56cd32eb65b7bc5975060ffb147887c616863ee6227fcd87c",
+      "bytes": 45078
+    },
+    "calibration\\target.json": {
+      "sha256": "f14891309afaada1ab16bed71cf7cab6d94708f5a9ce925c88810da997be52b0",
+      "bytes": 21
+    },
+    "executed-sources\\tools\\analysis\\investigate_dummy_player_t20_clones.py": {
+      "sha256": "87b7e7d24efaeef63309de122371e01f2b99c7746ea926ebd07db0230d3eb6b7",
+      "bytes": 7555
+    },
+    "executed-sources\\tools\\analysis\\investigate_dummy_player_t20_snapshots.py": {
+      "sha256": "e8b0c5634c4bef4e8b113cd0854e1b9882f4a52ed49dbe96b526ac54e12341e5",
+      "bytes": 14151
+    },
+    "executed-sources\\tools\\analysis\\investigate_dummy_player_t20_startup.py": {
+      "sha256": "578d87ca35e9673b385059eca4e6b95a3a1b6efac62204c0985f79e71ea42be6",
+      "bytes": 11186
+    },
+    "executed-sources\\tools\\analysis\\t20_4_paired\\CloneCalibration.cs": {
+      "sha256": "1fa64f4c333e805bf7ca2bd8c234ca44d9b20dc53b2b2483f55c9cf294938fe1",
+      "bytes": 1620
+    },
+    "executed-sources\\tools\\analysis\\t20_4_paired\\CloneTool.cs": {
+      "sha256": "044da733e6ee513def46fb6dbcfdd9ded835ecb389908f977e162ef7c0e4e0d1",
+      "bytes": 7289
+    },
+    "executed-sources\\tools\\analysis\\t20_4_paired\\PairedProgress.cs": {
+      "sha256": "f573ee322e5ac3a097e15cbb35baa4327b477df7c1d9b9eca14a712fd2be19e8",
+      "bytes": 1206
+    },
+    "executed-sources\\tools\\analysis\\t20_4_snapshot\\LiveInitialization.cs": {
+      "sha256": "2990d5b6614af46b9b7781f5700aaf940f4c5aede994217e57d236a6f1196daf",
+      "bytes": 2566
+    },
+    "instrumented-sources\\packages.lock.json": {
+      "sha256": "018d7af07608cf78e0ebf8a0f00eb0b139eed993f8fd97fe749454758bb29d88",
+      "bytes": 4310
+    },
+    "instrumented-sources\\SnapshotTool.cs": {
+      "sha256": "044da733e6ee513def46fb6dbcfdd9ded835ecb389908f977e162ef7c0e4e0d1",
+      "bytes": 7289
+    },
+    "instrumented-sources\\SnapshotTool.csproj": {
+      "sha256": "dfdee24b7f9601aca51ac88c30722e6c5f28dd7ddd24b7700758a4c994df1f56",
+      "bytes": 577
+    },
+    "tool-build.txt": {
+      "sha256": "2d6b47195f246b26e78bfae3716317f3f3498e643bbbe5dc19920bef53dbabe0",
+      "bytes": 395
+    }
+  }
+}

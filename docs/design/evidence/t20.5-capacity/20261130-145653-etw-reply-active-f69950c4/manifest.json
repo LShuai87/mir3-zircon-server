@@ -1,0 +1,369 @@
+{
+  "status": "diagnostics-completed",
+  "startUtc": "2026-11-30T06:56:53.313089+00:00",
+  "host": "DESKTOP-G4122CQ",
+  "acceptance": false,
+  "candidateReceipt": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-response-buffer\\20261130\\integration-manifest.json",
+  "candidateDigest": {
+    "sha256": "dda28732170968c85c2628a21e39ce863b1b367efc442db6fcb11bd3206ec41b",
+    "bytes": 10638
+  },
+  "originalTimeouts": {
+    "httpMs": 4000,
+    "gatewayMs": 2100,
+    "fixtureUntilMs": 20000,
+    "sessionLeaseMs": 10000
+  },
+  "baselineDigest": {
+    "sha256": "bde8d3e9b2fdac0e9b3e898e4f91fab948ed584b21ab9cb8ae58ea208224d7df",
+    "bytes": 11082
+  },
+  "matrix": [
+    {
+      "id": "combat-probe-01",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "combat-probe-01",
+      "passed": false,
+      "exitCode": 0,
+      "wallSeconds": 68.529,
+      "assertionsPassed": 25,
+      "slot": "game",
+      "targets": [
+        30464,
+        45884
+      ],
+      "capture": {
+        "session": "ZirconT204Stacks-003d1d8005c34599bafff3ddac6c4f60",
+        "beginQpc": 4267905477152,
+        "endQpc": 4268622819701,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "captureVerified": true
+    }
+  ],
+  "naturalWindow": {
+    "requested": "active",
+    "rules": {
+      "samples": 5,
+      "intervalSeconds": 2,
+      "quiet": {
+        "required": 4,
+        "cpuAtMost": 12,
+        "pagesInputAtMost": 50
+      },
+      "active": {
+        "required": 3,
+        "cpuAtLeast": 20,
+        "pagesInputAtLeast": 128
+      }
+    },
+    "initialChecksMax": 3,
+    "postCalibrationChecksMax": 4,
+    "preflight": [
+      {
+        "profile": "unclassified",
+        "samples": [
+          {
+            "committedPercent": 83,
+            "availableMiB": 7206,
+            "pageReadsPerSec": 3,
+            "pagesInputPerSec": 23,
+            "time": "2026-11-30T14:56:54.1647628+08:00",
+            "cpuPercent": 18
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7227,
+            "pageReadsPerSec": 142,
+            "pagesInputPerSec": 921,
+            "time": "2026-11-30T14:56:57.0765678+08:00",
+            "cpuPercent": 12
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7223,
+            "pageReadsPerSec": 7,
+            "pagesInputPerSec": 35,
+            "time": "2026-11-30T14:57:00.0062994+08:00",
+            "cpuPercent": 30
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7112,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:57:02.9344902+08:00",
+            "cpuPercent": 6
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7065,
+            "pageReadsPerSec": 7,
+            "pagesInputPerSec": 35,
+            "time": "2026-11-30T14:57:05.8699042+08:00",
+            "cpuPercent": 12
+          }
+        ]
+      },
+      {
+        "profile": "active",
+        "samples": [
+          {
+            "committedPercent": 84,
+            "availableMiB": 7002,
+            "pageReadsPerSec": 428,
+            "pagesInputPerSec": 1993,
+            "time": "2026-11-30T14:57:06.8012385+08:00",
+            "cpuPercent": 27
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7072,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:57:09.7166094+08:00",
+            "cpuPercent": 22
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7174,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:57:12.6927843+08:00",
+            "cpuPercent": 15
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7032,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:57:15.6998736+08:00",
+            "cpuPercent": 37
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7194,
+            "pageReadsPerSec": 22,
+            "pagesInputPerSec": 79,
+            "time": "2026-11-30T14:57:18.6416824+08:00",
+            "cpuPercent": 29
+          }
+        ]
+      }
+    ],
+    "beforeCapture": [
+      {
+        "profile": "active",
+        "samples": [
+          {
+            "committedPercent": 83,
+            "availableMiB": 7366,
+            "pageReadsPerSec": 7,
+            "pagesInputPerSec": 31,
+            "time": "2026-11-30T14:57:57.0411230+08:00",
+            "cpuPercent": 12
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7336,
+            "pageReadsPerSec": 15,
+            "pagesInputPerSec": 42,
+            "time": "2026-11-30T14:58:00.0279053+08:00",
+            "cpuPercent": 35
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7414,
+            "pageReadsPerSec": 11,
+            "pagesInputPerSec": 45,
+            "time": "2026-11-30T14:58:03.0659874+08:00",
+            "cpuPercent": 11
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7362,
+            "pageReadsPerSec": 7,
+            "pagesInputPerSec": 35,
+            "time": "2026-11-30T14:58:06.0022842+08:00",
+            "cpuPercent": 27
+          },
+          {
+            "committedPercent": 84,
+            "availableMiB": 7335,
+            "pageReadsPerSec": 168,
+            "pagesInputPerSec": 658,
+            "time": "2026-11-30T14:58:08.9626877+08:00",
+            "cpuPercent": 22
+          }
+        ]
+      }
+    ]
+  },
+  "gameCircularMiB": 4096,
+  "offlineTimeoutSeconds": 900,
+  "tool": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20ReplyEtw-5hrhmykk\\etw\\EtwTool.exe",
+  "collectorDigest": {
+    "sha256": "5e30410b6be097bbe3b21103d0e3dd712f378ae8d715ab5474d8555360e64696",
+    "bytes": 150016
+  },
+  "collectorPid": 4188,
+  "calibration": {
+    "schedulerAndGc": {
+      "passed": true,
+      "bothArchitectures": true,
+      "eventsLost": 0,
+      "processes": [
+        {
+          "pid": 41840,
+          "tid": 66752,
+          "pointerBytes": 8,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 4267530620306,
+              "pid": 41840,
+              "tid": 66752,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 4267530626545,
+              "pid": 41840,
+              "tid": 66752,
+              "cpu": 8,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 4267530627316,
+              "inQpc": 4267534262381,
+              "readyQpc": 4267534261337,
+              "milliseconds": 363.5065,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 363.4021,
+              "readyMilliseconds": 0.1044
+            },
+            "lock": {
+              "outQpc": 4267534284413,
+              "inQpc": 4267537826978,
+              "readyQpc": 4267537826874,
+              "milliseconds": 354.2565,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 354.2461,
+              "readyMilliseconds": 0.0104
+            }
+          }
+        },
+        {
+          "pid": 60616,
+          "tid": 25960,
+          "pointerBytes": 4,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 4267539796230,
+              "pid": 60616,
+              "tid": 25960,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 4267539809053,
+              "pid": 60616,
+              "tid": 25960,
+              "cpu": 11,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 4267539813546,
+              "inQpc": 4267543427545,
+              "readyQpc": 4267543426251,
+              "milliseconds": 361.3999,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 361.2705,
+              "readyMilliseconds": 0.1294
+            },
+            "lock": {
+              "outQpc": 4267543444914,
+              "inQpc": 4267546992375,
+              "readyQpc": 4267546991959,
+              "milliseconds": 354.7461,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 354.7045,
+              "readyMilliseconds": 0.0416
+            }
+          }
+        }
+      ]
+    },
+    "stacks": [
+      {
+        "pointerBytes": 8,
+        "tid": 66752,
+        "phase": "sleep",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 8,
+        "tid": 66752,
+        "phase": "lock",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 25960,
+        "phase": "sleep",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 25960,
+        "phase": "lock",
+        "matchingStacks": 1
+      }
+    ]
+  },
+  "endUtc": "2026-11-30T07:02:56.111515+00:00"
+}

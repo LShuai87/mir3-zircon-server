@@ -10,6 +10,7 @@ namespace BotService
     {
         internal readonly GameplayPlan Plan;
         internal Request Pending;
+        internal bool QueryPendingEquip;
         internal string State = "Town";
         internal string HaltReason, WaitReason;
         internal int Deaths, Cycles;
@@ -20,7 +21,9 @@ namespace BotService
         Action completed;
         CandidateView focus; DateTime focusUntil; long? emptyScanStart;
         internal GameplayBrain(GameplayPlan plan) { Plan=plan; }
-        internal uint ClaimedTarget(DateTime now) { return State=="Hunt" && HaltReason==null && (Pending!=null || now<focusUntil) ? focus?.ObjectId ?? 0 : 0; }
+        // Movement reserves a target only for the bounded focus window; a slow or unsent
+        // MoveTo must not exclude nearby peers indefinitely. Keep unresolved interactions owned.
+        internal uint ClaimedTarget(DateTime now) { return State=="Hunt" && HaltReason==null && (Pending?.Action=="Attack" || Pending?.Action=="Loot" || now<focusUntil) ? focus?.ObjectId ?? 0 : 0; }
         internal void Complete(CommandResult result,DateTime now)
         {
             if(result.State=="Running" || result.State=="Accepted") return;

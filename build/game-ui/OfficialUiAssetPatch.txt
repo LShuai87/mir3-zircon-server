@@ -1,0 +1,21 @@
+OfficialV1 UI asset patch for an existing Zircon client
+
+1. Close the game and extract all the ZIP contents to the same folder.
+2. Open PowerShell in the extracted folder. Replace the example path with the
+   folder containing your existing Zircon.exe:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-OfficialUi.ps1 -ClientDirectory 'D:\Games\Zircon'
+
+3. In that existing client folder, run Start-OfficialUiPreview.cmd for the new
+   UI or Start-LegacyUi.cmd for the old UI. Neither changes the saved setting.
+
+Add -ValidateOnly to check compatibility without writing client files.
+This patch adds only Data\GameUI\OfficialV1.Zl and the two launchers. It never
+replaces an existing different skin or launcher, or modifies old assets, EXEs,
+DLLs, INI files or databases. If there is a different OfficialV1.Zl, back up and
+move just that file out of the target path before retrying.
+
+A compatible Zircon.exe and its matching dependencies must already be present.
+An executable without OfficialV1 support cannot load the new skin. Update the
+client program and its required DLLs separately; keep your existing assets.
+This is a local preview patch, not a bypass for the production release gate.

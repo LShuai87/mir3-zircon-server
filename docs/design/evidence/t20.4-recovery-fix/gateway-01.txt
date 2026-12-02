@@ -1,0 +1,4 @@
+
+  BotContracts -> C:\Users\shuai\AppData\Local\Temp\ZirconBotTests-83362b49ffd745a3a1fa635aba48c205\package\BotContracts.dll
+  BotService -> C:\Users\shuai\AppData\Local\Temp\ZirconBotTests-83362b49ffd745a3a1fa635aba48c205\package\BotService.exe
+Server\Bots\BotGateway.cs(10,7): error CS0246: 未能找到类型或命名空间名“BotDiagnostics”(是否缺少 using 指令或程序集引用?)

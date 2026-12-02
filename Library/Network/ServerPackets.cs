@@ -462,6 +462,21 @@ namespace Library.Network.ServerPackets
         public MirDirection Direction { get; set; }
         public Point Location { get; set; }
     }
+    public enum DeathCauseKind { DirectDamage, DamageOverTime }
+    public enum DeathSourceKind { Unknown, Monster, Player, Pet }
+
+    public sealed class DeathRecap : Packet
+    {
+        public DeathRecap() { ObserverPacket = false; }
+
+        public uint ObjectID { get; set; }
+        public DeathCauseKind CauseKind { get; set; }
+        public DeathSourceKind SourceKind { get; set; }
+        public string SourceName { get; set; }
+        public string SourceOwnerName { get; set; }
+        public PoisonType EffectKind { get; set; }
+        public string MapName { get; set; }
+    }
     public sealed class ObjectHarvested : Packet
     {
         public uint ObjectID { get; set; }

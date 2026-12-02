@@ -1,0 +1,893 @@
+{
+  "requestsStarted": 1125,
+  "clientCompletions": 1125,
+  "clientErrorIds": [],
+  "matchingPreHeaderTimeoutIds": [],
+  "missingTerminalIds": [],
+  "phaseCounts": {
+    "proxyReadToWriteBegin": 1125,
+    "proxyWrite": 1125,
+    "proxyClose": 1125,
+    "proxyReadToCloseEnd": 1125,
+    "proxyReadToClientHeaders": 1125,
+    "clientHeadersToFinish": 1125
+  },
+  "maxima": {
+    "proxyReadToWriteBegin": {
+      "milliseconds": 25.7516,
+      "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+      "operation": "Command"
+    },
+    "proxyWrite": {
+      "milliseconds": 1.4959,
+      "id": "294aa2fa7b7b408381d641561e031f72",
+      "operation": "Command"
+    },
+    "proxyClose": {
+      "milliseconds": 0.0119,
+      "id": "244c7bff5e554239b2affb09a31df0bc",
+      "operation": "Observe"
+    },
+    "proxyReadToCloseEnd": {
+      "milliseconds": 25.8868,
+      "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+      "operation": "Command"
+    },
+    "proxyReadToClientHeaders": {
+      "milliseconds": 25.9048,
+      "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+      "operation": "Command"
+    },
+    "clientHeadersToFinish": {
+      "milliseconds": 29.9515,
+      "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+      "operation": "Register"
+    }
+  },
+  "selectedTimelines": {
+    "244c7bff5e554239b2affb09a31df0bc": [
+      {
+        "stage": "client-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268490241017,
+        "utc": "2026-11-30T06:59:07.5664914Z"
+      },
+      {
+        "stage": "client-write-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268490242526,
+        "utc": "2026-11-30T06:59:07.5664914Z"
+      },
+      {
+        "stage": "proxy-received",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268490244678,
+        "utc": "2026-11-30T06:59:07.5664914Z"
+      },
+      {
+        "stage": "client-write-end",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268490246027,
+        "utc": "2026-11-30T06:59:07.5664914Z"
+      },
+      {
+        "stage": "client-response-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268490246067,
+        "utc": "2026-11-30T06:59:07.5664914Z"
+      },
+      {
+        "stage": "proxy-forward-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268490247695,
+        "utc": "2026-11-30T06:59:07.5664914Z"
+      },
+      {
+        "stage": "gateway-received",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 25,
+        "qpc": 4268490249234,
+        "utc": "2026-11-30T06:59:07.5674894Z"
+      },
+      {
+        "stage": "gateway-queued",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 25,
+        "qpc": 4268490251810,
+        "utc": "2026-11-30T06:59:07.5674894Z"
+      },
+      {
+        "stage": "gateway-execute-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4268490391896,
+        "utc": "2026-11-30T06:59:07.5816578Z"
+      },
+      {
+        "stage": "gateway-execute-end",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4268490401095,
+        "utc": "2026-11-30T06:59:07.5826256Z"
+      },
+      {
+        "stage": "gateway-send-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 11,
+        "qpc": 4268490401640,
+        "utc": "2026-11-30T06:59:07.5826256Z"
+      },
+      {
+        "stage": "gateway-send-end",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 11,
+        "qpc": 4268490405628,
+        "utc": "2026-11-30T06:59:07.5826256Z"
+      },
+      {
+        "stage": "proxy-forward-end",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268490406189,
+        "utc": "2026-11-30T06:59:07.5826256Z"
+      },
+      {
+        "stage": "proxy-client-write-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268490412269,
+        "utc": "2026-11-30T06:59:07.5836232Z"
+      },
+      {
+        "stage": "proxy-client-write-end",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268490413106,
+        "utc": "2026-11-30T06:59:07.5836232Z"
+      },
+      {
+        "stage": "proxy-client-close-begin",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268490413127,
+        "utc": "2026-11-30T06:59:07.5836232Z"
+      },
+      {
+        "stage": "proxy-client-close-end",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268490413246,
+        "utc": "2026-11-30T06:59:07.5836232Z"
+      },
+      {
+        "stage": "client-response-headers",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268490413405,
+        "utc": "2026-11-30T06:59:07.5836232Z"
+      },
+      {
+        "stage": "client-end",
+        "id": "244c7bff5e554239b2affb09a31df0bc",
+        "operation": "Observe",
+        "role": 0,
+        "detail": "Ok",
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268490415828,
+        "utc": "2026-11-30T06:59:07.5836232Z"
+      }
+    ],
+    "294aa2fa7b7b408381d641561e031f72": [
+      {
+        "stage": "client-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268039738784,
+        "utc": "2026-11-30T06:58:22.5166443Z"
+      },
+      {
+        "stage": "client-write-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268039740044,
+        "utc": "2026-11-30T06:58:22.5166443Z"
+      },
+      {
+        "stage": "proxy-received",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268039744207,
+        "utc": "2026-11-30T06:58:22.5166443Z"
+      },
+      {
+        "stage": "client-write-end",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268039745751,
+        "utc": "2026-11-30T06:58:22.5166443Z"
+      },
+      {
+        "stage": "client-response-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268039745788,
+        "utc": "2026-11-30T06:58:22.5166443Z"
+      },
+      {
+        "stage": "proxy-forward-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268039747467,
+        "utc": "2026-11-30T06:58:22.5176176Z"
+      },
+      {
+        "stage": "gateway-received",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 21,
+        "qpc": 4268039749115,
+        "utc": "2026-11-30T06:58:22.5176176Z"
+      },
+      {
+        "stage": "gateway-queued",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 21,
+        "qpc": 4268039751470,
+        "utc": "2026-11-30T06:58:22.5176176Z"
+      },
+      {
+        "stage": "gateway-execute-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4268039902257,
+        "utc": "2026-11-30T06:58:22.5327557Z"
+      },
+      {
+        "stage": "gateway-execute-end",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4268039903899,
+        "utc": "2026-11-30T06:58:22.5327557Z"
+      },
+      {
+        "stage": "gateway-send-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 15,
+        "qpc": 4268039904366,
+        "utc": "2026-11-30T06:58:22.5327557Z"
+      },
+      {
+        "stage": "gateway-send-end",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 15,
+        "qpc": 4268039906868,
+        "utc": "2026-11-30T06:58:22.5334771Z"
+      },
+      {
+        "stage": "proxy-forward-end",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268039907414,
+        "utc": "2026-11-30T06:58:22.5334771Z"
+      },
+      {
+        "stage": "proxy-client-write-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268039910544,
+        "utc": "2026-11-30T06:58:22.5334771Z"
+      },
+      {
+        "stage": "client-response-headers",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268039912548,
+        "utc": "2026-11-30T06:58:22.5334771Z"
+      },
+      {
+        "stage": "client-end",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": "Ok",
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268039914299,
+        "utc": "2026-11-30T06:58:22.5334771Z"
+      },
+      {
+        "stage": "proxy-client-write-end",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268039925503,
+        "utc": "2026-11-30T06:58:22.5344837Z"
+      },
+      {
+        "stage": "proxy-client-close-begin",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268039925594,
+        "utc": "2026-11-30T06:58:22.5344837Z"
+      },
+      {
+        "stage": "proxy-client-close-end",
+        "id": "294aa2fa7b7b408381d641561e031f72",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268039925629,
+        "utc": "2026-11-30T06:58:22.5344837Z"
+      }
+    ],
+    "6c88f345dafc4c37a7a65ed8b1f92e40": [
+      {
+        "stage": "client-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268268172913,
+        "utc": "2026-11-30T06:58:45.3598844Z"
+      },
+      {
+        "stage": "client-write-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268268174341,
+        "utc": "2026-11-30T06:58:45.3598844Z"
+      },
+      {
+        "stage": "proxy-received",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268268176070,
+        "utc": "2026-11-30T06:58:45.3598844Z"
+      },
+      {
+        "stage": "client-write-end",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268268177378,
+        "utc": "2026-11-30T06:58:45.3598844Z"
+      },
+      {
+        "stage": "client-response-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268268177418,
+        "utc": "2026-11-30T06:58:45.3598844Z"
+      },
+      {
+        "stage": "proxy-forward-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268268178646,
+        "utc": "2026-11-30T06:58:45.3598844Z"
+      },
+      {
+        "stage": "gateway-received",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 21,
+        "qpc": 4268268180066,
+        "utc": "2026-11-30T06:58:45.3598844Z"
+      },
+      {
+        "stage": "gateway-queued",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 21,
+        "qpc": 4268268182335,
+        "utc": "2026-11-30T06:58:45.3608858Z"
+      },
+      {
+        "stage": "gateway-execute-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4268268320798,
+        "utc": "2026-11-30T06:58:45.3745139Z"
+      },
+      {
+        "stage": "gateway-execute-end",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4268268321832,
+        "utc": "2026-11-30T06:58:45.3745139Z"
+      },
+      {
+        "stage": "gateway-send-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 15,
+        "qpc": 4268268322234,
+        "utc": "2026-11-30T06:58:45.3745139Z"
+      },
+      {
+        "stage": "gateway-send-end",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 15,
+        "qpc": 4268268324002,
+        "utc": "2026-11-30T06:58:45.3745139Z"
+      },
+      {
+        "stage": "proxy-forward-end",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268268324806,
+        "utc": "2026-11-30T06:58:45.3745139Z"
+      },
+      {
+        "stage": "proxy-client-write-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268268582322,
+        "utc": "2026-11-30T06:58:45.4008463Z"
+      },
+      {
+        "stage": "proxy-client-write-end",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268268583623,
+        "utc": "2026-11-30T06:58:45.4008463Z"
+      },
+      {
+        "stage": "proxy-client-close-begin",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268268583646,
+        "utc": "2026-11-30T06:58:45.4008463Z"
+      },
+      {
+        "stage": "proxy-client-close-end",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4268268583674,
+        "utc": "2026-11-30T06:58:45.4008463Z"
+      },
+      {
+        "stage": "client-response-headers",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268268583854,
+        "utc": "2026-11-30T06:58:45.4008463Z"
+      },
+      {
+        "stage": "client-end",
+        "id": "6c88f345dafc4c37a7a65ed8b1f92e40",
+        "operation": "Command",
+        "role": 5,
+        "detail": "Ok",
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4268268585610,
+        "utc": "2026-11-30T06:58:45.4013520Z"
+      }
+    ],
+    "eb90d61bfe5d4ecca33dfd281aaa0cb0": [
+      {
+        "stage": "client-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4267929725967,
+        "utc": "2026-11-30T06:58:11.5149183Z"
+      },
+      {
+        "stage": "client-write-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4267930418624,
+        "utc": "2026-11-30T06:58:11.5843598Z"
+      },
+      {
+        "stage": "proxy-received",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4267930573735,
+        "utc": "2026-11-30T06:58:11.5994194Z"
+      },
+      {
+        "stage": "client-write-end",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4267930585225,
+        "utc": "2026-11-30T06:58:11.6004191Z"
+      },
+      {
+        "stage": "client-response-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4267930585315,
+        "utc": "2026-11-30T06:58:11.6004191Z"
+      },
+      {
+        "stage": "proxy-forward-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4267930973835,
+        "utc": "2026-11-30T06:58:11.6402180Z"
+      },
+      {
+        "stage": "gateway-received",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 21,
+        "qpc": 4267931112947,
+        "utc": "2026-11-30T06:58:11.6535072Z"
+      },
+      {
+        "stage": "gateway-queued",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 21,
+        "qpc": 4267931182353,
+        "utc": "2026-11-30T06:58:11.6605073Z"
+      },
+      {
+        "stage": "gateway-execute-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4267931242675,
+        "utc": "2026-11-30T06:58:11.6670148Z"
+      },
+      {
+        "stage": "gateway-execute-end",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 1,
+        "qpc": 4267931246951,
+        "utc": "2026-11-30T06:58:11.6670148Z"
+      },
+      {
+        "stage": "gateway-send-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 7,
+        "qpc": 4267931255867,
+        "utc": "2026-11-30T06:58:11.6684631Z"
+      },
+      {
+        "stage": "gateway-send-end",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 45884,
+        "thread": 7,
+        "qpc": 4267931304181,
+        "utc": "2026-11-30T06:58:11.6729653Z"
+      },
+      {
+        "stage": "proxy-forward-end",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4267931306218,
+        "utc": "2026-11-30T06:58:11.6729653Z"
+      },
+      {
+        "stage": "proxy-client-write-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4267931346745,
+        "utc": "2026-11-30T06:58:11.6769783Z"
+      },
+      {
+        "stage": "proxy-client-write-end",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4267931347889,
+        "utc": "2026-11-30T06:58:11.6769783Z"
+      },
+      {
+        "stage": "proxy-client-close-begin",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4267931347913,
+        "utc": "2026-11-30T06:58:11.6769783Z"
+      },
+      {
+        "stage": "proxy-client-close-end",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 45884,
+        "thread": 17,
+        "qpc": 4267931347940,
+        "utc": "2026-11-30T06:58:11.6769783Z"
+      },
+      {
+        "stage": "client-response-headers",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": null,
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4267931348630,
+        "utc": "2026-11-30T06:58:11.6769783Z"
+      },
+      {
+        "stage": "client-end",
+        "id": "eb90d61bfe5d4ecca33dfd281aaa0cb0",
+        "operation": "Register",
+        "role": 0,
+        "detail": "Ok",
+        "pid": 30464,
+        "thread": 1,
+        "qpc": 4267931648145,
+        "utc": "2026-11-30T06:58:11.7068104Z"
+      }
+    ]
+  }
+}

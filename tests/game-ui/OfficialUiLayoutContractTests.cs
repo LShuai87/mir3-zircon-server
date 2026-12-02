@@ -5,7 +5,7 @@ class LayoutReadback {
  static void Require(bool value,string detail) { if(!value) throw new Exception(detail); }
  static int Main() {
   Require(!OfficialUiLayoutContract.ProductionBindingAllowed,"draft must remain non-production");
-  Require(OfficialUiLayoutContract.Nodes.Count==237,"node count");
+  Require(OfficialUiLayoutContract.Nodes.Count==238,"node count");
   var ids=new System.Collections.Generic.HashSet<string>(); int controls=0, equipment=0, tabs=0;
   foreach(var node in OfficialUiLayoutContract.Nodes) {
    Require(ids.Add(node.Id),"duplicate node");

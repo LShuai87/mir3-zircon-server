@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Imaging;
-using SlimDX;
-using SlimDX.Direct3D9;
 using System.Windows.Forms;
 using Client.Controls;
 using Client.Envir;
@@ -15,9 +12,9 @@ namespace Client.Scenes.Views
     {
         private DXLabel gameUiGoldCaption, gameUiWeightCaption;
         private InventoryControlSnapshot[] gameUiInventorySnapshots;
-        private InventoryTextureArt gameUiWeightFill, gameUiGoldFrame;
-        private InventoryTextureArt[] gameUiButtonArt;
-        private InventoryTextureArt gameUiCloseArt;
+        private GameUiWeightFill gameUiWeightFill;
+        private GameUiTextureArt gameUiGoldFrame, gameUiCloseArt;
+        private GameUiTextureArt[] gameUiButtonArt;
         private InventoryControlSnapshot gameUiCloseSnapshot;
         private int gameUiBagWeight, gameUiMaxBagWeight;
         private string gameUiOriginalTitle;
@@ -78,7 +75,7 @@ namespace Client.Scenes.Views
             GoldLabel.BackColour = Color.Empty;
             if (gameUiGoldFrame == null)
             {
-                gameUiGoldFrame = new InventoryTextureArt(null, "inventory-gold.png", 1) { Parent = this };
+                gameUiGoldFrame = new GameUiTextureArt(null, "inventory-gold.png", 1) { Parent = this };
                 Controls.Remove(gameUiGoldFrame);
                 Controls.Insert(Controls.IndexOf(GoldLabel), gameUiGoldFrame);
             }
@@ -87,11 +84,7 @@ namespace Client.Scenes.Views
             // The original label remains the tooltip/input surface; its text stays live for Legacy.
             WeightLabel.Border = false;
             WeightLabel.DrawTexture = false;
-            if (gameUiWeightFill == null)
-            {
-                gameUiWeightFill = new InventoryTextureArt(null, "inventory-weight.png", 2, true)
-                    { Parent = WeightLabel, Location = new Point(2, 2) };
-            }
+            if (gameUiWeightFill == null) gameUiWeightFill = new GameUiWeightFill(WeightLabel);
             // The atlas already carries the 49 recessed slots. Keep native cell overlays for
             // hover, selection and locking, while removing the opaque grid and straight rules.
             Grid.DrawTexture = false;
@@ -99,10 +92,10 @@ namespace Client.Scenes.Views
             var buttons = new[] { RemoteSellButton, RemoteFragmentButton, MonsterDropListButton };
             if (gameUiButtonArt == null)
             {
-                gameUiButtonArt = new InventoryTextureArt[buttons.Length];
+                gameUiButtonArt = new GameUiTextureArt[buttons.Length];
                 for (int i = 0; i < buttons.Length; i++)
                 {
-                    var art = new InventoryTextureArt(buttons[i]) { Parent = buttons[i], Size = buttons[i].Size };
+                    var art = new GameUiTextureArt(buttons[i]) { Parent = buttons[i], Size = buttons[i].Size };
                     buttons[i].Controls.Remove(art);
                     buttons[i].Controls.Insert(0, art);
                     gameUiButtonArt[i] = art;
@@ -120,7 +113,7 @@ namespace Client.Scenes.Views
             if (gameUiCloseArt == null)
             {
                 gameUiCloseSnapshot = new InventoryControlSnapshot(CloseButton, false);
-                gameUiCloseArt = new InventoryTextureArt(CloseButton, "inventory-close.png") { Parent = CloseButton };
+                gameUiCloseArt = new GameUiTextureArt(CloseButton, "inventory-close.png") { Parent = CloseButton };
                 CloseButton.Controls.Remove(gameUiCloseArt);
                 CloseButton.Controls.Insert(0, gameUiCloseArt);
             }
@@ -138,17 +131,11 @@ namespace Client.Scenes.Views
             gameUiBagWeight = current;
             gameUiMaxBagWeight = maximum;
             if (GameUiInventoryLayout == null) return;
-            decimal fraction = maximum <= 0 ? 0M : Math.Max(0M, Math.Min(1M, (decimal)current / maximum));
-            int width = (int)decimal.Floor(Math.Max(0, WeightLabel.Size.Width - 4) * fraction);
-            int height = Math.Max(0, WeightLabel.Size.Height - 3);
-            bool overweight = current > maximum;
-            gameUiWeightFill.Size = new Size(width, height);
-            gameUiWeightFill.Visible = width > 0 && height > 0;
-            gameUiWeightFill.Frame = overweight ? 1 : 0;
-            gameUiWeightCaption.ForeColour = overweight ? Color.FromArgb(240, 98, 71) : InventoryGold;
+            string hint = gameUiWeightFill.UpdateWeight(current, maximum);
+            gameUiWeightCaption.ForeColour = current > maximum ? Color.FromArgb(240, 98, 71) : InventoryGold;
             foreach (var snapshot in gameUiInventorySnapshots)
                 if (snapshot.Control == WeightLabel)
-                    snapshot.RefreshHint($"负重：{current} / {maximum}" + (overweight ? "（超重）" : ""));
+                    snapshot.RefreshHint(hint);
         }
 
         private void GameUiInventoryButtonBeforeDraw(object sender, EventArgs e)
@@ -230,79 +217,6 @@ namespace Client.Scenes.Views
 
         // Embedded source art preserves the native inventory fields and button states without
         // loading the user's official install or changing the verified window atlas at runtime.
-        private sealed class InventoryTextureArt : DXControl
-        {
-            private readonly DXButton button;
-            private Bitmap sheet;
-            private readonly int frameWidth, frameHeight;
-            private readonly bool cropToSize;
-            internal int Frame { get; set; }
-            private int renderedState = -1;
-            private int State => button == null ? Frame : !button.IsEnabled ? 3 :
-                button.Pressed || (button.HasFocus && MouseControl == button && button.CanBePressed) ? 2 :
-                MouseControl == button ? 1 : 0;
-
-            internal InventoryTextureArt(DXButton owner, string resource = "inventory-button.png", int frameCount = 4, bool crop = false)
-            {
-                button = owner;
-                cropToSize = crop;
-                IsControl = false;
-                DrawTexture = true;
-                using (var stream = typeof(InventoryDialog).Assembly.GetManifestResourceStream("Client.Resources.GameUi." + resource))
-                using (var image = new Bitmap(stream)) sheet = new Bitmap(image);
-                frameWidth = sheet.Width; frameHeight = sheet.Height / frameCount;
-            }
-
-            protected override void DrawControl()
-            {
-                if (renderedState != State) TextureValid = false;
-                if (!TextureValid) CreateTexture();
-                float oldOpacity = DXManager.Opacity;
-                try
-                {
-                    DXManager.SetOpacity(Opacity);
-                    // Disabled has its own official frame; avoid applying a second grey tint.
-                    PresentTexture(ControlTexture, Parent, DisplayArea, Color.White, this);
-                }
-                finally { DXManager.SetOpacity(oldOpacity); }
-                ExpireTime = CEnvir.Now + Config.CacheDuration;
-            }
-
-            protected override void CreateTexture()
-            {
-                if (ControlTexture == null || TextureSize != Size)
-                {
-                    DisposeTexture();
-                    TextureSize = Size;
-                    ControlTexture = new Texture(DXManager.Device, Size.Width, Size.Height, 1, Usage.None, Format.A8R8G8B8, Pool.Managed);
-                    DXManager.ControlList.Add(this);
-                }
-                var pixels = ControlTexture.LockRectangle(0, LockFlags.Discard);
-                try
-                {
-                    using (var target = new Bitmap(Size.Width, Size.Height, pixels.Pitch, PixelFormat.Format32bppArgb, pixels.Data.DataPointer))
-                    using (var graphics = Graphics.FromImage(target))
-                    {
-                        graphics.Clear(Color.Transparent);
-                        renderedState = State;
-                        // A partial gauge reveals native pixels without squeezing the full gradient.
-                        int sourceWidth = cropToSize ? Math.Min(Size.Width, frameWidth) : frameWidth;
-                        int sourceHeight = cropToSize ? Math.Min(Size.Height, frameHeight) : frameHeight;
-                        graphics.DrawImage(sheet, new Rectangle(Point.Empty, Size), 0, renderedState * frameHeight,
-                            sourceWidth, sourceHeight, GraphicsUnit.Pixel);
-                    }
-                }
-                finally { ControlTexture.UnlockRectangle(0); pixels.Data.Dispose(); }
-                TextureValid = true;
-            }
-
-            protected override void Dispose(bool disposing)
-            {
-                if (disposing) { sheet?.Dispose(); sheet = null; }
-                base.Dispose(disposing);
-            }
-        }
-
         private sealed class InventoryControlSnapshot
         {
             internal DXControl Control { get; }

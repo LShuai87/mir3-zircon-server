@@ -112,6 +112,7 @@
     <Compile Include="Envir\GameUiStartupSession.cs" />
     <Compile Include="Envir\GameUiOfficialV1Catalog.g.cs" />
     <Compile Include="Controls\GameUiHudFill.cs" />
+    <Compile Include="Controls\GameUiTextureArt.cs" />
     <Compile Include="Controls\GameUiHudOrbOverlay.cs" />
     <Compile Include="Controls\GameUiChatArtwork.cs" />
     <Compile Include="Scenes\Views\MainPanel.GameUi.cs" />
@@ -206,6 +207,7 @@
     <Compile Include="Scenes\Views\InspectDialog.cs" />
     <Compile Include="Scenes\Views\InventoryDialog.cs" />
     <Compile Include="Scenes\Views\ExitDialog.cs" />
+    <Compile Include="Scenes\Views\DeathDialog.cs" />
     <Compile Include="Scenes\Views\MagicDialog.cs" />
     <Compile Include="Scenes\Views\MainPanel.cs" />
     <Compile Include="Scenes\Views\MapControl.cs" />

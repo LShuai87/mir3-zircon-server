@@ -2,7 +2,7 @@
 
 ## 用途与安全边界
 
-Run-GameplayTests.ps1 新增显式 -CombatOnly 模式，默认运行仍为原功能套件加空闲容量套件；持续战斗不会被隐含计入默认结果。-FunctionalOnly、-CapacityOnly、-CombatOnly 互斥。-CombatRoles（1～50，默认 10）和 -CombatSeconds（15～300，默认 60）只允许随 -CombatOnly 显式传入。
+Run-GameplayTests.ps1 提供显式 -CombatOnly 模式，默认运行仍为原功能套件加空闲容量套件；持续战斗不会被隐含计入默认结果。-FunctionalOnly、-CapacityOnly、-CombatOnly、-TeardownOnly 互斥。-CombatRoles（1～50，默认 10）和 -CombatSeconds（15～300，默认 60）只允许随 -CombatOnly 显式传入。
 
 入口编译专用 StartupObject=GameplayTests，使用 GUID 临时目录、标记校验、临时 MirDB 与 24×24 地图，不调用普通 Server 启动入口，不读取运行服 System.db/Users.db。BotService 是独立子进程，经回环 HTTP 注册、激活配置并逐角色运行；不是直接调用脑对象冒充独立服务。
 
@@ -13,6 +13,17 @@ Run-GameplayTests.ps1 新增显式 -CombatOnly 模式，默认运行仍为原功
 ~~~
 
 按需传 -MSBuildPath。这里显式选择 Server GC 关闭线程亲和性的候选对照，只修改生成夹具的 Server.exe.config。默认 -GcMode Default 不覆盖配置；上述候选尚未经目标机复核/批准，不能当作默认生产配置已修复。-DisableServerGcAffinity 必须显式配合 -GcMode Server。
+
+## T20.4 收尾专项回归
+
+~~~powershell
+./tests/dummy-player/Run-GameplayTests.ps1 -TeardownOnly -RuntimeTrace
+~~~
+
+- **过期响应送达（直连／代理各一次）**：通过真实回环 HTTP 注册、取得租约并生成普通角色。看到 `Despawn` 实际入队后，游戏线程执行真实隔离 MirDB checkpoint 并保持不 Pump，直到原网关 2.1 秒等待到期。客户端须在原 4 秒内读完 `503 Busy` 及其“未接收即过期”消息；恢复 Pump 后，角色必须仍在线，原 ID 无执行回执。
+- **旧会话清理**：另一独立会话沿用原 10 秒默认期限。将新租约发放时间错开 1 ms，用夹具时钟验证会话截止前 1 ms 仍在线、替代进程不能抢占，到期第一个 Pump 即清理无战斗宽限的角色与连接，即使租约本身还剩 1 ms。旧心跳、续租、命令不能复活会话；接管须获新会话与栅栏令牌。
+
+这是显式的确定性隔离回归，使用真实网关、代理和游戏世界，HTTP 客户端为夹具而非独立 BotService。会话边界不是整机实际等待 10 秒的延迟测量；不模拟 OS 缺页或队列之外的故障，不计入 T20.5 正式容量矩阵。
 
 ## 负载和测量口径
 

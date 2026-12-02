@@ -1,0 +1,351 @@
+{
+  "status": "failed",
+  "registeredUtc": "2026-11-18T14:28:32.464993+00:00",
+  "host": "DESKTOP-G4122CQ",
+  "head": "66a9fcd3afb8fcfeeca60a00f8bb3f16096b4838",
+  "matrix": [
+    {
+      "id": "functional",
+      "roles": 0,
+      "args": [
+        "--functional-only"
+      ]
+    },
+    {
+      "id": "combat-01-1",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-01-2",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-01-3",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-10-1",
+      "roles": 10,
+      "args": [
+        "--combat-only",
+        "10",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-10-2",
+      "roles": 10,
+      "args": [
+        "--combat-only",
+        "10",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-10-3",
+      "roles": 10,
+      "args": [
+        "--combat-only",
+        "10",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-50-1",
+      "roles": 50,
+      "args": [
+        "--combat-only",
+        "50",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-50-2",
+      "roles": 50,
+      "args": [
+        "--combat-only",
+        "50",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-50-3",
+      "roles": 50,
+      "args": [
+        "--combat-only",
+        "50",
+        "60"
+      ]
+    }
+  ],
+  "runtimeTrace": true,
+  "gcMode": "Default",
+  "gcNoAffinitize": false,
+  "environmentOverrides": [],
+  "watchdogSeconds": 300,
+  "buildCommand": [
+    "powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "E:\\workspace\\mir3-zircon-server\\tests\\dummy-player\\Run-GameplayTests.ps1",
+    "-BuildOnly"
+  ],
+  "initialProcesses": [],
+  "runs": [
+    {
+      "id": "functional",
+      "passed": false,
+      "exitCode": 1
+    }
+  ],
+  "sources": {
+    "sha256": "113d77f368b5d9fd6537cbbbb6b3aba42c1b039652d8932cf5530a1adf166401",
+    "bytes": 120215
+  },
+  "buildExitCode": 0,
+  "buildRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-a30f3ac77ac7425a97a6a7f372dc12b3",
+  "fixtureInputs": {
+    "bin/BotContracts.dll": {
+      "sha256": "dd4efbd582ba0cb665012f1cbd01e52f031f25afa15a94698ed580d687942b41",
+      "bytes": 49152
+    },
+    "bin/BotContracts.pdb": {
+      "sha256": "d6e6ac337af87acd8be8fcb431100eb4ff2c6a7a137d45c252ad1d920c86ab02",
+      "bytes": 146944
+    },
+    "bin/BotProvisionPolicy.example.json": {
+      "sha256": "99eeec347ee53bd2972c15275f884ee900f0138cdee2dddf737d08fbbea998a3",
+      "bytes": 389
+    },
+    "bin/DevExpress.BonusSkins.v24.2.dll": {
+      "sha256": "7288362ef51f3bdb3ba9ad614353e6271072a8594bb914af8629163b05867616",
+      "bytes": 22622880
+    },
+    "bin/DevExpress.Data.Desktop.v24.2.dll": {
+      "sha256": "f527594a008cfb5da930555266e7b61ce07c0fa2719b63144e843530850a3636",
+      "bytes": 1141408
+    },
+    "bin/DevExpress.Data.Desktop.v24.2.xml": {
+      "sha256": "f6828ae8f2b13c5dba4ad20680293a49172e3a27ff7007c503c5d93acccb438d",
+      "bytes": 92698
+    },
+    "bin/DevExpress.Data.v24.2.dll": {
+      "sha256": "1af35b33336f9403b7be5a0ccc9231f6d7a46cffc900f66199a689046cff2be0",
+      "bytes": 5723808
+    },
+    "bin/DevExpress.Data.v24.2.xml": {
+      "sha256": "17b7a09a7b359ec376e1149c9c772a68e973e286fa8ff1a20dd58f3d632b9fc0",
+      "bytes": 1325304
+    },
+    "bin/DevExpress.Drawing.v24.2.dll": {
+      "sha256": "1ee9d03459442bb228991201163451d0b4b385c721a8d7c6dbd60d05dd632703",
+      "bytes": 1051808
+    },
+    "bin/DevExpress.Drawing.v24.2.xml": {
+      "sha256": "d67c34b1a3b5b0ac04af62a37b9185603ce06b39218ba6ad0ba8516e95f0af96",
+      "bytes": 225731
+    },
+    "bin/DevExpress.Office.v24.2.Core.dll": {
+      "sha256": "bf093ba229d3779fbc87e82b35e4e83ca1a25fa35c9efb5e136972653c87bb63",
+      "bytes": 3715232
+    },
+    "bin/DevExpress.Office.v24.2.Core.xml": {
+      "sha256": "e2c909a1167b4ee432ca5ee49e20d23771f4fa87a0e2837fab0759a8abc707db",
+      "bytes": 117220
+    },
+    "bin/DevExpress.Pdf.v24.2.Core.dll": {
+      "sha256": "0c509be1532ab48b48eaa4bee59d6574888a05c0f19536bb87552d0399c371e6",
+      "bytes": 5235360
+    },
+    "bin/DevExpress.Pdf.v24.2.Core.xml": {
+      "sha256": "52276fdba1be16f9329f240f5b132a5802d2dd498082a1f9b3e0730fe80962a4",
+      "bytes": 697846
+    },
+    "bin/DevExpress.Pdf.v24.2.Drawing.dll": {
+      "sha256": "d578b113c52f427a1e4828ac85ea128a08464d3fc23ce0a643da6d674b8e6b6e",
+      "bytes": 568480
+    },
+    "bin/DevExpress.Pdf.v24.2.Drawing.xml": {
+      "sha256": "307e73134f92b4a8d904afaf4a048200c23001fe5a840ef28147bb3dea642ce5",
+      "bytes": 114062
+    },
+    "bin/DevExpress.Printing.v24.2.Core.dll": {
+      "sha256": "241d8f744f8798cc653ab843f5a7c8d2446445cfc51aa057def3bba92eb5bdbd",
+      "bytes": 4621472
+    },
+    "bin/DevExpress.Printing.v24.2.Core.xml": {
+      "sha256": "bfdf0b86e9a8388540978025ed97843ff9bc27fc3cca9f59c0515dd8b2cb6aff",
+      "bytes": 1729309
+    },
+    "bin/DevExpress.RichEdit.v24.2.Core.dll": {
+      "sha256": "2c169bd80d0d53a1b688635c2b11b27cbe1491a7b6eb5a2f232cac4ae92e3efd",
+      "bytes": 9352352
+    },
+    "bin/DevExpress.RichEdit.v24.2.Core.xml": {
+      "sha256": "6eaa8d8c4818ac5531e27560f7b4180eb8f23300bc3b65c9e7e5f145712fe32f",
+      "bytes": 2480007
+    },
+    "bin/DevExpress.Sparkline.v24.2.Core.dll": {
+      "sha256": "2a9777d73f12bf75ccb8fe155853e275d8a444176099b102cb8dd9b0f2fcd915",
+      "bytes": 96416
+    },
+    "bin/DevExpress.Sparkline.v24.2.Core.xml": {
+      "sha256": "8ff1e58fc2aaf020cb412330471e00ce0268b0773b4ad65cd99b4fb2eedc7c79",
+      "bytes": 25431
+    },
+    "bin/DevExpress.Utils.v24.2.dll": {
+      "sha256": "ab82bde2dda4276a64022c9de2cd1d26b9b5f87aba095bc0ca4bbdd108b4f4e6",
+      "bytes": 20528800
+    },
+    "bin/DevExpress.Utils.v24.2.xml": {
+      "sha256": "ae2d2c28803163fdcbb0d3ff280c7dbe8459485cd9a98072cd58f0677fbd06b7",
+      "bytes": 1271482
+    },
+    "bin/DevExpress.XtraBars.v24.2.dll": {
+      "sha256": "5a7368fc1000670a00b5d73ee64f760d17831aaf354641cc4e570ec1064beb15",
+      "bytes": 7048864
+    },
+    "bin/DevExpress.XtraBars.v24.2.xml": {
+      "sha256": "5a68e1f357ff7aac9afef20cf75806ca76c812c1c1dab001520f5621afe6038b",
+      "bytes": 2645409
+    },
+    "bin/DevExpress.XtraEditors.v24.2.dll": {
+      "sha256": "99b02be7a5cb32dea772983b166c3c114fd661b4471ab52167c132c997f83227",
+      "bytes": 8353952
+    },
+    "bin/DevExpress.XtraEditors.v24.2.xml": {
+      "sha256": "b7784da53d840083e5d43e5ce3d2725fa6adf0c0a0212051d76870fa2e69a43d",
+      "bytes": 2677337
+    },
+    "bin/DevExpress.XtraGrid.v24.2.dll": {
+      "sha256": "e4769f81599c9b4d235cce3922aee3088ec9fc1df8dc824bc8fad15ed59fd328",
+      "bytes": 3859616
+    },
+    "bin/DevExpress.XtraGrid.v24.2.xml": {
+      "sha256": "6ffd63f69b43bb0c1669e6e464ffa974f6ae0b01b0c825ad4f2760fa1f8dba24",
+      "bytes": 1815530
+    },
+    "bin/DevExpress.XtraLayout.v24.2.dll": {
+      "sha256": "b05d593845ed608f350241de8d4c5fb7a4be82bb8a1732a624c4d3b8e5854e1e",
+      "bytes": 2187424
+    },
+    "bin/DevExpress.XtraLayout.v24.2.xml": {
+      "sha256": "51986f5e64d578b8717f25924a24105bf8b02fa060b1da53258ea1043a678a1f",
+      "bytes": 412499
+    },
+    "bin/DevExpress.XtraNavBar.v24.2.dll": {
+      "sha256": "7e33b6fe5a75d5cd53627acf98035b417b70ede75e781c7821089a5f7ca20e81",
+      "bytes": 451744
+    },
+    "bin/DevExpress.XtraNavBar.v24.2.xml": {
+      "sha256": "af9f7e442470ddf3d346aba4462d8500c64e90b1a17622eaee53aa5943bdf2fd",
+      "bytes": 181694
+    },
+    "bin/DevExpress.XtraPrinting.v24.2.dll": {
+      "sha256": "f9cae0775ec7822df3cbc4e470058af0d85fe857f39236e536dec5013bb5271e",
+      "bytes": 1154208
+    },
+    "bin/DevExpress.XtraPrinting.v24.2.xml": {
+      "sha256": "b3ac3e1273b28a32a4be1b15196fa88bce31eec4e45e0b04474a32835c0316dd",
+      "bytes": 219205
+    },
+    "bin/DevExpress.XtraTreeList.v24.2.dll": {
+      "sha256": "30ff45f2af1be0e51f0851b480c6683c7786d6dc28da84eb9678d4b4f8f48b6c",
+      "bytes": 1711264
+    },
+    "bin/DevExpress.XtraTreeList.v24.2.xml": {
+      "sha256": "0f6fe317fd920c6bcdaddb1728240e2e8bdc7decec1e4925bea32f4a1872c1d1",
+      "bytes": 772805
+    },
+    "bin/Library.dll": {
+      "sha256": "415d06a7757e96c9b29034f28a392cdb57a6b5503ae4e832ce9189a47eb2d163",
+      "bytes": 371712
+    },
+    "bin/Library.pdb": {
+      "sha256": "20416e1f4e4b370324aab9b0c73a87e62b9c00432e59e1dc133622735ae14f67",
+      "bytes": 951808
+    },
+    "bin/Server.exe": {
+      "sha256": "e2765db51001cf63df4f94a30c6d7d32bc28a4beb817c283dd2afa6f697a0faa",
+      "bytes": 1565184
+    },
+    "bin/Server.exe.config": {
+      "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+      "bytes": 136
+    },
+    "bin/Server.pdb": {
+      "sha256": "9957c71f83eff44439f8b3baaa66a369f99397b0b2ada581d98695c889c3ad97",
+      "bytes": 2375168
+    },
+    "bin/SlimDX.dll": {
+      "sha256": "ba8f80cab13a87e10ecf659e6b3f98c56c51c0a792c104e7b681a81fb86f43fa",
+      "bytes": 3718656
+    },
+    "bots.example.json": {
+      "sha256": "a4c04e88989da216dfd6d74f44910c8ca7efc0961b7ff1799fb0c64b589d7660",
+      "bytes": 1252
+    },
+    "bots.gameplay.example.json": {
+      "sha256": "0aa5617730e0d3101f99974dc97602c74f41b89e999f39205b2717646b37112c",
+      "bytes": 3140
+    },
+    "service/BotContracts.dll": {
+      "sha256": "505cc86950bbb937879c37f61df73b1412e5361138755c5902dc621e6b67d8a2",
+      "bytes": 49152
+    },
+    "service/BotContracts.pdb": {
+      "sha256": "2bff430caf8127c067a930e12385f280f4cb71569e1f91b9d8a7fc0dfdd56c5c",
+      "bytes": 146944
+    },
+    "service/bots.example.json": {
+      "sha256": "a4c04e88989da216dfd6d74f44910c8ca7efc0961b7ff1799fb0c64b589d7660",
+      "bytes": 1252
+    },
+    "service/bots.gameplay.example.json": {
+      "sha256": "0aa5617730e0d3101f99974dc97602c74f41b89e999f39205b2717646b37112c",
+      "bytes": 3140
+    },
+    "service/BotService.exe": {
+      "sha256": "0cc5e8ed7432af12db85155267f45e676984b2a82f7ef5a4ae249b5eb4b26718",
+      "bytes": 66560
+    },
+    "service/BotService.exe.config": {
+      "sha256": "6f3221e171fd2b95d3a773ddbd99b62289d40a57646fa414cf026b51e60f8cd7",
+      "bytes": 415
+    },
+    "service/BotService.pdb": {
+      "sha256": "2e3379ac9b717d9d7d4bee0c03e2628076da5243baccfc8c3b12a5700f796636",
+      "bytes": 91648
+    }
+  },
+  "sourceHashesUnchanged": true,
+  "endUtc": "2026-11-18T14:29:27.450960+00:00",
+  "unexecuted": [
+    "combat-01-1",
+    "combat-01-2",
+    "combat-01-3",
+    "combat-10-1",
+    "combat-10-2",
+    "combat-10-3",
+    "combat-50-1",
+    "combat-50-2",
+    "combat-50-3"
+  ]
+}

@@ -1,0 +1,2733 @@
+{
+  "diagnosticsOnly": true,
+  "manifest": {
+    "sha256": "1120e3b24aaf59a59fdd26ba9e738ce60f38bc919e62e160bc7f284fb82818d7",
+    "bytes": 6903
+  },
+  "runs": [
+    {
+      "id": "combat-01-1",
+      "passed": true,
+      "wallSeconds": 70.164,
+      "assertions": 25,
+      "metrics": {
+        "status": "passed",
+        "failure": null,
+        "failureArtifact": null,
+        "httpMetricsScope": "whole control session including startup and cleanup",
+        "roles": 1,
+        "requestedSeconds": 60,
+        "mode": "synthetic-sustained-ordinary-combat",
+        "serverGC": true,
+        "durationMilliseconds": 60005,
+        "includingCleanupMilliseconds": 68828,
+        "spawned": 12,
+        "kills": 12,
+        "lastHalfKills": 6,
+        "perRole": [
+          {
+            "CharacterId": 5,
+            "Kills": 12,
+            "PickedUp": 13,
+            "PickupActions": 12,
+            "LastPickupActionMilliseconds": 59216,
+            "InventoryCount": 13,
+            "LastKillMilliseconds": 59123,
+            "LastPickupMilliseconds": 59215
+          }
+        ],
+        "killWindows": [
+          3,
+          3,
+          2,
+          4
+        ],
+        "requests": 1057,
+        "responseBytes": 1088495,
+        "maxResponseBytes": 2782,
+        "p95RoundTripMilliseconds": 17.0093,
+        "p95PlayerMonsterGatewaySliceMilliseconds": 0.8771,
+        "maxPlayerMonsterGatewaySliceMilliseconds": 274.2397,
+        "hostCpuMilliseconds": 4546.875,
+        "botCpuMilliseconds": 1234.375,
+        "hostWorkingSet": 223371264,
+        "botWorkingSet": 34758656,
+        "gen0Collections": 4,
+        "gen1Collections": 1,
+        "gen2Collections": 0,
+        "checkpointMilliseconds": 8.5685,
+        "cleanExit": true,
+        "cleanRoles": true,
+        "limitations": "24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."
+      },
+      "trace": {
+        "sha256": "4dad9d8803a97f911182b84bb0751e7a42972ecd5658f0273b1730197e660358",
+        "bytes": 377815040
+      },
+      "processes": [
+        {
+          "name": "BotService",
+          "pid": 26456,
+          "processStartQpc": 625369816570,
+          "processStopQpc": 625977640569,
+          "mainTidFromClrStart": 15576,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 26456,
+            "qpc": 625624826484,
+            "utc": "2026-11-21T09:00:10.6328250Z",
+            "gapMilliseconds": 392.0633,
+            "gc0": 17,
+            "gc1": 17,
+            "gc2": 17,
+            "cpuMilliseconds": 765.625,
+            "workers": 2047,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 45,
+          "longestClrPause": {
+            "beginQpc": 625383703970,
+            "endQpc": 625383755536,
+            "milliseconds": 5.1566,
+            "reason": "SuspendForGC",
+            "clrInstance": "7",
+            "events": [
+              {
+                "qpc": 625383703970,
+                "pid": 26456,
+                "tid": 15576,
+                "cpu": 8,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "0",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 625383704035,
+                "pid": 26456,
+                "tid": 15576,
+                "cpu": 8,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 625383704196,
+                "pid": 26456,
+                "tid": 15576,
+                "cpu": 8,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "1",
+                  "Reason": "AllocLarge",
+                  "Depth": "2",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "7",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 625383755335,
+                "pid": 26456,
+                "tid": 15576,
+                "cpu": 1,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "5962948",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 625383755367,
+                "pid": 26456,
+                "tid": 15576,
+                "cpu": 1,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "1",
+                  "Depth": "2",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 625383755389,
+                "pid": 26456,
+                "tid": 15576,
+                "cpu": 1,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 625383755536,
+                "pid": 26456,
+                "tid": 15576,
+                "cpu": 1,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              }
+            ],
+            "heapThreads": [],
+            "joinEvents": 0,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0065,
+              "suspendedToGCStart": 0.0161,
+              "gcStartToStop": 5.1171,
+              "stopToRestart": 0.0169
+            },
+            "collection": {
+              "Count": "1",
+              "Reason": "AllocLarge",
+              "Depth": "2",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "7",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "5962948",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 625803114995,
+            "inQpc": 625803617425,
+            "readyQpc": 625803570605,
+            "milliseconds": 50.243,
+            "waitReason": "UserRequest",
+            "state": "Wait",
+            "waitMilliseconds": 45.561,
+            "readyMilliseconds": 4.682
+          }
+        },
+        {
+          "name": "Server",
+          "pid": 31108,
+          "processStartQpc": 625362257593,
+          "processStopQpc": 626063637830,
+          "mainTidFromClrStart": 26068,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 31108,
+            "qpc": 625498569872,
+            "utc": "2026-11-21T08:59:58.0073195Z",
+            "gapMilliseconds": 1238.7916,
+            "gc0": 1,
+            "gc1": 0,
+            "gc2": 0,
+            "cpuMilliseconds": 1796.875,
+            "workers": 32764,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 5,
+          "longestClrPause": {
+            "beginQpc": 625486186991,
+            "endQpc": 625497448264,
+            "milliseconds": 1126.1273,
+            "reason": "SuspendForGC",
+            "clrInstance": "6",
+            "events": [
+              {
+                "qpc": 625486186991,
+                "pid": 31108,
+                "tid": 42116,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 625486187071,
+                "pid": 31108,
+                "tid": 42116,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 625492671857,
+                "pid": 31108,
+                "tid": 45956,
+                "cpu": 13,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "1",
+                  "Reason": "AllocSmall",
+                  "Depth": "0",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "6",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 625497447604,
+                "pid": 31108,
+                "tid": 31140,
+                "cpu": 11,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "10485760",
+                  "NumHeaps": "16",
+                  "CondemnedGeneration": "0",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocSmall",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                  "ClrInstanceID": "6",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "0",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 625497447796,
+                "pid": 31108,
+                "tid": 42116,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "1",
+                  "Depth": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 625497447836,
+                "pid": 31108,
+                "tid": 42116,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 625497448264,
+                "pid": 31108,
+                "tid": 42116,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              }
+            ],
+            "heapThreads": [
+              1868,
+              2332,
+              14864,
+              14972,
+              15036,
+              28768,
+              31140,
+              31236,
+              38468,
+              42116,
+              42420,
+              42532,
+              44456,
+              45044,
+              45628,
+              45956
+            ],
+            "joinEvents": 440,
+            "phasesMilliseconds": {
+              "suspendEE": 0.008,
+              "suspendedToGCStart": 648.4786,
+              "gcStartToStop": 477.5939,
+              "stopToRestart": 0.0468
+            },
+            "collection": {
+              "Count": "1",
+              "Reason": "AllocSmall",
+              "Depth": "0",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "6",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 626002443757,
+            "inQpc": 626002667914,
+            "readyQpc": 626002584717,
+            "milliseconds": 22.4157,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 14.096,
+            "readyMilliseconds": 8.3197
+          }
+        }
+      ],
+      "eventsLost": 0,
+      "withBlockingStacks": 41284,
+      "contextSwitchRecords": 41373,
+      "longestRequest": {
+        "correlationId": "a399e045882c4223947925a7aabd8385",
+        "operation": "Observe",
+        "terminal": "client-end",
+        "result": "Ok",
+        "milliseconds": 1284.6217,
+        "proxyReadToClientEndMilliseconds": 0.8653,
+        "stagesQpc": {
+          "client-begin": 625525506199,
+          "client-write-begin": 625525507519,
+          "client-write-end": 625525509259,
+          "client-response-begin": 625525509276,
+          "client-response-headers": 625538349974,
+          "client-end": 625538352416,
+          "proxy-received": 625525509784,
+          "proxy-forward-begin": 625525511158,
+          "gateway-received": 625525512867,
+          "gateway-queued": 625525515283,
+          "gateway-execute-begin": 625538329854,
+          "gateway-execute-end": 625538339558,
+          "gateway-send-begin": 625538340278,
+          "gateway-send-end": 625538343018,
+          "proxy-forward-end": 625538343763
+        },
+        "overlappingClrPauses": {
+          "BotService": [],
+          "Server": []
+        }
+      },
+      "longestRequestQueueEvidence": {
+        "queueMilliseconds": 1281.4571,
+        "serverMainTid": 26068,
+        "offCpuWindowsAtLeast50Ms": [
+          {
+            "outQpc": 625525204695,
+            "inQpc": 625529135174,
+            "readyQpc": 625529134801,
+            "milliseconds": 393.0479,
+            "waitReason": "Executive",
+            "state": "Wait",
+            "waitMilliseconds": 393.0106,
+            "readyMilliseconds": 0.0373,
+            "blockingStack": [
+              {
+                "address": "0xfffff805b4f4a323",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4adb4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4bc64",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50198bd",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50193f6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c1d39",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c16c6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4e989c4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f203ce",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f1e2fe",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489db7a2",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548bd5512",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489c60d6",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489c5135",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efc0b4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698bddd",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698a8b9",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508849",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054850ecbe",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805484dabae",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a3c4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a46d",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508d3b",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508b67",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805484dcdb7",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698b713",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698ae00",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698caba",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698c73f",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efc0b4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efba36",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f6f07b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f6df05",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4edff54",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c8b5b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0x7ffaf88ad1d0",
+                "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffa9baede9c",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-7ftawqbu\\bin\\server.exe",
+                "method": "GameplayTests.CombatLoad()"
+              },
+              {
+                "address": "0x7ffa9b2f3b97",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-7ftawqbu\\bin\\server.exe",
+                "method": "GameplayTests.Main(class System.String[])"
+              },
+              {
+                "address": "0x7ffafaaa1b63",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa95e34b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa91682a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bd240",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bcf42",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bccd9",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa3440b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34365",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34294",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafb89d59a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\mscoreei.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafef5785b",
+                "module": "c:\\windows\\system32\\mscoree.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb214edda7",
+                "module": "c:\\windows\\system32\\kernel32.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb22299c6c",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              }
+            ],
+            "synchronousPagingReads": [
+              {
+                "qpc": 625529134777,
+                "pid": 31108,
+                "tid": 26068,
+                "cpu": 6,
+                "provider": "Windows Kernel",
+                "name": "DiskIO/Read",
+                "payload": {
+                  "DiskNumber": "0",
+                  "IrpFlags": "Nocache, MountCompletion, SynchronousPagingIO, Read",
+                  "Priority": "Normal",
+                  "TransferSize": "24576",
+                  "ByteOffset": "295048556544",
+                  "Irp": "18446713850760744976",
+                  "ElapsedTimeMSec": "393.0259",
+                  "DiskServiceTimeMSec": "393.0259",
+                  "FileKey": "18446631953835511088",
+                  "FileName": ""
+                }
+              }
+            ],
+            "hardFaults": [
+              {
+                "event": {
+                  "qpc": 625529136286,
+                  "pid": 31108,
+                  "tid": 26068,
+                  "cpu": 0,
+                  "provider": "Windows Kernel",
+                  "name": "Memory/HardFault",
+                  "payload": {
+                    "ElapsedTimeMSec": "393.2026",
+                    "ReadOffset": "14857728",
+                    "VirtualAddress": "140715888398800",
+                    "FileKey": "18446631953838864144",
+                    "ByteCount": "32768",
+                    "FileName": ""
+                  }
+                },
+                "mappedImage": {
+                  "qpc": 625362880118,
+                  "pid": 31108,
+                  "tid": 26068,
+                  "cpu": 10,
+                  "provider": "Windows Kernel",
+                  "name": "Image/Load",
+                  "payload": {
+                    "ImageBase": "140715873533952",
+                    "ImageSize": "23449600",
+                    "ImageChecksum": "23511438",
+                    "TimeDateStamp": "1794614597",
+                    "DefaultBase": "140715873533952",
+                    "BuildTime": "2026/11/14 8:03:17",
+                    "FileName": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "outQpc": 625529139139,
+            "inQpc": 625532885105,
+            "readyQpc": 625532884578,
+            "milliseconds": 374.5966,
+            "waitReason": "Executive",
+            "state": "Wait",
+            "waitMilliseconds": 374.5439,
+            "readyMilliseconds": 0.0527,
+            "blockingStack": [
+              {
+                "address": "0xfffff805b4f4a323",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4adb4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4bc64",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50198bd",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50193f6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c1d39",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c16c6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4e989c4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f203ce",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f1e2fe",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489db7a2",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548bd5512",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489c60d6",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489c5135",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efc0b4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698bddd",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698a8b9",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508849",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054850ecbe",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805484dabae",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a3c4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a46d",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508d3b",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508b67",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805484dcdb7",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698b713",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698ae00",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698caba",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698c73f",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efc0b4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efba36",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f6f07b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f6df05",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4edff54",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c8b5b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb22336a64",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb222a31a4",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb1f3dccc1",
+                "module": "c:\\windows\\system32\\kernelbase.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa64000",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa92f020",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa92eebe",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffaf802ea5b",
+                "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffa9baee005",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-7ftawqbu\\bin\\server.exe",
+                "method": "GameplayTests.CombatLoad()"
+              },
+              {
+                "address": "0x7ffa9b2f3b97",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-7ftawqbu\\bin\\server.exe",
+                "method": "GameplayTests.Main(class System.String[])"
+              },
+              {
+                "address": "0x7ffafaaa1b63",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa95e34b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa91682a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bd240",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bcf42",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bccd9",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa3440b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34365",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34294",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafb89d59a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\mscoreei.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafef5785b",
+                "module": "c:\\windows\\system32\\mscoree.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb214edda7",
+                "module": "c:\\windows\\system32\\kernel32.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb22299c6c",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              }
+            ],
+            "synchronousPagingReads": [
+              {
+                "qpc": 625532884534,
+                "pid": 31108,
+                "tid": 26068,
+                "cpu": 0,
+                "provider": "Windows Kernel",
+                "name": "DiskIO/Read",
+                "payload": {
+                  "DiskNumber": "0",
+                  "IrpFlags": "Nocache, MountCompletion, SynchronousPagingIO, Read",
+                  "Priority": "Normal",
+                  "TransferSize": "28672",
+                  "ByteOffset": "295016841216",
+                  "Irp": "18446713851150884880",
+                  "ElapsedTimeMSec": "374.5594",
+                  "DiskServiceTimeMSec": "374.5594",
+                  "FileKey": "18446631953835511088",
+                  "FileName": ""
+                }
+              }
+            ],
+            "hardFaults": [
+              {
+                "event": {
+                  "qpc": 625532886313,
+                  "pid": 31108,
+                  "tid": 26068,
+                  "cpu": 11,
+                  "provider": "Windows Kernel",
+                  "name": "Memory/HardFault",
+                  "payload": {
+                    "ElapsedTimeMSec": "374.8234",
+                    "ReadOffset": "17171968",
+                    "VirtualAddress": "140715890735584",
+                    "FileKey": "18446631953838864144",
+                    "ByteCount": "32768",
+                    "FileName": ""
+                  }
+                },
+                "mappedImage": {
+                  "qpc": 625362880118,
+                  "pid": 31108,
+                  "tid": 26068,
+                  "cpu": 10,
+                  "provider": "Windows Kernel",
+                  "name": "Image/Load",
+                  "payload": {
+                    "ImageBase": "140715873533952",
+                    "ImageSize": "23449600",
+                    "ImageChecksum": "23511438",
+                    "TimeDateStamp": "1794614597",
+                    "DefaultBase": "140715873533952",
+                    "BuildTime": "2026/11/14 8:03:17",
+                    "FileName": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "outQpc": 625532887043,
+            "inQpc": 625538090717,
+            "readyQpc": 625538090640,
+            "milliseconds": 520.3674,
+            "waitReason": "Executive",
+            "state": "Wait",
+            "waitMilliseconds": 520.3597,
+            "readyMilliseconds": 0.0077,
+            "blockingStack": [
+              {
+                "address": "0xfffff805b4f4a323",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4adb4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4bc64",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50198bd",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50193f6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c1d39",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c16c6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4e989c4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f203ce",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f1e2fe",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489db7a2",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548bd5512",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489c60d6",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805489c5135",
+                "module": "c:\\windows\\system32\\drivers\\ntfs.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efc0b4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698bddd",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698a8b9",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508849",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054850ecbe",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805484dabae",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a3c4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a46d",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508d3b",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80548508b67",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805484dcdb7",
+                "module": "c:\\windows\\system32\\drivers\\wof.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698b713",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698ae00",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698caba",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff8054698c73f",
+                "module": "c:\\windows\\system32\\drivers\\fltmgr.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efc0b4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4efba36",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f6f07b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f6df05",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4edff54",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c8b5b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f47bc3",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f46117",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a514",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b5050ecf",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52ba4de",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52ba49b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a99a",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a0a8",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4a323",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4b055",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4b8d2",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4e7afc5",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52be03b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4ede433",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4edfd4a",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c8b5b",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb22336a64",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb222a31a4",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb1f3dccc1",
+                "module": "c:\\windows\\system32\\kernelbase.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa64000",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa92f020",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa92eebe",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffaf802ea5b",
+                "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffa9baee005",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-7ftawqbu\\bin\\server.exe",
+                "method": "GameplayTests.CombatLoad()"
+              },
+              {
+                "address": "0x7ffa9b2f3b97",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-7ftawqbu\\bin\\server.exe",
+                "method": "GameplayTests.Main(class System.String[])"
+              },
+              {
+                "address": "0x7ffafaaa1b63",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa95e34b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa91682a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bd240",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bcf42",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bccd9",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa3440b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34365",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34294",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafb89d59a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\mscoreei.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafef5785b",
+                "module": "c:\\windows\\system32\\mscoree.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb214edda7",
+                "module": "c:\\windows\\system32\\kernel32.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb22299c6c",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              }
+            ],
+            "synchronousPagingReads": [
+              {
+                "qpc": 625538090599,
+                "pid": 31108,
+                "tid": 26068,
+                "cpu": 11,
+                "provider": "Windows Kernel",
+                "name": "DiskIO/Read",
+                "payload": {
+                  "DiskNumber": "0",
+                  "IrpFlags": "Nocache, MountCompletion, SynchronousPagingIO, Read",
+                  "Priority": "Normal",
+                  "TransferSize": "12288",
+                  "ByteOffset": "266610667520",
+                  "Irp": "18446713851114180624",
+                  "ElapsedTimeMSec": "520.3669",
+                  "DiskServiceTimeMSec": "520.3669",
+                  "FileKey": "18446631954028461360",
+                  "FileName": ""
+                }
+              }
+            ],
+            "hardFaults": [
+              {
+                "event": {
+                  "qpc": 625538091527,
+                  "pid": 31108,
+                  "tid": 26068,
+                  "cpu": 8,
+                  "provider": "Windows Kernel",
+                  "name": "Memory/HardFault",
+                  "payload": {
+                    "ElapsedTimeMSec": "520.4881",
+                    "ReadOffset": "8693248",
+                    "VirtualAddress": "140712215499196",
+                    "FileKey": "18446631955060744576",
+                    "ByteCount": "8192",
+                    "FileName": ""
+                  }
+                },
+                "mappedImage": {
+                  "qpc": 625363165742,
+                  "pid": 31108,
+                  "tid": 26068,
+                  "cpu": 9,
+                  "provider": "Windows Kernel",
+                  "name": "Image/Load",
+                  "payload": {
+                    "ImageBase": "140712206794752",
+                    "ImageSize": "10956800",
+                    "ImageChecksum": "0",
+                    "TimeDateStamp": "1791495890",
+                    "DefaultBase": "140712206794752",
+                    "BuildTime": "2026/10/9 5:44:50",
+                    "FileName": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System.Core\\399f3241d6b413d47aa5f4584f06fbc5\\System.Core.ni.dll"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "clientErrors": [],
+      "requestsWithoutTerminal": []
+    },
+    {
+      "id": "combat-01-2",
+      "passed": true,
+      "wallSeconds": 64.753,
+      "assertions": 25,
+      "metrics": {
+        "status": "passed",
+        "failure": null,
+        "failureArtifact": null,
+        "httpMetricsScope": "whole control session including startup and cleanup",
+        "roles": 1,
+        "requestedSeconds": 60,
+        "mode": "synthetic-sustained-ordinary-combat",
+        "serverGC": true,
+        "durationMilliseconds": 60000,
+        "includingCleanupMilliseconds": 63409,
+        "spawned": 13,
+        "kills": 12,
+        "lastHalfKills": 7,
+        "perRole": [
+          {
+            "CharacterId": 5,
+            "Kills": 12,
+            "PickedUp": 13,
+            "PickupActions": 12,
+            "LastPickupActionMilliseconds": 53785,
+            "InventoryCount": 13,
+            "LastKillMilliseconds": 53691,
+            "LastPickupMilliseconds": 53785
+          }
+        ],
+        "killWindows": [
+          2,
+          3,
+          4,
+          3
+        ],
+        "requests": 1097,
+        "responseBytes": 1199065,
+        "maxResponseBytes": 2782,
+        "p95RoundTripMilliseconds": 17.5973,
+        "p95PlayerMonsterGatewaySliceMilliseconds": 1.0784,
+        "maxPlayerMonsterGatewaySliceMilliseconds": 57.3384,
+        "hostCpuMilliseconds": 5984.375,
+        "botCpuMilliseconds": 1640.625,
+        "hostWorkingSet": 228265984,
+        "botWorkingSet": 34521088,
+        "gen0Collections": 4,
+        "gen1Collections": 1,
+        "gen2Collections": 0,
+        "checkpointMilliseconds": 5.282,
+        "cleanExit": true,
+        "cleanRoles": true,
+        "limitations": "24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."
+      },
+      "trace": {
+        "sha256": "701f079848666a785c78605d4c4c9fa223a9bfafa72474bee56d4a9186c9f1c3",
+        "bytes": 330629120
+      },
+      "processes": [
+        {
+          "name": "Server",
+          "pid": 18212,
+          "processStartQpc": 626120123881,
+          "processStopQpc": 626767403000,
+          "mainTidFromClrStart": 5260,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 18212,
+            "qpc": 626477494171,
+            "utc": "2026-11-21T09:01:35.8998117Z",
+            "gapMilliseconds": 111.2394,
+            "gc0": 2,
+            "gc1": 1,
+            "gc2": 0,
+            "cpuMilliseconds": 4109.375,
+            "workers": 32764,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 6,
+          "longestClrPause": {
+            "beginQpc": 626244012795,
+            "endQpc": 626244182282,
+            "milliseconds": 16.9487,
+            "reason": "SuspendForGC",
+            "clrInstance": "6",
+            "events": [
+              {
+                "qpc": 626244012795,
+                "pid": 18212,
+                "tid": 45848,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626244012839,
+                "pid": 18212,
+                "tid": 45848,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626244023324,
+                "pid": 18212,
+                "tid": 23588,
+                "cpu": 11,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "1",
+                  "Reason": "AllocSmall",
+                  "Depth": "0",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "6",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 626244181636,
+                "pid": 18212,
+                "tid": 19576,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "10485760",
+                  "NumHeaps": "16",
+                  "CondemnedGeneration": "0",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocSmall",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                  "ClrInstanceID": "6",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "0",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 626244181833,
+                "pid": 18212,
+                "tid": 45848,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "1",
+                  "Depth": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626244181876,
+                "pid": 18212,
+                "tid": 45848,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626244182282,
+                "pid": 18212,
+                "tid": 45848,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              }
+            ],
+            "heapThreads": [
+              19576,
+              22180,
+              23588,
+              23980,
+              24952,
+              25560,
+              27760,
+              29244,
+              30972,
+              31292,
+              31604,
+              32032,
+              34036,
+              45308,
+              45476,
+              45848
+            ],
+            "joinEvents": 448,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0044,
+              "suspendedToGCStart": 1.0485,
+              "gcStartToStop": 15.8509,
+              "stopToRestart": 0.0449
+            },
+            "collection": {
+              "Count": "1",
+              "Reason": "AllocSmall",
+              "Depth": "0",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "6",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 626205640366,
+            "inQpc": 626205839306,
+            "readyQpc": 626205797259,
+            "milliseconds": 19.894,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 15.6893,
+            "readyMilliseconds": 4.2047
+          }
+        },
+        {
+          "name": "BotService",
+          "pid": 43876,
+          "processStartQpc": 626127405740,
+          "processStopQpc": 626733817960,
+          "mainTidFromClrStart": 30648,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 43876,
+            "qpc": 626130821017,
+            "utc": "2026-11-21T09:01:01.2324841Z",
+            "gapMilliseconds": 113.8014,
+            "gc0": 0,
+            "gc1": 0,
+            "gc2": 0,
+            "cpuMilliseconds": 265.625,
+            "workers": 2047,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 46,
+          "longestClrPause": {
+            "beginQpc": 626423717228,
+            "endQpc": 626423768191,
+            "milliseconds": 5.0963,
+            "reason": "SuspendForGC",
+            "clrInstance": "7",
+            "events": [
+              {
+                "qpc": 626423717228,
+                "pid": 43876,
+                "tid": 30648,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "21",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626423717482,
+                "pid": 43876,
+                "tid": 30648,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626423717849,
+                "pid": 43876,
+                "tid": 30648,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "22",
+                  "Reason": "AllocLarge",
+                  "Depth": "2",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "7",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 626423767864,
+                "pid": 43876,
+                "tid": 30648,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "5242892",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 626423767999,
+                "pid": 43876,
+                "tid": 30648,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "22",
+                  "Depth": "2",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626423768090,
+                "pid": 43876,
+                "tid": 30648,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626423768191,
+                "pid": 43876,
+                "tid": 30648,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              }
+            ],
+            "heapThreads": [],
+            "joinEvents": 0,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0254,
+              "suspendedToGCStart": 0.0367,
+              "gcStartToStop": 5.015,
+              "stopToRestart": 0.0192
+            },
+            "collection": {
+              "Count": "22",
+              "Reason": "AllocLarge",
+              "Depth": "2",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "7",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "5242892",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 626466865654,
+            "inQpc": 626467413837,
+            "readyQpc": 626467325966,
+            "milliseconds": 54.8183,
+            "waitReason": "UserRequest",
+            "state": "Wait",
+            "waitMilliseconds": 46.0312,
+            "readyMilliseconds": 8.7871
+          }
+        }
+      ],
+      "eventsLost": 0,
+      "withBlockingStacks": 40818,
+      "contextSwitchRecords": 40906,
+      "longestRequest": {
+        "correlationId": "4c77b592809c4bf18f43608a73ead017",
+        "operation": "Command",
+        "terminal": "client-end",
+        "result": "Ok",
+        "milliseconds": 367.7004,
+        "proxyReadToClientEndMilliseconds": 0.8312,
+        "stagesQpc": {
+          "proxy-received": 626134029018,
+          "proxy-forward-begin": 626134064425,
+          "gateway-received": 626134067596,
+          "gateway-queued": 626134072530,
+          "gateway-execute-begin": 626137168980,
+          "gateway-execute-end": 626137683720,
+          "gateway-send-begin": 626137684325,
+          "gateway-send-end": 626137688467,
+          "proxy-forward-end": 626137689123,
+          "client-begin": 626134020431,
+          "client-write-begin": 626134025851,
+          "client-write-end": 626134031142,
+          "client-response-begin": 626134031203,
+          "client-response-headers": 626137694287,
+          "client-end": 626137697435
+        },
+        "overlappingClrPauses": {
+          "Server": [],
+          "BotService": []
+        }
+      },
+      "longestRequestQueueEvidence": {
+        "queueMilliseconds": 309.645,
+        "serverMainTid": 5260,
+        "offCpuWindowsAtLeast50Ms": [
+          {
+            "outQpc": 626133900278,
+            "inQpc": 626136978655,
+            "readyQpc": 626136978531,
+            "milliseconds": 307.8377,
+            "waitReason": "Executive",
+            "state": "Wait",
+            "waitMilliseconds": 307.8253,
+            "readyMilliseconds": 0.0124,
+            "blockingStack": [
+              {
+                "address": "0xfffff805b4f4a323",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4adb4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f4bc64",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50198bd",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b50193f6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c1d39",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52c16c6",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4e989c4",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f203ce",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b4f1e2fe",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b561aa34",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80549c5879a",
+                "module": "c:\\windows\\system32\\drivers\\sysdiag.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80549c59a18",
+                "module": "c:\\windows\\system32\\drivers\\sysdiag.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80549c59146",
+                "module": "c:\\windows\\system32\\drivers\\sysdiag.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80549c750e3",
+                "module": "c:\\windows\\system32\\drivers\\sysdiag.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80549c7582f",
+                "module": "c:\\windows\\system32\\drivers\\sysdiag.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff80549c88c93",
+                "module": "c:\\windows\\system32\\drivers\\sysdiag.sys",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b55b243e",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b55b2263",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b5587a73",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b55874a7",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0xfffff805b52cd025",
+                "module": "c:\\windows\\system32\\ntoskrnl.exe",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb22336a64",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb222a31a4",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb1f3dccc1",
+                "module": "c:\\windows\\system32\\kernelbase.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa64000",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa92f020",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa92eebe",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffaf802ea5b",
+                "module": "c:\\windows\\assembly\\nativeimages_v4.0.30319_64\\mscorlib\\f39de26cc4a4f3f875c6d79403e2cf97\\mscorlib.ni.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffa9bade005",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-invc5rlc\\bin\\server.exe",
+                "method": "GameplayTests.CombatLoad()"
+              },
+              {
+                "address": "0x7ffa9b2e3b97",
+                "module": "c:\\users\\shuai\\appdata\\local\\temp\\zirconbotgameplaytests-invc5rlc\\bin\\server.exe",
+                "method": "GameplayTests.Main(class System.String[])"
+              },
+              {
+                "address": "0x7ffafaaa1b63",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa95e34b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa91682a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bd240",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bcf42",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafa9bccd9",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa3440b",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34365",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafaa34294",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\clr.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafb89d59a",
+                "module": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\mscoreei.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffafef5785b",
+                "module": "c:\\windows\\system32\\mscoree.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb214edda7",
+                "module": "c:\\windows\\system32\\kernel32.dll",
+                "method": ""
+              },
+              {
+                "address": "0x7ffb22299c6c",
+                "module": "c:\\windows\\system32\\ntdll.dll",
+                "method": ""
+              }
+            ],
+            "synchronousPagingReads": [],
+            "hardFaults": []
+          }
+        ]
+      },
+      "clientErrors": [],
+      "requestsWithoutTerminal": []
+    },
+    {
+      "id": "combat-01-3",
+      "passed": true,
+      "wallSeconds": 70.786,
+      "assertions": 25,
+      "metrics": {
+        "status": "passed",
+        "failure": null,
+        "failureArtifact": null,
+        "httpMetricsScope": "whole control session including startup and cleanup",
+        "roles": 1,
+        "requestedSeconds": 60,
+        "mode": "synthetic-sustained-ordinary-combat",
+        "serverGC": true,
+        "durationMilliseconds": 60008,
+        "includingCleanupMilliseconds": 69733,
+        "spawned": 16,
+        "kills": 15,
+        "lastHalfKills": 8,
+        "perRole": [
+          {
+            "CharacterId": 5,
+            "Kills": 15,
+            "PickedUp": 17,
+            "PickupActions": 15,
+            "LastPickupActionMilliseconds": 55647,
+            "InventoryCount": 17,
+            "LastKillMilliseconds": 55568,
+            "LastPickupMilliseconds": 55646
+          }
+        ],
+        "killWindows": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "requests": 1126,
+        "responseBytes": 1212260,
+        "maxResponseBytes": 2782,
+        "p95RoundTripMilliseconds": 17.5382,
+        "p95PlayerMonsterGatewaySliceMilliseconds": 1.0598,
+        "maxPlayerMonsterGatewaySliceMilliseconds": 29.630300000000002,
+        "hostCpuMilliseconds": 5296.875,
+        "botCpuMilliseconds": 1500,
+        "hostWorkingSet": 230952960,
+        "botWorkingSet": 34586624,
+        "gen0Collections": 4,
+        "gen1Collections": 1,
+        "gen2Collections": 0,
+        "checkpointMilliseconds": 5.8395,
+        "cleanExit": true,
+        "cleanRoles": true,
+        "limitations": "24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."
+      },
+      "trace": {
+        "sha256": "42c7adc307e8acf767d93f623f69d7dce006aaf75af34f1e8b6c448dae5390c7",
+        "bytes": 354091008
+      },
+      "processes": [
+        {
+          "name": "BotService",
+          "pid": 11984,
+          "processStartQpc": 626823749635,
+          "processStopQpc": 627429611170,
+          "mainTidFromClrStart": 44488,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 11984,
+            "qpc": 627163471881,
+            "utc": "2026-11-21T09:02:44.4975264Z",
+            "gapMilliseconds": 110.9095,
+            "gc0": 26,
+            "gc1": 26,
+            "gc2": 26,
+            "cpuMilliseconds": 1125,
+            "workers": 2047,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 47,
+          "longestClrPause": {
+            "beginQpc": 626941817132,
+            "endQpc": 626941868767,
+            "milliseconds": 5.1635,
+            "reason": "SuspendForGC",
+            "clrInstance": "7",
+            "events": [
+              {
+                "qpc": 626941817132,
+                "pid": 11984,
+                "tid": 44488,
+                "cpu": 10,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "8",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626941817433,
+                "pid": 11984,
+                "tid": 44488,
+                "cpu": 10,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626941817861,
+                "pid": 11984,
+                "tid": 44488,
+                "cpu": 10,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "9",
+                  "Reason": "AllocLarge",
+                  "Depth": "2",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "7",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 626941868378,
+                "pid": 11984,
+                "tid": 44488,
+                "cpu": 10,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "5255404",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 626941868542,
+                "pid": 11984,
+                "tid": 44488,
+                "cpu": 10,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "9",
+                  "Depth": "2",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626941868656,
+                "pid": 11984,
+                "tid": 44488,
+                "cpu": 10,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 626941868767,
+                "pid": 11984,
+                "tid": 44488,
+                "cpu": 10,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              }
+            ],
+            "heapThreads": [],
+            "joinEvents": 0,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0301,
+              "suspendedToGCStart": 0.0428,
+              "gcStartToStop": 5.0681,
+              "stopToRestart": 0.0225
+            },
+            "collection": {
+              "Count": "9",
+              "Reason": "AllocLarge",
+              "Depth": "2",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "7",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "5255404",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 627378332316,
+            "inQpc": 627378578756,
+            "readyQpc": 627378572078,
+            "milliseconds": 24.644,
+            "waitReason": "UserRequest",
+            "state": "Wait",
+            "waitMilliseconds": 23.9762,
+            "readyMilliseconds": 0.6678
+          }
+        },
+        {
+          "name": "Server",
+          "pid": 13168,
+          "processStartQpc": 626818444166,
+          "processStopQpc": 627526038147,
+          "mainTidFromClrStart": 45916,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 13168,
+            "qpc": 627521058443,
+            "utc": "2026-11-21T09:03:20.2561435Z",
+            "gapMilliseconds": 111.704,
+            "gc0": 5,
+            "gc1": 1,
+            "gc2": 0,
+            "cpuMilliseconds": 6390.625,
+            "workers": 32766,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 6,
+          "longestClrPause": {
+            "beginQpc": 626945518513,
+            "endQpc": 626945568644,
+            "milliseconds": 5.0131,
+            "reason": "SuspendForGC",
+            "clrInstance": "6",
+            "events": [
+              {
+                "qpc": 626945518513,
+                "pid": 13168,
+                "tid": 43620,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626945518571,
+                "pid": 13168,
+                "tid": 43620,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626945519806,
+                "pid": 13168,
+                "tid": 11300,
+                "cpu": 15,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "1",
+                  "Reason": "AllocSmall",
+                  "Depth": "0",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "6",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 626945568030,
+                "pid": 13168,
+                "tid": 43336,
+                "cpu": 9,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "10485760",
+                  "NumHeaps": "16",
+                  "CondemnedGeneration": "0",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocSmall",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                  "ClrInstanceID": "6",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "0",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 626945568211,
+                "pid": 13168,
+                "tid": 43620,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "1",
+                  "Depth": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626945568248,
+                "pid": 13168,
+                "tid": 43620,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 626945568644,
+                "pid": 13168,
+                "tid": 43620,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              }
+            ],
+            "heapThreads": [
+              7268,
+              7404,
+              7560,
+              11300,
+              13184,
+              19464,
+              23396,
+              32880,
+              35832,
+              37320,
+              37512,
+              40980,
+              42824,
+              43336,
+              43620,
+              45556
+            ],
+            "joinEvents": 454,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0058,
+              "suspendedToGCStart": 0.1235,
+              "gcStartToStop": 4.8405,
+              "stopToRestart": 0.0433
+            },
+            "collection": {
+              "Count": "1",
+              "Reason": "AllocSmall",
+              "Depth": "0",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "6",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 627378315754,
+            "inQpc": 627378507361,
+            "readyQpc": 627378455762,
+            "milliseconds": 19.1607,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 14.0008,
+            "readyMilliseconds": 5.1599
+          }
+        }
+      ],
+      "eventsLost": 0,
+      "withBlockingStacks": 40311,
+      "contextSwitchRecords": 40394,
+      "longestRequest": {
+        "correlationId": "098cb1bb2a2940688850a40cbf035864",
+        "operation": "Register",
+        "terminal": "client-end",
+        "result": "Ok",
+        "milliseconds": 118.0882,
+        "proxyReadToClientEndMilliseconds": 20.8894,
+        "stagesQpc": {
+          "client-begin": 626825053073,
+          "client-write-begin": 626825551062,
+          "client-write-end": 626825624059,
+          "client-response-begin": 626825624093,
+          "client-response-headers": 626826062323,
+          "client-end": 626826233955,
+          "proxy-received": 626825621141,
+          "proxy-forward-begin": 626825771620,
+          "gateway-received": 626825864525,
+          "gateway-queued": 626825885162,
+          "gateway-execute-begin": 626826007087,
+          "gateway-execute-end": 626826010507,
+          "gateway-send-begin": 626826015179,
+          "gateway-send-end": 626826023226,
+          "proxy-forward-end": 626826025061
+        },
+        "overlappingClrPauses": {
+          "BotService": [],
+          "Server": []
+        }
+      },
+      "longestRequestQueueEvidence": null,
+      "clientErrors": [],
+      "requestsWithoutTerminal": []
+    }
+  ]
+}

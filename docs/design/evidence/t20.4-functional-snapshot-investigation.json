@@ -1,0 +1,4275 @@
+{
+  "schemaVersion": 1,
+  "manifest": "docs/design/evidence/t20.4-functional-snapshots/20261117-220638-45e18cda/manifest.json",
+  "manifestDigest": {
+    "sha256": "ab6f209debfb0a79148528aee90997a6d157dd9bb31a18ce7a70a6c90d5bf46c",
+    "bytes": 273553
+  },
+  "analyzerDigest": {
+    "sha256": "a8b6dbeab5e5772515d22074525a18e10cc8133a59e9052feec5bec2a7d4aa1d",
+    "bytes": 8883
+  },
+  "calibration": {
+    "terminalStage": "live-complete",
+    "captures": [
+      {
+        "dump": "slow-01.dmp",
+        "trigger": {
+          "Sequence": -1,
+          "ChangedQpc": 4267768655901,
+          "Pid": 21132,
+          "ThreadId": 0,
+          "InsideTimingProbe": false,
+          "Label": "before-first-live"
+        },
+        "ageMilliseconds": 2008.0983,
+        "captureMilliseconds": 166.1468,
+        "beginQpc": 4267788829017,
+        "endQpc": 4267790490485,
+        "postCaptureLive": null,
+        "mainThread": null,
+        "allManagedThreads": [
+          {
+            "osThreadId": 44848,
+            "managedThreadId": 1,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890714212,
+                "StackPointer": 16771816,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[HelperMethodFrame]"
+              },
+              {
+                "InstructionPointer": 140707629370142,
+                "StackPointer": 16772064,
+                "kind": "ManagedMethod",
+                "method": "SnapshotCalibration.Run(System.String[])",
+                "display": "SnapshotCalibration.Run(System.String[])"
+              },
+              {
+                "InstructionPointer": 140707629369509,
+                "StackPointer": 16772160,
+                "kind": "ManagedMethod",
+                "method": "SnapshotCalibration.Main(System.String[])",
+                "display": "SnapshotCalibration.Main(System.String[])"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 16772728,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 57200,
+            "managedThreadId": 2,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 475068136,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          }
+        ]
+      },
+      {
+        "dump": "slow-02.dmp",
+        "trigger": {
+          "Sequence": 4,
+          "ChangedQpc": 4267828432679,
+          "Pid": 21132,
+          "ThreadId": 44848,
+          "InsideTimingProbe": false,
+          "Label": "calibration-lock-wait"
+        },
+        "ageMilliseconds": 2038.308,
+        "captureMilliseconds": 169.7733,
+        "beginQpc": 4267848823858,
+        "endQpc": 4267850521587,
+        "postCaptureLive": {
+          "Sequence": 4,
+          "ChangedQpc": 4267828432679,
+          "Pid": 21132,
+          "ThreadId": 44848,
+          "InsideTimingProbe": false,
+          "Label": "calibration-lock-wait"
+        },
+        "mainThread": {
+          "osThreadId": 44848,
+          "managedThreadId": 1,
+          "IsAlive": true,
+          "GCMode": 1,
+          "frames": [
+            {
+              "InstructionPointer": 140709890715444,
+              "StackPointer": 16771336,
+              "kind": "Runtime",
+              "method": null,
+              "display": "[GCFrame]"
+            },
+            {
+              "InstructionPointer": 140709890715444,
+              "StackPointer": 16771656,
+              "kind": "Runtime",
+              "method": null,
+              "display": "[GCFrame]"
+            },
+            {
+              "InstructionPointer": 140709890715444,
+              "StackPointer": 16771736,
+              "kind": "Runtime",
+              "method": null,
+              "display": "[HelperMethodFrame_1OBJ]"
+            },
+            {
+              "InstructionPointer": 140707629373777,
+              "StackPointer": 16771984,
+              "kind": "ManagedMethod",
+              "method": "SnapshotCalibration.WaitForCalibrationLock()",
+              "display": "SnapshotCalibration.WaitForCalibrationLock()"
+            },
+            {
+              "InstructionPointer": 140707629370313,
+              "StackPointer": 16772064,
+              "kind": "ManagedMethod",
+              "method": "SnapshotCalibration.Run(System.String[])",
+              "display": "SnapshotCalibration.Run(System.String[])"
+            },
+            {
+              "InstructionPointer": 140707629369509,
+              "StackPointer": 16772160,
+              "kind": "ManagedMethod",
+              "method": "SnapshotCalibration.Main(System.String[])",
+              "display": "SnapshotCalibration.Main(System.String[])"
+            },
+            {
+              "InstructionPointer": 140709231401827,
+              "StackPointer": 16772728,
+              "kind": "Runtime",
+              "method": null,
+              "display": "[GCFrame]"
+            }
+          ],
+          "error": null
+        },
+        "allManagedThreads": [
+          {
+            "osThreadId": 44848,
+            "managedThreadId": 1,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 16771336,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              },
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 16771656,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              },
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 16771736,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[HelperMethodFrame_1OBJ]"
+              },
+              {
+                "InstructionPointer": 140707629373777,
+                "StackPointer": 16771984,
+                "kind": "ManagedMethod",
+                "method": "SnapshotCalibration.WaitForCalibrationLock()",
+                "display": "SnapshotCalibration.WaitForCalibrationLock()"
+              },
+              {
+                "InstructionPointer": 140707629370313,
+                "StackPointer": 16772064,
+                "kind": "ManagedMethod",
+                "method": "SnapshotCalibration.Run(System.String[])",
+                "display": "SnapshotCalibration.Run(System.String[])"
+              },
+              {
+                "InstructionPointer": 140707629369509,
+                "StackPointer": 16772160,
+                "kind": "ManagedMethod",
+                "method": "SnapshotCalibration.Main(System.String[])",
+                "display": "SnapshotCalibration.Main(System.String[])"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 16772728,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 57200,
+            "managedThreadId": 2,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 475068136,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 38408,
+            "managedThreadId": 3,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890714212,
+                "StackPointer": 482668152,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[HelperMethodFrame]"
+              },
+              {
+                "InstructionPointer": 140707629373562,
+                "StackPointer": 482668400,
+                "kind": "ManagedMethod",
+                "method": "SnapshotCalibration.HoldCalibrationLock()",
+                "display": "SnapshotCalibration.HoldCalibrationLock()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 482668480,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 482668688,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657269,
+                "StackPointer": 482668736,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+              },
+              {
+                "InstructionPointer": 140709190895861,
+                "StackPointer": 482668816,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadHelper.ThreadStart()",
+                "display": "System.Threading.ThreadHelper.ThreadStart()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 482669360,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 482670232,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          }
+        ]
+      }
+    ],
+    "maximumObserverSampleGapMilliseconds": 235.4481
+  },
+  "run": {
+    "id": "01-full-functional-trace-1",
+    "exitCode": 0,
+    "wallMilliseconds": 62818.032999988645,
+    "reportedAssertions": 478,
+    "rawOkLines": 479,
+    "waitCount": 26,
+    "longestWait": {
+      "id": 24,
+      "label": "wait-long-24",
+      "description": "killed independent service loses lease and role is cleaned",
+      "beginQpc": 4268626854945,
+      "endQpc": 4268726095027,
+      "passed": true,
+      "thresholdMilliseconds": 16000,
+      "servicePid": 38488,
+      "milliseconds": 9924.0082
+    },
+    "historicalRestartWait": {
+      "id": 23,
+      "label": "wait-startup-23",
+      "description": "explicit run can restart stopped role",
+      "beginQpc": 4268605682914,
+      "endQpc": 4268626767756,
+      "passed": true,
+      "thresholdMilliseconds": 4000,
+      "servicePid": 38488,
+      "milliseconds": 2108.4842
+    },
+    "waits": [
+      {
+        "id": 1,
+        "label": "wait-startup-1",
+        "description": "independent gameplay process registers after server",
+        "beginQpc": 4268142283976,
+        "endQpc": 4268144150349,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 186.6373
+      },
+      {
+        "id": 2,
+        "label": "wait-long-2",
+        "description": "independent process activates B configuration",
+        "beginQpc": 4268144153933,
+        "endQpc": 4268165283986,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 2113.0053
+      },
+      {
+        "id": 3,
+        "label": "wait-startup-3",
+        "description": "explicit run retains startup intent across List and Acquire Busy then spawns B role over HTTP",
+        "beginQpc": 4268165284420,
+        "endQpc": 4268189402677,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 2411.8257
+      },
+      {
+        "id": 4,
+        "label": "wait-long-4",
+        "description": "independent process travels and kills actual wild monster",
+        "beginQpc": 4268189410739,
+        "endQpc": 4268254059434,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 6464.8695
+      },
+      {
+        "id": 5,
+        "label": "wait-long-5",
+        "description": "independent process picks ordinary combat drop",
+        "beginQpc": 4268254059601,
+        "endQpc": 4268254526396,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 46.6795
+      },
+      {
+        "id": 6,
+        "label": "wait-long-6",
+        "description": "low HP causes independent return to town",
+        "beginQpc": 4268254527948,
+        "endQpc": 4268321526222,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 6699.8274
+      },
+      {
+        "id": 7,
+        "label": "wait-long-7",
+        "description": "independent return sells real combat loot at NPC",
+        "beginQpc": 4268321526493,
+        "endQpc": 4268347273063,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 2574.657
+      },
+      {
+        "id": 8,
+        "label": "wait-long-8",
+        "description": "lost successful sale response reuses identical command ID",
+        "beginQpc": 4268347273211,
+        "endQpc": 4268367857080,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 2058.3869
+      },
+      {
+        "id": 9,
+        "label": "wait-long-9",
+        "description": "independent service reaches configured activity area for next hunt cycle",
+        "beginQpc": 4268367857301,
+        "endQpc": 4268380664206,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 1280.6905
+      },
+      {
+        "id": 10,
+        "label": "wait-long-10",
+        "description": "stop releases lease and performs ordinary offline cleanup",
+        "beginQpc": 4268380664555,
+        "endQpc": 4268402184364,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 2151.9809
+      },
+      {
+        "id": 11,
+        "label": "wait-startup-11",
+        "description": "pending explicit run waits on a busy binding query",
+        "beginQpc": 4268402186050,
+        "endQpc": 4268422489005,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 2030.2955
+      },
+      {
+        "id": 12,
+        "label": "wait-long-12",
+        "description": "pending run blocks configuration switching",
+        "beginQpc": 4268422489355,
+        "endQpc": 4268422966972,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 47.7617
+      },
+      {
+        "id": 13,
+        "label": "wait-startup-13",
+        "description": "stop cancels a pending explicit run",
+        "beginQpc": 4268422967289,
+        "endQpc": 4268423446246,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 47.8957
+      },
+      {
+        "id": 14,
+        "label": "wait-long-14",
+        "description": "second pending run reaches busy gateway",
+        "beginQpc": 4268435978451,
+        "endQpc": 4268443798926,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 782.0475
+      },
+      {
+        "id": 15,
+        "label": "wait-long-15",
+        "description": "stop-all clears pending explicit startup intent",
+        "beginQpc": 4268443799470,
+        "endQpc": 4268444273578,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 47.4108
+      },
+      {
+        "id": 16,
+        "label": "wait-startup-16",
+        "description": "explicit plan retries busy role startup without permanent suppression",
+        "beginQpc": 4268456793903,
+        "endQpc": 4268521729629,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 6493.5726
+      },
+      {
+        "id": 17,
+        "label": "wait-long-17",
+        "description": "armed plan blocks configuration switching even between role starts",
+        "beginQpc": 4268521730050,
+        "endQpc": 4268521731394,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 0.1344
+      },
+      {
+        "id": 18,
+        "label": "wait-long-18",
+        "description": "individual stop suppresses automatic plan restart",
+        "beginQpc": 4268521731508,
+        "endQpc": 4268522204544,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 47.3036
+      },
+      {
+        "id": 19,
+        "label": "wait-startup-19",
+        "description": "explicit plan reenable restarts reviewed role",
+        "beginQpc": 4268564840352,
+        "endQpc": 4268583713745,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 1887.3393
+      },
+      {
+        "id": 20,
+        "label": "wait-long-20",
+        "description": "plan-stop reduces target and releases role",
+        "beginQpc": 4268583714138,
+        "endQpc": 4268584181476,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 46.7338
+      },
+      {
+        "id": 21,
+        "label": "wait-startup-21",
+        "description": "plan can be explicitly enabled after offline cleanup",
+        "beginQpc": 4268584181872,
+        "endQpc": 4268605219425,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 2103.7553
+      },
+      {
+        "id": 22,
+        "label": "wait-long-22",
+        "description": "stop-all cancels gameplay and releases every controlled role",
+        "beginQpc": 4268605219832,
+        "endQpc": 4268605682574,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 46.2742
+      },
+      {
+        "id": 23,
+        "label": "wait-startup-23",
+        "description": "explicit run can restart stopped role",
+        "beginQpc": 4268605682914,
+        "endQpc": 4268626767756,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 38488,
+        "milliseconds": 2108.4842
+      },
+      {
+        "id": 24,
+        "label": "wait-long-24",
+        "description": "killed independent service loses lease and role is cleaned",
+        "beginQpc": 4268626854945,
+        "endQpc": 4268726095027,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 38488,
+        "milliseconds": 9924.0082
+      },
+      {
+        "id": 25,
+        "label": "wait-startup-25",
+        "description": "replacement service registers after old session expiry",
+        "beginQpc": 4268726176122,
+        "endQpc": 4268727660751,
+        "passed": true,
+        "thresholdMilliseconds": 4000,
+        "servicePid": 43632,
+        "milliseconds": 148.4629
+      },
+      {
+        "id": 26,
+        "label": "wait-long-26",
+        "description": "replacement service exits cleanly",
+        "beginQpc": 4268732326920,
+        "endQpc": 4268748083908,
+        "passed": true,
+        "thresholdMilliseconds": 16000,
+        "servicePid": 43632,
+        "milliseconds": 1575.6988
+      }
+    ],
+    "terminalStage": "target-exited",
+    "captures": [
+      {
+        "dump": "slow-01.dmp",
+        "trigger": {
+          "Sequence": 88,
+          "ChangedQpc": 4268456793904,
+          "Pid": 27592,
+          "ThreadId": 29768,
+          "InsideTimingProbe": false,
+          "Label": "wait-startup-16"
+        },
+        "ageMilliseconds": 4011.3396,
+        "captureMilliseconds": 2471.6334,
+        "beginQpc": 4268497002388,
+        "endQpc": 4268521718721,
+        "postCaptureLive": {
+          "Sequence": 88,
+          "ChangedQpc": 4268456793904,
+          "Pid": 27592,
+          "ThreadId": 29768,
+          "InsideTimingProbe": false,
+          "Label": "wait-startup-16"
+        },
+        "mainThread": {
+          "osThreadId": 29768,
+          "managedThreadId": 1,
+          "IsAlive": true,
+          "GCMode": 1,
+          "frames": [
+            {
+              "InstructionPointer": 140709890714212,
+              "StackPointer": 1054055848792,
+              "kind": "Runtime",
+              "method": "System.Threading.Thread.SleepInternal(Int32)",
+              "display": "[HelperMethodFrame] (System.Threading.Thread.SleepInternal)"
+            },
+            {
+              "InstructionPointer": 140709190888027,
+              "StackPointer": 1054055849040,
+              "kind": "ManagedMethod",
+              "method": "System.Threading.Thread.Sleep(Int32)",
+              "display": "System.Threading.Thread.Sleep(Int32)"
+            },
+            {
+              "InstructionPointer": 140707639330065,
+              "StackPointer": 1054055849088,
+              "kind": "ManagedMethod",
+              "method": "GameplayTests.Until(System.Action, System.Func`1<Boolean>, System.String, Service)",
+              "display": "GameplayTests.Until(System.Action, System.Func`1<Boolean>, System.String, Service)"
+            },
+            {
+              "InstructionPointer": 140707639309408,
+              "StackPointer": 1054055849808,
+              "kind": "ManagedMethod",
+              "method": "GameplayTests.Processes()",
+              "display": "GameplayTests.Processes()"
+            },
+            {
+              "InstructionPointer": 140707629390335,
+              "StackPointer": 1054055851648,
+              "kind": "ManagedMethod",
+              "method": "GameplayTests.Main(System.String[])",
+              "display": "GameplayTests.Main(System.String[])"
+            },
+            {
+              "InstructionPointer": 140707629370258,
+              "StackPointer": 1054055852144,
+              "kind": "ManagedMethod",
+              "method": "T204FunctionalEntry.Main(System.String[])",
+              "display": "T204FunctionalEntry.Main(System.String[])"
+            },
+            {
+              "InstructionPointer": 140709231401827,
+              "StackPointer": 1054055852904,
+              "kind": "Runtime",
+              "method": null,
+              "display": "[GCFrame]"
+            }
+          ],
+          "error": null
+        },
+        "allManagedThreads": [
+          {
+            "osThreadId": 29768,
+            "managedThreadId": 1,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890714212,
+                "StackPointer": 1054055848792,
+                "kind": "Runtime",
+                "method": "System.Threading.Thread.SleepInternal(Int32)",
+                "display": "[HelperMethodFrame] (System.Threading.Thread.SleepInternal)"
+              },
+              {
+                "InstructionPointer": 140709190888027,
+                "StackPointer": 1054055849040,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Thread.Sleep(Int32)",
+                "display": "System.Threading.Thread.Sleep(Int32)"
+              },
+              {
+                "InstructionPointer": 140707639330065,
+                "StackPointer": 1054055849088,
+                "kind": "ManagedMethod",
+                "method": "GameplayTests.Until(System.Action, System.Func`1<Boolean>, System.String, Service)",
+                "display": "GameplayTests.Until(System.Action, System.Func`1<Boolean>, System.String, Service)"
+              },
+              {
+                "InstructionPointer": 140707639309408,
+                "StackPointer": 1054055849808,
+                "kind": "ManagedMethod",
+                "method": "GameplayTests.Processes()",
+                "display": "GameplayTests.Processes()"
+              },
+              {
+                "InstructionPointer": 140707629390335,
+                "StackPointer": 1054055851648,
+                "kind": "ManagedMethod",
+                "method": "GameplayTests.Main(System.String[])",
+                "display": "GameplayTests.Main(System.String[])"
+              },
+              {
+                "InstructionPointer": 140707629370258,
+                "StackPointer": 1054055852144,
+                "kind": "ManagedMethod",
+                "method": "T204FunctionalEntry.Main(System.String[])",
+                "display": "T204FunctionalEntry.Main(System.String[])"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054055852904,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 23992,
+            "managedThreadId": 2,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 1054085216760,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 1924,
+            "managedThreadId": 3,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054106187048,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 22780,
+            "managedThreadId": 4,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054110639944,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140705441409991,
+                "StackPointer": 1054110639944,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140705441409991,
+                "StackPointer": 1054110639872,
+                "kind": "ManagedMethod",
+                "method": "DomainBoundILStubClass.IL_STUB_PInvoke(System.Runtime.InteropServices.CriticalHandle, UInt64, UInt32, HTTP_REQUEST*, UInt32, UInt32*, System.Threading.NativeOverlapped*)",
+                "display": "DomainBoundILStubClass.IL_STUB_PInvoke(System.Runtime.InteropServices.CriticalHandle, UInt64, UInt32, HTTP_REQUEST*, UInt32, UInt32*, System.Threading.NativeOverlapped*)"
+              },
+              {
+                "InstructionPointer": 140705441836671,
+                "StackPointer": 1054110640080,
+                "kind": "ManagedMethod",
+                "method": "System.Net.HttpListener.GetContext()",
+                "display": "System.Net.HttpListener.GetContext()"
+              },
+              {
+                "InstructionPointer": 140707639320265,
+                "StackPointer": 1054110640272,
+                "kind": "ManagedMethod",
+                "method": "GameplayTests+FaultProxy.Loop()",
+                "display": "GameplayTests+FaultProxy.Loop()"
+              },
+              {
+                "InstructionPointer": 140709191294359,
+                "StackPointer": 1054110642448,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.Execute()",
+                "display": "System.Threading.Tasks.Task.Execute()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054110642512,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054110642720,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709191295057,
+                "StackPointer": 1054110642768,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+              },
+              {
+                "InstructionPointer": 140709191292753,
+                "StackPointer": 1054110642944,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190814054,
+                "StackPointer": 1054110643008,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054110644168,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 41696,
+            "managedThreadId": 5,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712740,
+                "StackPointer": 1054114835640,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054114835640,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054114835584,
+                "kind": "ManagedMethod",
+                "method": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)",
+                "display": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)"
+              },
+              {
+                "InstructionPointer": 140709190660018,
+                "StackPointer": 1054114835808,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)",
+                "display": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)"
+              },
+              {
+                "InstructionPointer": 140709190659805,
+                "StackPointer": 1054114835904,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709190659511,
+                "StackPointer": 1054114836016,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.Read(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.Read(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709201919942,
+                "StackPointer": 1054114836112,
+                "kind": "ManagedMethod",
+                "method": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)",
+                "display": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)"
+              },
+              {
+                "InstructionPointer": 140709201906725,
+                "StackPointer": 1054114836160,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()",
+                "display": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()"
+              },
+              {
+                "InstructionPointer": 140709191294359,
+                "StackPointer": 1054114836208,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.Execute()",
+                "display": "System.Threading.Tasks.Task.Execute()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054114836272,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054114836480,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709191295057,
+                "StackPointer": 1054114836528,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+              },
+              {
+                "InstructionPointer": 140709191292753,
+                "StackPointer": 1054114836704,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190814054,
+                "StackPointer": 1054114836768,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054114837928,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 56156,
+            "managedThreadId": 6,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054119031672,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 16908,
+            "managedThreadId": 7,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054123227320,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 1472,
+            "managedThreadId": 8,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054127420872,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 6684,
+            "managedThreadId": 9,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054131614952,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 32600,
+            "managedThreadId": 10,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054135809384,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 20916,
+            "managedThreadId": 11,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054140003976,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 56440,
+            "managedThreadId": 12,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054144196408,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 28920,
+            "managedThreadId": 13,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054148392072,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 49872,
+            "managedThreadId": 14,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712740,
+                "StackPointer": 1054152583864,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054152583864,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054152583808,
+                "kind": "ManagedMethod",
+                "method": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)",
+                "display": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)"
+              },
+              {
+                "InstructionPointer": 140709190660018,
+                "StackPointer": 1054152584032,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)",
+                "display": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)"
+              },
+              {
+                "InstructionPointer": 140709190659805,
+                "StackPointer": 1054152584128,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709190659511,
+                "StackPointer": 1054152584240,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.Read(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.Read(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709201919942,
+                "StackPointer": 1054152584336,
+                "kind": "ManagedMethod",
+                "method": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)",
+                "display": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)"
+              },
+              {
+                "InstructionPointer": 140709201906725,
+                "StackPointer": 1054152584384,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()",
+                "display": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()"
+              },
+              {
+                "InstructionPointer": 140709191294359,
+                "StackPointer": 1054152584432,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.Execute()",
+                "display": "System.Threading.Tasks.Task.Execute()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054152584496,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054152584704,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709191295057,
+                "StackPointer": 1054152584752,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+              },
+              {
+                "InstructionPointer": 140709191292753,
+                "StackPointer": 1054152584928,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190814054,
+                "StackPointer": 1054152584992,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054152586152,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 45956,
+            "managedThreadId": 15,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054156779912,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 28760,
+            "managedThreadId": 16,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054160974680,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 51024,
+            "managedThreadId": 17,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054165168056,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 49088,
+            "managedThreadId": 18,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054169362024,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 23036,
+            "managedThreadId": 19,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890714212,
+                "StackPointer": 1054169626264,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 25688,
+            "managedThreadId": 20,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 1054173815976,
+                "kind": "Runtime",
+                "method": "System.Threading.WaitHandle.WaitOneNative(System.Runtime.InteropServices.SafeHandle, UInt32, Boolean, Boolean)",
+                "display": "[HelperMethodFrame_1OBJ] (System.Threading.WaitHandle.WaitOneNative)"
+              },
+              {
+                "InstructionPointer": 140709190752556,
+                "StackPointer": 1054173816272,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.WaitHandle.InternalWaitOne(System.Runtime.InteropServices.SafeHandle, Int64, Boolean, Boolean)",
+                "display": "System.Threading.WaitHandle.InternalWaitOne(System.Runtime.InteropServices.SafeHandle, Int64, Boolean, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190752511,
+                "StackPointer": 1054173816320,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.WaitHandle.WaitOne(Int32, Boolean)",
+                "display": "System.Threading.WaitHandle.WaitOne(Int32, Boolean)"
+              },
+              {
+                "InstructionPointer": 140707637870580,
+                "StackPointer": 1054173816384,
+                "kind": "ManagedMethod",
+                "method": "BotDiagnostics.BotRuntimeTrace.WriteLoop()",
+                "display": "BotDiagnostics.BotRuntimeTrace.WriteLoop()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054173817008,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054173817216,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657269,
+                "StackPointer": 1054173817264,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+              },
+              {
+                "InstructionPointer": 140709190895861,
+                "StackPointer": 1054173817344,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadHelper.ThreadStart()",
+                "display": "System.Threading.ThreadHelper.ThreadStart()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054173817888,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054173818760,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 0,
+            "managedThreadId": 21,
+            "IsAlive": false,
+            "GCMode": 1,
+            "frames": [],
+            "error": null
+          },
+          {
+            "osThreadId": 10636,
+            "managedThreadId": 23,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 1054203176392,
+                "kind": "Runtime",
+                "method": "System.Threading.WaitHandle.WaitMultiple(System.Threading.WaitHandle[], Int32, Boolean, Boolean)",
+                "display": "[HelperMethodFrame_1OBJ] (System.Threading.WaitHandle.WaitMultiple)"
+              },
+              {
+                "InstructionPointer": 140709191303232,
+                "StackPointer": 1054203176704,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.WaitHandle.WaitAny(System.Threading.WaitHandle[], Int32, Boolean)",
+                "display": "System.Threading.WaitHandle.WaitAny(System.Threading.WaitHandle[], Int32, Boolean)"
+              },
+              {
+                "InstructionPointer": 140705435944806,
+                "StackPointer": 1054203176800,
+                "kind": "ManagedMethod",
+                "method": "System.Net.TimerThread.ThreadProc()",
+                "display": "System.Net.TimerThread.ThreadProc()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054203176976,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054203177184,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657269,
+                "StackPointer": 1054203177232,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+              },
+              {
+                "InstructionPointer": 140709190895861,
+                "StackPointer": 1054203177312,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadHelper.ThreadStart()",
+                "display": "System.Threading.ThreadHelper.ThreadStart()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054203177856,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054203178728,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 8572,
+            "managedThreadId": 24,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712836,
+                "StackPointer": 1054207372280,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 0,
+            "managedThreadId": 22,
+            "IsAlive": false,
+            "GCMode": 1,
+            "frames": [],
+            "error": null
+          },
+          {
+            "osThreadId": 27680,
+            "managedThreadId": 25,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712836,
+                "StackPointer": 1054178013352,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          }
+        ],
+        "overlappingUntilIds": [
+          16
+        ],
+        "lastCompletedUntil": {
+          "id": 15,
+          "label": "wait-long-15",
+          "description": "stop-all clears pending explicit startup intent",
+          "beginQpc": 4268443799470,
+          "endQpc": 4268444273578,
+          "passed": true,
+          "thresholdMilliseconds": 16000,
+          "servicePid": 38488,
+          "milliseconds": 47.4108
+        }
+      },
+      {
+        "dump": "slow-02.dmp",
+        "trigger": {
+          "Sequence": 98,
+          "ChangedQpc": 4268522204590,
+          "Pid": 27592,
+          "ThreadId": 29768,
+          "InsideTimingProbe": false,
+          "Label": "until-end-18"
+        },
+        "ageMilliseconds": 2047.5504,
+        "captureMilliseconds": 608.1333,
+        "beginQpc": 4268542694325,
+        "endQpc": 4268548775656,
+        "postCaptureLive": {
+          "Sequence": 98,
+          "ChangedQpc": 4268522204590,
+          "Pid": 27592,
+          "ThreadId": 29768,
+          "InsideTimingProbe": false,
+          "Label": "until-end-18"
+        },
+        "mainThread": {
+          "osThreadId": 29768,
+          "managedThreadId": 1,
+          "IsAlive": true,
+          "GCMode": 1,
+          "frames": [
+            {
+              "InstructionPointer": 140709890714212,
+              "StackPointer": 1054055849512,
+              "kind": "Runtime",
+              "method": "System.Threading.Thread.SleepInternal(Int32)",
+              "display": "[HelperMethodFrame] (System.Threading.Thread.SleepInternal)"
+            },
+            {
+              "InstructionPointer": 140709190888027,
+              "StackPointer": 1054055849760,
+              "kind": "ManagedMethod",
+              "method": "System.Threading.Thread.Sleep(Int32)",
+              "display": "System.Threading.Thread.Sleep(Int32)"
+            },
+            {
+              "InstructionPointer": 140707639310129,
+              "StackPointer": 1054055849808,
+              "kind": "ManagedMethod",
+              "method": "GameplayTests.Processes()",
+              "display": "GameplayTests.Processes()"
+            },
+            {
+              "InstructionPointer": 140707629390335,
+              "StackPointer": 1054055851648,
+              "kind": "ManagedMethod",
+              "method": "GameplayTests.Main(System.String[])",
+              "display": "GameplayTests.Main(System.String[])"
+            },
+            {
+              "InstructionPointer": 140707629370258,
+              "StackPointer": 1054055852144,
+              "kind": "ManagedMethod",
+              "method": "T204FunctionalEntry.Main(System.String[])",
+              "display": "T204FunctionalEntry.Main(System.String[])"
+            },
+            {
+              "InstructionPointer": 140709231401827,
+              "StackPointer": 1054055852904,
+              "kind": "Runtime",
+              "method": null,
+              "display": "[GCFrame]"
+            }
+          ],
+          "error": null
+        },
+        "allManagedThreads": [
+          {
+            "osThreadId": 29768,
+            "managedThreadId": 1,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890714212,
+                "StackPointer": 1054055849512,
+                "kind": "Runtime",
+                "method": "System.Threading.Thread.SleepInternal(Int32)",
+                "display": "[HelperMethodFrame] (System.Threading.Thread.SleepInternal)"
+              },
+              {
+                "InstructionPointer": 140709190888027,
+                "StackPointer": 1054055849760,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Thread.Sleep(Int32)",
+                "display": "System.Threading.Thread.Sleep(Int32)"
+              },
+              {
+                "InstructionPointer": 140707639310129,
+                "StackPointer": 1054055849808,
+                "kind": "ManagedMethod",
+                "method": "GameplayTests.Processes()",
+                "display": "GameplayTests.Processes()"
+              },
+              {
+                "InstructionPointer": 140707629390335,
+                "StackPointer": 1054055851648,
+                "kind": "ManagedMethod",
+                "method": "GameplayTests.Main(System.String[])",
+                "display": "GameplayTests.Main(System.String[])"
+              },
+              {
+                "InstructionPointer": 140707629370258,
+                "StackPointer": 1054055852144,
+                "kind": "ManagedMethod",
+                "method": "T204FunctionalEntry.Main(System.String[])",
+                "display": "T204FunctionalEntry.Main(System.String[])"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054055852904,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 23992,
+            "managedThreadId": 2,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 1054085216760,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 1924,
+            "managedThreadId": 3,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054106187048,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 22780,
+            "managedThreadId": 4,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054110639944,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140705441409991,
+                "StackPointer": 1054110639944,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140705441409991,
+                "StackPointer": 1054110639872,
+                "kind": "ManagedMethod",
+                "method": "DomainBoundILStubClass.IL_STUB_PInvoke(System.Runtime.InteropServices.CriticalHandle, UInt64, UInt32, HTTP_REQUEST*, UInt32, UInt32*, System.Threading.NativeOverlapped*)",
+                "display": "DomainBoundILStubClass.IL_STUB_PInvoke(System.Runtime.InteropServices.CriticalHandle, UInt64, UInt32, HTTP_REQUEST*, UInt32, UInt32*, System.Threading.NativeOverlapped*)"
+              },
+              {
+                "InstructionPointer": 140705441836671,
+                "StackPointer": 1054110640080,
+                "kind": "ManagedMethod",
+                "method": "System.Net.HttpListener.GetContext()",
+                "display": "System.Net.HttpListener.GetContext()"
+              },
+              {
+                "InstructionPointer": 140707639320265,
+                "StackPointer": 1054110640272,
+                "kind": "ManagedMethod",
+                "method": "GameplayTests+FaultProxy.Loop()",
+                "display": "GameplayTests+FaultProxy.Loop()"
+              },
+              {
+                "InstructionPointer": 140709191294359,
+                "StackPointer": 1054110642448,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.Execute()",
+                "display": "System.Threading.Tasks.Task.Execute()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054110642512,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054110642720,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709191295057,
+                "StackPointer": 1054110642768,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+              },
+              {
+                "InstructionPointer": 140709191292753,
+                "StackPointer": 1054110642944,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190814054,
+                "StackPointer": 1054110643008,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054110644168,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 41696,
+            "managedThreadId": 5,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712740,
+                "StackPointer": 1054114835640,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054114835640,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054114835584,
+                "kind": "ManagedMethod",
+                "method": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)",
+                "display": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)"
+              },
+              {
+                "InstructionPointer": 140709190660018,
+                "StackPointer": 1054114835808,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)",
+                "display": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)"
+              },
+              {
+                "InstructionPointer": 140709190659805,
+                "StackPointer": 1054114835904,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709190659511,
+                "StackPointer": 1054114836016,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.Read(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.Read(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709201919942,
+                "StackPointer": 1054114836112,
+                "kind": "ManagedMethod",
+                "method": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)",
+                "display": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)"
+              },
+              {
+                "InstructionPointer": 140709201906725,
+                "StackPointer": 1054114836160,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()",
+                "display": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()"
+              },
+              {
+                "InstructionPointer": 140709191294359,
+                "StackPointer": 1054114836208,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.Execute()",
+                "display": "System.Threading.Tasks.Task.Execute()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054114836272,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054114836480,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709191295057,
+                "StackPointer": 1054114836528,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+              },
+              {
+                "InstructionPointer": 140709191292753,
+                "StackPointer": 1054114836704,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190814054,
+                "StackPointer": 1054114836768,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054114837928,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 56156,
+            "managedThreadId": 6,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054119031672,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 16908,
+            "managedThreadId": 7,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054123227320,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 1472,
+            "managedThreadId": 8,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712740,
+                "StackPointer": 1054127418408,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054127418408,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[InlinedCallFrame]"
+              },
+              {
+                "InstructionPointer": 140709191549064,
+                "StackPointer": 1054127418352,
+                "kind": "ManagedMethod",
+                "method": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)",
+                "display": "DomainNeutralILStubClass.IL_STUB_PInvoke(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte*, Int32, Int32 ByRef, IntPtr)"
+              },
+              {
+                "InstructionPointer": 140709190660018,
+                "StackPointer": 1054127418576,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)",
+                "display": "System.IO.FileStream.ReadFileNative(Microsoft.Win32.SafeHandles.SafeFileHandle, Byte[], Int32, Int32, System.Threading.NativeOverlapped*, Int32 ByRef)"
+              },
+              {
+                "InstructionPointer": 140709190659805,
+                "StackPointer": 1054127418672,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.ReadCore(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709190659511,
+                "StackPointer": 1054127418784,
+                "kind": "ManagedMethod",
+                "method": "System.IO.FileStream.Read(Byte[], Int32, Int32)",
+                "display": "System.IO.FileStream.Read(Byte[], Int32, Int32)"
+              },
+              {
+                "InstructionPointer": 140709201919942,
+                "StackPointer": 1054127418880,
+                "kind": "ManagedMethod",
+                "method": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)",
+                "display": "System.IO.Stream+<>c.<BeginReadInternal>b__39_0(System.Object)"
+              },
+              {
+                "InstructionPointer": 140709201906725,
+                "StackPointer": 1054127418928,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()",
+                "display": "System.Threading.Tasks.Task`1[[System.Int32, mscorlib]].InnerInvoke()"
+              },
+              {
+                "InstructionPointer": 140709191294359,
+                "StackPointer": 1054127418976,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.Execute()",
+                "display": "System.Threading.Tasks.Task.Execute()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054127419040,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054127419248,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709191295057,
+                "StackPointer": 1054127419296,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)",
+                "display": "System.Threading.Tasks.Task.ExecuteWithThreadLocal(System.Threading.Tasks.Task ByRef)"
+              },
+              {
+                "InstructionPointer": 140709191292753,
+                "StackPointer": 1054127419472,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)",
+                "display": "System.Threading.Tasks.Task.ExecuteEntry(Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190814054,
+                "StackPointer": 1054127419536,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+                "display": "System.Threading.ThreadPoolWorkQueue.Dispatch()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054127420696,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 6684,
+            "managedThreadId": 9,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054131614952,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 32600,
+            "managedThreadId": 10,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054135809384,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 20916,
+            "managedThreadId": 11,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054140003976,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 56440,
+            "managedThreadId": 12,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054144196408,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 28920,
+            "managedThreadId": 13,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054148392072,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 49872,
+            "managedThreadId": 14,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054152586328,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 45956,
+            "managedThreadId": 15,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054156779912,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 28760,
+            "managedThreadId": 16,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054160974680,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 51024,
+            "managedThreadId": 17,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054165168056,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 49088,
+            "managedThreadId": 18,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712676,
+                "StackPointer": 1054169362024,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 23036,
+            "managedThreadId": 19,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890714212,
+                "StackPointer": 1054169626264,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 25688,
+            "managedThreadId": 20,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 1054173815976,
+                "kind": "Runtime",
+                "method": "System.Threading.WaitHandle.WaitOneNative(System.Runtime.InteropServices.SafeHandle, UInt32, Boolean, Boolean)",
+                "display": "[HelperMethodFrame_1OBJ] (System.Threading.WaitHandle.WaitOneNative)"
+              },
+              {
+                "InstructionPointer": 140709190752556,
+                "StackPointer": 1054173816272,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.WaitHandle.InternalWaitOne(System.Runtime.InteropServices.SafeHandle, Int64, Boolean, Boolean)",
+                "display": "System.Threading.WaitHandle.InternalWaitOne(System.Runtime.InteropServices.SafeHandle, Int64, Boolean, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190752511,
+                "StackPointer": 1054173816320,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.WaitHandle.WaitOne(Int32, Boolean)",
+                "display": "System.Threading.WaitHandle.WaitOne(Int32, Boolean)"
+              },
+              {
+                "InstructionPointer": 140707637870580,
+                "StackPointer": 1054173816384,
+                "kind": "ManagedMethod",
+                "method": "BotDiagnostics.BotRuntimeTrace.WriteLoop()",
+                "display": "BotDiagnostics.BotRuntimeTrace.WriteLoop()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054173817008,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054173817216,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657269,
+                "StackPointer": 1054173817264,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+              },
+              {
+                "InstructionPointer": 140709190895861,
+                "StackPointer": 1054173817344,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadHelper.ThreadStart()",
+                "display": "System.Threading.ThreadHelper.ThreadStart()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054173817888,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054173818760,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 0,
+            "managedThreadId": 21,
+            "IsAlive": false,
+            "GCMode": 1,
+            "frames": [],
+            "error": null
+          },
+          {
+            "osThreadId": 10636,
+            "managedThreadId": 23,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890715444,
+                "StackPointer": 1054203176392,
+                "kind": "Runtime",
+                "method": "System.Threading.WaitHandle.WaitMultiple(System.Threading.WaitHandle[], Int32, Boolean, Boolean)",
+                "display": "[HelperMethodFrame_1OBJ] (System.Threading.WaitHandle.WaitMultiple)"
+              },
+              {
+                "InstructionPointer": 140709191303232,
+                "StackPointer": 1054203176704,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.WaitHandle.WaitAny(System.Threading.WaitHandle[], Int32, Boolean)",
+                "display": "System.Threading.WaitHandle.WaitAny(System.Threading.WaitHandle[], Int32, Boolean)"
+              },
+              {
+                "InstructionPointer": 140705435944806,
+                "StackPointer": 1054203176800,
+                "kind": "ManagedMethod",
+                "method": "System.Net.TimerThread.ThreadProc()",
+                "display": "System.Net.TimerThread.ThreadProc()"
+              },
+              {
+                "InstructionPointer": 140709190657696,
+                "StackPointer": 1054203176976,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657317,
+                "StackPointer": 1054203177184,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object, Boolean)"
+              },
+              {
+                "InstructionPointer": 140709190657269,
+                "StackPointer": 1054203177232,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)",
+                "display": "System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)"
+              },
+              {
+                "InstructionPointer": 140709190895861,
+                "StackPointer": 1054203177312,
+                "kind": "ManagedMethod",
+                "method": "System.Threading.ThreadHelper.ThreadStart()",
+                "display": "System.Threading.ThreadHelper.ThreadStart()"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054203177856,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[GCFrame]"
+              },
+              {
+                "InstructionPointer": 140709231401827,
+                "StackPointer": 1054203178728,
+                "kind": "Runtime",
+                "method": null,
+                "display": "[DebuggerU2MCatchHandlerFrame]"
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 8572,
+            "managedThreadId": 24,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712836,
+                "StackPointer": 1054207372280,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          },
+          {
+            "osThreadId": 0,
+            "managedThreadId": 22,
+            "IsAlive": false,
+            "GCMode": 1,
+            "frames": [],
+            "error": null
+          },
+          {
+            "osThreadId": 27680,
+            "managedThreadId": 25,
+            "IsAlive": true,
+            "GCMode": 1,
+            "frames": [
+              {
+                "InstructionPointer": 140709890712836,
+                "StackPointer": 1054178013352,
+                "kind": "ManagedMethod",
+                "method": null,
+                "display": null
+              }
+            ],
+            "error": null
+          }
+        ],
+        "overlappingUntilIds": [],
+        "lastCompletedUntil": {
+          "id": 18,
+          "label": "wait-long-18",
+          "description": "individual stop suppresses automatic plan restart",
+          "beginQpc": 4268521731508,
+          "endQpc": 4268522204544,
+          "passed": true,
+          "thresholdMilliseconds": 16000,
+          "servicePid": 38488,
+          "milliseconds": 47.3036
+        }
+      }
+    ],
+    "maximumObserverSampleGapMilliseconds": 2545.2042,
+    "liveEventCount": 66,
+    "maximumLivePublicationMilliseconds": 0.7269,
+    "completeTracedRequests": 268,
+    "longestRequests": [
+      {
+        "id": "cd79197a29b44d37a1e9a96ee9149283",
+        "operation": "Heartbeat",
+        "milliseconds": 1594.1685,
+        "beginQpc": 4268505007004,
+        "endQpc": 4268520948689,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268505007004,
+            "utc": "2026-11-17T14:07:58.3799685Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268505009282,
+            "utc": "2026-11-17T14:07:58.3799685Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268508619462,
+            "utc": "2026-11-17T14:07:58.7411445Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268508619531,
+            "utc": "2026-11-17T14:07:58.7411445Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268520771389,
+            "utc": "2026-11-17T14:07:59.9560059Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268520772636,
+            "utc": "2026-11-17T14:07:59.9560059Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 25,
+            "qpc": 4268520774041,
+            "utc": "2026-11-17T14:07:59.9560059Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 25,
+            "qpc": 4268520776254,
+            "utc": "2026-11-17T14:07:59.9570122Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268520943067,
+            "utc": "2026-11-17T14:07:59.9735211Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268520943450,
+            "utc": "2026-11-17T14:07:59.9735211Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 12,
+            "qpc": 4268520943760,
+            "utc": "2026-11-17T14:07:59.9735211Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 12,
+            "qpc": 4268520945463,
+            "utc": "2026-11-17T14:07:59.9735211Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268520945671,
+            "utc": "2026-11-17T14:07:59.9735211Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268520947656,
+            "utc": "2026-11-17T14:07:59.9735211Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "cd79197a29b44d37a1e9a96ee9149283",
+            "operation": "Heartbeat",
+            "role": 0,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268520948689,
+            "utc": "2026-11-17T14:07:59.9735211Z"
+          }
+        ],
+        "overlappingCaptures": [
+          "slow-01.dmp"
+        ]
+      },
+      {
+        "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+        "operation": "Register",
+        "milliseconds": 97.5718,
+        "beginQpc": 4268143046646,
+        "endQpc": 4268144022364,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268143046646,
+            "utc": "2026-11-17T14:07:22.1838537Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268143448948,
+            "utc": "2026-11-17T14:07:22.2245197Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268143510188,
+            "utc": "2026-11-17T14:07:22.2300291Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268143512274,
+            "utc": "2026-11-17T14:07:22.2300291Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268143512305,
+            "utc": "2026-11-17T14:07:22.2300291Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268143639765,
+            "utc": "2026-11-17T14:07:22.2435794Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268143717415,
+            "utc": "2026-11-17T14:07:22.2505803Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268143734957,
+            "utc": "2026-11-17T14:07:22.2531647Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268143830610,
+            "utc": "2026-11-17T14:07:22.2626945Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268143833976,
+            "utc": "2026-11-17T14:07:22.2626945Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 13,
+            "qpc": 4268143840133,
+            "utc": "2026-11-17T14:07:22.2636961Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 13,
+            "qpc": 4268143849368,
+            "utc": "2026-11-17T14:07:22.2646962Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268143850596,
+            "utc": "2026-11-17T14:07:22.2646962Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268143860205,
+            "utc": "2026-11-17T14:07:22.2656951Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "a96c695b8fbd4e65ac69701bb6bacc78",
+            "operation": "Register",
+            "role": 0,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268144022364,
+            "utc": "2026-11-17T14:07:22.2816942Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "e19c3e5159b54f07b76dd5b09f92a978",
+        "operation": "Register",
+        "milliseconds": 65.2827,
+        "beginQpc": 4268726867565,
+        "endQpc": 4268727520392,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 43632,
+            "thread": 1,
+            "qpc": 4268726867565,
+            "utc": "2026-11-17T14:08:20.5657583Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 43632,
+            "thread": 1,
+            "qpc": 4268727251224,
+            "utc": "2026-11-17T14:08:20.6033294Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268727306389,
+            "utc": "2026-11-17T14:08:20.6093570Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 43632,
+            "thread": 1,
+            "qpc": 4268727308001,
+            "utc": "2026-11-17T14:08:20.6093570Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 43632,
+            "thread": 1,
+            "qpc": 4268727308031,
+            "utc": "2026-11-17T14:08:20.6093570Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268727309362,
+            "utc": "2026-11-17T14:08:20.6093570Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 25,
+            "qpc": 4268727311265,
+            "utc": "2026-11-17T14:08:20.6093570Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 25,
+            "qpc": 4268727313181,
+            "utc": "2026-11-17T14:08:20.6103661Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268727355476,
+            "utc": "2026-11-17T14:08:20.6145248Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268727358712,
+            "utc": "2026-11-17T14:08:20.6145248Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 17,
+            "qpc": 4268727358925,
+            "utc": "2026-11-17T14:08:20.6145248Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 17,
+            "qpc": 4268727360506,
+            "utc": "2026-11-17T14:08:20.6145248Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268727361030,
+            "utc": "2026-11-17T14:08:20.6145248Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": null,
+            "pid": 43632,
+            "thread": 1,
+            "qpc": 4268727363187,
+            "utc": "2026-11-17T14:08:20.6145248Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "e19c3e5159b54f07b76dd5b09f92a978",
+            "operation": "Register",
+            "role": 0,
+            "detail": "Ok",
+            "pid": 43632,
+            "thread": 1,
+            "qpc": 4268727520392,
+            "utc": "2026-11-17T14:08:20.6305424Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "b7293bc3ede1487fb40e897e33846118",
+        "operation": "ActivateConfiguration",
+        "milliseconds": 23.1251,
+        "beginQpc": 4268164836367,
+        "endQpc": 4268165067618,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164836367,
+            "utc": "2026-11-17T14:07:24.3627820Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164840841,
+            "utc": "2026-11-17T14:07:24.3637816Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268164842331,
+            "utc": "2026-11-17T14:07:24.3637816Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164844257,
+            "utc": "2026-11-17T14:07:24.3637816Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164844290,
+            "utc": "2026-11-17T14:07:24.3637816Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268164849713,
+            "utc": "2026-11-17T14:07:24.3637816Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268164855058,
+            "utc": "2026-11-17T14:07:24.3647813Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268164863257,
+            "utc": "2026-11-17T14:07:24.3657813Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268164971826,
+            "utc": "2026-11-17T14:07:24.3767807Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268165061568,
+            "utc": "2026-11-17T14:07:24.3857857Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 11,
+            "qpc": 4268165061854,
+            "utc": "2026-11-17T14:07:24.3857857Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 11,
+            "qpc": 4268165063743,
+            "utc": "2026-11-17T14:07:24.3857857Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268165064542,
+            "utc": "2026-11-17T14:07:24.3857857Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268165066265,
+            "utc": "2026-11-17T14:07:24.3857857Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "b7293bc3ede1487fb40e897e33846118",
+            "operation": "ActivateConfiguration",
+            "role": 0,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268165067618,
+            "utc": "2026-11-17T14:07:24.3857857Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+        "operation": "Observe",
+        "milliseconds": 19.4351,
+        "beginQpc": 4268254526121,
+        "endQpc": 4268254720472,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268254526121,
+            "utc": "2026-11-17T14:07:33.3321294Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268254527459,
+            "utc": "2026-11-17T14:07:33.3321294Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268254529379,
+            "utc": "2026-11-17T14:07:33.3321294Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268254530363,
+            "utc": "2026-11-17T14:07:33.3321294Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268254530386,
+            "utc": "2026-11-17T14:07:33.3321294Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268254531878,
+            "utc": "2026-11-17T14:07:33.3321294Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 24,
+            "qpc": 4268254533169,
+            "utc": "2026-11-17T14:07:33.3321294Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 24,
+            "qpc": 4268254534929,
+            "utc": "2026-11-17T14:07:33.3331273Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268254690861,
+            "utc": "2026-11-17T14:07:33.3486123Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268254707485,
+            "utc": "2026-11-17T14:07:33.3501241Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 6,
+            "qpc": 4268254707812,
+            "utc": "2026-11-17T14:07:33.3501241Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 6,
+            "qpc": 4268254712896,
+            "utc": "2026-11-17T14:07:33.3501241Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268254713218,
+            "utc": "2026-11-17T14:07:33.3501241Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268254717419,
+            "utc": "2026-11-17T14:07:33.3511244Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "2c0abd7b073b49f28421d6034e4e6eeb",
+            "operation": "Observe",
+            "role": 0,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268254720472,
+            "utc": "2026-11-17T14:07:33.3511244Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "40a70ee180f041e2a7a6f6684062d6f9",
+        "operation": "Command",
+        "milliseconds": 18.8273,
+        "beginQpc": 4268195330786,
+        "endQpc": 4268195519059,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268195330786,
+            "utc": "2026-11-17T14:07:27.4126725Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268195332315,
+            "utc": "2026-11-17T14:07:27.4126725Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268195334142,
+            "utc": "2026-11-17T14:07:27.4126725Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268195335324,
+            "utc": "2026-11-17T14:07:27.4126725Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268195335350,
+            "utc": "2026-11-17T14:07:27.4126725Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268195337040,
+            "utc": "2026-11-17T14:07:27.4133155Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268195338675,
+            "utc": "2026-11-17T14:07:27.4133155Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268195340506,
+            "utc": "2026-11-17T14:07:27.4133155Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268195489841,
+            "utc": "2026-11-17T14:07:27.4283854Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268195491327,
+            "utc": "2026-11-17T14:07:27.4283854Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 7,
+            "qpc": 4268195491578,
+            "utc": "2026-11-17T14:07:27.4283854Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 7,
+            "qpc": 4268195493772,
+            "utc": "2026-11-17T14:07:27.4283854Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268195494304,
+            "utc": "2026-11-17T14:07:27.4283854Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268195496367,
+            "utc": "2026-11-17T14:07:27.4283854Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "40a70ee180f041e2a7a6f6684062d6f9",
+            "operation": "Command",
+            "role": 3,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268195519059,
+            "utc": "2026-11-17T14:07:27.4313867Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "a008e8b5438549d99df106e569e8c1c7",
+        "operation": "Observe",
+        "milliseconds": 18.2903,
+        "beginQpc": 4268209054358,
+        "endQpc": 4268209237261,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268209054358,
+            "utc": "2026-11-17T14:07:28.7850565Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268209055965,
+            "utc": "2026-11-17T14:07:28.7850565Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268209057742,
+            "utc": "2026-11-17T14:07:28.7850565Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268209058802,
+            "utc": "2026-11-17T14:07:28.7850565Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268209058830,
+            "utc": "2026-11-17T14:07:28.7850565Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268209060172,
+            "utc": "2026-11-17T14:07:28.7850565Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 24,
+            "qpc": 4268209062108,
+            "utc": "2026-11-17T14:07:28.7850565Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268209064243,
+            "utc": "2026-11-17T14:07:28.7860582Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268209215838,
+            "utc": "2026-11-17T14:07:28.8010581Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268209224048,
+            "utc": "2026-11-17T14:07:28.8020562Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 7,
+            "qpc": 4268209224354,
+            "utc": "2026-11-17T14:07:28.8020562Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 7,
+            "qpc": 4268209227600,
+            "utc": "2026-11-17T14:07:28.8020562Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268209228089,
+            "utc": "2026-11-17T14:07:28.8020562Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268209231886,
+            "utc": "2026-11-17T14:07:28.8020562Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "a008e8b5438549d99df106e569e8c1c7",
+            "operation": "Observe",
+            "role": 0,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268209237261,
+            "utc": "2026-11-17T14:07:28.8030569Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "ed2125ebea094913827c843f7bdbf256",
+        "operation": "Preflight",
+        "milliseconds": 18.0981,
+        "beginQpc": 4268164653366,
+        "endQpc": 4268164834347,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164653366,
+            "utc": "2026-11-17T14:07:24.3447811Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164658917,
+            "utc": "2026-11-17T14:07:24.3447811Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268164660880,
+            "utc": "2026-11-17T14:07:24.3457822Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164662006,
+            "utc": "2026-11-17T14:07:24.3457822Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164662031,
+            "utc": "2026-11-17T14:07:24.3457822Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268164667157,
+            "utc": "2026-11-17T14:07:24.3457822Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268164668571,
+            "utc": "2026-11-17T14:07:24.3457822Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268164672972,
+            "utc": "2026-11-17T14:07:24.3467848Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268164812150,
+            "utc": "2026-11-17T14:07:24.3607809Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268164826012,
+            "utc": "2026-11-17T14:07:24.3617812Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 15,
+            "qpc": 4268164826337,
+            "utc": "2026-11-17T14:07:24.3617812Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268164828952,
+            "utc": "2026-11-17T14:07:24.3617812Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 15,
+            "qpc": 4268164830883,
+            "utc": "2026-11-17T14:07:24.3627820Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164832558,
+            "utc": "2026-11-17T14:07:24.3627820Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "ed2125ebea094913827c843f7bdbf256",
+            "operation": "Preflight",
+            "role": 0,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268164834347,
+            "utc": "2026-11-17T14:07:24.3627820Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "9824ffa985c44d45b1778a32f3f88826",
+        "operation": "Command",
+        "milliseconds": 17.9987,
+        "beginQpc": 4268208417189,
+        "endQpc": 4268208597176,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268208417189,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268208418694,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268208420254,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268208421454,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268208421485,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268208422596,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 24,
+            "qpc": 4268208423800,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 24,
+            "qpc": 4268208425754,
+            "utc": "2026-11-17T14:07:28.7213076Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268208578766,
+            "utc": "2026-11-17T14:07:28.7373388Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268208579911,
+            "utc": "2026-11-17T14:07:28.7373388Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 17,
+            "qpc": 4268208580152,
+            "utc": "2026-11-17T14:07:28.7373388Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 17,
+            "qpc": 4268208582273,
+            "utc": "2026-11-17T14:07:28.7373388Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268208582841,
+            "utc": "2026-11-17T14:07:28.7373388Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268208584971,
+            "utc": "2026-11-17T14:07:28.7373388Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "9824ffa985c44d45b1778a32f3f88826",
+            "operation": "Command",
+            "role": 3,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268208597176,
+            "utc": "2026-11-17T14:07:28.7393119Z"
+          }
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "id": "4475e68495e54e17a7d71bd6ac731b22",
+        "operation": "Command",
+        "milliseconds": 17.9034,
+        "beginQpc": 4268320581887,
+        "endQpc": 4268320760921,
+        "stages": [
+          {
+            "stage": "client-begin",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268320581887,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "client-write-begin",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268320583272,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "proxy-received",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268320584886,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "client-write-end",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268320586005,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "client-response-begin",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268320586033,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "proxy-forward-begin",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268320587268,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "gateway-received",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268320588630,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "gateway-queued",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 21,
+            "qpc": 4268320590726,
+            "utc": "2026-11-17T14:07:39.9376875Z"
+          },
+          {
+            "stage": "gateway-execute-begin",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268320743416,
+            "utc": "2026-11-17T14:07:39.9536901Z"
+          },
+          {
+            "stage": "gateway-execute-end",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 1,
+            "qpc": 4268320744413,
+            "utc": "2026-11-17T14:07:39.9536901Z"
+          },
+          {
+            "stage": "gateway-send-begin",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 7,
+            "qpc": 4268320744659,
+            "utc": "2026-11-17T14:07:39.9536901Z"
+          },
+          {
+            "stage": "gateway-send-end",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": null,
+            "role": 0,
+            "detail": "Ok",
+            "pid": 27592,
+            "thread": 7,
+            "qpc": 4268320746239,
+            "utc": "2026-11-17T14:07:39.9536901Z"
+          },
+          {
+            "stage": "proxy-forward-end",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 27592,
+            "thread": 4,
+            "qpc": 4268320746748,
+            "utc": "2026-11-17T14:07:39.9536901Z"
+          },
+          {
+            "stage": "client-response-headers",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": null,
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268320748765,
+            "utc": "2026-11-17T14:07:39.9536901Z"
+          },
+          {
+            "stage": "client-end",
+            "id": "4475e68495e54e17a7d71bd6ac731b22",
+            "operation": "Command",
+            "role": 3,
+            "detail": "Ok",
+            "pid": 38488,
+            "thread": 1,
+            "qpc": 4268320760921,
+            "utc": "2026-11-17T14:07:39.9556903Z"
+          }
+        ],
+        "overlappingCaptures": []
+      }
+    ],
+    "maximumRuntimeSamplerGapMilliseconds": 5583.3678,
+    "longestRuntimeSamplerGaps": [
+      {
+        "pid": 27592,
+        "beginQpcApproximate": 4268259529796.0,
+        "endQpc": 4268315363474,
+        "milliseconds": 5583.3678,
+        "overlappingUntilIds": [
+          6
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "pid": 27592,
+        "beginQpcApproximate": 4268499090016.0,
+        "endQpc": 4268520771572,
+        "milliseconds": 2168.1556,
+        "overlappingUntilIds": [
+          16
+        ],
+        "overlappingCaptures": [
+          "slow-01.dmp"
+        ]
+      },
+      {
+        "pid": 27592,
+        "beginQpcApproximate": 4268543780231.0,
+        "endQpc": 4268548769488,
+        "milliseconds": 498.9257,
+        "overlappingUntilIds": [],
+        "overlappingCaptures": [
+          "slow-02.dmp"
+        ]
+      },
+      {
+        "pid": 27592,
+        "beginQpcApproximate": 4268401706134.0,
+        "endQpc": 4268402820772,
+        "milliseconds": 111.4638,
+        "overlappingUntilIds": [
+          10,
+          11
+        ],
+        "overlappingCaptures": []
+      },
+      {
+        "pid": 38488,
+        "beginQpcApproximate": 4268241712797.0,
+        "endQpc": 4268242826466,
+        "milliseconds": 111.3669,
+        "overlappingUntilIds": [
+          4
+        ],
+        "overlappingCaptures": []
+      }
+    ],
+    "runtimeErrorsAndLimits": [
+      {
+        "stage": "proxy-error",
+        "id": "5ae841e26edf4e91bfe0596157d6833c",
+        "operation": null,
+        "role": 0,
+        "detail": "HttpListenerException",
+        "pid": 27592,
+        "thread": 4,
+        "qpc": 4268626868771,
+        "utc": "2026-11-17T14:08:10.5652259Z"
+      }
+    ]
+  },
+  "conclusion": "Full functional diagnostic only; historical cause unresolved; no CLR/scheduler calibration or capacity acceptance. T20.4/T20/B remain unaccepted."
+}

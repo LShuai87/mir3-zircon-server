@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-17T13:54:52.920631+00:00",
+  "manifest": "docs\\design\\evidence\\t20.4-snapshots\\20261117-214812-f2d0a69f\\manifest.json",
+  "checks": [
+    {
+      "name": "observer rejects repository root before output",
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Snapshot-build-afos3ib9\\tools\\SnapshotTool.exe",
+        "observe",
+        "E:\\workspace\\mir3-zircon-server",
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Snapshot-review-jun3ww3i\\must-not-exist.jsonl"
+      ],
+      "exitCode": 1,
+      "outputCreated": false,
+      "stderr": "System.ArgumentException: Marked temporary fixture required\n   at SnapshotTool.ValidateRoot(String root) in E:\\workspace\\mir3-zircon-server\\tools\\analysis\\t20_4_snapshot\\SnapshotTool.cs:line 32\n   at SnapshotTool.Observe(String root, String output) in E:\\workspace\\mir3-zircon-server\\tools\\analysis\\t20_4_snapshot\\SnapshotTool.cs:line 36\n   at SnapshotTool.Main(String[] args) in E:\\workspace\\mir3-zircon-server\\tools\\analysis\\t20_4_snapshot\\SnapshotTool.cs:line 118\n"
+    },
+    {
+      "name": "game fixture rejects wrong marker before publishing or initializing",
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Snapshot-build-afos3ib9\\bin\\Server.exe",
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-3f8bd29945064c1393a19d77c2b2c789",
+        "wrong-marker",
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-3f8bd29945064c1393a19d77c2b2c789\\service\\BotService.exe",
+        "proxy"
+      ],
+      "exitCode": 1,
+      "filesAfter": [
+        ".fixture",
+        "live-state.bin"
+      ]
+    },
+    {
+      "name": "Python syntax",
+      "path": "tools/analysis/investigate_dummy_player_t20_snapshots.py",
+      "ok": true
+    },
+    {
+      "name": "Python syntax",
+      "path": "tools/analysis/summarize_dummy_player_t20_snapshots.py",
+      "ok": true
+    },
+    {
+      "name": "all 689 execution sources still match frozen matrix",
+      "ok": true
+    }
+  ],
+  "noGameInitializationInBoundaryTests": true
+}

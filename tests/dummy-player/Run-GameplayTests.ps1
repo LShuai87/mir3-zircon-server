@@ -1,8 +1,8 @@
 [CmdletBinding()]
-param([string]$MSBuildPath, [switch]$CapacityOnly, [switch]$FunctionalOnly, [switch]$CombatOnly, [ValidateRange(1, 50)][int]$CombatRoles = 10, [ValidateRange(15, 300)][int]$CombatSeconds = 60, [ValidateSet('Default', 'Server', 'Workstation')][string]$GcMode = 'Default', [switch]$DisableServerGcAffinity, [switch]$RuntimeTrace)
+param([string]$MSBuildPath, [switch]$CapacityOnly, [switch]$FunctionalOnly, [switch]$CombatOnly, [ValidateRange(1, 50)][int]$CombatRoles = 10, [ValidateRange(15, 300)][int]$CombatSeconds = 60, [ValidateSet('Default', 'Server', 'Workstation')][string]$GcMode = 'Default', [switch]$DisableServerGcAffinity, [switch]$RuntimeTrace, [switch]$BuildOnly, [switch]$TeardownOnly)
 $ErrorActionPreference = 'Stop'
 if ($DisableServerGcAffinity -and $GcMode -ne 'Server') { throw 'GC affinity control requires explicit -GcMode Server.' }
-if (([int][bool]$CapacityOnly + [int][bool]$FunctionalOnly + [int][bool]$CombatOnly) -gt 1) { throw 'Choose only one of CapacityOnly, FunctionalOnly or CombatOnly.' }
+if (([int][bool]$CapacityOnly + [int][bool]$FunctionalOnly + [int][bool]$CombatOnly + [int][bool]$TeardownOnly) -gt 1) { throw 'Choose only one of CapacityOnly, FunctionalOnly, CombatOnly or TeardownOnly.' }
 if (!$CombatOnly -and ($PSBoundParameters.ContainsKey('CombatRoles') -or $PSBoundParameters.ContainsKey('CombatSeconds'))) { throw 'CombatRoles and CombatSeconds require CombatOnly.' }
 $repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (!$MSBuildPath) {
@@ -44,6 +44,7 @@ if ($GcMode -ne 'Default') {
     $runtimeConfig.Save($runtimePath)
 }
 Write-Output ('Gameplay fixture GC mode: ' + $GcMode + '; requestedGCNoAffinitize: ' + [bool]$DisableServerGcAffinity + '; root: ' + $testRoot)
+if ($BuildOnly) { return }
 Push-Location $testRoot
 $taskPreviousTraceDirectory = [Environment]::GetEnvironmentVariable('ZIRCON_BOT_TRACE_DIRECTORY')
 try {
@@ -51,6 +52,7 @@ try {
     $fixtureArgs = @($testRoot, $marker, (Join-Path $testRoot 'service\BotService.exe'))
     if ($CapacityOnly) { $fixtureArgs += '--capacity-only' }
     if ($FunctionalOnly) { $fixtureArgs += '--functional-only' }
+    if ($TeardownOnly) { $fixtureArgs += '--teardown-only' }
     if ($CombatOnly) { $fixtureArgs += @('--combat-only', [string]$CombatRoles, [string]$CombatSeconds) }
     & (Join-Path $testRoot 'bin\Server.exe') @fixtureArgs
     if ($LASTEXITCODE -ne 0) { throw 'Gameplay fixture failed.' }

@@ -66,7 +66,7 @@ def validate(data, bindings):
     require(data.get('status') == 'proposed-coordinates' and all(data.get(k) is False for k in ('runtimeReady','productionBindingAllowed','layoutFrozen')), 'Proposed geometry cannot be promoted by changing a flag')
     require(data['referenceResolution'] == [1024,768], 'Reference resolution must remain user-confirmed 1024x768')
     require(data['scope'] == dict(npcCards='Legacy',secondaryPopups='Legacy',displaySettings='unchanged',loginAndCharacterSelection='unchanged'), 'Scope drift')
-    expected_sizes = dict(character=[412,562],inventory=[276,412],quickbar=[518,44],minimap=[166,198],chat=[574,106],chatInput=[574,22],orb=[225,202],commands=[225,202],readouts=[574,16],experience=[574,8])
+    expected_sizes = dict(character=[412,562],inventory=[276,412],quickbar=[518,44],minimap=[166,198],chat=[574,98],chatInput=[574,22],orb=[225,202],commands=[225,202],readouts=[574,16],experience=[574,8])
     require({k:v['size'] for k,v in data['owners'].items()} == expected_sizes, 'Unexpected owner set or geometry')
     pages = {a['id'] for a in bindings['tabs']}
     require(data['pages'] == bindings['tabs'], 'Four character tabs must preserve stable IDs and captions')
@@ -184,7 +184,10 @@ def validate(data, bindings):
         for i,owner in enumerate(hud):
             for other in hud[i+1:]:
                 require(not intersects(v['placements'][owner],v['placements'][other]), 'HUD groups overlap: ' + owner + '/' + other)
-        require(v['placements']['chat'][1]+v['placements']['chat'][3] <= v['placements']['chatInput'][1], 'Chat must remain above separate input')
+        chat_input = v['placements']['chatInput']
+        require(chat[1] + chat[3] == chat_input[1] and chat[0] == chat_input[0], 'Docked chat must touch and align with the input')
+        orb = v['placements']['orb']
+        require(chat[1] == orb[1] + 65 and chat_input[1] + chat_input[3] == orb[1] + 185, "Chat stack must share the original channel buttons' top and bottom")
     return dict(nodeCount=len(ids),interactiveCount=len(controls),hitPairsChecked=pair_checks,equipmentSlots=len(slots),inventoryCells=49,quickbarCells=10,statBindings=57,existingControlBindings=8,additionalImmediateBindings=4,hermitPacketActions=8,hudEntries=9,resolutionCount=len(RESOLUTIONS))
 
 
@@ -208,6 +211,7 @@ def guard_checks(data, bindings):
     altered('wrong-shared-grid-border', lambda d: next(n for n in d['nodes'] if n['id']=='inventory.cell.0').update(hitRect=[15,49,36,36]))
     altered('hud-stat-row-visible', lambda d: d['owners']['readouts'].update(visible=True))
     altered('quickbar-chat-gap', lambda d: d['resolutions'][0]['placements']['quickbar'].__setitem__(1,d['resolutions'][0]['placements']['quickbar'][1]-1))
+    altered('chat-input-gap', lambda d: d['resolutions'][0]['placements']['chatInput'].__setitem__(1,d['resolutions'][0]['placements']['chatInput'][1]+1))
     altered('chat-recreated-on-resize', lambda d: d['chatPolicy'].update(rebuildOnResize=True))
     altered('scope-changed-to-npc', lambda d: d['scope'].update(npcCards='OfficialV1'))
     altered('production-flag-only', lambda d: d.update(productionBindingAllowed=True))

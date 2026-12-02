@@ -1,0 +1,5028 @@
+{
+  "runs": [
+    {
+      "id": "01-direct",
+      "route": "direct",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4704.79059999343,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2221566393523,
+          "endQpc": 2221568413092,
+          "elapsedMilliseconds": 201.9569,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2221568421463,
+          "endQpc": 2221569351927,
+          "elapsedMilliseconds": 93.0464,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2221569358369,
+          "endQpc": 2221570455147,
+          "elapsedMilliseconds": 109.6778,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2221570457855,
+          "endQpc": 2221571710978,
+          "elapsedMilliseconds": 125.3123,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2221571712268,
+          "endQpc": 2221572811780,
+          "elapsedMilliseconds": 109.9512,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2221572816620,
+          "endQpc": 2221573748652,
+          "elapsedMilliseconds": 93.2032,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2221597813346,
+          "endQpc": 2221598914691,
+          "elapsedMilliseconds": 110.1345,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2221598915505,
+          "endQpc": 2221599390609,
+          "elapsedMilliseconds": 47.5104,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2221599391701,
+          "endQpc": 2221600501412,
+          "elapsedMilliseconds": 110.9711,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2221600502594,
+          "endQpc": 2221604304470,
+          "elapsedMilliseconds": 380.1876,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2221604305402,
+          "endQpc": 2221604787452,
+          "elapsedMilliseconds": 48.205,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2221604791434,
+          "endQpc": 2221605103698,
+          "elapsedMilliseconds": 31.2264,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 24655,
+      "eventsLost": 0,
+      "blockingStacks": 3017,
+      "processes": [
+        {
+          "pid": 53908,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2221558317533,
+            "pid": 53908,
+            "tid": -1,
+            "cpu": 14,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "53908",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "34469490688",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851672957056",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_ d44d57b930cc4d97883b64850a228d70 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221605230071,
+            "pid": 53908,
+            "tid": -1,
+            "cpu": 14,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "53908",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "34469490688",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851672957056",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_ d44d57b930cc4d97883b64850a228d70 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221560768998,
+            "pid": 53908,
+            "tid": 54636,
+            "cpu": 2,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_ d44d57b930cc4d97883b64850a228d70 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\service\\BotService.exe direct",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1102.1197,
+          "gcPauses": [
+            {
+              "beginQpc": 2221605184842,
+              "endQpc": 2221605192537,
+              "milliseconds": 0.7695,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2221605184842,
+                  "pid": 53908,
+                  "tid": 54636,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221605192277,
+                  "pid": 53908,
+                  "tid": 54636,
+                  "cpu": 13,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221605192285,
+                  "pid": 53908,
+                  "tid": 54636,
+                  "cpu": 13,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221605192537,
+                  "pid": 53908,
+                  "tid": 54636,
+                  "cpu": 13,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 34824,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2221566003910,
+            "pid": 34824,
+            "tid": -1,
+            "cpu": 11,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "34824",
+              "ParentID": "53908",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "32001490944",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713850481750144",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221605018178,
+            "pid": 34824,
+            "tid": -1,
+            "cpu": 3,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "34824",
+              "ParentID": "53908",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "32001490944",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713850481750144",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221566881069,
+            "pid": 34824,
+            "tid": 34260,
+            "cpu": 9,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1103.1368,
+          "gcPauses": [
+            {
+              "beginQpc": 2221598770177,
+              "endQpc": 2221598786448,
+              "milliseconds": 1.6271,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221598770177,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221598770263,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221598770456,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2221598786237,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "6013740",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2221598786266,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221598786293,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221598786448,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.0086,
+                "suspendedToGCStart": 0.0193,
+                "gcStartToStop": 1.581,
+                "stopToRestart": 0.0182
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "6013740",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2221604961715,
+              "endQpc": 2221604961804,
+              "milliseconds": 0.0089,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221604961715,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221604961771,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221604961780,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221604961804,
+                  "pid": 34824,
+                  "tid": 34260,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221564397611,
+            "utc": "2026-11-23T05:20:02.8972049Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221564618589,
+            "utc": "2026-11-23T05:20:02.9191768Z"
+          },
+          "milliseconds": 22.0978
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221564685951,
+            "utc": "2026-11-23T05:20:02.9267943Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221564799825,
+            "utc": "2026-11-23T05:20:02.9379819Z"
+          },
+          "milliseconds": 11.3874
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221564912727,
+            "utc": "2026-11-23T05:20:02.9494773Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221564999231,
+            "utc": "2026-11-23T05:20:02.9581221Z"
+          },
+          "milliseconds": 8.6504
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221565013580,
+            "utc": "2026-11-23T05:20:02.9591260Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221565101317,
+            "utc": "2026-11-23T05:20:02.9681229Z"
+          },
+          "milliseconds": 8.7737
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221569055471,
+            "utc": "2026-11-23T05:20:03.3636763Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 53908,
+            "thread": 1,
+            "qpc": 2221569138229,
+            "utc": "2026-11-23T05:20:03.3716745Z"
+          },
+          "milliseconds": 8.2758
+        }
+      ]
+    },
+    {
+      "id": "02-proxy",
+      "route": "proxy",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4598.498199979076,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2221631235293,
+          "endQpc": 2221633555115,
+          "elapsedMilliseconds": 231.9822,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2221633563911,
+          "endQpc": 2221634500456,
+          "elapsedMilliseconds": 93.6545,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2221634506389,
+          "endQpc": 2221635617788,
+          "elapsedMilliseconds": 111.1399,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2221635618628,
+          "endQpc": 2221636873649,
+          "elapsedMilliseconds": 125.5021,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2221636874917,
+          "endQpc": 2221637972485,
+          "elapsedMilliseconds": 109.7568,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2221637973669,
+          "endQpc": 2221638759277,
+          "elapsedMilliseconds": 78.5608,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2221662889012,
+          "endQpc": 2221663961644,
+          "elapsedMilliseconds": 107.2632,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2221663962547,
+          "endQpc": 2221664427489,
+          "elapsedMilliseconds": 46.4942,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2221664428581,
+          "endQpc": 2221665522208,
+          "elapsedMilliseconds": 109.3627,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2221665523012,
+          "endQpc": 2221669925532,
+          "elapsedMilliseconds": 440.252,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2221669928444,
+          "endQpc": 2221670556972,
+          "elapsedMilliseconds": 62.8528,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2221670562678,
+          "endQpc": 2221670871626,
+          "elapsedMilliseconds": 30.8948,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 24994,
+      "eventsLost": 0,
+      "blockingStacks": 3007,
+      "processes": [
+        {
+          "pid": 34280,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2221625206095,
+            "pid": 34280,
+            "tid": -1,
+            "cpu": 2,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "34280",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "34931453952",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851749204096",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl c47f118b31e24021b5a30b13454a733c C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221671044015,
+            "pid": 34280,
+            "tid": -1,
+            "cpu": 13,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "34280",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "34931453952",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851749204096",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl c47f118b31e24021b5a30b13454a733c C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221625744738,
+            "pid": 34280,
+            "tid": 12260,
+            "cpu": 12,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl c47f118b31e24021b5a30b13454a733c C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\service\\BotService.exe proxy",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1101.3108,
+          "gcPauses": [
+            {
+              "beginQpc": 2221670986514,
+              "endQpc": 2221670986813,
+              "milliseconds": 0.0299,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2221670986514,
+                  "pid": 34280,
+                  "tid": 12260,
+                  "cpu": 8,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221670986606,
+                  "pid": 34280,
+                  "tid": 12260,
+                  "cpu": 8,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221670986610,
+                  "pid": 34280,
+                  "tid": 12260,
+                  "cpu": 8,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221670986813,
+                  "pid": 34280,
+                  "tid": 12260,
+                  "cpu": 8,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 51524,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2221630844414,
+            "pid": 51524,
+            "tid": -1,
+            "cpu": 11,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "51524",
+              "ParentID": "34280",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "28021854208",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713850435231872",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221670774836,
+            "pid": 51524,
+            "tid": -1,
+            "cpu": 13,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "51524",
+              "ParentID": "34280",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "28021854208",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713850435231872",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221631766366,
+            "pid": 51524,
+            "tid": 18084,
+            "cpu": 14,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1098.5104,
+          "gcPauses": [
+            {
+              "beginQpc": 2221663817975,
+              "endQpc": 2221663836478,
+              "milliseconds": 1.8503,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221663817975,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221663818073,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221663818299,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2221663836243,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "6012100",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2221663836277,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221663836308,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221663836478,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.0098,
+                "suspendedToGCStart": 0.0226,
+                "gcStartToStop": 1.7978,
+                "stopToRestart": 0.0201
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "6012100",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2221670743727,
+              "endQpc": 2221670743791,
+              "milliseconds": 0.0064,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221670743727,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 13,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221670743768,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 13,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221670743773,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 13,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221670743791,
+                  "pid": 51524,
+                  "tid": 18084,
+                  "cpu": 13,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629212977,
+            "utc": "2026-11-23T05:20:09.3790402Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629452330,
+            "utc": "2026-11-23T05:20:09.4027656Z"
+          },
+          "milliseconds": 23.9353
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629527029,
+            "utc": "2026-11-23T05:20:09.4107653Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629611109,
+            "utc": "2026-11-23T05:20:09.4187671Z"
+          },
+          "milliseconds": 8.408
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629715132,
+            "utc": "2026-11-23T05:20:09.4293605Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629794129,
+            "utc": "2026-11-23T05:20:09.4373630Z"
+          },
+          "milliseconds": 7.8997
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629816420,
+            "utc": "2026-11-23T05:20:09.4393699Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221629895251,
+            "utc": "2026-11-23T05:20:09.4473707Z"
+          },
+          "milliseconds": 7.8831
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221634206012,
+            "utc": "2026-11-23T05:20:09.8780613Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 34280,
+            "thread": 1,
+            "qpc": 2221634297348,
+            "utc": "2026-11-23T05:20:09.8870624Z"
+          },
+          "milliseconds": 9.1336
+        }
+      ]
+    },
+    {
+      "id": "03-direct",
+      "route": "direct",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4465.517599979648,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2221695590966,
+          "endQpc": 2221697492147,
+          "elapsedMilliseconds": 190.1181,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2221697499428,
+          "endQpc": 2221698429807,
+          "elapsedMilliseconds": 93.0379,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2221698435599,
+          "endQpc": 2221699528436,
+          "elapsedMilliseconds": 109.2837,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2221699529625,
+          "endQpc": 2221700793157,
+          "elapsedMilliseconds": 126.3532,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2221700794640,
+          "endQpc": 2221701893734,
+          "elapsedMilliseconds": 109.9094,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2221701894860,
+          "endQpc": 2221702673018,
+          "elapsedMilliseconds": 77.8158,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2221726731676,
+          "endQpc": 2221727827926,
+          "elapsedMilliseconds": 109.625,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2221727828440,
+          "endQpc": 2221728291359,
+          "elapsedMilliseconds": 46.2919,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2221728292373,
+          "endQpc": 2221729391179,
+          "elapsedMilliseconds": 109.8806,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2221729392241,
+          "endQpc": 2221733181524,
+          "elapsedMilliseconds": 378.9283,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2221733184064,
+          "endQpc": 2221733649831,
+          "elapsedMilliseconds": 46.5767,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2221733651385,
+          "endQpc": 2221733970311,
+          "elapsedMilliseconds": 31.8926,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 24007,
+      "eventsLost": 0,
+      "blockingStacks": 2911,
+      "processes": [
+        {
+          "pid": 18112,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2221689590498,
+            "pid": 18112,
+            "tid": -1,
+            "cpu": 3,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "18112",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "14504419328",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851666153600",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd 7586aeecf6c84c07a3d6aa14a7d56d64 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221734093152,
+            "pid": 18112,
+            "tid": -1,
+            "cpu": 1,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "18112",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "14504419328",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851666153600",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd 7586aeecf6c84c07a3d6aa14a7d56d64 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221690131935,
+            "pid": 18112,
+            "tid": 34072,
+            "cpu": 9,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd 7586aeecf6c84c07a3d6aa14a7d56d64 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\service\\BotService.exe direct",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1102.86,
+          "gcPauses": [
+            {
+              "beginQpc": 2221734057658,
+              "endQpc": 2221734057974,
+              "milliseconds": 0.0316,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2221734057658,
+                  "pid": 18112,
+                  "tid": 34072,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221734057752,
+                  "pid": 18112,
+                  "tid": 34072,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221734057756,
+                  "pid": 18112,
+                  "tid": 34072,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221734057974,
+                  "pid": 18112,
+                  "tid": 34072,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 51916,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2221695207089,
+            "pid": 51916,
+            "tid": -1,
+            "cpu": 7,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "51916",
+              "ParentID": "18112",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "28953292800",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713850502344832",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221733787945,
+            "pid": 51916,
+            "tid": -1,
+            "cpu": 3,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "51916",
+              "ParentID": "18112",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "28953292800",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713850502344832",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221696045082,
+            "pid": 51916,
+            "tid": 48096,
+            "cpu": 2,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1104.3872,
+          "gcPauses": [
+            {
+              "beginQpc": 2221727691834,
+              "endQpc": 2221727706792,
+              "milliseconds": 1.4958,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221727691834,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221727691902,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221727692092,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2221727706609,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "6018652",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2221727706632,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221727706654,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221727706792,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.0068,
+                "suspendedToGCStart": 0.019,
+                "gcStartToStop": 1.454,
+                "stopToRestart": 0.016
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "6018652",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2221733756655,
+              "endQpc": 2221733756716,
+              "milliseconds": 0.0061,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221733756655,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221733756694,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221733756700,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221733756716,
+                  "pid": 51916,
+                  "tid": 48096,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221693703800,
+            "utc": "2026-11-23T05:20:15.8286464Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221693869639,
+            "utc": "2026-11-23T05:20:15.8446445Z"
+          },
+          "milliseconds": 16.5839
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221693944505,
+            "utc": "2026-11-23T05:20:15.8526481Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221694058039,
+            "utc": "2026-11-23T05:20:15.8632147Z"
+          },
+          "milliseconds": 11.3534
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221694178122,
+            "utc": "2026-11-23T05:20:15.8757251Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221694264768,
+            "utc": "2026-11-23T05:20:15.8847232Z"
+          },
+          "milliseconds": 8.6646
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221694276993,
+            "utc": "2026-11-23T05:20:15.8857233Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221694357910,
+            "utc": "2026-11-23T05:20:15.8937241Z"
+          },
+          "milliseconds": 8.0917
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221698131680,
+            "utc": "2026-11-23T05:20:16.2710373Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 18112,
+            "thread": 1,
+            "qpc": 2221698213211,
+            "utc": "2026-11-23T05:20:16.2790370Z"
+          },
+          "milliseconds": 8.1531
+        }
+      ]
+    },
+    {
+      "id": "04-proxy",
+      "route": "proxy",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4545.7858000008855,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2221755805013,
+          "endQpc": 2221757861272,
+          "elapsedMilliseconds": 205.6259,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2221757868002,
+          "endQpc": 2221758795269,
+          "elapsedMilliseconds": 92.7267,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2221758802428,
+          "endQpc": 2221759884799,
+          "elapsedMilliseconds": 108.2371,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2221759885819,
+          "endQpc": 2221761135813,
+          "elapsedMilliseconds": 124.9994,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2221761136780,
+          "endQpc": 2221762231318,
+          "elapsedMilliseconds": 109.4538,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2221762232132,
+          "endQpc": 2221762862681,
+          "elapsedMilliseconds": 63.0549,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2221786963265,
+          "endQpc": 2221788071593,
+          "elapsedMilliseconds": 110.8328,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2221788072537,
+          "endQpc": 2221788534410,
+          "elapsedMilliseconds": 46.1873,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2221788535126,
+          "endQpc": 2221789631086,
+          "elapsedMilliseconds": 109.596,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2221789631804,
+          "endQpc": 2221793980290,
+          "elapsedMilliseconds": 434.8486,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2221793980974,
+          "endQpc": 2221794452110,
+          "elapsedMilliseconds": 47.1136,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2221794456955,
+          "endQpc": 2221794767681,
+          "elapsedMilliseconds": 31.0726,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 25838,
+      "eventsLost": 0,
+      "blockingStacks": 3293,
+      "processes": [
+        {
+          "pid": 45692,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2221749675334,
+            "pid": 45692,
+            "tid": -1,
+            "cpu": 2,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "45692",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "13147537408",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713850483581056",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo 3dc722c026e3466a80db2aa44eb3f5b5 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221794964677,
+            "pid": 45692,
+            "tid": -1,
+            "cpu": 0,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "45692",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "13147537408",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713850483581056",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo 3dc722c026e3466a80db2aa44eb3f5b5 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221750218000,
+            "pid": 45692,
+            "tid": 50992,
+            "cpu": 3,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo 3dc722c026e3466a80db2aa44eb3f5b5 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\service\\BotService.exe proxy",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1101.8744,
+          "gcPauses": [
+            {
+              "beginQpc": 2221794912072,
+              "endQpc": 2221794912322,
+              "milliseconds": 0.025,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2221794912072,
+                  "pid": 45692,
+                  "tid": 50992,
+                  "cpu": 1,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221794912126,
+                  "pid": 45692,
+                  "tid": 50992,
+                  "cpu": 1,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221794912130,
+                  "pid": 45692,
+                  "tid": 50992,
+                  "cpu": 1,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221794912322,
+                  "pid": 45692,
+                  "tid": 50992,
+                  "cpu": 1,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 50572,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2221755423255,
+            "pid": 50572,
+            "tid": -1,
+            "cpu": 15,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "50572",
+              "ParentID": "45692",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "27093061632",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713850488361088",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221794676580,
+            "pid": 50572,
+            "tid": -1,
+            "cpu": 0,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "50572",
+              "ParentID": "45692",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "27093061632",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713850488361088",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221756253832,
+            "pid": 50572,
+            "tid": 43316,
+            "cpu": 10,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1097.6396,
+          "gcPauses": [
+            {
+              "beginQpc": 2221787926353,
+              "endQpc": 2221787939574,
+              "milliseconds": 1.3221,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221787926353,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221787926429,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221787926587,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2221787939408,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "6012100",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2221787939432,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221787939450,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221787939574,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.0076,
+                "suspendedToGCStart": 0.0158,
+                "gcStartToStop": 1.2845,
+                "stopToRestart": 0.0142
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "6012100",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2221794643867,
+              "endQpc": 2221794643948,
+              "milliseconds": 0.0081,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221794643867,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221794643925,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221794643932,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221794643948,
+                  "pid": 50572,
+                  "tid": 43316,
+                  "cpu": 10,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221753983331,
+            "utc": "2026-11-23T05:20:21.8560987Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221754144742,
+            "utc": "2026-11-23T05:20:21.8721045Z"
+          },
+          "milliseconds": 16.1411
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221754204460,
+            "utc": "2026-11-23T05:20:21.8786097Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221754320173,
+            "utc": "2026-11-23T05:20:21.8896122Z"
+          },
+          "milliseconds": 11.5713
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221754416937,
+            "utc": "2026-11-23T05:20:21.8999658Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221754504963,
+            "utc": "2026-11-23T05:20:21.9086756Z"
+          },
+          "milliseconds": 8.8026
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221754513850,
+            "utc": "2026-11-23T05:20:21.9092103Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221754602034,
+            "utc": "2026-11-23T05:20:21.9183983Z"
+          },
+          "milliseconds": 8.8184
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221758513739,
+            "utc": "2026-11-23T05:20:22.3087381Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 45692,
+            "thread": 1,
+            "qpc": 2221758592289,
+            "utc": "2026-11-23T05:20:22.3171059Z"
+          },
+          "milliseconds": 7.855
+        }
+      ]
+    },
+    {
+      "id": "05-direct",
+      "route": "direct",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4506.875499995658,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2221818941124,
+          "endQpc": 2221820965001,
+          "elapsedMilliseconds": 202.3877,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2221820974883,
+          "endQpc": 2221821898272,
+          "elapsedMilliseconds": 92.3389,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2221821904714,
+          "endQpc": 2221823000478,
+          "elapsedMilliseconds": 109.5764,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2221823001504,
+          "endQpc": 2221824249835,
+          "elapsedMilliseconds": 124.8331,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2221824250933,
+          "endQpc": 2221825348043,
+          "elapsedMilliseconds": 109.711,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2221825348783,
+          "endQpc": 2221825983599,
+          "elapsedMilliseconds": 63.4816,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2221849994509,
+          "endQpc": 2221851080015,
+          "elapsedMilliseconds": 108.5506,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2221851080748,
+          "endQpc": 2221851544913,
+          "elapsedMilliseconds": 46.4165,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2221851546135,
+          "endQpc": 2221852638833,
+          "elapsedMilliseconds": 109.2698,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2221852639943,
+          "endQpc": 2221856985243,
+          "elapsedMilliseconds": 434.53,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2221856987384,
+          "endQpc": 2221857462732,
+          "elapsedMilliseconds": 47.5348,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2221857463770,
+          "endQpc": 2221857785056,
+          "elapsedMilliseconds": 32.1286,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 22139,
+      "eventsLost": 0,
+      "blockingStacks": 2398,
+      "processes": [
+        {
+          "pid": 35760,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2221812995278,
+            "pid": 35760,
+            "tid": -1,
+            "cpu": 0,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "35760",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "20868235264",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713850435227776",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb c2c2fcb1f6784e6ea3d0a5618e8ce431 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221857897919,
+            "pid": 35760,
+            "tid": -1,
+            "cpu": 2,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "35760",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "20868235264",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713850435227776",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb c2c2fcb1f6784e6ea3d0a5618e8ce431 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221813566273,
+            "pid": 35760,
+            "tid": 49332,
+            "cpu": 10,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb c2c2fcb1f6784e6ea3d0a5618e8ce431 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\service\\BotService.exe direct",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1100.3385,
+          "gcPauses": [
+            {
+              "beginQpc": 2221857858570,
+              "endQpc": 2221857858867,
+              "milliseconds": 0.0297,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2221857858570,
+                  "pid": 35760,
+                  "tid": 49332,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221857858653,
+                  "pid": 35760,
+                  "tid": 49332,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221857858657,
+                  "pid": 35760,
+                  "tid": 49332,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221857858867,
+                  "pid": 35760,
+                  "tid": 49332,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 51980,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2221818554742,
+            "pid": 51980,
+            "tid": -1,
+            "cpu": 3,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "51980",
+              "ParentID": "35760",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "33106362368",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851734966400",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221857603237,
+            "pid": 51980,
+            "tid": -1,
+            "cpu": 10,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "51980",
+              "ParentID": "35760",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "33106362368",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851734966400",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221819437687,
+            "pid": 51980,
+            "tid": 51724,
+            "cpu": 13,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1101.22,
+          "gcPauses": [
+            {
+              "beginQpc": 2221850929208,
+              "endQpc": 2221850943233,
+              "milliseconds": 1.4025,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221850929208,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221850929291,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221850929495,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2221850943054,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "5992440",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2221850943079,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221850943100,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221850943233,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.0083,
+                "suspendedToGCStart": 0.0204,
+                "gcStartToStop": 1.3584,
+                "stopToRestart": 0.0154
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "5992440",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2221857572171,
+              "endQpc": 2221857572244,
+              "milliseconds": 0.0073,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221857572171,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 5,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221857572216,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 5,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221857572222,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 5,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221857572244,
+                  "pid": 51980,
+                  "tid": 51724,
+                  "cpu": 5,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817064301,
+            "utc": "2026-11-23T05:20:28.1637807Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817222358,
+            "utc": "2026-11-23T05:20:28.1798030Z"
+          },
+          "milliseconds": 15.8057
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817275940,
+            "utc": "2026-11-23T05:20:28.1858033Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817390653,
+            "utc": "2026-11-23T05:20:28.1968586Z"
+          },
+          "milliseconds": 11.4713
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817495835,
+            "utc": "2026-11-23T05:20:28.2078632Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817574884,
+            "utc": "2026-11-23T05:20:28.2148637Z"
+          },
+          "milliseconds": 7.9049
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817589521,
+            "utc": "2026-11-23T05:20:28.2168651Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221817655321,
+            "utc": "2026-11-23T05:20:28.2228619Z"
+          },
+          "milliseconds": 6.58
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221821615653,
+            "utc": "2026-11-23T05:20:28.6188646Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 35760,
+            "thread": 1,
+            "qpc": 2221821702965,
+            "utc": "2026-11-23T05:20:28.6278686Z"
+          },
+          "milliseconds": 8.7312
+        }
+      ]
+    },
+    {
+      "id": "06-proxy",
+      "route": "proxy",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4540.344600012759,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2221882142176,
+          "endQpc": 2221884293083,
+          "elapsedMilliseconds": 215.0907,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2221884301745,
+          "endQpc": 2221885239883,
+          "elapsedMilliseconds": 93.8138,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2221885247771,
+          "endQpc": 2221886346653,
+          "elapsedMilliseconds": 109.8882,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2221886348416,
+          "endQpc": 2221887601456,
+          "elapsedMilliseconds": 125.304,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2221887602628,
+          "endQpc": 2221888686087,
+          "elapsedMilliseconds": 108.3459,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2221888687292,
+          "endQpc": 2221889300064,
+          "elapsedMilliseconds": 61.2772,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2221913445117,
+          "endQpc": 2221914533459,
+          "elapsedMilliseconds": 108.8342,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2221914534223,
+          "endQpc": 2221914996240,
+          "elapsedMilliseconds": 46.2017,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2221914997094,
+          "endQpc": 2221916094893,
+          "elapsedMilliseconds": 109.7799,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2221916095895,
+          "endQpc": 2221920476583,
+          "elapsedMilliseconds": 438.0688,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2221920477248,
+          "endQpc": 2221920938032,
+          "elapsedMilliseconds": 46.0784,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2221920939275,
+          "endQpc": 2221921258844,
+          "elapsedMilliseconds": 31.9569,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 24989,
+      "eventsLost": 0,
+      "blockingStacks": 2967,
+      "processes": [
+        {
+          "pid": 43320,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2221876253125,
+            "pid": 43320,
+            "tid": -1,
+            "cpu": 11,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "43320",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "477810688",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851652128896",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt 1e854624838d4d84abdfbfee3a4137da C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221921419252,
+            "pid": 43320,
+            "tid": -1,
+            "cpu": 5,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "43320",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "477810688",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851652128896",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt 1e854624838d4d84abdfbfee3a4137da C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221876790280,
+            "pid": 43320,
+            "tid": 24152,
+            "cpu": 14,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt 1e854624838d4d84abdfbfee3a4137da C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\service\\BotService.exe proxy",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1097.2825,
+          "gcPauses": [
+            {
+              "beginQpc": 2221921378742,
+              "endQpc": 2221921378976,
+              "milliseconds": 0.0234,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2221921378742,
+                  "pid": 43320,
+                  "tid": 24152,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221921378793,
+                  "pid": 43320,
+                  "tid": 24152,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221921378797,
+                  "pid": 43320,
+                  "tid": 24152,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221921378976,
+                  "pid": 43320,
+                  "tid": 24152,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 43788,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2221881759064,
+            "pid": 43788,
+            "tid": -1,
+            "cpu": 15,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "43788",
+              "ParentID": "43320",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "16040304640",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851122004096",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221921142370,
+            "pid": 43788,
+            "tid": -1,
+            "cpu": 15,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "43788",
+              "ParentID": "43320",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "16040304640",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851122004096",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221882648066,
+            "pid": 43788,
+            "tid": 47568,
+            "cpu": 12,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1101.0303,
+          "gcPauses": [
+            {
+              "beginQpc": 2221914390444,
+              "endQpc": 2221914404147,
+              "milliseconds": 1.3703,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221914390444,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221914390514,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221914390682,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2221914403973,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "6012100",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2221914403995,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221914404014,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221914404147,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 6,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.007,
+                "suspendedToGCStart": 0.0168,
+                "gcStartToStop": 1.3313,
+                "stopToRestart": 0.0152
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "6012100",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2221921104323,
+              "endQpc": 2221921104401,
+              "milliseconds": 0.0078,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221921104323,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 14,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221921104377,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 14,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221921104384,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 14,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221921104401,
+                  "pid": 43788,
+                  "tid": 47568,
+                  "cpu": 14,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880235847,
+            "utc": "2026-11-23T05:20:34.4809003Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880396056,
+            "utc": "2026-11-23T05:20:34.4974142Z"
+          },
+          "milliseconds": 16.0209
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880448635,
+            "utc": "2026-11-23T05:20:34.5024105Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880545972,
+            "utc": "2026-11-23T05:20:34.5124120Z"
+          },
+          "milliseconds": 9.7337
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880659109,
+            "utc": "2026-11-23T05:20:34.5234110Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880740445,
+            "utc": "2026-11-23T05:20:34.5314114Z"
+          },
+          "milliseconds": 8.1336
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880749486,
+            "utc": "2026-11-23T05:20:34.5324123Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221880824482,
+            "utc": "2026-11-23T05:20:34.5404122Z"
+          },
+          "milliseconds": 7.4996
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221884949173,
+            "utc": "2026-11-23T05:20:34.9530753Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 43320,
+            "thread": 1,
+            "qpc": 2221885038098,
+            "utc": "2026-11-23T05:20:34.9620770Z"
+          },
+          "milliseconds": 8.8925
+        }
+      ]
+    },
+    {
+      "id": "07-direct",
+      "route": "direct",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4631.295400002273,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2221947989604,
+          "endQpc": 2221950020308,
+          "elapsedMilliseconds": 203.0704,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2221950029493,
+          "endQpc": 2221950955148,
+          "elapsedMilliseconds": 92.5655,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2221950962759,
+          "endQpc": 2221952055367,
+          "elapsedMilliseconds": 109.2608,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2221952056535,
+          "endQpc": 2221953298583,
+          "elapsedMilliseconds": 124.2048,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2221953300144,
+          "endQpc": 2221954408528,
+          "elapsedMilliseconds": 110.8384,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2221954409808,
+          "endQpc": 2221955174634,
+          "elapsedMilliseconds": 76.4826,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2221979261999,
+          "endQpc": 2221980341305,
+          "elapsedMilliseconds": 107.9306,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2221980342458,
+          "endQpc": 2221980806847,
+          "elapsedMilliseconds": 46.4389,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2221980807942,
+          "endQpc": 2221981894335,
+          "elapsedMilliseconds": 108.6393,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2221981896612,
+          "endQpc": 2221986269100,
+          "elapsedMilliseconds": 437.2488,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2221986270258,
+          "endQpc": 2221986726070,
+          "elapsedMilliseconds": 45.5812,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2221986727784,
+          "endQpc": 2221987197961,
+          "elapsedMilliseconds": 47.0177,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 27620,
+      "eventsLost": 0,
+      "blockingStacks": 4085,
+      "processes": [
+        {
+          "pid": 50824,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2221942305145,
+            "pid": 50824,
+            "tid": -1,
+            "cpu": 4,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "50824",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "13489704960",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851206238336",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre 3741f745120f4e0c85b0a7a2f1895503 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221988342682,
+            "pid": 50824,
+            "tid": -1,
+            "cpu": 7,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "50824",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "13489704960",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851206238336",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre 3741f745120f4e0c85b0a7a2f1895503 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\service\\BotService.exe direct",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221942852654,
+            "pid": 50824,
+            "tid": 43168,
+            "cpu": 3,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre 3741f745120f4e0c85b0a7a2f1895503 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\service\\BotService.exe direct",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1114.6352,
+          "gcPauses": [
+            {
+              "beginQpc": 2221987295547,
+              "endQpc": 2221987295950,
+              "milliseconds": 0.0403,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2221987295547,
+                  "pid": 50824,
+                  "tid": 43168,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221987295617,
+                  "pid": 50824,
+                  "tid": 43168,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221987295623,
+                  "pid": 50824,
+                  "tid": 43168,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2221987295950,
+                  "pid": 50824,
+                  "tid": 43168,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 50660,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2221947608051,
+            "pid": 50660,
+            "tid": -1,
+            "cpu": 11,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "50660",
+              "ParentID": "50824",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "11811426304",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851677667520",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2221987017102,
+            "pid": 50660,
+            "tid": -1,
+            "cpu": 2,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "50660",
+              "ParentID": "50824",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "11811426304",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851677667520",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2221948497545,
+            "pid": 50660,
+            "tid": 52712,
+            "cpu": 3,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1102.6056,
+          "gcPauses": [
+            {
+              "beginQpc": 2221980213366,
+              "endQpc": 2221980236493,
+              "milliseconds": 2.3127,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221980213366,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 1,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221980213463,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 1,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221980213684,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 1,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2221980236229,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "5994076",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2221980236270,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221980236301,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221980236493,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 15,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.0097,
+                "suspendedToGCStart": 0.0221,
+                "gcStartToStop": 2.2586,
+                "stopToRestart": 0.0223
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "5994076",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2221986969900,
+              "endQpc": 2221986969990,
+              "milliseconds": 0.009,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2221986969900,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221986969955,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221986969962,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2221986969990,
+                  "pid": 50660,
+                  "tid": 52712,
+                  "cpu": 2,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946189938,
+            "utc": "2026-11-23T05:20:41.0763775Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946376013,
+            "utc": "2026-11-23T05:20:41.0953808Z"
+          },
+          "milliseconds": 18.6075
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946454164,
+            "utc": "2026-11-23T05:20:41.1033810Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946539498,
+            "utc": "2026-11-23T05:20:41.1113143Z"
+          },
+          "milliseconds": 8.5334
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946628850,
+            "utc": "2026-11-23T05:20:41.1203641Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946698519,
+            "utc": "2026-11-23T05:20:41.1278691Z"
+          },
+          "milliseconds": 6.9669
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946711660,
+            "utc": "2026-11-23T05:20:41.1285523Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221946780185,
+            "utc": "2026-11-23T05:20:41.1355584Z"
+          },
+          "milliseconds": 6.8525
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221950677561,
+            "utc": "2026-11-23T05:20:41.5252919Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 50824,
+            "thread": 1,
+            "qpc": 2221950773027,
+            "utc": "2026-11-23T05:20:41.5353394Z"
+          },
+          "milliseconds": 9.5466
+        }
+      ]
+    },
+    {
+      "id": "08-proxy",
+      "route": "proxy",
+      "passed": true,
+      "exitCode": 0,
+      "wallMilliseconds": 4581.698399997549,
+      "phases": [
+        {
+          "phase": "register",
+          "beginQpc": 2222023315477,
+          "endQpc": 2222025617223,
+          "elapsedMilliseconds": 230.1746,
+          "passed": true
+        },
+        {
+          "phase": "activate",
+          "beginQpc": 2222025626098,
+          "endQpc": 2222026552085,
+          "elapsedMilliseconds": 92.5987,
+          "passed": true
+        },
+        {
+          "phase": "initial-explicit-run",
+          "beginQpc": 2222026558481,
+          "endQpc": 2222027792439,
+          "elapsedMilliseconds": 123.3958,
+          "passed": true
+        },
+        {
+          "phase": "individual-stop",
+          "beginQpc": 2222027793171,
+          "endQpc": 2222029039022,
+          "elapsedMilliseconds": 124.5851,
+          "passed": true
+        },
+        {
+          "phase": "initial-plan-start",
+          "beginQpc": 2222029040282,
+          "endQpc": 2222030140219,
+          "elapsedMilliseconds": 109.9937,
+          "passed": true
+        },
+        {
+          "phase": "suppress-plan-role",
+          "beginQpc": 2222030140999,
+          "endQpc": 2222030770443,
+          "elapsedMilliseconds": 62.9444,
+          "passed": true
+        },
+        {
+          "phase": "plan-reenable",
+          "beginQpc": 2222054853574,
+          "endQpc": 2222055619439,
+          "elapsedMilliseconds": 76.5865,
+          "passed": true
+        },
+        {
+          "phase": "plan-stop",
+          "beginQpc": 2222055621802,
+          "endQpc": 2222056088985,
+          "elapsedMilliseconds": 46.7183,
+          "passed": true
+        },
+        {
+          "phase": "plan-restart",
+          "beginQpc": 2222056090087,
+          "endQpc": 2222057180066,
+          "elapsedMilliseconds": 108.9979,
+          "passed": true
+        },
+        {
+          "phase": "explicit-run-after-stop-all",
+          "beginQpc": 2222057181265,
+          "endQpc": 2222060972906,
+          "elapsedMilliseconds": 379.1641,
+          "passed": true
+        },
+        {
+          "phase": "final-stop-all",
+          "beginQpc": 2222060975319,
+          "endQpc": 2222061445774,
+          "elapsedMilliseconds": 47.0455,
+          "passed": true
+        },
+        {
+          "phase": "service-quit",
+          "beginQpc": 2222061447128,
+          "endQpc": 2222061747665,
+          "elapsedMilliseconds": 30.0537,
+          "passed": true
+        }
+      ],
+      "assertionsPassed": 27,
+      "failure": null,
+      "etwEvents": 24318,
+      "eventsLost": 0,
+      "blockingStacks": 2808,
+      "processes": [
+        {
+          "pid": 1608,
+          "image": "Server.exe",
+          "start": {
+            "qpc": 2222016266236,
+            "pid": 1608,
+            "tid": -1,
+            "cpu": 11,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "1608",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "31620558848",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851687211136",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3 c239484e472a4a5f98e8c82d34e21ee3 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2222061918450,
+            "pid": 1608,
+            "tid": -1,
+            "cpu": 2,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "1608",
+              "ParentID": "51708",
+              "ImageFileName": "Server.exe",
+              "PageDirectoryBase": "31620558848",
+              "Flags": "None",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851687211136",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3 c239484e472a4a5f98e8c82d34e21ee3 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\service\\BotService.exe proxy",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2222016800115,
+            "pid": 1608,
+            "tid": 50144,
+            "cpu": 12,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "6",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC, SERVER_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\bin\\Server.exe C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3 c239484e472a4a5f98e8c82d34e21ee3 C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\service\\BotService.exe proxy",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1106.1698,
+          "gcPauses": [
+            {
+              "beginQpc": 2222061874560,
+              "endQpc": 2222061874919,
+              "milliseconds": 0.0359,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "6",
+              "events": [
+                {
+                  "qpc": 2222061874560,
+                  "pid": 1608,
+                  "tid": 50144,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2222061874624,
+                  "pid": 1608,
+                  "tid": 50144,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2222061874630,
+                  "pid": 1608,
+                  "tid": 50144,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                },
+                {
+                  "qpc": 2222061874919,
+                  "pid": 1608,
+                  "tid": 50144,
+                  "cpu": 3,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "6"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        },
+        {
+          "pid": 51740,
+          "image": "BotService.exe",
+          "start": {
+            "qpc": 2222022883625,
+            "pid": 51740,
+            "tid": -1,
+            "cpu": 10,
+            "provider": "Windows Kernel",
+            "name": "Process/Start",
+            "payload": {
+              "ProcessID": "51740",
+              "ParentID": "1608",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "30402633728",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "259",
+              "UniqueProcessKey": "18446713851686490240",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "stop": {
+            "qpc": 2222061638950,
+            "pid": 51740,
+            "tid": -1,
+            "cpu": 13,
+            "provider": "Windows Kernel",
+            "name": "Process/Stop",
+            "payload": {
+              "ProcessID": "51740",
+              "ParentID": "1608",
+              "ImageFileName": "BotService.exe",
+              "PageDirectoryBase": "30402633728",
+              "Flags": "Wow64",
+              "SessionID": "1",
+              "ExitStatus": "0",
+              "UniqueProcessKey": "18446713851686490240",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\service\\BotService.exe\"",
+              "PackageFullName": "",
+              "ApplicationID": ""
+            }
+          },
+          "runtimeStart": {
+            "qpc": 2222023794646,
+            "pid": 51740,
+            "tid": 49488,
+            "cpu": 11,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "Runtime/Start",
+            "payload": {
+              "ClrInstanceID": "7",
+              "Sku": "DesktopClr",
+              "BclMajorVersion": "4",
+              "BclMinorVersion": "0",
+              "BclBuildNumber": "0",
+              "BclQfeNumber": "0",
+              "VMMajorVersion": "4",
+              "VMMinorVersion": "0",
+              "VMBuildNumber": "30319",
+              "VMQfeNumber": "0",
+              "StartupFlags": "CONCURRENT_GC",
+              "StartupMode": "ManagedExe",
+              "CommandLine": "\"C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3\\service\\BotService.exe\"",
+              "ComObjectGuid": "00000000-0000-0000-0000-000000000000",
+              "RuntimeDllPath": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\clr.dll"
+            }
+          },
+          "maxSampleGapMilliseconds": 1102.1396,
+          "gcPauses": [
+            {
+              "beginQpc": 2222055489312,
+              "endQpc": 2222055507138,
+              "milliseconds": 1.7826,
+              "reason": "SuspendForGC",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2222055489312,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 0,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForGC",
+                    "Count": "0",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2222055489382,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 0,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2222055489549,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 0,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Start",
+                  "payload": {
+                    "Count": "1",
+                    "Reason": "AllocLarge",
+                    "Depth": "2",
+                    "Type": "NonConcurrentGC",
+                    "ClrInstanceID": "7",
+                    "ClientSequenceNumber": "0"
+                  }
+                },
+                {
+                  "qpc": 2222055506868,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 0,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/GlobalHeapHistory",
+                  "payload": {
+                    "FinalYoungestDesired": "6017016",
+                    "NumHeaps": "1",
+                    "CondemnedGeneration": "2",
+                    "Gen0ReductionCount": "0",
+                    "Reason": "AllocLarge",
+                    "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                    "ClrInstanceID": "7",
+                    "PauseMode": "Interactive",
+                    "MemoryPressure": "4",
+                    "CondemnReasons0": "",
+                    "CondemnReasons1": "",
+                    "Count": ""
+                  }
+                },
+                {
+                  "qpc": 2222055506909,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 0,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/Stop",
+                  "payload": {
+                    "Count": "1",
+                    "Depth": "2",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2222055506942,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 0,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2222055507138,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 0,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0,
+              "phasesMilliseconds": {
+                "suspendEE": 0.007,
+                "suspendedToGCStart": 0.0167,
+                "gcStartToStop": 1.736,
+                "stopToRestart": 0.0229
+              },
+              "collection": {
+                "Count": "1",
+                "Reason": "AllocLarge",
+                "Depth": "2",
+                "Type": "NonConcurrentGC",
+                "ClrInstanceID": "7",
+                "ClientSequenceNumber": "0"
+              },
+              "heapHistory": [
+                {
+                  "FinalYoungestDesired": "6017016",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              ]
+            },
+            {
+              "beginQpc": 2222061606257,
+              "endQpc": 2222061606323,
+              "milliseconds": 0.0066,
+              "reason": "SuspendForShutdown",
+              "clrInstance": "7",
+              "events": [
+                {
+                  "qpc": 2222061606257,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStart",
+                  "payload": {
+                    "Reason": "SuspendForShutdown",
+                    "Count": "-1",
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2222061606297,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/SuspendEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2222061606303,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStart",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                },
+                {
+                  "qpc": 2222061606323,
+                  "pid": 51740,
+                  "tid": 49488,
+                  "cpu": 12,
+                  "provider": "Microsoft-Windows-DotNETRuntime",
+                  "name": "GC/RestartEEStop",
+                  "payload": {
+                    "ClrInstanceID": "7"
+                  }
+                }
+              ],
+              "heapThreads": [],
+              "joinEvents": 0
+            }
+          ]
+        }
+      ],
+      "failedRequests": [],
+      "checkpoints": [
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021348487,
+            "utc": "2026-11-23T05:20:48.5930413Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021527409,
+            "utc": "2026-11-23T05:20:48.6105615Z"
+          },
+          "milliseconds": 17.8922
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021597321,
+            "utc": "2026-11-23T05:20:48.6172150Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021692659,
+            "utc": "2026-11-23T05:20:48.6262145Z"
+          },
+          "milliseconds": 9.5338
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021790273,
+            "utc": "2026-11-23T05:20:48.6363267Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021873804,
+            "utc": "2026-11-23T05:20:48.6453291Z"
+          },
+          "milliseconds": 8.3531
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021883425,
+            "utc": "2026-11-23T05:20:48.6463292Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222021966659,
+            "utc": "2026-11-23T05:20:48.6543770Z"
+          },
+          "milliseconds": 8.3234
+        },
+        {
+          "begin": {
+            "stage": "fixture-checkpoint-begin",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": null,
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222026255794,
+            "utc": "2026-11-23T05:20:49.0833048Z"
+          },
+          "end": {
+            "stage": "fixture-checkpoint-end",
+            "id": null,
+            "operation": null,
+            "role": 0,
+            "detail": "True",
+            "pid": 1608,
+            "thread": 1,
+            "qpc": 2222026337797,
+            "utc": "2026-11-23T05:20:49.0913066Z"
+          },
+          "milliseconds": 8.2003
+        }
+      ]
+    }
+  ]
+}

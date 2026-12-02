@@ -1,0 +1,26 @@
+{
+  "registeredAt": "2026-11-23T13:39:59.607645+08:00",
+  "host": "DESKTOP-G4122CQ",
+  "scenarios": [
+    "quiet",
+    "active"
+  ],
+  "maximumFixturesPerScenario": 1,
+  "hostProfileRules": {
+    "samples": 5,
+    "intervalSeconds": 2,
+    "quiet": {
+      "required": 4,
+      "cpuAtMost": 12,
+      "pagesInputAtMost": 50
+    },
+    "active": {
+      "required": 3,
+      "cpuAtLeast": 20,
+      "pagesInputAtLeast": 128
+    }
+  },
+  "scope": "Natural desktop activity only; not production or cold startup; no forced load or shutdown",
+  "procedure": "Sample twice before the fixture, before and after collector calibration. Run only the observed qualifying arm. Check first natural timeout or threshold failure before considering the opposite arm. Keep fixture inputs, defaults and original timeouts identical.",
+  "acceptance": false
+}

@@ -13,6 +13,10 @@ namespace Client.Envir
     // All tabs, history, channels and the native editor remain owned by the original scene.
     public sealed class GameUiOfficialV1ChatSet : IDisposable
     {
+        private const int ChatWidth = 574, InputHeight = 22;
+        internal const int HistoryTopFromBottom = 137;
+        private const int InputTopFromBottom = HistoryTopFromBottom - GameUiChatGroupBinding.ChannelStackHeight + InputHeight;
+        private const int InputBaseHeight = InputTopFromBottom - InputHeight - 8; // Experience strip starts 8px from bottom.
         private readonly int ownerThread = Thread.CurrentThread.ManagedThreadId;
         private readonly DXControl scene;
         private readonly ChatTextBox input;
@@ -24,6 +28,7 @@ namespace Client.Envir
         private readonly Dictionary<DXTabControl, string> identities = new Dictionary<DXTabControl, string>();
         private readonly GameUiChatStore store;
         private GameUiChatArtwork inputArtwork;
+        private DXControl inputBase;
         private Size activeResolution;
         private DXTabControl primary;
         private Rectangle lastDock;
@@ -41,7 +46,7 @@ namespace Client.Envir
             if (scene.IsDisposed || input.IsDisposed || input.Parent != scene || input.WindowSkin != null ||
                 input.GameUiInputLayout != null || input.IsMoving || input.IsResizing)
                 throw new InvalidOperationException("Chat set requires the original idle input in this scene.");
-            if (inputSkin.FrameSize != new Size(574, 22) || !inputSkin.FixedSize ||
+            if (inputSkin.FrameSize != new Size(ChatWidth, InputHeight) || !inputSkin.FixedSize ||
                 historySkin.FixedSize || historySkin.MinimumSize != GameUiChatGroupBinding.MinimumSize)
                 throw new ArgumentException("Chat skins differ from the compiled layout.");
             inputBounds = new Rectangle(input.Location, input.Size);
@@ -80,6 +85,9 @@ namespace Client.Envir
                 inputArtwork = new GameUiChatArtwork(input);
                 input.Controls.Remove(inputArtwork);
                 input.Controls.Insert(0, inputArtwork);
+                inputBase = new DXControl { Parent = scene, Size = new Size(ChatWidth, InputBaseHeight),
+                    BackColour = Color.FromArgb(39, 31, 22), DrawTexture = true, Sort = false, IsControl = false, PassThrough = true };
+                input.IsVisibleChanged += SyncInputBaseVisibility;
                 input.UseGameUiInputLayout(new GameUiChatInputLayout(new Padding(4, 1, 4, 1), 56, 22, 4));
                 input.OptionsButton.Label.Text = "设";
                 input.AllowResize = false;
@@ -191,7 +199,10 @@ namespace Client.Envir
             foreach (var value in saved.groups)
             {
                 var group = byId[value.id];
-                group.Size = new Size(value.width, value.height); group.Location = new Point(value.x, value.y);
+                // Older snapshots can contain the original 2px gap. Recompute only the docked primary.
+                var bounds = value.primary && !value.floating ? DockedHistory(new Size(saved.width, saved.height)) :
+                    new Rectangle(value.x, value.y, value.width, value.height);
+                group.Size = bounds.Size; group.Location = bounds.Location;
                 if (value.primary) { primary = group; primaryFloating = value.floating; lastDock = new Rectangle(group.Location, group.Size); }
                 groups[group].Refresh();
             }
@@ -218,12 +229,21 @@ namespace Client.Envir
             }
             finally { busy = false; }
         }
+        internal static Rectangle DockedHistory(Size resolution) => new Rectangle((resolution.Width - ChatWidth) / 2,
+            resolution.Height - HistoryTopFromBottom, ChatWidth, HistoryTopFromBottom - InputTopFromBottom);
+
+        private void SyncInputBaseVisibility(object sender, EventArgs e) => inputBase.Visible = input.IsVisible;
+
         private void ApplyCore(Size resolution, bool initial)
         {
             if (scene.IsDisposed || input.IsDisposed || input.Parent != scene)
                 throw new InvalidOperationException("Original chat input was removed from its scene.");
-            input.Size = new Size(574, 22);
-            input.Location = new Point((resolution.Width - 574) / 2, resolution.Height - 30);
+            input.Size = new Size(ChatWidth, InputHeight);
+            input.Location = new Point((resolution.Width - ChatWidth) / 2, resolution.Height - InputTopFromBottom);
+            inputBase.Location = new Point(input.Location.X, input.Location.Y + input.Size.Height);
+            SyncInputBaseVisibility(this, EventArgs.Empty);
+            scene.Controls.Remove(inputBase);
+            scene.Controls.Insert(scene.Controls.IndexOf(input), inputBase);
             foreach (var pair in groups)
             {
                 var group = pair.Key;
@@ -233,9 +253,10 @@ namespace Client.Envir
                     if (!initial && new Rectangle(group.Location, group.Size) != lastDock) primaryFloating = true;
                     if (!primaryFloating)
                     {
-                        group.Size = new Size(574, 106);
-                        group.Location = new Point((resolution.Width - 574) / 2, resolution.Height - 138);
-                        lastDock = new Rectangle(group.Location, group.Size);
+                        var bounds = DockedHistory(resolution);
+                        group.Size = bounds.Size;
+                        group.Location = bounds.Location;
+                        lastDock = bounds;
                     }
                 }
                 // Keep user floating windows and dimensions; only clamp into a smaller client.
@@ -261,6 +282,8 @@ namespace Client.Envir
             if (failures.Count != 0) throw new AggregateException("Chat group rollback needs retry; keep the package alive.", failures);
             groups.Clear();
             identities.Clear();
+            input.IsVisibleChanged -= SyncInputBaseVisibility;
+            inputBase?.Dispose(); inputBase = null;
             if (!input.IsDisposed)
             {
                 input.WindowSkin = null;

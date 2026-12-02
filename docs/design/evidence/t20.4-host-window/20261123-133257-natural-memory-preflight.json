@@ -1,0 +1,50 @@
+{
+  "host": "DESKTOP-G4122CQ",
+  "boot": "2026-11-20T23:37:28.5000000+08:00",
+  "totalVisibleMiB": 32660.11,
+  "condition": "Natural memory-availability window on target desktop; five samples all at or below 4096 MiB, no injected stress; not a cold boot or production workload",
+  "thresholdAvailableMiB": 4096,
+  "qualified": true,
+  "samples": [
+    {
+      "time": "2026-11-23T13:33:00.5216108+08:00",
+      "availableMiB": 3556,
+      "committedPercent": 75,
+      "pageReadsPerSec": 11,
+      "pagesInputPerSec": 38,
+      "cpuPercent": 31
+    },
+    {
+      "time": "2026-11-23T13:33:04.1016428+08:00",
+      "availableMiB": 3584,
+      "committedPercent": 75,
+      "pageReadsPerSec": 27,
+      "pagesInputPerSec": 296,
+      "cpuPercent": 14
+    },
+    {
+      "time": "2026-11-23T13:33:07.6761138+08:00",
+      "availableMiB": 3593,
+      "committedPercent": 75,
+      "pageReadsPerSec": 3,
+      "pagesInputPerSec": 30,
+      "cpuPercent": 24
+    },
+    {
+      "time": "2026-11-23T13:33:11.2461974+08:00",
+      "availableMiB": 3601,
+      "committedPercent": 75,
+      "pageReadsPerSec": 0,
+      "pagesInputPerSec": 0,
+      "cpuPercent": 15
+    },
+    {
+      "time": "2026-11-23T13:33:14.8118040+08:00",
+      "availableMiB": 3713,
+      "committedPercent": 75,
+      "pageReadsPerSec": 3,
+      "pagesInputPerSec": 3,
+      "cpuPercent": 1
+    }
+  ]
+}

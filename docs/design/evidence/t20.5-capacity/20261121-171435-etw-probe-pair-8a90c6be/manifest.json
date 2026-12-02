@@ -1,0 +1,41 @@
+{
+  "status": "incomplete",
+  "baseline": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.5-capacity\\20261120-081220-0eeb865b\\manifest.json",
+  "baselineDigest": {
+    "sha256": "bde8d3e9b2fdac0e9b3e898e4f91fab948ed584b21ab9cb8ae58ea208224d7df",
+    "bytes": 11082
+  },
+  "matrix": [
+    {
+      "id": "combat-baseline",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    },
+    {
+      "id": "combat-probe",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    }
+  ],
+  "fixtureInputsVerified": true,
+  "runtimeTrace": true,
+  "acceptance": false,
+  "stopOnFirstFailure": false,
+  "collectorReadyTimeoutSeconds": 120,
+  "startUtc": "2026-11-21T09:14:35.145617+00:00",
+  "runs": [],
+  "error": "Traceback (most recent call last):\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\diagnose_dummy_player_t20_capacity.py\", line 142, in main\n    probe_build, probe_binaries = prepare_probe_build(baseline, build, binaries, output)\n                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\diagnose_dummy_player_t20_capacity.py\", line 90, in prepare_probe_build\n    subprocess.run(command, cwd=fixture.ROOT, stdout=log, stderr=subprocess.STDOUT, timeout=180,\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   env={**os.environ, 'MSBUILDDISABLENODEREUSE': '1'}, check=True)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['D:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Enterprise\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe', 'E:\\\\workspace\\\\mir3-zircon-server\\\\Server\\\\Server.csproj', '/t:Rebuild', '/p:Configuration=Debug', '/p:OutDir=C:\\\\Users\\\\shuai\\\\AppData\\\\Local\\\\Temp\\\\ZirconT205Probe-wvfeg5o7\\\\rebuilt', '/p:CustomAfterMicrosoftCommonTargets=E:\\\\workspace\\\\mir3-zircon-server\\\\docs\\\\design\\\\evidence\\\\t20.5-capacity\\\\20261121-171435-etw-probe-pair-8a90c6be\\\\ProbeFixture.targets', '/p:BaseIntermediateOutputPath=C:\\\\Users\\\\shuai\\\\AppData\\\\Local\\\\Temp\\\\ZirconT205Probe-wvfeg5o7\\\\obj\\\\$(MSBuildProjectName)', '/v:minimal', '/nologo']' returned non-zero exit status 1.\n",
+  "unexecuted": [
+    "combat-baseline",
+    "combat-probe"
+  ],
+  "endUtc": "2026-11-21T09:14:39.542123+00:00"
+}

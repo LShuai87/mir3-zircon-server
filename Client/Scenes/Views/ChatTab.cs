@@ -10,7 +10,6 @@ using Client.Controls;
 using Client.Envir;
 using Client.UserModels;
 using Library;
-using C = Library.Network.ClientPackets;
 
 namespace Client.Scenes.Views
 {
@@ -35,6 +34,7 @@ namespace Client.Scenes.Views
         public DXVScrollBar ScrollBar;
 
         public List<DXLabel> History = new List<DXLabel>();
+        private DXLabel reviveLink;
 
         public GameUiChatViewportLayout GameUiViewportLayout { get; private set; }
         public override Size Size
@@ -310,22 +310,22 @@ namespace Client.Scenes.Views
             switch (action)
             {
                 case MessageAction.Revive:
+                    if (args.Length == 0 || !(args[0] is Action revive)) return;
+                    ClearReviveLink();
                     label = new DXLabel
                     {
                         AutoSize = false,
-                        Text = "You have died, Click here to revive in town.",
+                        Text = "你已经死了。点击此处回城复活。",
                         Outline = false,
                         DrawFormat = TextFormatFlags.WordBreak | TextFormatFlags.WordEllipsis,
                         Parent = TextPanel,
                     };
-                    label.MouseClick += (o, e) =>
-                    {
-                        CEnvir.Enqueue(new C.TownRevive());
-                        label.Dispose();
-                    };
+                    reviveLink = label;
+                    label.MouseClick += (o, e) => revive();
                     label.MouseWheel += ScrollBar.DoMouseWheel;
                     label.Disposing += (o, e) =>
                     {
+                        if (reviveLink == label) reviveLink = null;
                         if (IsDisposed) return;
 
                         History.Remove(label);
@@ -365,6 +365,8 @@ namespace Client.Scenes.Views
             }
             else UpdateItems();
         }
+
+        internal void ClearReviveLink() => reviveLink?.Dispose();
         public void UpdateColours()
         {
             foreach (DXLabel label in History)

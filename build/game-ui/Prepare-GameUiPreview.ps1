@@ -3,13 +3,14 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$ClientDirectory,
-    [Parameter(Mandatory = $true)][string]$PackagePath,
+    [string]$PackagePath,
     [switch]$ValidateOnly
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'GameUiReleaseTools.ps1')
-$clientRoot = Get-GameUiFullPath $ClientDirectory
-$source = Get-GameUiFullPath $PackagePath
+$clientRoot = Get-GameUiFullPath ($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ClientDirectory))
+if (!$PackagePath) { $PackagePath = Join-Path $PSScriptRoot 'OfficialV1.Zl' }
+$source = Get-GameUiFullPath ($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($PackagePath))
 foreach ($path in @($clientRoot, $source)) { Assert-GameUiOrdinaryPath $path }
 if (Test-GameUiWithin $clientRoot 'E:\Program Files\ShengquGames\Mir3') {
     throw 'The official game installation is read-only; choose the project client output.'

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-18T09:53:11.916888+08:00",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "import ast; from pathlib import Path; files=['tools/analysis/investigate_dummy_player_t20_affinity.py','tools/analysis/summarize_dummy_player_t20_affinity.py']; [ast.parse(Path(p).read_text(encoding='utf-8-sig'),filename=p) for p in files]; print('PASS: affinity runner and analyzer syntax')"
+      ],
+      "start": "2026-11-18T09:53:06.108841+08:00",
+      "end": "2026-11-18T09:53:06.215340+08:00",
+      "seconds": 0.10522559995297343,
+      "exitCode": 0,
+      "stdout": "PASS: affinity runner and analyzer syntax\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_affinity.py",
+        "--manifest",
+        "docs/design/evidence/t20.4-affinity/20261118-091708-3b4af72e/manifest.json",
+        "--check"
+      ],
+      "start": "2026-11-18T09:53:06.215426+08:00",
+      "end": "2026-11-18T09:53:11.304825+08:00",
+      "seconds": 5.089473299973179,
+      "exitCode": 0,
+      "stdout": "VERIFIED affinity evidence and deterministic report\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_startup_etw.py",
+        "--export",
+        "docs/design/evidence/t20.4-startup-etw-analysis/20261118-085412-18fcc50e/manifest.json",
+        "--check"
+      ],
+      "start": "2026-11-18T09:49:07.121132+08:00",
+      "end": "2026-11-18T09:49:21.838594+08:00",
+      "seconds": 14.717663799994625,
+      "exitCode": 0,
+      "stdout": "PASS startup ETW sealed evidence and deterministic reports\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/summarize_dummy_player_t20_etw.py",
+        "--check"
+      ],
+      "start": "2026-11-18T09:49:21.838696+08:00",
+      "end": "2026-11-18T09:50:28.496410+08:00",
+      "seconds": 66.65847130003385,
+      "exitCode": 0,
+      "stdout": "PASS calibrated ETW frozen evidence and deterministic reports\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/replay_dummy_player_t20_fix.py",
+        "--check"
+      ],
+      "start": "2026-11-18T09:50:28.496482+08:00",
+      "end": "2026-11-18T09:51:12.877348+08:00",
+      "seconds": 44.38139329996193,
+      "exitCode": 0,
+      "stdout": "CHECKED docs/design/evidence/t20.1-role-causality.json (7893280 bytes)\nCHECKED docs/design/dummy-player-t20.1-role-causality.md (109233 bytes)\nPASS: 12 roles, 170 fresh observations, 3823 request joins, 48 Loot-origin witnesses; immutable inputs verified\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-nqb4jo8z\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-nqb4jo8z\\control-bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.2 deterministic evidence byte check passed.\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9ughyfvu\\before-gate\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.3.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9ughyfvu\\before-safety\\bin\\T20.3.Replay.exe\nT20.3 safety checks passed: 76; failed: 6\nFAILED: pending movement expires exactly at 3000ms\nFAILED: Accepted and Running do not renew movement ownership\nFAILED: nearby peer can attack after moving advisory claim expires\nFAILED: MoveTo requests unsent claim follows action lifetime\nFAILED: MoveTo elapsed unsent claim follows action lifetime\nFAILED: MoveTo maintenance unsent claim follows action lifetime\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9ughyfvu\\after-gate\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\n\n  T20.3.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.3Replay-9ughyfvu\\after-safety\\bin\\T20.3.Replay.exe\nT20.3 safety checks passed: 82; failed: 0\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.3 safety checks passed: 82; failed: 0\nT20.3 evidence byte check passed.\n",
+      "stderr": "CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\nCURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "tools/analysis/verify_dummy_player_t20_history.py"
+      ],
+      "start": "2026-11-18T09:51:12.877468+08:00",
+      "end": "2026-11-18T09:51:20.803728+08:00",
+      "seconds": 7.926380300021265,
+      "exitCode": 0,
+      "stdout": "CHECKED docs/design/evidence/t20.1-role-causality.json (7893280 bytes)\nCHECKED docs/design/dummy-player-t20.1-role-causality.md (109233 bytes)\nPASS: 12 roles, 170 fresh observations, 3823 request joins, 48 Loot-origin witnesses; immutable inputs verified\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-ig738uc7\\bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2\n\n  T20.2.Replay -> C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT20.2Replay-ig738uc7\\control-bin\\T20.2.Replay.exe\nT20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0\nT20.2 deterministic evidence byte check passed.\n{\"baseline\": \"66a9fcd3afb8fcfeeca60a00f8bb3f16096b4838\", \"historicalSourcesRestoredByExactHash\": true, \"t20_1ByteCheck\": true, \"t20_2ByteCheck\": true, \"historicalProgressGateExitCode\": 2, \"historicalArtifactsRewritten\": false}\n",
+      "stderr": "CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "import hashlib,json; from pathlib import Path; m=json.loads(Path('docs/design/evidence/t20.4-affinity/20261118-091708-3b4af72e/manifest.json').read_text()); selected={p:v for p,v in m['sourceFiles'].items() if Path(p).parts[0].lower()!='tools' and Path(p).suffix.lower() in {'.cs','.csproj','.config','.props','.targets'}}; assert selected; [(_ for _ in ()).throw(AssertionError(p)) for p,v in selected.items() if {'sha256':hashlib.sha256(Path(p).read_bytes()).hexdigest(),'bytes':Path(p).stat().st_size}!=v]; print('PASS:',len(selected),'production/test/config source files match executed freeze')"
+      ],
+      "start": "2026-11-18T09:53:11.304892+08:00",
+      "end": "2026-11-18T09:53:11.732443+08:00",
+      "seconds": 0.42757739999797195,
+      "exitCode": 0,
+      "stdout": "PASS: 677 production/test/config source files match executed freeze\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start": "2026-11-18T09:53:11.732506+08:00",
+      "end": "2026-11-18T09:53:11.849498+08:00",
+      "seconds": 0.11701119999634102,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "import json; from pathlib import Path; d=json.loads(Path('docs/design/evidence/t20.4-affinity-investigation.json').read_text()); assert len(d['runs'])==5 and sum(r['passed'] for r in d['runs'])==4 and len(d['unstartedAttempts'])==1; assert all(p['gcCollectionStarts']==0 for r in d['runs'] for p in r['processes'] if p['isServer']); assert [p['gcCollectionStarts'] for r in d['runs'] for p in r['processes'] if not p['isServer']]==[2,2,2,2,0]; assert not d['causalClosure']; assert d['captureScheduling']['lastCompletedDecodeSeconds']>d['captureScheduling']['authorizationWaitSeconds']; c=json.loads(Path('docs/design/evidence/t20.4-affinity-cleanup-observation.json').read_text(encoding='utf-8-sig')); assert c['taskProcessCount']==c['etwMatchingSessionCount']==c['processesTerminatedByThisCheck']==c['etwQueryExitCode']==0; print('PASS: per-process GC scope, 4 pass / 1 fail / 1 unstarted, decode timing, cleanup observation')"
+      ],
+      "start": "2026-11-18T09:53:11.849556+08:00",
+      "end": "2026-11-18T09:53:11.916825+08:00",
+      "seconds": 0.06728690001182258,
+      "exitCode": 0,
+      "stdout": "PASS: per-process GC scope, 4 pass / 1 fail / 1 unstarted, decode timing, cleanup observation\n",
+      "stderr": ""
+    }
+  ],
+  "allPassed": true,
+  "artifacts": {
+    "tools/analysis/investigate_dummy_player_t20_affinity.py": {
+      "sha256": "61a9b93077d279645536c21a1f6cc341bc305db044d08de50b9abf1c5f3b6605",
+      "bytes": 13590
+    },
+    "tools/analysis/summarize_dummy_player_t20_affinity.py": {
+      "sha256": "9f62bfb8b9c361adae7f41f1b962f89451eb6625dcad548e8a22b0c447d30450",
+      "bytes": 30880
+    },
+    "tools/analysis/t20_4_affinity/AffinityObserver.cs": {
+      "sha256": "c0e363bf79f77ee78892e7dced282c7bba54d3467b121c9c414728dd148ff9f9",
+      "bytes": 7217
+    },
+    "tools/analysis/t20_4_affinity/AffinityObserver.csproj": {
+      "sha256": "bc2dc53d685e49592268e0d71903285c80d8ec9c98de1d7b3dc5ef82aede3f2c",
+      "bytes": 419
+    },
+    "docs/design/dummy-player-t20.4-affinity-investigation.md": {
+      "sha256": "e3a4d1aa32175dcc8395d1a00175280a3d78ae35eb2756cd35dc023a33f55636",
+      "bytes": 11388
+    },
+    "docs/design/evidence/t20.4-affinity-investigation.json": {
+      "sha256": "3bb255c36086e8673a62785cbfc565330020198e9ebe280c26bffe7e7eb53894",
+      "bytes": 559085
+    },
+    "docs/design/evidence/t20.4-affinity/20261118-091708-3b4af72e/manifest.json": {
+      "sha256": "3045bcffe55e2e648c80c7693c11ab71fb2ee286a0be18fd2aeb19bba9d4fd07",
+      "bytes": 335346
+    },
+    "docs/design/evidence/t20.4-affinity-cleanup-observation.json": {
+      "sha256": "f5113f537dcd04bacd5342658dc4074c129915851a94f0893edc6120e2e0487e",
+      "bytes": 919
+    },
+    "docs/design/dummy-player-t20-closure-plan.md": {
+      "sha256": "5700cc016d4e20813a383c8118cd6907c7f065d7410fcb7ae91a1ca01b4e297b",
+      "bytes": 42412
+    },
+    "docs/design/dummy-player-system-implementation-plan.md": {
+      "sha256": "8dc9c5db2aa07ff51f6aacfae83d873f858e14e2512a497cc3e9e4e609df3086",
+      "bytes": 75372
+    },
+    "BotService/GameplayBrain.cs": {
+      "sha256": "f6a92a650d2c074f02f6b0cc2eea87d4689545e02fc724a1fefeb591f2da9c0e",
+      "bytes": 13950
+    },
+    "tests/dummy-player/GameplayTests.cs": {
+      "sha256": "9b5b21f0db5fb028c8944fec163a2c52dd13ffb5233fe0636d66c29f23c875dc",
+      "bytes": 90886
+    }
+  },
+  "newGameRunsDuringVerification": 0,
+  "matrixStatus": "incomplete",
+  "completedGameRuns": 5,
+  "gameFailures": 1,
+  "unstartedGames": 1,
+  "causalClosure": false,
+  "runnerSchedulingFixValidation": "Syntax checked and reviewed; live matrix not rerun after the orchestration-only edit.",
+  "negativeControlExplanation": "Expected historical pre-fix progress/safety failures remain in check 5/6 output; final current-version safety 82/82 and history verifier exit 0."
+}

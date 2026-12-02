@@ -1,0 +1,250 @@
+{
+  "kind": "T20.4-startup-offline-ETW-export",
+  "status": "complete",
+  "originalManifest": {
+    "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\manifest.json",
+    "sha256": "6b61b16cda4c6cd1944cda895fb0b048b89588edcc1b3412e8d313d83f94c45d",
+    "bytes": 351818
+  },
+  "sources": {
+    "EtwTool.cs": {
+      "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\executed-sources\\tools\\analysis\\t20_4_etw\\EtwTool.cs",
+      "sha256": "ff94043fa8322b1ec317b5ddddde597ebe1e15d07603e1869167df57bd10cb64",
+      "bytes": 7444
+    },
+    "SchedulerDecode.cs": {
+      "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\executed-sources\\tools\\analysis\\t20_4_etw\\SchedulerDecode.cs",
+      "sha256": "c54cb471165508bfd00c5c96a548b64fa8b1091861efed50af03bb90fd97d959",
+      "bytes": 1787
+    },
+    "EtwTool.csproj": {
+      "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\executed-sources\\tools\\analysis\\t20_4_etw\\EtwTool.csproj",
+      "sha256": "6e61a1d59a04a0d04537e31387e5fa496edce7c39d19fe9f99f383fa1302c3fd",
+      "bytes": 578
+    },
+    "packages.lock.json": {
+      "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\executed-sources\\tools\\analysis\\t20_4_etw\\packages.lock.json",
+      "sha256": "1b019bb3fa4968d12c4d004ec6d6b9a31876a53194271af8a97794ba7c8b7989",
+      "bytes": 6073
+    },
+    "export_dummy_player_t20_startup_etw.py": {
+      "path": "tools\\analysis\\export_dummy_player_t20_startup_etw.py",
+      "sha256": "ac40d23a21fcf87fb9580f8eb550837b744aeebd47218f5bd2a6cbaaa218a792",
+      "bytes": 4824
+    }
+  },
+  "decodes": [
+    {
+      "runId": "01-startup-proxy-etw",
+      "directory": "01-startup-proxy-etw",
+      "targets": [
+        7356,
+        31780
+      ],
+      "trace": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\game-01\\trace.etl",
+        "sha256": "41bd79669c6660d4caf8b8d9352a3dfacc37be1b37785cf9f6d337debdce8870",
+        "bytes": 135659520
+      },
+      "decode": {
+        "command": [
+          "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Offline-build-mo2qkkfu\\decode\\bin\\EtwTool.exe",
+          "decode",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-startup-etw-analysis\\20261118-085412-18fcc50e\\01-startup-proxy-etw",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-startup-etw-analysis\\20261118-085412-18fcc50e\\01-startup-proxy-etw\\targets.json"
+        ],
+        "startUtc": "2026-11-18T00:54:17.931115+00:00",
+        "endUtc": "2026-11-18T00:55:15.733728+00:00",
+        "exitCode": 0
+      }
+    },
+    {
+      "runId": "02-startup-proxy-etw",
+      "directory": "02-startup-proxy-etw",
+      "targets": [
+        18548,
+        38692
+      ],
+      "trace": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\game-02\\trace.etl",
+        "sha256": "434d0cdf0043bbe4c9a5e0837641a86f7a190b80b0468291e161c56820d7a10a",
+        "bytes": 110886912
+      },
+      "decode": {
+        "command": [
+          "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Offline-build-mo2qkkfu\\decode\\bin\\EtwTool.exe",
+          "decode",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-startup-etw-analysis\\20261118-085412-18fcc50e\\02-startup-proxy-etw",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-startup-etw-analysis\\20261118-085412-18fcc50e\\02-startup-proxy-etw\\targets.json"
+        ],
+        "startUtc": "2026-11-18T00:55:20.847191+00:00",
+        "endUtc": "2026-11-18T00:56:02.390628+00:00",
+        "exitCode": 0
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "manifest": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\manifest.json",
+        "sha256": "6b61b16cda4c6cd1944cda895fb0b048b89588edcc1b3412e8d313d83f94c45d",
+        "bytes": 351818
+      },
+      "trace": {
+        "path": "docs\\design\\evidence\\t20.4-etw\\20261118-084848-c68043fa\\game-01\\trace.etl",
+        "sha256": "41bd79669c6660d4caf8b8d9352a3dfacc37be1b37785cf9f6d337debdce8870",
+        "bytes": 135659520
+      },
+      "runId": "01-startup-proxy-etw",
+      "directory": "01-startup-proxy-etw",
+      "windows": [
+        {
+          "beginQpc": 4653852084873,
+          "endQpc": 4653914314873
+        }
+      ],
+      "decode": {
+        "command": [
+          "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Offline-build-mo2qkkfu\\scheduler\\bin\\EtwTool.exe",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-startup-etw-analysis\\20261118-085412-18fcc50e\\01-startup-proxy-etw\\trace.etl",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-startup-etw-analysis\\20261118-085412-18fcc50e\\01-startup-proxy-etw\\windows.json",
+          "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-startup-etw-analysis\\20261118-085412-18fcc50e\\01-startup-proxy-etw\\switches.jsonl"
+        ],
+        "startUtc": "2026-11-18T00:55:16.281196+00:00",
+        "endUtc": "2026-11-18T00:55:20.194016+00:00",
+        "exitCode": 0
+      }
+    }
+  ],
+  "gameLaunched": false,
+  "decodeBuild": {
+    "command": [
+      "dotnet",
+      "build",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Offline-build-mo2qkkfu\\decode\\EtwTool.csproj",
+      "-c",
+      "Release",
+      "-o",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Offline-build-mo2qkkfu\\decode\\bin",
+      "-p:RestoreLockedMode=true",
+      "--nologo",
+      "--verbosity",
+      "minimal"
+    ],
+    "startUtc": "2026-11-18T00:54:12.832790+00:00",
+    "endUtc": "2026-11-18T00:54:14.953992+00:00",
+    "exitCode": 0
+  },
+  "schedulerBuild": {
+    "command": [
+      "dotnet",
+      "build",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Offline-build-mo2qkkfu\\scheduler\\EtwTool.csproj",
+      "-c",
+      "Release",
+      "-o",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Offline-build-mo2qkkfu\\scheduler\\bin",
+      "-p:RestoreLockedMode=true",
+      "--nologo",
+      "--verbosity",
+      "minimal"
+    ],
+    "startUtc": "2026-11-18T00:54:14.958208+00:00",
+    "endUtc": "2026-11-18T00:54:17.047017+00:00",
+    "exitCode": 0
+  },
+  "artifacts": {
+    "01-startup-proxy-etw\\decode.json": {
+      "sha256": "81447106f49f88c2289a976e213287ab8a1019ecd1f8b159ef5a218826acfb2f",
+      "bytes": 761
+    },
+    "01-startup-proxy-etw\\decode.txt": {
+      "sha256": "4dc16da58a8485bb472b04a661fe389f7257af11e71b9a85a4fc3320e2fe2a98",
+      "bytes": 33
+    },
+    "01-startup-proxy-etw\\events.jsonl": {
+      "sha256": "b0bdb3cbd475cd4ce892eb781c028af5234c31183381caeaca715794d7ed3aff",
+      "bytes": 10042960
+    },
+    "01-startup-proxy-etw\\process-decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "01-startup-proxy-etw\\ready.json": {
+      "sha256": "1ad9357e9860e872ae532fb62740f28cf8bca1d00604ec715964c2b41d4b319d",
+      "bytes": 197
+    },
+    "01-startup-proxy-etw\\scheduler-decode.txt": {
+      "sha256": "4dc16da58a8485bb472b04a661fe389f7257af11e71b9a85a4fc3320e2fe2a98",
+      "bytes": 33
+    },
+    "01-startup-proxy-etw\\switches.jsonl": {
+      "sha256": "bffacb0ede8a28ac5692e049a641fb9f505cba21f896a3878232daf3416f70cf",
+      "bytes": 232255719
+    },
+    "01-startup-proxy-etw\\targets.json": {
+      "sha256": "ed7ea866973afa34240ddddfcd03cfde185908d99331f31258ba8042a44845f1",
+      "bytes": 24
+    },
+    "01-startup-proxy-etw\\trace.etl": {
+      "sha256": "41bd79669c6660d4caf8b8d9352a3dfacc37be1b37785cf9f6d337debdce8870",
+      "bytes": 135659520
+    },
+    "01-startup-proxy-etw\\windows.json": {
+      "sha256": "e8d163f9952a31bf2ebb4b9a0ce30889daadf91b4569dc74c9d4bf4d5bceb925",
+      "bytes": 77
+    },
+    "02-startup-proxy-etw\\decode.json": {
+      "sha256": "e0720f079e2e9fc2ed4091a82dad78c96ce0fe31402b7a47fbdf58b270913133",
+      "bytes": 724
+    },
+    "02-startup-proxy-etw\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "02-startup-proxy-etw\\events.jsonl": {
+      "sha256": "bb5edd77ee21864bf85b29be803b164e0b7b2155e8e1c594bfa2b91ab9da682d",
+      "bytes": 6888832
+    },
+    "02-startup-proxy-etw\\ready.json": {
+      "sha256": "a0748cc7ec2a9ccf3f5e702c229fcd5dc8d589d305b1ab695c805983500bd5a3",
+      "bytes": 197
+    },
+    "02-startup-proxy-etw\\targets.json": {
+      "sha256": "625fc63f7fff8cce8049eda69e9beade31da6dc481ec4f7c36ec0ade2f16827d",
+      "bytes": 25
+    },
+    "02-startup-proxy-etw\\trace.etl": {
+      "sha256": "434d0cdf0043bbe4c9a5e0837641a86f7a190b80b0468291e161c56820d7a10a",
+      "bytes": 110886912
+    },
+    "decode-build.txt": {
+      "sha256": "21b69554940ebcf2b446debba6ca94da552216e5c3d4136b4f9e229b89ff7338",
+      "bytes": 350
+    },
+    "executed-sources\\EtwTool.cs": {
+      "sha256": "ff94043fa8322b1ec317b5ddddde597ebe1e15d07603e1869167df57bd10cb64",
+      "bytes": 7444
+    },
+    "executed-sources\\EtwTool.csproj": {
+      "sha256": "6e61a1d59a04a0d04537e31387e5fa496edce7c39d19fe9f99f383fa1302c3fd",
+      "bytes": 578
+    },
+    "executed-sources\\export_dummy_player_t20_startup_etw.py": {
+      "sha256": "ac40d23a21fcf87fb9580f8eb550837b744aeebd47218f5bd2a6cbaaa218a792",
+      "bytes": 4824
+    },
+    "executed-sources\\packages.lock.json": {
+      "sha256": "1b019bb3fa4968d12c4d004ec6d6b9a31876a53194271af8a97794ba7c8b7989",
+      "bytes": 6073
+    },
+    "executed-sources\\SchedulerDecode.cs": {
+      "sha256": "c54cb471165508bfd00c5c96a548b64fa8b1091861efed50af03bb90fd97d959",
+      "bytes": 1787
+    },
+    "scheduler-build.txt": {
+      "sha256": "cfb08c82ef6d552f2a54c1a8e463ed4693f554538997a6fd83349a3983cb2f06",
+      "bytes": 356
+    }
+  }
+}

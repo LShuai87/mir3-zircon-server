@@ -246,19 +246,25 @@ internal static partial class OfficialUiWindowSetTests
             var docked = ReadChat(config, ChatResolutions[0]); var dockedMain = docked.groups.Single(g => g.primary);
             dockedMain.floating = false; dockedMain.width = 574; dockedMain.height = 106;
             dockedMain.x = (docked.width - 574) / 2; dockedMain.y = docked.height - 138;
-            Check(new GameUiChatStore(edgeConfig).TrySave(docked), "Docked fixture failed");
+            Check(new GameUiChatStore(edgeConfig).TrySave(docked), "Legacy docked fixture failed");
+            byte[] disk = File.ReadAllBytes(Path.Combine(edgeConfig, GameUiChatStore.FileName));
+            dockedMain.y = docked.height - 137;
+            dockedMain.height = 98; // Expected runtime geometry; keep the old 106px fixture on disk.
             WithStartupOwner(package, Path.Combine(edgeConfig, "app"), owner =>
             {
                 var scene = ChatScene(ChatResolutions[0]);
                 try
                 {
                     CompleteStartup(scene, owner, edgeConfig); CheckChatSnapshot(scene, docked);
-                    var main = SceneChat(scene).Select(t => t.CurrentTabControl).Distinct().Single(g => g.Size == new Size(574, 106));
-                    var tabs = SceneChat(scene); byte[] disk = File.ReadAllBytes(Path.Combine(edgeConfig, GameUiChatStore.FileName));
+                    var main = SceneChat(scene).Select(t => t.CurrentTabControl).Distinct().Single(g => g.Size == new Size(574, 98));
+                    Check(main.DisplayArea.Bottom == scene.ChatTextBox.DisplayArea.Top, "Restored legacy dock still exposes a seam");
+                    Check(disk.SequenceEqual(File.ReadAllBytes(Path.Combine(edgeConfig, GameUiChatStore.FileName))), "Restoring the dock rewrote saved geometry");
+                    var tabs = SceneChat(scene);
                     foreach (var size in ChatResolutions.Skip(1))
                     {
                         Config.GameSize = size; scene.Size = size;
-                        Check(main.Size == new Size(574, 106) && main.Location == new Point((size.Width - 574) / 2, size.Height - 138), "Unsaved resolution lost native dock state");
+                        Check(main.Size == new Size(574, 98) && main.Location == new Point((size.Width - 574) / 2, size.Height - 137) &&
+                            main.DisplayArea.Bottom == scene.ChatTextBox.DisplayArea.Top, "Unsaved resolution lost seamless native dock state");
                         Check(tabs.SequenceEqual(SceneChat(scene)), "Unsaved resolution rebuilt tabs");
                     }
                     ChatClick(scene, "重新加载所有", true);

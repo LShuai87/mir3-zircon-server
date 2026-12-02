@@ -1,0 +1,192 @@
+{
+  "status": "no-natural-window",
+  "startUtc": "2026-11-30T06:55:45.487059+00:00",
+  "host": "DESKTOP-G4122CQ",
+  "acceptance": false,
+  "candidateReceipt": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-response-buffer\\20261130\\integration-manifest.json",
+  "candidateDigest": {
+    "sha256": "dda28732170968c85c2628a21e39ce863b1b367efc442db6fcb11bd3206ec41b",
+    "bytes": 10638
+  },
+  "originalTimeouts": {
+    "httpMs": 4000,
+    "gatewayMs": 2100,
+    "fixtureUntilMs": 20000,
+    "sessionLeaseMs": 10000
+  },
+  "baselineDigest": {
+    "sha256": "bde8d3e9b2fdac0e9b3e898e4f91fab948ed584b21ab9cb8ae58ea208224d7df",
+    "bytes": 11082
+  },
+  "matrix": [
+    {
+      "id": "combat-probe-01",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    }
+  ],
+  "runs": [],
+  "naturalWindow": {
+    "requested": "active",
+    "rules": {
+      "samples": 5,
+      "intervalSeconds": 2,
+      "quiet": {
+        "required": 4,
+        "cpuAtMost": 12,
+        "pagesInputAtMost": 50
+      },
+      "active": {
+        "required": 3,
+        "cpuAtLeast": 20,
+        "pagesInputAtLeast": 128
+      }
+    },
+    "initialChecksMax": 3,
+    "postCalibrationChecksMax": 4,
+    "preflight": [
+      {
+        "profile": "unclassified",
+        "samples": [
+          {
+            "committedPercent": 83,
+            "availableMiB": 7452,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:55:46.3296378+08:00",
+            "cpuPercent": 15
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7447,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:55:49.2128398+08:00",
+            "cpuPercent": 12
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7466,
+            "pageReadsPerSec": 11,
+            "pagesInputPerSec": 145,
+            "time": "2026-11-30T14:55:52.1195672+08:00",
+            "cpuPercent": 14
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7462,
+            "pageReadsPerSec": 3,
+            "pagesInputPerSec": 3,
+            "time": "2026-11-30T14:55:55.0003050+08:00",
+            "cpuPercent": 11
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7456,
+            "pageReadsPerSec": 3,
+            "pagesInputPerSec": 31,
+            "time": "2026-11-30T14:55:57.8742952+08:00",
+            "cpuPercent": 13
+          }
+        ]
+      },
+      {
+        "profile": "unclassified",
+        "samples": [
+          {
+            "committedPercent": 83,
+            "availableMiB": 7398,
+            "pageReadsPerSec": 83,
+            "pagesInputPerSec": 423,
+            "time": "2026-11-30T14:55:58.7737607+08:00",
+            "cpuPercent": 27
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7405,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:56:01.6515215+08:00",
+            "cpuPercent": 6
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7374,
+            "pageReadsPerSec": 7,
+            "pagesInputPerSec": 61,
+            "time": "2026-11-30T14:56:04.5407179+08:00",
+            "cpuPercent": 7
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7357,
+            "pageReadsPerSec": 0,
+            "pagesInputPerSec": 0,
+            "time": "2026-11-30T14:56:07.4180630+08:00",
+            "cpuPercent": 20
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7403,
+            "pageReadsPerSec": 3,
+            "pagesInputPerSec": 60,
+            "time": "2026-11-30T14:56:10.2996908+08:00",
+            "cpuPercent": 14
+          }
+        ]
+      },
+      {
+        "profile": "unclassified",
+        "samples": [
+          {
+            "committedPercent": 83,
+            "availableMiB": 7375,
+            "pageReadsPerSec": 224,
+            "pagesInputPerSec": 91655,
+            "time": "2026-11-30T14:56:11.1665213+08:00",
+            "cpuPercent": 9
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7382,
+            "pageReadsPerSec": 7,
+            "pagesInputPerSec": 92,
+            "time": "2026-11-30T14:56:14.0348581+08:00",
+            "cpuPercent": 9
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7410,
+            "pageReadsPerSec": 3,
+            "pagesInputPerSec": 3,
+            "time": "2026-11-30T14:56:16.9244701+08:00",
+            "cpuPercent": 16
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7422,
+            "pageReadsPerSec": 139,
+            "pagesInputPerSec": 993,
+            "time": "2026-11-30T14:56:19.7941922+08:00",
+            "cpuPercent": 28
+          },
+          {
+            "committedPercent": 83,
+            "availableMiB": 7746,
+            "pageReadsPerSec": 15,
+            "pagesInputPerSec": 127,
+            "time": "2026-11-30T14:56:22.6790097+08:00",
+            "cpuPercent": 9
+          }
+        ]
+      }
+    ]
+  },
+  "gameCircularMiB": 4096,
+  "offlineTimeoutSeconds": 900,
+  "endUtc": "2026-11-30T06:56:22.743891+00:00"
+}

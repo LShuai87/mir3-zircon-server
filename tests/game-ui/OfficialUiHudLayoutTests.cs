@@ -35,7 +35,7 @@ internal static partial class OfficialUiHudLayoutTests
     private static void Geometry(string file)
     {
         var layout = GameUiHudLayout.OfficialV1; var expected = File.ReadAllLines(file);
-        Check(expected.Length == 31, "HUD JSON fixture shape changed");
+        Check(expected.Length == 32, "HUD JSON fixture shape changed");
         // UI[141] has a level ring at (12,158), centred at (26,171).
         // Allow the native 10pt three-digit glyphs plus the existing outline inside the ring.
         var bezel = new Rectangle(12, 158, 28, 26);
@@ -48,6 +48,12 @@ internal static partial class OfficialUiHudLayoutTests
             var t = line.Split('|');
             if (t[0] == "commandImageDrawOrder")
                 Check(GameUiHudLayout.CommandImageDrawOrder.SequenceEqual(t[1].Split(',')), "Command draw order differs from JSON");
+            else if (t[0] == "WeightBar")
+            {
+                var r = GameUiHudLayout.WeightBarBounds;
+                Check(t[1] == "orb" && t[2] == string.Join(",", new[] { r.X, r.Y, r.Width, r.Height }), "Weight trough differs from JSON");
+                Check(r.Size == GameUiInventoryLayout.CreateOfficialCandidate().Weight.Size, "HUD and bag use different weight track sizes");
+            }
             else if (t.Length == 2) Check(t[1] == layout.Owners[t[0]].Width + "," + layout.Owners[t[0]].Height, "Owner differs from JSON: " + line);
             else { var r = layout.Regions[t[0]]; Check(t[1] == r.Owner && t[2] == string.Join(",", new[] { r.Bounds.X, r.Bounds.Y, r.Bounds.Width, r.Bounds.Height }), "Binding differs from JSON: " + line); }
         }
@@ -84,10 +90,18 @@ internal static partial class OfficialUiHudLayoutTests
             var nativeSort=buttons.ToDictionary(c=>c,c=>c.Sort);
             children=Children(panel).ToArray();
             bool oldDraw = panel.DrawImage, oldPass = panel.PassThrough;
+            Check(panel.ClassLabel.Visible, "Legacy class readout is unexpectedly hidden");
+            user.BagWeight = 25;
+            user.Stats[Stat.BagWeight] = 100;
             panel.Enabled = false; panel.Visible = false; panel.UseGameUiHud(GameUiHudLayout.OfficialV1);
+            var weightBar = Get<DXControl>(panel, "gameUiWeightBar");
+            var weightFill = Get<DXControl>(panel, "gameUiWeightFill");
+            Check(weightBar.Hint == "负重：25 / 100" && weightFill.Size == new Size(30, 6), "HUD did not use existing player weight at installation");
             Check(panel.GameUiHudRoots.Count == 4 && panel.GameUiHudControls.Count == 26,"Missing original bindings");
             Check(panel.GameUiHudRoots.Values.All(c=>!c.Enabled && !c.Visible),"Initial root flags lost");
             panel.Enabled = true; panel.Visible = true;
+            Check(!panel.ClassLabel.IsVisible && panel.HealthLabel.IsVisible && panel.ManaLabel.IsVisible,
+                "Official HUD must hide only the class readout above the orb");
             foreach (var position in new[] { Point.Empty, new Point(225,202), new Point(799,566), new Point(-10,-10), new Point(1024,768), new Point(300,100) })
             {
                 foreach (var p in panel.GameUiHudRoots) p.Value.Location = position;
@@ -122,6 +136,11 @@ internal static partial class OfficialUiHudLayoutTests
             Check(!overlay.IsControl && overlay.PassThrough, "Orb ornament captures pointer input");
             Check(new[] {hp,mp}.All(c => orbChildren.IndexOf(c) < orbChildren.IndexOf(overlay)), "Orb ornament draws below resource fill");
             Check(new DXControl[] {panel.HealthLabel,panel.ManaLabel}.All(c => orbChildren.IndexOf(c) > orbChildren.IndexOf(overlay)), "Orb ornament covers resource labels");
+            Check(weightBar.Parent == panel.GameUiHudRoots["orb"] && Local(weightBar) == GameUiHudLayout.WeightBarBounds &&
+                orbChildren.IndexOf(weightBar) > orbChildren.IndexOf(overlay), "Weight bar misses its trough or draws under the orb artwork");
+            Check(weightBar.IsMouseOver(weightBar.DisplayArea.Location) && !weightFill.IsControl && weightFill.Parent == weightBar &&
+                weightFill.Location == new Point(2, 2), "Weight bar lacks a usable tooltip or its fill intercepts input");
+            WeightUpdates(scene, user, weightBar, weightFill);
             foreach (bool enabled in new[] { false,true,false,true })
             { panel.Enabled=enabled; Check(panel.GameUiHudRoots.Values.All(c=>c.Enabled==enabled),"Enabled not propagated"); Check(buttons.All(c=>c.IsEnabled==enabled),"Original actions not disabled"); }
             root.Enabled=false; Check(buttons.All(c=>!c.IsEnabled),"Scene disabled state bypassed"); root.Enabled=true;
@@ -208,6 +227,7 @@ internal static partial class OfficialUiHudLayoutTests
             Check(panel.AvailableQuestIcon.DrawImage && panel.CompletedQuestIcon.DrawImage,"Legacy quest artwork flags not restored");
             Check(panel.AvailableQuestIcon.Location==new Point(2,2) && panel.CompletedQuestIcon.Location==new Point(2,2),"Legacy quest reminder positions not restored");
             Check(overlay.IsDisposed && panel.GameUiOrbOverlay == null,"Detached orb ornament leaked");
+            Check(weightBar.IsDisposed && weightFill.IsDisposed && Get<DXControl>(panel, "gameUiWeightBar") == null, "Detached weight controls leaked");
             Check(roots.All(c=>c.IsDisposed),"Detached roots leaked"); Check(children.SequenceEqual(Children(panel)),"Original draw order not restored");
             Check(panel.DrawImage==oldDraw && panel.PassThrough==oldPass,"Panel native flags not restored");
             Check(buttons.All(b=>b.Sort==nativeSort[b]),"Original command sorting flags not restored");
@@ -215,6 +235,7 @@ internal static partial class OfficialUiHudLayoutTests
             Check(!panel.ExperienceBar.UseOffSet && !panel.ExperienceBar.Blend && panel.ExperienceBar.ImageOpacity==1F,"Image flags not restored");
             Check(!Get<DXLabel>(panel,"MCLabelLabel").Visible && Get<DXLabel>(panel,"SCLabelLabel").Visible,"Live class caption visibility not restored");
             Check(panel.HealthLabel.AutoSize && panel.HealthLabel.Hint==null,"Native label format/hint not restored");
+            Check(panel.ClassLabel.Visible, "Legacy class readout was not restored");
             Check(panel.HealthLabel.Text=="2147483647/200","Live text lost during restore");
             foreach(var c in children.Where(c=>!(c is DXLabel))) Check(c.Location==locations[c],"Native control bounds lost");
             for(int i=0;i<10;i++)
@@ -269,6 +290,35 @@ internal static partial class OfficialUiHudLayoutTests
         }
         using(var panel=new MainPanel()) Reject<InvalidOperationException>(()=>panel.UseGameUiHud(GameUiHudLayout.OfficialV1),"Parentless HUD accepted");
     }
+    private static void WeightUpdates(GameScene scene, UserObject user, DXControl bar, DXControl fill)
+    {
+        // Only the native labels are needed to exercise the game's weight refresh path.
+        var inventory = (InventoryDialog)FormatterServices.GetUninitializedObject(typeof(InventoryDialog));
+        var character = (CharacterDialog)FormatterServices.GetUninitializedObject(typeof(CharacterDialog));
+        GC.SuppressFinalize(inventory); GC.SuppressFinalize(character);
+        scene.InventoryBox = inventory;
+        scene.CharacterBox = character;
+        using (inventory.WeightLabel = new DXLabel())
+        using (character.WearWeightLabel = new DXLabel())
+        using (character.HandWeightLabel = new DXLabel())
+        {
+            var frame = fill.GetType().GetProperty("Frame", BindingFlags.Instance | BindingFlags.NonPublic);
+            foreach (var c in new[] { new[] {50,100,60}, new[] {50,200,30}, new[] {100,100,120}, new[] {125,100,120},
+                new[] {0,100,0}, new[] {0,0,0} })
+            {
+                user.BagWeight = c[0]; user.Stats[Stat.BagWeight] = c[1];
+                scene.WeightChanged();
+                bool overloaded = c[0] > c[1];
+                Check(inventory.WeightLabel.Text == $"{c[0]} of {c[1]}" &&
+                    bar.Hint == $"负重：{c[0]} / {c[1]}" + (overloaded ? "（超重）" : ""), "HUD and inventory readouts diverged");
+                Check(fill.Size == new Size(c[2], 6) && fill.Visible == (c[2] > 0) &&
+                    (int)frame.GetValue(fill, null) == (overloaded ? 1 : 0), "Wrong weight fill size, visibility or warning frame");
+            }
+        }
+        scene.InventoryBox = null;
+        scene.CharacterBox = null;
+    }
+
     [STAThread] private static int Main(string[] args)
     {
         var oldGame=GameScene.Game; var oldActive=DXControl.ActiveScene; var oldTarget=CEnvir.Target;

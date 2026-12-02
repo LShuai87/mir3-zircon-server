@@ -435,6 +435,8 @@ namespace Client.Scenes.Views
             {
                 case LibraryFile.SmObjectsc:
                     return (index >= 2998 && index <= 3006) || (index >= 3024 && index <= 3035)
+                        || (index >= 2943 && index <= 2952) || (index >= 3051 && index <= 3057)
+                        || (index >= 3061 && index <= 3068) // Panya village grove near (141,138).
                         || (index >= 3963 && index <= 3972) // East grove.
                         || (index >= 4012 && index <= 4021) || (index >= 4024 && index <= 4033) // Bichon trees near (184,219) and (178,240).
                         || (index >= 4039 && index <= 4045) || (index >= 4255 && index <= 4258)

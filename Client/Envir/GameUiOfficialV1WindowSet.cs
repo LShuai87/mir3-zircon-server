@@ -149,7 +149,7 @@ namespace Client.Envir
                     }
                     Register("character", character, GameUiAnchor.TopLeft, new Point(8, 4), true);
                     Register("inventory", inventory, GameUiAnchor.TopRight, new Point(-8, 56), true);
-                    Register("quickbar", belt, GameUiAnchor.BottomCenter, new Point(0, -138), false);
+                    Register("quickbar", belt, GameUiAnchor.BottomCenter, new Point(0, -GameUiOfficialV1ChatSet.HistoryTopFromBottom), false);
                     Register("minimap", minimap, GameUiAnchor.TopRight, Point.Empty, true);
                     if (goods != null)
                         goods.UseGameUiGoods(new GameUiWindowSkin(package.Library, Frame("npc-shop"),

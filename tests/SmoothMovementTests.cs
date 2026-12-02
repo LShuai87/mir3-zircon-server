@@ -81,6 +81,7 @@ internal static class SmoothMovementTests
     {
         GameScene.Game = Empty<GameScene>();
         GC.SuppressFinalize(GameScene.Game);
+        StartupConfig();
         if (args.Length > 0)
         {
             if (args[0] == "hot-switch") HotSwitch();
@@ -98,12 +99,12 @@ internal static class SmoothMovementTests
         ForegroundOcclusion();
         RunCadence();
         TraceHotSwitch();
-        Check(!Config.GlobalMapShadowTrial, "global map shadow trial defaults to off");
         SceneryShadowSelection();
         GlobalMapShadowSelection();
+        PanyaVillageShadowSelection();
         EastShelterShadowSelection();
         NpcShadowSelection();
-        Check(!Config.SmoothMovement, "SmoothMovement defaults to off");
+        Config.SmoothMovement = false;
         var obj = StartMove();
         Update(obj, 0, true);
         ExpectOffset(-80, obj, "legacy first frame");
@@ -212,11 +213,29 @@ internal static class SmoothMovementTests
         Console.WriteLine("SmoothMovement: PASS ({0} checks).", _checks);
     }
 
+    private static void StartupConfig()
+    {
+        Check(Config.SmoothMovement, "SmoothMovement defaults to on");
+        Check(Config.GlobalMapShadowTrial, "global map shadow detection defaults to on");
+        const string path = "SmoothMovementTest.ini";
+        var readConfig = typeof(ConfigReader).GetMethod("ReadConfig", BindingFlags.Static | BindingFlags.NonPublic);
+        File.WriteAllText(path, "[Graphics]\n");
+        readConfig.Invoke(null, new object[] { typeof(Config), path, null });
+        Check(Config.SmoothMovement, "missing SmoothMovement key keeps the enabled default");
+        Check(Config.GlobalMapShadowTrial, "missing GlobalMapShadowTrial key keeps the enabled default");
+        File.AppendAllText(path, "SmoothMovement=False\nGlobalMapShadowTrial=False\n");
+        readConfig.Invoke(null, new object[] { typeof(Config), path, null });
+        Check(!Config.SmoothMovement, "explicit SmoothMovement=False still disables interpolation");
+        Check(!Config.GlobalMapShadowTrial, "explicit GlobalMapShadowTrial=False still disables global detection");
+        Config.GlobalMapShadowTrial = true;
+        Config.SmoothMovement = true;
+    }
+
     private static void HotSwitch()
     {
-        Check(!Config.SmoothMovement, "SmoothMovement defaults to off");
         foreach (bool reversed in new[] { false, true })
         {
+            Config.SmoothMovement = false;
             var legacy = StartMove();
             var smooth = StartMove();
             legacy.MoveFrame.Reversed = smooth.MoveFrame.Reversed = reversed;
@@ -536,6 +555,25 @@ internal static class SmoothMovementTests
             Check(Mode(LibraryFile.Housesc, -1) == "Original", "invalid index is never classified");
         }
         Config.GlobalMapShadowTrial = Config.SmoothMovement = false;
+    }
+
+    private static void PanyaVillageShadowSelection()
+    {
+        var getMode = typeof(MapControl).GetMethod("GetMapShadowMode", BindingFlags.Static | BindingFlags.NonPublic);
+        string Mode(LibraryFile file, int tile) => getMode.Invoke(null, new object[] { file, tile }).ToString();
+        foreach (bool smooth in new[] { false, true })
+        foreach (bool trial in new[] { false, true })
+        {
+            Config.SmoothMovement = smooth;
+            Config.GlobalMapShadowTrial = trial;
+            foreach (int tile in Enumerable.Range(2943, 10).Concat(Enumerable.Range(3051, 7)).Concat(Enumerable.Range(3061, 8)))
+                Check(Mode(LibraryFile.SmObjectsc, tile) == (smooth ? "Verified" : "Original"), "Panya village tree shadow follows smooth: " + tile);
+            string unverified = smooth && trial ? "Trial" : "Original";
+            foreach (int tile in new[] { 2942, 2953, 3050, 3058, 3060, 3069 })
+                Check(Mode(LibraryFile.SmObjectsc, tile) == unverified, "unverified neighboring Panya art stays outside the allowlist: " + tile);
+            Check(Mode(LibraryFile.Housesc, 3052) == unverified, "Panya tree shadow selection is limited to the verified library");
+        }
+        Config.SmoothMovement = Config.GlobalMapShadowTrial = false;
     }
 
     private static void EastShelterShadowSelection()

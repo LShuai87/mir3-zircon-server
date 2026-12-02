@@ -43,8 +43,13 @@ namespace Client.Scenes.Views
             };
             ToSelectButton.MouseClick += (o, e) =>
             {
-                if (!CanLeave()) return;
-                CEnvir.Enqueue(new C.Logout());
+                if (!CanLeave(returningToSelect: true)) return;
+                var game = GameScene.Game;
+                if (game.HasActiveDeath)
+                {
+                    if (!game.RequestDeathAction(returnToSelect: true)) return;
+                }
+                else CEnvir.Enqueue(new C.Logout());
                 Visible = false;
             };
 
@@ -57,13 +62,14 @@ namespace Client.Scenes.Views
             };
             ExitButton.MouseClick += (o, e) =>
             {
-                if (CanLeave()) CEnvir.Target.CloseAfterConfirmation();
+                if (CanLeave(returningToSelect: false)) CEnvir.Target.CloseAfterConfirmation();
             };
         }
 
         public void ShowConfirmation()
         {
             if (IsDisposed || Parent == null || Parent.IsDisposed) return;
+            if (GameScene.Game?.DeathBox?.IsVisible == true) return;
             Location = new Point((Parent.Size.Width - Size.Width) / 2, (Parent.Size.Height - Size.Height) / 2);
             Visible = true;
             BringToFront();
@@ -74,11 +80,13 @@ namespace Client.Scenes.Views
                 GameScene.Game.MapControl.MapButtons = MouseButtons.None;
         }
 
-        private static bool CanLeave()
+        private static bool CanLeave(bool returningToSelect)
         {
             var game = GameScene.Game;
-            if (game == null || MapObject.User == null) return false;
-            if (!game.Observer && CEnvir.Now < MapObject.User.CombatTime.AddSeconds(10))
+            var user = MapObject.User;
+            if (game == null || user == null) return false;
+            if (game.Observer || (returningToSelect && user.Dead)) return true;
+            if (CEnvir.Now < user.CombatTime.AddSeconds(10))
             {
                 game.ReceiveChat("战斗中无法退出游戏.", MessageType.System);
                 return false;

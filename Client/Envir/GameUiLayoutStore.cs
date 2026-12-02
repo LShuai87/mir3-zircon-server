@@ -111,15 +111,17 @@ namespace Client.Envir
                     throw new InvalidDataException("Layout window geometry or identity is invalid.");
                 // Upgrade old belt dimensions without writing settings during load.
                 // Move only known default positions; keep customized x/y and visibility.
-                if (type == WindowType.BeltBox && entry.width == 459 && entry.height == 44)
+                if (type == WindowType.BeltBox && entry.height == 44)
                 {
-                    if (entry.x == (resolution.Width - 459) / 2 &&
-                        (entry.y == resolution.Height - 198 || entry.y == resolution.Height - 182))
+                    int bottomOffset = resolution.Height - entry.y;
+                    bool previousDefault = entry.width == 459 && (bottomOffset == 198 || bottomOffset == 182) ||
+                        entry.width == 518 && bottomOffset == 182;
+                    if (previousDefault && entry.x == (resolution.Width - entry.width) / 2)
                     {
                         entry.x = (resolution.Width - 518) / 2;
-                        entry.y = resolution.Height - 182;
+                        entry.y = resolution.Height - GameUiOfficialV1ChatSet.HistoryTopFromBottom - entry.height;
                     }
-                    entry.width = 518;
+                    if (entry.width == 459) entry.width = 518;
                 }
                 string key = Key(resolution, type);
                 if (result.ContainsKey(key)) throw new InvalidDataException("Duplicate layout window key.");

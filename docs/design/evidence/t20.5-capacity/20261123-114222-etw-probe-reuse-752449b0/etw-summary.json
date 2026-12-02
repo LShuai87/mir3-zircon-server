@@ -1,0 +1,1710 @@
+{
+  "diagnosticsOnly": true,
+  "manifest": {
+    "sha256": "ebae1aded1f6107da70aa0e6c648e67bf039284a35e5ef861da5a86f4320add7",
+    "bytes": 17091
+  },
+  "runs": [
+    {
+      "id": "combat-probe-01",
+      "passed": true,
+      "wallSeconds": 81.611,
+      "assertions": 25,
+      "metrics": {
+        "status": "passed",
+        "failure": null,
+        "failureArtifact": null,
+        "httpMetricsScope": "whole control session including startup and cleanup",
+        "roles": 1,
+        "requestedSeconds": 60,
+        "mode": "synthetic-sustained-ordinary-combat",
+        "serverGC": true,
+        "durationMilliseconds": 60012,
+        "includingCleanupMilliseconds": 78127,
+        "spawned": 14,
+        "kills": 13,
+        "lastHalfKills": 7,
+        "perRole": [
+          {
+            "CharacterId": 5,
+            "Kills": 13,
+            "PickedUp": 14,
+            "PickupActions": 13,
+            "LastPickupActionMilliseconds": 56034,
+            "InventoryCount": 14,
+            "LastKillMilliseconds": 55986,
+            "LastPickupMilliseconds": 56034
+          }
+        ],
+        "killWindows": [
+          2,
+          4,
+          3,
+          4
+        ],
+        "requests": 1085,
+        "responseBytes": 1144972,
+        "maxResponseBytes": 2784,
+        "p95RoundTripMilliseconds": 16.872700000000002,
+        "p95PlayerMonsterGatewaySliceMilliseconds": 0.8927,
+        "maxPlayerMonsterGatewaySliceMilliseconds": 47.842600000000004,
+        "hostCpuMilliseconds": 6531.25,
+        "botCpuMilliseconds": 1546.875,
+        "hostWorkingSet": 225153024,
+        "botWorkingSet": 34603008,
+        "gen0Collections": 5,
+        "gen1Collections": 1,
+        "gen2Collections": 0,
+        "checkpointMilliseconds": 565.9185,
+        "cleanExit": true,
+        "cleanRoles": true,
+        "limitations": "24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."
+      },
+      "trace": {
+        "sha256": "c567de1ad77f49569aff17e89c337f61bdd08fb2c1293ce1e32eb45c3cab698e",
+        "bytes": 673972224
+      },
+      "probeTiming": {
+        "consoleWindows": [
+          {
+            "stagesQpc": [
+              2163769951399,
+              2163769978686,
+              2163769978733,
+              2163769979086
+            ],
+            "formatMilliseconds": 2.7287,
+            "writeMilliseconds": 0.0353
+          },
+          {
+            "stagesQpc": [
+              2163919950290,
+              2163919950562,
+              2163919950571,
+              2163919952406
+            ],
+            "formatMilliseconds": 0.0272,
+            "writeMilliseconds": 0.1835
+          },
+          {
+            "stagesQpc": [
+              2164069889678,
+              2164069889745,
+              2164069889751,
+              2164069889965
+            ],
+            "formatMilliseconds": 0.0067,
+            "writeMilliseconds": 0.0214
+          }
+        ],
+        "incompleteConsoleMarkers": [],
+        "completeProxyResponses": 1085,
+        "incompleteProxyResponses": [],
+        "longestProxyPhases": {
+          "replyReadToWriteBeginMilliseconds": {
+            "correlationId": "bf88fe4c07b444b2a68b68af67d86d09",
+            "stagesQpc": {
+              "write-begin": 2163675549869,
+              "write-end": 2163675551875,
+              "close-begin": 2163675551925,
+              "close-end": 2163675551955
+            },
+            "replyReadToWriteBeginMilliseconds": 34.0548,
+            "writeMilliseconds": 0.2006,
+            "closeMilliseconds": 0.003,
+            "replyReadToCloseEndMilliseconds": 34.2634
+          },
+          "writeMilliseconds": {
+            "correlationId": "bbac4c2bc74645c08265497c147ab177",
+            "stagesQpc": {
+              "write-begin": 2164178630147,
+              "write-end": 2164178637195,
+              "close-begin": 2164178637357,
+              "close-end": 2164178637450
+            },
+            "replyReadToWriteBeginMilliseconds": 1.2584,
+            "writeMilliseconds": 0.7048,
+            "closeMilliseconds": 0.0093,
+            "replyReadToCloseEndMilliseconds": 1.9887
+          },
+          "closeMilliseconds": {
+            "correlationId": "d89993266aef4056ad7a7b680aec3a61",
+            "stagesQpc": {
+              "write-begin": 2164180978362,
+              "write-end": 2164180979632,
+              "close-begin": 2164180979659,
+              "close-end": 2164180980236
+            },
+            "replyReadToWriteBeginMilliseconds": 0.9244,
+            "writeMilliseconds": 0.127,
+            "closeMilliseconds": 0.0577,
+            "replyReadToCloseEndMilliseconds": 1.1118
+          },
+          "replyReadToCloseEndMilliseconds": {
+            "correlationId": "bf88fe4c07b444b2a68b68af67d86d09",
+            "stagesQpc": {
+              "write-begin": 2163675549869,
+              "write-end": 2163675551875,
+              "close-begin": 2163675551925,
+              "close-end": 2163675551955
+            },
+            "replyReadToWriteBeginMilliseconds": 34.0548,
+            "writeMilliseconds": 0.2006,
+            "closeMilliseconds": 0.003,
+            "replyReadToCloseEndMilliseconds": 34.2634
+          }
+        }
+      },
+      "processes": [
+        {
+          "name": "Server",
+          "pid": 51936,
+          "processStartQpc": 2163587064753,
+          "processStopQpc": 2164401448909,
+          "mainTidFromClrStart": 50476,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 51936,
+            "qpc": 2164366040097,
+            "utc": "2026-11-23T03:44:43.0622041Z",
+            "gapMilliseconds": 1071.5585,
+            "gc0": 5,
+            "gc1": 1,
+            "gc2": 0,
+            "cpuMilliseconds": 7968.75,
+            "workers": 32764,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 6,
+          "longestClrPause": {
+            "beginQpc": 2164087476268,
+            "endQpc": 2164087578379,
+            "milliseconds": 10.2111,
+            "reason": "SuspendForGC",
+            "clrInstance": "6",
+            "events": [
+              {
+                "qpc": 2164087476268,
+                "pid": 51936,
+                "tid": 51284,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "3",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164087476310,
+                "pid": 51936,
+                "tid": 51284,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164087477145,
+                "pid": 51936,
+                "tid": 17192,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "4",
+                  "Reason": "AllocSmall",
+                  "Depth": "0",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "6",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 2164087578145,
+                "pid": 51936,
+                "tid": 51400,
+                "cpu": 14,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "10485760",
+                  "NumHeaps": "16",
+                  "CondemnedGeneration": "0",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocSmall",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                  "ClrInstanceID": "6",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "0",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 2164087578311,
+                "pid": 51936,
+                "tid": 51284,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "4",
+                  "Depth": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164087578350,
+                "pid": 51936,
+                "tid": 51284,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164087578379,
+                "pid": 51936,
+                "tid": 51284,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              }
+            ],
+            "heapThreads": [
+              4268,
+              13932,
+              17192,
+              23976,
+              41668,
+              43092,
+              45028,
+              46424,
+              51224,
+              51284,
+              51400,
+              51432,
+              52444,
+              52908,
+              53200,
+              55192
+            ],
+            "joinEvents": 448,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0042,
+              "suspendedToGCStart": 0.0835,
+              "gcStartToStop": 10.1166,
+              "stopToRestart": 0.0068
+            },
+            "collection": {
+              "Count": "4",
+              "Reason": "AllocSmall",
+              "Depth": "0",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "6",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 2164397974302,
+            "inQpc": 2164398776168,
+            "readyQpc": 2164398100614,
+            "milliseconds": 80.1866,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 12.6312,
+            "readyMilliseconds": 67.5554
+          }
+        },
+        {
+          "name": "BotService",
+          "pid": 52616,
+          "processStartQpc": 2163608897440,
+          "processStopQpc": 2164401035330,
+          "mainTidFromClrStart": 47820,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 52616,
+            "qpc": 2164033702893,
+            "utc": "2026-11-23T03:44:09.8281464Z",
+            "gapMilliseconds": 1101.644,
+            "gc0": 31,
+            "gc1": 31,
+            "gc2": 31,
+            "cpuMilliseconds": 1671.875,
+            "workers": 2047,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 46,
+          "longestClrPause": {
+            "beginQpc": 2163669510786,
+            "endQpc": 2163669700513,
+            "milliseconds": 18.9727,
+            "reason": "SuspendForGC",
+            "clrInstance": "7",
+            "events": [
+              {
+                "qpc": 2163669510786,
+                "pid": 52616,
+                "tid": 47820,
+                "cpu": 3,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "3",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2163669510867,
+                "pid": 52616,
+                "tid": 47820,
+                "cpu": 3,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2163669510979,
+                "pid": 52616,
+                "tid": 47820,
+                "cpu": 3,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "4",
+                  "Reason": "AllocLarge",
+                  "Depth": "2",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "7",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 2163669700399,
+                "pid": 52616,
+                "tid": 47820,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "5446732",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 2163669700433,
+                "pid": 52616,
+                "tid": 47820,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "4",
+                  "Depth": "2",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2163669700460,
+                "pid": 52616,
+                "tid": 47820,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2163669700513,
+                "pid": 52616,
+                "tid": 47820,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              }
+            ],
+            "heapThreads": [],
+            "joinEvents": 0,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0081,
+              "suspendedToGCStart": 0.0112,
+              "gcStartToStop": 18.9454,
+              "stopToRestart": 0.008
+            },
+            "collection": {
+              "Count": "4",
+              "Reason": "AllocLarge",
+              "Depth": "2",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "7",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "5446732",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 2164399860754,
+            "inQpc": 2164400571132,
+            "readyQpc": 2164400477259,
+            "milliseconds": 71.0378,
+            "waitReason": "UserRequest",
+            "state": "Wait",
+            "waitMilliseconds": 61.6505,
+            "readyMilliseconds": 9.3873
+          }
+        }
+      ],
+      "eventsLost": 0,
+      "withBlockingStacks": 55984,
+      "contextSwitchRecords": 56257,
+      "longestRequest": {
+        "correlationId": "858ab08143724a23b13d03d48ee49dae",
+        "operation": "Command",
+        "terminal": "client-error",
+        "result": "Timeout",
+        "milliseconds": 11920.8694,
+        "proxyReadToClientEndMilliseconds": null,
+        "stagesQpc": {
+          "proxy-received": 2164220142395,
+          "proxy-forward-begin": 2164220145589,
+          "gateway-received": 2164220147274,
+          "gateway-queued": 2164220150041,
+          "gateway-expired": 2164241221804,
+          "gateway-send-begin": 2164241222010,
+          "gateway-send-end": 2164241224745,
+          "proxy-error": 2164323699937,
+          "client-begin": 2164220138830,
+          "client-write-begin": 2164220140216,
+          "client-write-end": 2164220143863,
+          "client-response-begin": 2164220143910,
+          "client-error": 2164339347524
+        },
+        "overlappingClrPauses": {
+          "Server": [],
+          "BotService": []
+        }
+      },
+      "longestRequestQueueEvidence": null,
+      "clientErrors": [
+        {
+          "correlationId": "858ab08143724a23b13d03d48ee49dae",
+          "operation": "Command",
+          "terminal": "client-error",
+          "result": "Timeout",
+          "milliseconds": 11920.8694,
+          "proxyReadToClientEndMilliseconds": null,
+          "stagesQpc": {
+            "proxy-received": 2164220142395,
+            "proxy-forward-begin": 2164220145589,
+            "gateway-received": 2164220147274,
+            "gateway-queued": 2164220150041,
+            "gateway-expired": 2164241221804,
+            "gateway-send-begin": 2164241222010,
+            "gateway-send-end": 2164241224745,
+            "proxy-error": 2164323699937,
+            "client-begin": 2164220138830,
+            "client-write-begin": 2164220140216,
+            "client-write-end": 2164220143863,
+            "client-response-begin": 2164220143910,
+            "client-error": 2164339347524
+          },
+          "overlappingClrPauses": {
+            "Server": [],
+            "BotService": []
+          }
+        },
+        {
+          "correlationId": "ee9bff0364fa40238eaf53e8d1678d4d",
+          "operation": "Heartbeat",
+          "terminal": "client-error",
+          "result": "Timeout",
+          "milliseconds": 5272.1168,
+          "proxyReadToClientEndMilliseconds": null,
+          "stagesQpc": {
+            "proxy-received": 2164397174146,
+            "proxy-forward-begin": 2164397176112,
+            "gateway-received": 2164397912624,
+            "gateway-queued": 2164397918780,
+            "gateway-execute-begin": 2164397973562,
+            "gateway-execute-end": 2164397973895,
+            "gateway-send-begin": 2164397974480,
+            "gateway-send-end": 2164397977553,
+            "proxy-forward-end": 2164397977788,
+            "proxy-client-write-begin": 2164397991925,
+            "proxy-client-write-end": 2164397993343,
+            "proxy-client-close-begin": 2164397993363,
+            "proxy-client-close-end": 2164397993393,
+            "client-begin": 2164339349005,
+            "client-write-begin": 2164339350211,
+            "client-write-end": 2164342937933,
+            "client-response-begin": 2164342937994,
+            "client-error": 2164392070173
+          },
+          "overlappingClrPauses": {
+            "Server": [],
+            "BotService": []
+          }
+        }
+      ],
+      "requestsWithoutTerminal": []
+    },
+    {
+      "id": "combat-probe-02",
+      "passed": true,
+      "wallSeconds": 71.818,
+      "assertions": 25,
+      "metrics": {
+        "status": "passed",
+        "failure": null,
+        "failureArtifact": null,
+        "httpMetricsScope": "whole control session including startup and cleanup",
+        "roles": 1,
+        "requestedSeconds": 60,
+        "mode": "synthetic-sustained-ordinary-combat",
+        "serverGC": true,
+        "durationMilliseconds": 60001,
+        "includingCleanupMilliseconds": 66597,
+        "spawned": 16,
+        "kills": 15,
+        "lastHalfKills": 8,
+        "perRole": [
+          {
+            "CharacterId": 5,
+            "Kills": 15,
+            "PickedUp": 17,
+            "PickupActions": 15,
+            "LastPickupActionMilliseconds": 56936,
+            "InventoryCount": 17,
+            "LastKillMilliseconds": 56889,
+            "LastPickupMilliseconds": 56935
+          }
+        ],
+        "killWindows": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "requests": 1073,
+        "responseBytes": 1252639,
+        "maxResponseBytes": 2783,
+        "p95RoundTripMilliseconds": 28.727600000000002,
+        "p95PlayerMonsterGatewaySliceMilliseconds": 1.3573000000000002,
+        "maxPlayerMonsterGatewaySliceMilliseconds": 185.8435,
+        "hostCpuMilliseconds": 4515.625,
+        "botCpuMilliseconds": 1062.5,
+        "hostWorkingSet": 229871616,
+        "botWorkingSet": 34574336,
+        "gen0Collections": 5,
+        "gen1Collections": 1,
+        "gen2Collections": 0,
+        "checkpointMilliseconds": 5.5215000000000005,
+        "cleanExit": true,
+        "cleanRoles": true,
+        "limitations": "24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."
+      },
+      "trace": {
+        "sha256": "9f2a0964a77ff54b7b874de0541f4edea7a9db1f2cedc9a26013cd84bc522998",
+        "bytes": 825229312
+      },
+      "probeTiming": {
+        "consoleWindows": [
+          {
+            "stagesQpc": [
+              2164843457040,
+              2164843462222,
+              2164843462267,
+              2164843463275
+            ],
+            "formatMilliseconds": 0.5182,
+            "writeMilliseconds": 0.1008
+          },
+          {
+            "stagesQpc": [
+              2164993574255,
+              2164993574449,
+              2164993574456,
+              2164993576549
+            ],
+            "formatMilliseconds": 0.0194,
+            "writeMilliseconds": 0.2093
+          },
+          {
+            "stagesQpc": [
+              2165143467853,
+              2165143467938,
+              2165143467945,
+              2165143468170
+            ],
+            "formatMilliseconds": 0.0085,
+            "writeMilliseconds": 0.0225
+          }
+        ],
+        "incompleteConsoleMarkers": [],
+        "completeProxyResponses": 1073,
+        "incompleteProxyResponses": [],
+        "longestProxyPhases": {
+          "replyReadToWriteBeginMilliseconds": {
+            "correlationId": "29303db4f7ff44ac96f15dca0d3609e8",
+            "stagesQpc": {
+              "write-begin": 2164683066262,
+              "write-end": 2164683068135,
+              "close-begin": 2164683068183,
+              "close-end": 2164683068225
+            },
+            "replyReadToWriteBeginMilliseconds": 5.3664,
+            "writeMilliseconds": 0.1873,
+            "closeMilliseconds": 0.0042,
+            "replyReadToCloseEndMilliseconds": 5.5627
+          },
+          "writeMilliseconds": {
+            "correlationId": "d3695062957345d09adffae645a3714d",
+            "stagesQpc": {
+              "write-begin": 2164795895244,
+              "write-end": 2164796102432,
+              "close-begin": 2164796102560,
+              "close-end": 2164796102606
+            },
+            "replyReadToWriteBeginMilliseconds": 0.8195,
+            "writeMilliseconds": 20.7188,
+            "closeMilliseconds": 0.0046,
+            "replyReadToCloseEndMilliseconds": 21.5557
+          },
+          "closeMilliseconds": {
+            "correlationId": "cbdcd423dd3143819a3dd89a37413545",
+            "stagesQpc": {
+              "write-begin": 2165029314984,
+              "write-end": 2165029316346,
+              "close-begin": 2165029316375,
+              "close-end": 2165029316554
+            },
+            "replyReadToWriteBeginMilliseconds": 0.9591,
+            "writeMilliseconds": 0.1362,
+            "closeMilliseconds": 0.0179,
+            "replyReadToCloseEndMilliseconds": 1.1161
+          },
+          "replyReadToCloseEndMilliseconds": {
+            "correlationId": "d3695062957345d09adffae645a3714d",
+            "stagesQpc": {
+              "write-begin": 2164795895244,
+              "write-end": 2164796102432,
+              "close-begin": 2164796102560,
+              "close-end": 2164796102606
+            },
+            "replyReadToWriteBeginMilliseconds": 0.8195,
+            "writeMilliseconds": 20.7188,
+            "closeMilliseconds": 0.0046,
+            "replyReadToCloseEndMilliseconds": 21.5557
+          }
+        }
+      },
+      "processes": [
+        {
+          "name": "BotService",
+          "pid": 33200,
+          "processStartQpc": 2164676247390,
+          "processStopQpc": 2165294149488,
+          "mainTidFromClrStart": 27528,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 33200,
+            "qpc": 2164703608227,
+            "utc": "2026-11-23T03:45:16.8187942Z",
+            "gapMilliseconds": 230.9813,
+            "gc0": 0,
+            "gc1": 0,
+            "gc2": 0,
+            "cpuMilliseconds": 390.625,
+            "workers": 2047,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 45,
+          "longestClrPause": {
+            "beginQpc": 2164712313865,
+            "endQpc": 2164712333779,
+            "milliseconds": 1.9914,
+            "reason": "SuspendForGC",
+            "clrInstance": "7",
+            "events": [
+              {
+                "qpc": 2164712313865,
+                "pid": 33200,
+                "tid": 27528,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "0",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2164712313969,
+                "pid": 33200,
+                "tid": 27528,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2164712314228,
+                "pid": 33200,
+                "tid": 27528,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "1",
+                  "Reason": "AllocLarge",
+                  "Depth": "2",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "7",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 2164712333535,
+                "pid": 33200,
+                "tid": 27528,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "5971140",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 2164712333571,
+                "pid": 33200,
+                "tid": 27528,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "1",
+                  "Depth": "2",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2164712333604,
+                "pid": 33200,
+                "tid": 27528,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2164712333779,
+                "pid": 33200,
+                "tid": 27528,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              }
+            ],
+            "heapThreads": [],
+            "joinEvents": 0,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0104,
+              "suspendedToGCStart": 0.0259,
+              "gcStartToStop": 1.9343,
+              "stopToRestart": 0.0208
+            },
+            "collection": {
+              "Count": "1",
+              "Reason": "AllocLarge",
+              "Depth": "2",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "7",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "5971140",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 2164680730987,
+            "inQpc": 2164681088897,
+            "readyQpc": 2164680732029,
+            "milliseconds": 35.791,
+            "waitReason": "17",
+            "state": "Wait",
+            "waitMilliseconds": 0.1042,
+            "readyMilliseconds": 35.6868
+          }
+        },
+        {
+          "name": "Server",
+          "pid": 45264,
+          "processStartQpc": 2164642633051,
+          "processStopQpc": 2165359606516,
+          "mainTidFromClrStart": 52392,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 45264,
+            "qpc": 2164689420326,
+            "utc": "2026-11-23T03:45:15.3996730Z",
+            "gapMilliseconds": 138.6305,
+            "gc0": 0,
+            "gc1": 0,
+            "gc2": 0,
+            "cpuMilliseconds": 1562.5,
+            "workers": 32764,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 6,
+          "longestClrPause": {
+            "beginQpc": 2164814751269,
+            "endQpc": 2164814896584,
+            "milliseconds": 14.5315,
+            "reason": "SuspendForGC",
+            "clrInstance": "6",
+            "events": [
+              {
+                "qpc": 2164814751269,
+                "pid": 45264,
+                "tid": 53276,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164814751373,
+                "pid": 45264,
+                "tid": 53276,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164814836603,
+                "pid": 45264,
+                "tid": 54804,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "1",
+                  "Reason": "AllocSmall",
+                  "Depth": "0",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "6",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 2164814894843,
+                "pid": 45264,
+                "tid": 53276,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "10485760",
+                  "NumHeaps": "16",
+                  "CondemnedGeneration": "0",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocSmall",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                  "ClrInstanceID": "6",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "0",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 2164814895393,
+                "pid": 45264,
+                "tid": 53276,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "1",
+                  "Depth": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164814895441,
+                "pid": 45264,
+                "tid": 53276,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2164814896584,
+                "pid": 45264,
+                "tid": 53276,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              }
+            ],
+            "heapThreads": [
+              8884,
+              13144,
+              23876,
+              42752,
+              43316,
+              45976,
+              46712,
+              48156,
+              49752,
+              50216,
+              50964,
+              53276,
+              53368,
+              54176,
+              54512,
+              54804
+            ],
+            "joinEvents": 447,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0104,
+              "suspendedToGCStart": 8.523,
+              "gcStartToStop": 5.879,
+              "stopToRestart": 0.1191
+            },
+            "collection": {
+              "Count": "1",
+              "Reason": "AllocSmall",
+              "Depth": "0",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "6",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 2164808950498,
+            "inQpc": 2164810286198,
+            "readyQpc": 2164809097353,
+            "milliseconds": 133.57,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 14.6855,
+            "readyMilliseconds": 118.8845
+          }
+        }
+      ],
+      "eventsLost": 0,
+      "withBlockingStacks": 90616,
+      "contextSwitchRecords": 90879,
+      "longestRequest": {
+        "correlationId": "29303db4f7ff44ac96f15dca0d3609e8",
+        "operation": "Register",
+        "terminal": "client-end",
+        "result": "Ok",
+        "milliseconds": 313.5354,
+        "proxyReadToClientEndMilliseconds": 51.0213,
+        "stagesQpc": {
+          "client-begin": 2164680387457,
+          "client-write-begin": 2164682013665,
+          "client-write-end": 2164682148736,
+          "client-response-begin": 2164682148829,
+          "client-response-headers": 2164683069270,
+          "client-end": 2164683522811,
+          "proxy-received": 2164682144669,
+          "proxy-forward-begin": 2164682598346,
+          "gateway-received": 2164682872353,
+          "gateway-queued": 2164682913956,
+          "gateway-execute-begin": 2164682977922,
+          "gateway-execute-end": 2164682983640,
+          "gateway-send-begin": 2164682992180,
+          "gateway-send-end": 2164683010340,
+          "proxy-forward-end": 2164683012598,
+          "proxy-client-write-begin": 2164683066262,
+          "proxy-client-write-end": 2164683068135,
+          "proxy-client-close-begin": 2164683068183,
+          "proxy-client-close-end": 2164683068225
+        },
+        "overlappingClrPauses": {
+          "BotService": [],
+          "Server": []
+        }
+      },
+      "longestRequestQueueEvidence": null,
+      "clientErrors": [],
+      "requestsWithoutTerminal": []
+    },
+    {
+      "id": "combat-probe-03",
+      "passed": true,
+      "wallSeconds": 67.932,
+      "assertions": 25,
+      "metrics": {
+        "status": "passed",
+        "failure": null,
+        "failureArtifact": null,
+        "httpMetricsScope": "whole control session including startup and cleanup",
+        "roles": 1,
+        "requestedSeconds": 60,
+        "mode": "synthetic-sustained-ordinary-combat",
+        "serverGC": true,
+        "durationMilliseconds": 60006,
+        "includingCleanupMilliseconds": 66746,
+        "spawned": 15,
+        "kills": 14,
+        "lastHalfKills": 7,
+        "perRole": [
+          {
+            "CharacterId": 5,
+            "Kills": 14,
+            "PickedUp": 16,
+            "PickupActions": 14,
+            "LastPickupActionMilliseconds": 57074,
+            "InventoryCount": 16,
+            "LastKillMilliseconds": 57027,
+            "LastPickupMilliseconds": 57074
+          }
+        ],
+        "killWindows": [
+          3,
+          4,
+          3,
+          4
+        ],
+        "requests": 1115,
+        "responseBytes": 1227255,
+        "maxResponseBytes": 2782,
+        "p95RoundTripMilliseconds": 17.4131,
+        "p95PlayerMonsterGatewaySliceMilliseconds": 1.0070000000000001,
+        "maxPlayerMonsterGatewaySliceMilliseconds": 36.9047,
+        "hostCpuMilliseconds": 5218.75,
+        "botCpuMilliseconds": 1078.125,
+        "hostWorkingSet": 229339136,
+        "botWorkingSet": 34398208,
+        "gen0Collections": 5,
+        "gen1Collections": 1,
+        "gen2Collections": 0,
+        "checkpointMilliseconds": 7.446700000000001,
+        "cleanExit": true,
+        "cleanRoles": true,
+        "limitations": "24x24 synthetic map, weak 1HP monsters, fixture replenishes ordinary mobs every 2s; no real client, production scheduler or production-scale save; not a long soak."
+      },
+      "trace": {
+        "sha256": "e308e29cc0d2bab26d5afe6ae98dfac8564c7615a0b8686c151fdf24c1f25f39",
+        "bytes": 399835136
+      },
+      "probeTiming": {
+        "consoleWindows": [
+          {
+            "stagesQpc": [
+              2165549440075,
+              2165549443742,
+              2165549443782,
+              2165549444205
+            ],
+            "formatMilliseconds": 0.3667,
+            "writeMilliseconds": 0.0423
+          },
+          {
+            "stagesQpc": [
+              2165699573166,
+              2165699573371,
+              2165699573381,
+              2165699575415
+            ],
+            "formatMilliseconds": 0.0205,
+            "writeMilliseconds": 0.2034
+          },
+          {
+            "stagesQpc": [
+              2165849493996,
+              2165849494064,
+              2165849494071,
+              2165849494313
+            ],
+            "formatMilliseconds": 0.0068,
+            "writeMilliseconds": 0.0242
+          }
+        ],
+        "incompleteConsoleMarkers": [],
+        "completeProxyResponses": 1115,
+        "incompleteProxyResponses": [],
+        "longestProxyPhases": {
+          "replyReadToWriteBeginMilliseconds": {
+            "correlationId": "94f97bf7da4b42b38192fc0fcd1b3002",
+            "stagesQpc": {
+              "write-begin": 2165874684111,
+              "write-end": 2165874693810,
+              "close-begin": 2165874693984,
+              "close-end": 2165874694099
+            },
+            "replyReadToWriteBeginMilliseconds": 4.8739,
+            "writeMilliseconds": 0.9699,
+            "closeMilliseconds": 0.0115,
+            "replyReadToCloseEndMilliseconds": 5.8727
+          },
+          "writeMilliseconds": {
+            "correlationId": "94f97bf7da4b42b38192fc0fcd1b3002",
+            "stagesQpc": {
+              "write-begin": 2165874684111,
+              "write-end": 2165874693810,
+              "close-begin": 2165874693984,
+              "close-end": 2165874694099
+            },
+            "replyReadToWriteBeginMilliseconds": 4.8739,
+            "writeMilliseconds": 0.9699,
+            "closeMilliseconds": 0.0115,
+            "replyReadToCloseEndMilliseconds": 5.8727
+          },
+          "closeMilliseconds": {
+            "correlationId": "bdb7a9ae87514997a275a071c342f91e",
+            "stagesQpc": {
+              "write-begin": 2165541500338,
+              "write-end": 2165541501855,
+              "close-begin": 2165541501882,
+              "close-end": 2165541506264
+            },
+            "replyReadToWriteBeginMilliseconds": 0.271,
+            "writeMilliseconds": 0.1517,
+            "closeMilliseconds": 0.4382,
+            "replyReadToCloseEndMilliseconds": 0.8636
+          },
+          "replyReadToCloseEndMilliseconds": {
+            "correlationId": "94f97bf7da4b42b38192fc0fcd1b3002",
+            "stagesQpc": {
+              "write-begin": 2165874684111,
+              "write-end": 2165874693810,
+              "close-begin": 2165874693984,
+              "close-end": 2165874694099
+            },
+            "replyReadToWriteBeginMilliseconds": 4.8739,
+            "writeMilliseconds": 0.9699,
+            "closeMilliseconds": 0.0115,
+            "replyReadToCloseEndMilliseconds": 5.8727
+          }
+        }
+      },
+      "processes": [
+        {
+          "name": "BotService",
+          "pid": 29492,
+          "processStartQpc": 2165394553380,
+          "processStopQpc": 2166000223887,
+          "mainTidFromClrStart": 49820,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 29492,
+            "qpc": 2165397587442,
+            "utc": "2026-11-23T03:46:26.2168251Z",
+            "gapMilliseconds": 114.3204,
+            "gc0": 0,
+            "gc1": 0,
+            "gc2": 0,
+            "cpuMilliseconds": 265.625,
+            "workers": 2047,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 47,
+          "longestClrPause": {
+            "beginQpc": 2165789640089,
+            "endQpc": 2165789655402,
+            "milliseconds": 1.5313,
+            "reason": "SuspendForGC",
+            "clrInstance": "7",
+            "events": [
+              {
+                "qpc": 2165789640089,
+                "pid": 29492,
+                "tid": 49820,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "29",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2165789640174,
+                "pid": 29492,
+                "tid": 49820,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2165789640308,
+                "pid": 29492,
+                "tid": 49820,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "30",
+                  "Reason": "AllocLarge",
+                  "Depth": "2",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "7",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 2165789655303,
+                "pid": 29492,
+                "tid": 49820,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "5242884",
+                  "NumHeaps": "1",
+                  "CondemnedGeneration": "2",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocLarge",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                  "ClrInstanceID": "7",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "4",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 2165789655342,
+                "pid": 29492,
+                "tid": 49820,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "30",
+                  "Depth": "2",
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2165789655372,
+                "pid": 29492,
+                "tid": 49820,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              },
+              {
+                "qpc": 2165789655402,
+                "pid": 29492,
+                "tid": 49820,
+                "cpu": 4,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "7"
+                }
+              }
+            ],
+            "heapThreads": [],
+            "joinEvents": 0,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0085,
+              "suspendedToGCStart": 0.0134,
+              "gcStartToStop": 1.5034,
+              "stopToRestart": 0.006
+            },
+            "collection": {
+              "Count": "30",
+              "Reason": "AllocLarge",
+              "Depth": "2",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "7",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "5242884",
+                "NumHeaps": "1",
+                "CondemnedGeneration": "2",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocLarge",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion",
+                "ClrInstanceID": "7",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "4",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 2165840709480,
+            "inQpc": 2165841182773,
+            "readyQpc": 2165841148551,
+            "milliseconds": 47.3293,
+            "waitReason": "UserRequest",
+            "state": "Wait",
+            "waitMilliseconds": 43.9071,
+            "readyMilliseconds": 3.4222
+          }
+        },
+        {
+          "name": "Server",
+          "pid": 54160,
+          "processStartQpc": 2165388121340,
+          "processStopQpc": 2166067154410,
+          "mainTidFromClrStart": 52732,
+          "longestSampleGap": {
+            "stage": "runtime-sample",
+            "pid": 54160,
+            "qpc": 2165942270123,
+            "utc": "2026-11-23T03:47:20.6850771Z",
+            "gapMilliseconds": 171.9854,
+            "gc0": 5,
+            "gc1": 1,
+            "gc2": 0,
+            "cpuMilliseconds": 5500,
+            "workers": 32764,
+            "io": 1000,
+            "dropped": 0
+          },
+          "pauseCount": 6,
+          "longestClrPause": {
+            "beginQpc": 2165717468514,
+            "endQpc": 2165717500052,
+            "milliseconds": 3.1538,
+            "reason": "SuspendForGC",
+            "clrInstance": "6",
+            "events": [
+              {
+                "qpc": 2165717468514,
+                "pid": 54160,
+                "tid": 49604,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStart",
+                "payload": {
+                  "Reason": "SuspendForGC",
+                  "Count": "2",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2165717468568,
+                "pid": 54160,
+                "tid": 49604,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/SuspendEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2165717474699,
+                "pid": 54160,
+                "tid": 47388,
+                "cpu": 2,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Start",
+                "payload": {
+                  "Count": "3",
+                  "Reason": "AllocSmall",
+                  "Depth": "0",
+                  "Type": "NonConcurrentGC",
+                  "ClrInstanceID": "6",
+                  "ClientSequenceNumber": "0"
+                }
+              },
+              {
+                "qpc": 2165717499828,
+                "pid": 54160,
+                "tid": 14412,
+                "cpu": 6,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/GlobalHeapHistory",
+                "payload": {
+                  "FinalYoungestDesired": "10485760",
+                  "NumHeaps": "16",
+                  "CondemnedGeneration": "0",
+                  "Gen0ReductionCount": "0",
+                  "Reason": "AllocSmall",
+                  "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                  "ClrInstanceID": "6",
+                  "PauseMode": "Interactive",
+                  "MemoryPressure": "0",
+                  "CondemnReasons0": "",
+                  "CondemnReasons1": "",
+                  "Count": ""
+                }
+              },
+              {
+                "qpc": 2165717499990,
+                "pid": 54160,
+                "tid": 49604,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/Stop",
+                "payload": {
+                  "Count": "3",
+                  "Depth": "0",
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2165717500027,
+                "pid": 54160,
+                "tid": 49604,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStart",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              },
+              {
+                "qpc": 2165717500052,
+                "pid": 54160,
+                "tid": 49604,
+                "cpu": 0,
+                "provider": "Microsoft-Windows-DotNETRuntime",
+                "name": "GC/RestartEEStop",
+                "payload": {
+                  "ClrInstanceID": "6"
+                }
+              }
+            ],
+            "heapThreads": [
+              1480,
+              14412,
+              20388,
+              21132,
+              22156,
+              24612,
+              44280,
+              46536,
+              47388,
+              49504,
+              49572,
+              49604,
+              50064,
+              51112,
+              53572,
+              54464
+            ],
+            "joinEvents": 450,
+            "phasesMilliseconds": {
+              "suspendEE": 0.0054,
+              "suspendedToGCStart": 0.6131,
+              "gcStartToStop": 2.5291,
+              "stopToRestart": 0.0062
+            },
+            "collection": {
+              "Count": "3",
+              "Reason": "AllocSmall",
+              "Depth": "0",
+              "Type": "NonConcurrentGC",
+              "ClrInstanceID": "6",
+              "ClientSequenceNumber": "0"
+            },
+            "heapHistory": [
+              {
+                "FinalYoungestDesired": "10485760",
+                "NumHeaps": "16",
+                "CondemnedGeneration": "0",
+                "Gen0ReductionCount": "0",
+                "Reason": "AllocSmall",
+                "GlobalMechanisms": "Compaction, Promotion, Demotion, CardBundles",
+                "ClrInstanceID": "6",
+                "PauseMode": "Interactive",
+                "MemoryPressure": "0",
+                "CondemnReasons0": "",
+                "CondemnReasons1": "",
+                "Count": ""
+              }
+            ]
+          },
+          "mainLongestMeasuredReadyToRun": {
+            "outQpc": 2165762985686,
+            "inQpc": 2165763341664,
+            "readyQpc": 2165763197603,
+            "milliseconds": 35.5978,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 21.1917,
+            "readyMilliseconds": 14.4061
+          }
+        }
+      ],
+      "eventsLost": 0,
+      "withBlockingStacks": 42659,
+      "contextSwitchRecords": 42753,
+      "longestRequest": {
+        "correlationId": "b135fd6318124902bb8fa5d6ee50a80d",
+        "operation": "Register",
+        "terminal": "client-end",
+        "result": "Ok",
+        "milliseconds": 131.0737,
+        "proxyReadToClientEndMilliseconds": 24.9283,
+        "stagesQpc": {
+          "client-begin": 2165395927852,
+          "client-write-begin": 2165396452040,
+          "client-write-end": 2165396529347,
+          "client-response-begin": 2165396529401,
+          "client-response-headers": 2165397031222,
+          "client-end": 2165397238589,
+          "proxy-received": 2165396526097,
+          "proxy-forward-begin": 2165396686646,
+          "gateway-received": 2165396792351,
+          "gateway-queued": 2165396822688,
+          "gateway-execute-begin": 2165396968724,
+          "gateway-execute-end": 2165396973153,
+          "gateway-send-begin": 2165396978250,
+          "gateway-send-end": 2165396987171,
+          "proxy-forward-end": 2165396989306,
+          "proxy-client-write-begin": 2165397028810,
+          "proxy-client-write-end": 2165397030332,
+          "proxy-client-close-begin": 2165397030369,
+          "proxy-client-close-end": 2165397030403
+        },
+        "overlappingClrPauses": {
+          "BotService": [],
+          "Server": []
+        }
+      },
+      "longestRequestQueueEvidence": null,
+      "clientErrors": [],
+      "requestsWithoutTerminal": []
+    }
+  ]
+}

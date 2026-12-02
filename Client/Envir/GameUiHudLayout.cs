@@ -21,6 +21,8 @@ namespace Client.Envir
         private static readonly string[] WheelNames = { "BeltButton", "SpellButton", "QuestButton", "ConfigButton", "InventoryButton", "GuildButton", "CharacterButton" };
         // Back to front, shared by rendering and reverse-order pointer routing.
         public static IReadOnlyList<string> CommandImageDrawOrder { get; } = Array.AsReadOnly(WheelNames.Concat(new[] { "CashShopButton", "GroupButton" }).ToArray());
+        // Align the bag-weight fill with the trough already drawn in the orb shell.
+        public static Rectangle WeightBarBounds => new Rectangle(30, 189, 124, 9);
         // The native side bezel is 36 pixels wide. Four 31x24 buttons sit inside
         // its one-pixel vertical inset; the group action remains an original control.
         public static Rectangle ShortcutFrameBounds => new Rectangle(0, 64, 36, 99);

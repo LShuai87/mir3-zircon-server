@@ -1,0 +1,50 @@
+{
+  "sealedAt": "2026-11-18T04:08:34.591354+00:00",
+  "result": "Functional matrix 8/8; synchronous ETW blocked; T20.4 incomplete",
+  "files": {
+    "docs\\design\\dummy-player-system-implementation-plan.md": {
+      "sha256": "e47fa25a79e03ded003b19203ff127e90ca1a19017f9d1b4256761f5f6e80ee4",
+      "bytes": 78765
+    },
+    "docs\\design\\dummy-player-t20-closure-plan.md": {
+      "sha256": "beed49390a83f8a2d819e67483e9af51f76998730ed772deb1952f738a6728f7",
+      "bytes": 50206
+    },
+    "docs\\design\\dummy-player-t20.4-recovery-matrix.md": {
+      "sha256": "57c2e5f12af7bdd6271b711f618c96fddf3c4d1061a7e3aa9e74d7e22fe27f1e",
+      "bytes": 6935
+    },
+    "docs\\design\\evidence\\t20.4-recovery-matrix\\verification\\fixture-build.zip": {
+      "sha256": "eadfca67ce610f953072fb2a99277451c305f28c87bf5dd366c3774bfc73fd0b",
+      "bytes": 55892652
+    },
+    "docs\\design\\evidence\\t20.4-recovery-matrix\\verification\\history-check.txt": {
+      "sha256": "fbec1a3f93633c520112773de80bbdad34ffe88093f927605d13452eb4c38e46",
+      "bytes": 1081
+    },
+    "docs\\design\\evidence\\t20.4-recovery-matrix\\verification\\process-observation.json": {
+      "sha256": "cd7152f3e3e5b18719043c321ef08c76579c908fe2f81249cbb36f1523f62f6f",
+      "bytes": 78
+    },
+    "docs\\design\\evidence\\t20.4-recovery-matrix\\verification\\sources.zip": {
+      "sha256": "25473629266052f303123e57e8bf7715c138667d2fc1a701dc0e4de5d233ecea",
+      "bytes": 2545241
+    },
+    "docs\\design\\evidence\\t20.4-recovery-matrix\\verification\\summary.json": {
+      "sha256": "092b332e1537eabe6fd2ad0f7f0eddd61f1d7ec96d8572ce522ca4c334a31492",
+      "bytes": 34622
+    },
+    "tools\\analysis\\recover_dummy_player_t20_recovery_etw.py": {
+      "sha256": "8d19e558220d715dea103257093d3248d230f1a911a98da34ac857d4685420db",
+      "bytes": 4166
+    },
+    "tools\\analysis\\retest_dummy_player_t20_recovery.py": {
+      "sha256": "b61e574d173aa151dd0f03559303f2e2e4d239dce54d719abe9061874af01cc2",
+      "bytes": 14556
+    },
+    "tools\\analysis\\summarize_dummy_player_t20_recovery_matrix.py": {
+      "sha256": "c4345f3ad876d46dce27c00d2307525e6df4bb764ea94a52d20c32c1bdb86871",
+      "bytes": 7683
+    }
+  }
+}

@@ -139,7 +139,7 @@ D1 下各绘制点的公式不变。需要处理：
 
 2026-12-01：D3D9 [连续跑段末专项](evidence/client-movement-smoothing/run-cadence-fix/README.md)覆盖右键和内置自动跑路径，消除由客户端节拍造成的额外等待。[地图阴影专项](evidence/client-movement-smoothing/tree-shadow/README.md)及[比奇县 `(231,233)` 与 13 组 NPC 阴影复验](evidence/client-movement-smoothing/tree-shadow/map0-east231-npc-fix/README.md)记录了跑动路线、贴图级 D3D9 对照及仍未覆盖的范围。
 
-**交付与回退：** 默认保持 `SmoothMovement=false`、`GlobalMapShadowTrial=false`、`MovementTrace=false`。在 `Zircon.ini` 的 `[Graphics]` 中把 `SmoothMovement` 改成 `True`，重启客户端即可试用平滑移动及已核对资源的阴影修复；只有要额外试用未知地图图块的阴影转换时才打开 `GlobalMapShadowTrial`。将 `SmoothMovement` 改回 `False` 并重启，即恢复阶梯位移并禁用两种阴影转换；同帧坐标和掉落物命中修复独立保留。计量开关只用于诊断，不影响功能。
+**交付与回退：** 默认开启 `SmoothMovement` 和 `GlobalMapShadowTrial`，同时处理已核对资源的阴影以及通过严格点阵判定的普通地图图块；`MovementTrace` 仍默认关闭。已有 `Zircon.ini` 的 `[Graphics]` 若显式设置了 `SmoothMovement=False` 或 `GlobalMapShadowTrial=False`，仍遵循配置；改为 `True` 或删除对应行后重启客户端即可开启。只需关闭全局检测时，设置 `GlobalMapShadowTrial=False`，已核对资源的阴影修复仍保留。将 `SmoothMovement` 改回 `False` 并重启，即恢复阶梯位移并禁用两种阴影转换；同帧坐标和掉落物命中修复独立保留。计量开关只用于诊断，不影响功能。
 
 按设计 §4 的表格执行，每项都要做开关开、关两次对比：
 

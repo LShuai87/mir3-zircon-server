@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "import ast; from pathlib import Path; files=['tools/analysis/investigate_dummy_player_t20_wait_stacks.py', 'tools/analysis/investigate_dummy_player_t20_wait_stacks_functional.py', 'tools/analysis/export_dummy_player_t20_wait_symbols.py', 'tools/analysis/recover_dummy_player_t20_wait_decode.py', 'tools/analysis/summarize_dummy_player_t20_wait_stacks.py']; [ast.parse(Path(p).read_text(encoding='utf-8-sig'),filename=p) for p in files]; print('PASS: five wait-stack tools syntax')"
+      ],
+      "start": "2026-11-18T10:56:41.507027+08:00",
+      "end": "2026-11-18T10:56:41.632178+08:00",
+      "seconds": 0.1251347999786958,
+      "exitCode": 0,
+      "stdout": "PASS: five wait-stack tools syntax\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start": "2026-11-18T10:56:41.632242+08:00",
+      "end": "2026-11-18T10:56:41.790900+08:00",
+      "seconds": 0.15868789999512956,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

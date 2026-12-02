@@ -15,6 +15,10 @@ namespace Client.Envir
     {
         public const int HeaderHeight = 24;
         private const int ArrowWidth = 18;
+        private const int ChannelCount = 5, ChannelButtonWidth = 31, ChannelButtonHeight = 24;
+        internal const int ChannelStackHeight = ChannelCount * ChannelButtonHeight;
+        // UI[141]'s slot starts at (189,65); the docked history shares its top edge at (225,65).
+        private const int ChannelRailOffsetX = -36;
         public static readonly Size MinimumSize = new Size(106, 81);
         private readonly int ownerThread = Thread.CurrentThread.ManagedThreadId;
         private readonly DXTabControl group;
@@ -264,14 +268,14 @@ namespace Client.Envir
             if (group.IsDisposed || group.Parent == null || LiveTabs().Length == 0) { RemoveChannelRail(); return; }
             if (channelRail == null)
             {
-                channelRail = new DXControl { Parent = group.Parent, Sort = false, Size = new Size(35, 130) };
-                new GameUiChatArtwork(channelRail);
-                channelButtons = new DXButton[5];
+                channelButtons = new DXButton[ChannelCount];
+                channelRail = new DXControl { Parent = group.Parent, Sort = false,
+                    Size = new Size(ChannelButtonWidth, ChannelStackHeight) };
                 for (int i = 0; i < channelButtons.Length; i++)
                 {
                     int index = i;
-                    var button = channelButtons[i] = new DXButton { Parent = channelRail, Size = new Size(31, 24),
-                        Location = new Point(2, 4 + i * 24), CanBePressed = false, Tag = "chat-reject-" + i };
+                    var button = channelButtons[i] = new DXButton { Parent = channelRail, Size = new Size(ChannelButtonWidth, ChannelButtonHeight),
+                        Location = new Point(0, i * ChannelButtonHeight), CanBePressed = false, Tag = "chat-reject-" + i };
                     new GameUiChatArtwork(button, i * 4, true);
                     button.MouseClick += (o, e) =>
                     {
@@ -283,7 +287,7 @@ namespace Client.Envir
                 }
             }
             channelRail.Parent = group.Parent;
-            channelRail.Location = new Point(Math.Max(0, group.Location.X - 35), group.Location.Y);
+            channelRail.Location = new Point(Math.Max(0, group.Location.X + ChannelRailOffsetX), group.Location.Y);
             channelRail.Visible = group.IsVisible;
             // Keep the rail next to its group in scene draw order, below dialogs opened later.
             var siblings = group.Parent.Controls;
@@ -293,7 +297,7 @@ namespace Client.Envir
                 siblings.Insert(Math.Max(0, siblings.IndexOf(group)), channelRail);
             }
             var panel = (group.SelectedTab as ChatTab)?.Panel;
-            var filters = panel == null || panel.IsDisposed ? new DXCheckBox[5] : new[] {
+            var filters = panel == null || panel.IsDisposed ? new DXCheckBox[ChannelCount] : new[] {
                 panel.LocalCheckBox, panel.WhisperCheckBox, panel.ShoutCheckBox, panel.GroupCheckBox, panel.GuildCheckBox };
             if (channelFilters == null || !channelFilters.SequenceEqual(filters))
             {

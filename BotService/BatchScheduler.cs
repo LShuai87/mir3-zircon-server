@@ -36,7 +36,7 @@ namespace BotService
                 if(Batches.TryGetValue(parts[1],out existing)) existing.Count=0;
                 nextBatch=0; return true;
             }
-            if(configuration==null || configurationDigest==null) throw new ArgumentException("Reload and activate configuration first.");
+            if(pendingActivation!=null || configuration==null || configurationDigest==null) throw new ArgumentException("Reload and activate configuration first.");
             var configured=configuration.Plans.SingleOrDefault(p=>p.Key==parts[1]);
             if(configured?.Gameplay==null) throw new ArgumentException("Unknown gameplay plan.");
             var keys=new HashSet<string>(configuration.Instances.Where(i=>i.PlanKey==parts[1]).Select(i=>i.Key));
@@ -76,7 +76,7 @@ namespace BotService
                 if(!step.Start)
                 {
                     GameplayBrain brain; Brains.TryGetValue(id,out brain); batch.Stop(id,brain);
-                    if(brain==null) Operate("release "+id);
+                    if(brain==null) ReleaseGameplayLease(id);
                     return;
                 }
                 if(Brains.Values.Count(b=>b.Plan.HuntMapId==batch.Plan.HuntMapId)>=batch.Plan.MapBotLimit) return;

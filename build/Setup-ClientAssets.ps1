@@ -4,7 +4,8 @@ param(
     [string]$ResourceRoot,
     [string[]]$OutputDirectories,
     [ValidateSet('Legacy', 'OfficialV1')][string]$GameUiStyle = 'Legacy',
-    [string]$ReleaseManifestPath
+    [string]$ReleaseManifestPath,
+    [switch]$ExcludeGameUi
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'game-ui\GameUiReleaseTools.ps1')
@@ -16,6 +17,7 @@ if (!$OutputDirectories) {
     $OutputDirectories = @((Join-Path $workspaceParent 'Debug\Client'))
 }
 if ($GameUiStyle -eq 'OfficialV1' -and !$ReleaseManifestPath) { throw 'OfficialV1 requires -ReleaseManifestPath.' }
+if ($GameUiStyle -eq 'OfficialV1' -and $ExcludeGameUi) { throw '-ExcludeGameUi cannot be used for OfficialV1 release deployment.' }
 if ($GameUiStyle -eq 'Legacy' -and $ReleaseManifestPath) { throw '-ReleaseManifestPath requires -GameUiStyle OfficialV1.' }
 $required = @('Data\Interface1c.Zl', 'Data\GameInter.Zl', 'Data\Interface.Zl', 'Data\Pallete.png', 'Sound\Opening.wav')
 if ($GameUiStyle -eq 'OfficialV1') { $required += 'Data\GameUI\OfficialV1.Zl' }
@@ -88,12 +90,16 @@ try {
             $source = Join-Path $ResourceRoot $entry.Directory
             $target = Join-Path $destination $entry.Directory
             Write-Host "Preparing $target"
+            $excluded = if ($ExcludeGameUi -and $entry.Directory -eq 'Data') { Join-Path $source 'GameUI' }
+            $copyOptions = @('/E', '/COPY:DAT', '/DCOPY:DA', '/R:1', '/W:1', '/XJ', '/NFL', '/NDL', '/NJH', '/NJS', '/NP')
+            if ($excluded) { $copyOptions += @('/XD', $excluded) }
             # No /MIR, /PURGE or /MOVE: never remove destination files or alter source assets.
-            & robocopy.exe $source $target @($entry.Filters) /E /COPY:DAT /DCOPY:DA /R:1 /W:1 /XJ /NFL /NDL /NJH /NJS /NP | Out-Null
+            & robocopy.exe $source $target @($entry.Filters) @copyOptions | Out-Null
             if ($LASTEXITCODE -ge 8) { throw "Asset copy failed: $source -> $target (robocopy $LASTEXITCODE)" }
             $files = @(Get-ChildItem -LiteralPath $source -File -Recurse | Where-Object {
                 $fileName = $_.Name
-                @($entry.Filters | Where-Object { $fileName -like $_ }).Count -gt 0
+                (!$excluded -or !(Test-GameUiWithin $_.FullName $excluded)) -and
+                    @($entry.Filters | Where-Object { $fileName -like $_ }).Count -gt 0
             })
             foreach ($file in $files) {
                 $relative = $file.FullName.Substring($source.TrimEnd('\').Length + 1)

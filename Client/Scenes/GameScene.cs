@@ -18,6 +18,7 @@ using Library;
 using Library.SystemModels;
 using MirDB;
 using C = Library.Network.ClientPackets;
+using S = Library.Network.ServerPackets;
 using UserObject = Client.Models.UserObject;
 
 //Cleaned
@@ -60,6 +61,7 @@ namespace Client.Scenes
             {
                 if (_User == value) return;
 
+                ClearDeath();
                 _User = value;
 
                 UserChanged();
@@ -89,7 +91,11 @@ namespace Client.Scenes
         public event EventHandler<EventArgs> ObserverChanged;
         public void OnObserverChanged(bool oValue, bool nValue)
         {
-            if (nValue) Navigation?.Interrupt("观察模式，寻路已停止");
+            if (nValue)
+            {
+                ClearDeath();
+                Navigation?.Interrupt("观察模式，寻路已停止");
+            }
             ObserverChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -161,6 +167,10 @@ namespace Client.Scenes
         public InventoryDialog InventoryBox;
         public CharacterDialog CharacterBox;
         public ExitDialog ExitBox;
+        public DeathDialog DeathBox { get; private set; }
+        private bool deathActive;
+        private string deathMapName;
+        private DateTime deathRequestUntil;
         public ChatTextBox ChatTextBox;
         public BeltDialog BeltBox;
         public ChatOptionsDialog ChatOptionsBox;
@@ -437,6 +447,7 @@ namespace Client.Scenes
                         base.OnSizeChanged(oValue, nValue);
                         if (MapControl != null) MapControl.Size = Size;
                         officialWindowSet.Apply(Size);
+                        DeathBox?.Centre();
                     }
                 }
                 catch (Exception error)
@@ -510,6 +521,9 @@ namespace Client.Scenes
                 Parent = this,
                 Visible = false,
             };
+            DeathBox = new DeathDialog { Parent = this };
+            DeathBox.ReviveButton.MouseClick += (o, e) => RequestDeathAction(returnToSelect: false);
+            DeathBox.ToSelectButton.MouseClick += (o, e) => RequestDeathAction(returnToSelect: true);
             InventoryBox = new InventoryDialog
             {
                 Parent = this,
@@ -785,6 +799,52 @@ namespace Client.Scenes
         }
 
         #region Methods
+        internal void ShowDeath()
+        {
+            if (deathActive || Observer || User?.Dead != true) return;
+
+            deathActive = true;
+            deathMapName = MapControl.MapInfo?.Description;
+            ExitBox.Visible = false;
+            MiniMapBox.AttackModeSelector?.Close();
+            MapControl.MapButtons = MouseButtons.None;
+            ClickTime = DateTime.MinValue;
+            ClickControl = null;
+            Buttons = MouseButtons.None;
+            DeathBox.SetDetails(deathMapName);
+            DeathBox.ShowDeath();
+            ReceiveChat(MessageAction.Revive, (Action)(() => RequestDeathAction(returnToSelect: false)));
+        }
+
+        internal void ApplyDeathRecap(S.DeathRecap recap)
+        {
+            if (HasActiveDeath && User.ObjectID == recap.ObjectID)
+                DeathBox.SetDetails(deathMapName, recap);
+        }
+
+        internal bool RequestDeathAction(bool returnToSelect)
+        {
+            if (!HasActiveDeath || deathRequestUntil != DateTime.MinValue) return false;
+
+            if (!CEnvir.TryEnqueue(returnToSelect ? (Library.Network.Packet)new C.Logout() : new C.TownRevive())) return false;
+            deathRequestUntil = CEnvir.Now.AddSeconds(5);
+            DeathBox.SetPending(true);
+            return true;
+        }
+
+        internal bool HasActiveDeath => deathActive && !Observer && User?.Dead == true;
+
+        internal void ClearDeath()
+        {
+            if (!deathActive) return;
+            deathActive = false;
+            deathMapName = null;
+            deathRequestUntil = DateTime.MinValue;
+            DeathBox.Visible = false;
+            DeathBox.SetPending(false);
+            foreach (ChatTab tab in ChatTab.Tabs) tab.ClearReviveLink();
+        }
+
         private void SetDefaultLocations()
         {
             if (ConfigBox == null) return;
@@ -794,6 +854,7 @@ namespace Client.Scenes
             ChatOptionsBox.Location = new Point((Size.Width - ChatOptionsBox.Size.Width)/2, (Size.Height - ChatOptionsBox.Size.Height)/2);
             
             ExitBox.Location = new Point((Size.Width - ExitBox.Size.Width) / 2, (Size.Height - ExitBox.Size.Height) / 2);
+            DeathBox?.Centre();
 
             TradeBox.Location = new Point((Size.Width - TradeBox.Size.Width) / 2, (Size.Height - TradeBox.Size.Height) / 2);
 
@@ -1036,6 +1097,12 @@ namespace Client.Scenes
         public override void Process()
         {
             base.Process();
+            if (deathActive && User?.Dead != true) ClearDeath();
+            else if (deathRequestUntil != DateTime.MinValue && CEnvir.Now >= deathRequestUntil)
+            {
+                deathRequestUntil = DateTime.MinValue;
+                DeathBox.SetPending(false);
+            }
             Navigation?.Tick();
             Automation?.Tick(CEnvir.Now);
 
@@ -1219,6 +1286,11 @@ namespace Client.Scenes
 
         public override void OnKeyDown(KeyEventArgs e)
         {
+            if (DeathBox?.IsVisible == true)
+            {
+                DeathBox.OnKeyDown(e);
+                return;
+            }
             if (e.KeyCode == Keys.Escape && MiniMapBox?.AttackModeSelector?.Showing == true)
             {
                 MiniMapBox.AttackModeSelector.Close();
@@ -3877,6 +3949,7 @@ namespace Client.Scenes
                 cell.UpdateColours();
 
             CharacterBox.UpdateStats();
+            WeightChanged();
         }
         public void ExperienceChanged()
         {
@@ -3951,12 +4024,14 @@ namespace Client.Scenes
         }
         public void WeightChanged()
         {
-            if (User == null) return;
+            if (User?.Stats == null) return;
 
-            InventoryBox.WeightLabel.Text = $"{User.BagWeight} of {User.Stats[Stat.BagWeight]}";
-
-            InventoryBox.WeightLabel.ForeColour = User.BagWeight > User.Stats[Stat.BagWeight] ? Color.Red : Color.White;
-            InventoryBox.UpdateGameUiInventoryWeight(User.BagWeight, User.Stats[Stat.BagWeight]);
+            int current = User.BagWeight;
+            int maximum = User.Stats[Stat.BagWeight];
+            InventoryBox.WeightLabel.Text = $"{current} of {maximum}";
+            InventoryBox.WeightLabel.ForeColour = current > maximum ? Color.Red : Color.White;
+            InventoryBox.UpdateGameUiInventoryWeight(current, maximum);
+            MainPanel?.UpdateGameUiWeight(current, maximum);
 
 
             CharacterBox.WearWeightLabel.Text = $"{User.WearWeight}/{User.Stats[Stat.WearWeight]}";

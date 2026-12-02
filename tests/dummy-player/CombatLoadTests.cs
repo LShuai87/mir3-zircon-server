@@ -4,9 +4,13 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Reflection;
+using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using BotContracts;
+using BotDiagnostics;
 using Library;
 using Library.MirDB;
 using Library.SystemModels;
@@ -47,6 +51,146 @@ internal static partial class GameplayTests
         return ordered.Length==0?0:ordered[(int)((ordered.Length-1)*percentile)];
     }
     static string CombatFailureSummary(string failure) { return failure==null?null:failure.Substring(0,Math.Min(failure.Length,4096)); }
+
+    static (HttpStatusCode Status, Response Reply, double Milliseconds) TeardownRequest(string endpoint, string token, Request request)
+    {
+        var timer = Stopwatch.StartNew();
+        var http = (HttpWebRequest)WebRequest.Create(endpoint);
+        http.Proxy = null;
+        http.AllowAutoRedirect = false;
+        http.Timeout = http.ReadWriteTimeout = 4000;
+        http.Method = "POST";
+        http.ContentType = "application/json";
+        http.Headers["Authorization"] = "Bearer " + token;
+        http.Headers[BotRuntimeTrace.Header] = Id();
+        byte[] data = Encoding.UTF8.GetBytes(Protocol.Json().Serialize(request));
+        http.ContentLength = data.Length;
+        using (var stream = http.GetRequestStream()) stream.Write(data, 0, data.Length);
+        HttpWebResponse response;
+        try { response = (HttpWebResponse)http.GetResponse(); }
+        catch (WebException ex) when (ex.Response is HttpWebResponse) { response = (HttpWebResponse)ex.Response; }
+        using (response)
+        using (var reader = new StreamReader(response.GetResponseStream()))
+            return (response.StatusCode, Protocol.Json().Deserialize<Response>(reader.ReadToEnd()), timer.Elapsed.TotalMilliseconds);
+    }
+
+    static void TeardownCase(string name, bool useProxy, bool testDeadline)
+    {
+        string endpoint = Endpoint(), client = useProxy ? Endpoint() : endpoint, token = Id();
+        var timer = Stopwatch.StartNew();
+        long now = 0;
+        var limits = new BotLimits(); // Keep the production gateway, session and lease defaults.
+        var adapter = new BotWorld();
+        var owner = new BotCoordinator("fixture", () => testDeadline ? now : timer.ElapsedMilliseconds, adapter, limits, manager);
+        owner.Ready();
+        try
+        {
+            using (var gateway = new BotGateway(endpoint, token, "fixture", owner, limits, timer))
+            using (var proxy = useProxy ? new FaultProxy(client, endpoint, false) : null)
+            {
+                gateway.Start();
+                Response Send(Request request)
+                {
+                    var pending = Task.Run(() => TeardownRequest(client, token, request));
+                    Until(gateway.Pump, () => pending.IsCompleted, name + " HTTP " + request.Operation + " completes");
+                    return pending.GetAwaiter().GetResult().Reply;
+                }
+                Request Register() => new Request { Operation = "Register", ServiceId = "fixture", ProcessInstanceId = Id(), RegistrationRequestId = Id() };
+                var identity = Register();
+                var old = Send(identity);
+                Assert(old.Code == Codes.Ok, name + " old process registers");
+                Request OwnedBy(Request registration, Response session, string operation, LeaseView role = null) => new Request
+                {
+                    Operation = operation, ServiceId = "fixture", ProcessInstanceId = registration.ProcessInstanceId,
+                    ServerRunId = session.ServerRunId, ServiceSessionId = session.ServiceSessionId, CharacterId = character.Index,
+                    Generation = role?.Generation ?? 0, FencingToken = role?.FencingToken
+                };
+                if (testDeadline) now = 1; // Lease outlives the session by 1ms, so lease expiry cannot mask a missed session sweep.
+                var acquired = Send(OwnedBy(identity, old, "Acquire"));
+                Assert(acquired.Code == Codes.Ok && acquired.Lease != null && acquired.Lease.State == "Active", name + " old lease active");
+                var roleLease = acquired.Lease;
+                Request CommandFor(string action, long seq)
+                {
+                    var request = OwnedBy(identity, old, "Command", roleLease);
+                    request.Action = action; request.CommandSeq = seq; request.CommandId = Protocol.CommandId(roleLease.FencingToken, seq);
+                    return request;
+                }
+                var spawn = Send(CommandFor("Spawn", 1));
+                var player = character.Player;
+                var connection = character.Account.Connection;
+                Assert(spawn.Results?.Single().State == "Succeeded" && player != null && connection != null,
+                    name + " ordinary role online before teardown");
+                var despawn = CommandFor("Despawn", 2);
+
+                if (!testDeadline)
+                {
+                    // Mimic post-combat teardown: wait for real queue admission, then checkpoint without pumping.
+                    // A real Despawn would remove this idle player if the expired request were executed later.
+                    var pending = Task.Run(() => TeardownRequest(client, token, despawn));
+                    Until(() => { }, () => gateway.QueueDepth > 0 || pending.IsCompleted, name + " command reaches gateway admission");
+                    Assert(gateway.QueueDepth == 1 && !pending.IsCompleted, name + " command queued and not yet answered before checkpoint");
+                    Assert(SEnvir.BotCheckpoint(), name + " isolated MirDB checkpoint succeeds without pumping");
+                    Assert(pending.Wait(20000), name + " expiry client finishes without pumping");
+                    var expired = pending.GetAwaiter().GetResult();
+                    Console.WriteLine("TEARDOWN HTTP: " + name + " status=" + (int)expired.Status + " code=" + expired.Reply?.Code + " elapsedMs=" + expired.Milliseconds.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+                    Assert(expired.Status == HttpStatusCode.ServiceUnavailable && expired.Reply?.Code == Codes.Busy &&
+                        expired.Reply.Message == "Admission expired before game-thread acceptance." && expired.Milliseconds < 4000,
+                        name + " client reads full gateway expiry response inside original 4s");
+                    gateway.Pump();
+                    var query = OwnedBy(identity, old, "Results", roleLease);
+                    query.CommandIds = new[] { despawn.CommandId };
+                    var receipt = Send(query).Results?.Single();
+                    Assert(gateway.QueueDepth == 0 && character.Player == player && character.Account.Connection == connection && receipt?.CommandId == despawn.CommandId &&
+                        receipt.State == "Unknown" && receipt.Code == Codes.Unknown, name + " expired command did not execute or leave a receipt after pump resumes");
+                    return;
+                }
+
+                // Only the fixture coordinator clock is controlled. No shortened lease or logical wait is used.
+                Assert(old.ServiceDeadlineMs - old.ServerTimeMs == 10000 && roleLease.DeadlineMs - acquired.ServerTimeMs == 10000 &&
+                    roleLease.DeadlineMs == old.ServiceDeadlineMs + 1, name + " original 10s deadlines; lease outlives session by 1ms");
+                player.CombatTime = SEnvir.Now.AddSeconds(-10); // No fight-logout grace in this boundary test.
+                now = old.ServiceDeadlineMs - 1;
+                gateway.Pump();
+                Assert(owner.Status.ServiceSessionId == old.ServiceSessionId && character.Player == player && character.Account.Connection == connection,
+                    name + " old session and role still live at deadline minus 1ms");
+                var replacement = Register();
+                Assert(Send(replacement).Code == Codes.ServiceOccupied, name + " replacement cannot take over before deadline");
+                Assert(SEnvir.BotCheckpoint() && owner.Status.ServiceSessionId == old.ServiceSessionId,
+                    name + " checkpoint does not unregister the old process");
+                now = old.ServiceDeadlineMs;
+                gateway.Pump(); // The first tick at the deadline; no Unregister or process disposal has happened.
+                Assert(owner.Status.ServiceState == "Expired" && owner.Status.ServiceSessionId == null &&
+                    character.Player == null && character.Account.Connection == null && !connection.Connected && connection.Player == null &&
+                    player.Node == null && player.CurrentCell == null && player.CurrentMap == null &&
+                    !SEnvir.Players.Contains(player) && !SEnvir.ActiveObjects.Contains(player) && !SEnvir.Objects.Contains(player) &&
+                    adapter.Observe(character.Index).State == "Offline", name + " first tick at deadline clears old session, connection and role");
+                Assert(Send(OwnedBy(identity, old, "Heartbeat")).Code == Codes.SessionExpired &&
+                    Send(OwnedBy(identity, old, "RenewLease", roleLease)).Code == Codes.SessionExpired,
+                    name + " late heartbeat and renewal cannot resurrect the old session");
+                replacement = Register();
+                var next = Send(replacement);
+                Assert(next.Code == Codes.Ok && next.ServiceSessionId != old.ServiceSessionId, name + " clean takeover gets a new session");
+                var nextLease = Send(OwnedBy(replacement, next, "Acquire")).Lease;
+                Assert(nextLease != null && nextLease.Generation > roleLease.Generation && nextLease.FencingToken != roleLease.FencingToken &&
+                    Send(despawn).Code == Codes.SessionExpired, name + " replacement receives a fresh fence and rejects old commands");
+            }
+        }
+        finally { adapter.Shutdown(); }
+    }
+
+    static void TeardownRegression()
+    {
+        var failures = new List<Exception>();
+        foreach (var test in new[] { (Name: "expiry-direct", Proxy: false, Deadline: false),
+                                     (Name: "expiry-proxied", Proxy: true, Deadline: false),
+                                     (Name: "session-cleanup", Proxy: true, Deadline: true) })
+        {
+            try { TeardownCase(test.Name, test.Proxy, test.Deadline); }
+            catch (Exception ex) { failures.Add(new Exception(test.Name, ex)); }
+        }
+        if (failures.Count != 0) throw new AggregateException("Teardown regression failed", failures);
+    }
+
     static void CombatLoad()
     {
         policy.MaxBots=64; policy.MaxMapBots=50;

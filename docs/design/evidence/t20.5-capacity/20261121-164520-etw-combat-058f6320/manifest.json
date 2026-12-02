@@ -1,0 +1,197 @@
+{
+  "status": "diagnostics-completed",
+  "baseline": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.5-capacity\\20261120-081220-0eeb865b\\manifest.json",
+  "baselineDigest": {
+    "sha256": "bde8d3e9b2fdac0e9b3e898e4f91fab948ed584b21ab9cb8ae58ea208224d7df",
+    "bytes": 11082
+  },
+  "matrix": [
+    {
+      "id": "combat-01-1",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    }
+  ],
+  "fixtureInputsVerified": true,
+  "runtimeTrace": true,
+  "acceptance": false,
+  "collectorReadyTimeoutSeconds": 120,
+  "startUtc": "2026-11-21T08:45:20.346458+00:00",
+  "runs": [
+    {
+      "id": "combat-01-1",
+      "passed": true,
+      "slot": "game",
+      "exitCode": 0,
+      "wallSeconds": 70.375,
+      "capture": {
+        "session": "ZirconT204Stacks-b4a19f49493d459ca48464d8e82fe596",
+        "beginQpc": 616994601632,
+        "endQpc": 617754731635,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "targets": [
+        35768,
+        43240
+      ],
+      "decoded": true,
+      "captureVerified": true
+    }
+  ],
+  "tool": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT205Etw-k0cf_maq\\etw\\EtwTool.exe",
+  "collectorPid": 33732,
+  "calibration": {
+    "schedulerAndGc": {
+      "passed": true,
+      "bothArchitectures": true,
+      "eventsLost": 0,
+      "processes": [
+        {
+          "pid": 14716,
+          "tid": 30428,
+          "pointerBytes": 8,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 616809578772,
+              "pid": 14716,
+              "tid": 30428,
+              "cpu": 15,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 616809579693,
+              "pid": 14716,
+              "tid": 30428,
+              "cpu": 15,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 616809585472,
+              "inQpc": 616813106533,
+              "readyQpc": 616813106256,
+              "milliseconds": 352.1061,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 352.0784,
+              "readyMilliseconds": 0.0277
+            },
+            "lock": {
+              "outQpc": 616813136871,
+              "inQpc": 616816679425,
+              "readyQpc": 616816679366,
+              "milliseconds": 354.2554,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 354.2495,
+              "readyMilliseconds": 0.0059
+            }
+          }
+        },
+        {
+          "pid": 17748,
+          "tid": 3064,
+          "pointerBytes": 4,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 616818809086,
+              "pid": 17748,
+              "tid": 3064,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 616818826005,
+              "pid": 17748,
+              "tid": 3064,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 616818829324,
+              "inQpc": 616822448305,
+              "readyQpc": 616822447330,
+              "milliseconds": 361.8981,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 361.8006,
+              "readyMilliseconds": 0.0975
+            },
+            "lock": {
+              "outQpc": 616822466215,
+              "inQpc": 616826012457,
+              "readyQpc": 616826012208,
+              "milliseconds": 354.6242,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 354.5993,
+              "readyMilliseconds": 0.0249
+            }
+          }
+        }
+      ]
+    },
+    "stacks": [
+      {
+        "pointerBytes": 8,
+        "tid": 30428,
+        "phase": "sleep",
+        "matchingStacks": 3
+      },
+      {
+        "pointerBytes": 8,
+        "tid": 30428,
+        "phase": "lock",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 3064,
+        "phase": "sleep",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 3064,
+        "phase": "lock",
+        "matchingStacks": 2
+      }
+    ]
+  },
+  "endUtc": "2026-11-21T08:50:31.835580+00:00"
+}

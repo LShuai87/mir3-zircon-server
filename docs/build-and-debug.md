@@ -261,6 +261,26 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Run-ItemListStor
 
 ## 14. 登录后 UI 部署清单与版本校验（2026-11-08）
 
+另一台电脑已经有基础素材时，使用[新 UI 增量补丁](../build/game-ui/README.md#给已有素材的电脑补装新-ui)，无需运行下面的全量构建。
+
+### 一次构建同时包含新旧 UI 的客户端
+
+在仓库根目录运行：
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build\Build-ClientWithUi.ps1 -OutputDirectory 'E:\workspace\Release\Client-WithUi'
+~~~
+
+脚本默认编译 Release 客户端（可用 `-Configuration Debug`），复用 x86 运行库准备脚本，将原有 `Data` 贴图库、`Map` 地图和 `Sound` 声音用原目录结构打包，再单独保留通过当前 `Zircon.exe` 校验的 `Data\GameUI\OfficialV1.Zl`。`Client.csproj` 中的嵌入式 UI 图片随客户端一起编译。构建不会覆盖已有客户端，也不会打包原有 INI、用户数据库或服务端配置。
+
+- `-ResourceRoot` 默认为仓库的 `data`，也可指定另一份包含 `Data`、`Map`、`Sound` 的原素材根目录。
+- `-UiPackagePath` 可显式指定做好的新 UI 库。省略时从素材根目录和标准 Debug/Release 客户端输出中查找与当前资源清单哈希一致的包；不会用旧素材自动生成新皮肤，也不会在缺包或不匹配时悄悄产出旧 UI 客户端。
+- `-OutputDirectory` 必须是新目录。按本机现有素材预留约 8.3 GB；成功后使用产物目录内的 `Start-OfficialUiPreview.cmd` 或 `Start-LegacyUi.cmd` 试跑。客户端若需连接开启版本校验的服务器，服务器应使用本次产出的 `Zircon.exe` 做版本校验。
+
+这是本地测试包。脚本不会启动游戏、修改配置或改变正式发布门禁；`RuntimeReady=false` 时仍不能用下述正式发布流程部署。
+
+### 正式部署门禁
+
 资源部署默认使用 Legacy，旧命令继续有效，无需 OfficialV1.Zl。显式指定 OfficialV1 时必须提供清单；脚本核对全部目标后才复制资产，不写入客户端样式配置。客户端普通启动默认使用 OfficialV1，并按启动配置执行完整资源预检；失败回退 Legacy。`Start-LegacyUi.cmd` 或 `--game-ui-legacy` 可强制旧 UI，显式 `GameUiStyle=Legacy` 配置也继续生效。编译目录的 RuntimeReady 单独约束正式发布部署。
 
 先将经过审核的包放入资源暂存根目录的 Data\GameUI\OfficialV1.Zl，再从实际编译输出生成清单。暂存根目录应是独立副本；正式版安装目录只读。以下使用示例暂存路径，运行前需具备对应文件：

@@ -265,10 +265,10 @@ internal static partial class OfficialUiWindowSetTests
                                         Config.GameSize = resolution; scene.Size = resolution;
                                         Check(ReferenceEquals(input, scene.ChatTextBox) && !input.IsDisposed && currentTabs.SequenceEqual(Client.Scenes.Views.ChatTab.Tabs), "Resize rebuilt live chat");
                                         Check(editor.Handle == handle && editor.Text == "重建后保留草稿" && editor.SelectionStart == 2 && editor.SelectionLength == 3, "Resize lost rebuilt native editor state");
-                                        Check(input.Location == new Point((resolution.Width - 574) / 2, resolution.Height - 30) && input.Size == new Size(574, 22), "Rebuilt input dock mismatch");
+                                        Check(input.Location == new Point((resolution.Width - 574) / 2, resolution.Height - 39) && input.Size == new Size(574, 22), "Rebuilt input dock mismatch");
                                         Check(editor.Bounds == input.TextBox.DisplayArea, "Rebuilt input WinForms bounds stale");
                                         var primary = currentTabs[0].CurrentTabControl;
-                                        Check(primary.Location == new Point((resolution.Width - 574) / 2, resolution.Height - 138) && primary.Size == new Size(574, 106), "Rebuilt primary history dock mismatch");
+                                        Check(primary.Location == new Point((resolution.Width - 574) / 2, resolution.Height - 137) && primary.Size == new Size(574, 98) && primary.DisplayArea.Bottom == input.DisplayArea.Top, "Rebuilt primary history dock mismatch");
                                         Check(Children(scene).OfType<DXTabControl>().Count() == 1, "Rebuild retained an empty temporary group");
                                         Check(currentTabs.Select((t, i) => t.History.SequenceEqual(histories[i])).All(v => v), "Resize cleared rebuilt chat history");
                                         Check(currentTabs.All(t => t.GameUiViewportLayout != null) && ChatListenerCount() == listeners, "Rebuilt tabs lost adapter or duplicated listener");

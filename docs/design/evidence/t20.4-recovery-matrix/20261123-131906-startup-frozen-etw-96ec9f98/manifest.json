@@ -1,0 +1,2380 @@
+{
+  "status": "diagnostics-completed",
+  "startUtc": "2026-11-23T05:19:06.542760+00:00",
+  "baseline": {
+    "path": "docs\\design\\evidence\\t20.4-recovery-matrix\\20261118-221458-post-repair-etw-cbc0032f\\manifest.json",
+    "sha256": "e85f85e935ee5a264d0552105364830ba208ecf7ea2f099c3195157a0d363f8b",
+    "bytes": 169760
+  },
+  "frozenBuildRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204PostRepair-2h9ray2v",
+  "frozenBuildFiles": {
+    "bin\\BotContracts.dll": {
+      "sha256": "01122143ba5b3e08807a8ecf4a2992557588cefa9e5219f34c46f1112b06aa5c",
+      "bytes": 49152
+    },
+    "bin\\BotContracts.pdb": {
+      "sha256": "d955a0975215bf7d3dff6608913f6cd8698aada696046dbb76b807eb76487a35",
+      "bytes": 146944
+    },
+    "bin\\BotProvisionPolicy.example.json": {
+      "sha256": "99eeec347ee53bd2972c15275f884ee900f0138cdee2dddf737d08fbbea998a3",
+      "bytes": 389
+    },
+    "bin\\DevExpress.BonusSkins.v24.2.dll": {
+      "sha256": "7288362ef51f3bdb3ba9ad614353e6271072a8594bb914af8629163b05867616",
+      "bytes": 22622880
+    },
+    "bin\\DevExpress.Data.Desktop.v24.2.dll": {
+      "sha256": "f527594a008cfb5da930555266e7b61ce07c0fa2719b63144e843530850a3636",
+      "bytes": 1141408
+    },
+    "bin\\DevExpress.Data.Desktop.v24.2.xml": {
+      "sha256": "f6828ae8f2b13c5dba4ad20680293a49172e3a27ff7007c503c5d93acccb438d",
+      "bytes": 92698
+    },
+    "bin\\DevExpress.Data.v24.2.dll": {
+      "sha256": "1af35b33336f9403b7be5a0ccc9231f6d7a46cffc900f66199a689046cff2be0",
+      "bytes": 5723808
+    },
+    "bin\\DevExpress.Data.v24.2.xml": {
+      "sha256": "17b7a09a7b359ec376e1149c9c772a68e973e286fa8ff1a20dd58f3d632b9fc0",
+      "bytes": 1325304
+    },
+    "bin\\DevExpress.Drawing.v24.2.dll": {
+      "sha256": "1ee9d03459442bb228991201163451d0b4b385c721a8d7c6dbd60d05dd632703",
+      "bytes": 1051808
+    },
+    "bin\\DevExpress.Drawing.v24.2.xml": {
+      "sha256": "d67c34b1a3b5b0ac04af62a37b9185603ce06b39218ba6ad0ba8516e95f0af96",
+      "bytes": 225731
+    },
+    "bin\\DevExpress.Office.v24.2.Core.dll": {
+      "sha256": "bf093ba229d3779fbc87e82b35e4e83ca1a25fa35c9efb5e136972653c87bb63",
+      "bytes": 3715232
+    },
+    "bin\\DevExpress.Office.v24.2.Core.xml": {
+      "sha256": "e2c909a1167b4ee432ca5ee49e20d23771f4fa87a0e2837fab0759a8abc707db",
+      "bytes": 117220
+    },
+    "bin\\DevExpress.Pdf.v24.2.Core.dll": {
+      "sha256": "0c509be1532ab48b48eaa4bee59d6574888a05c0f19536bb87552d0399c371e6",
+      "bytes": 5235360
+    },
+    "bin\\DevExpress.Pdf.v24.2.Core.xml": {
+      "sha256": "52276fdba1be16f9329f240f5b132a5802d2dd498082a1f9b3e0730fe80962a4",
+      "bytes": 697846
+    },
+    "bin\\DevExpress.Pdf.v24.2.Drawing.dll": {
+      "sha256": "d578b113c52f427a1e4828ac85ea128a08464d3fc23ce0a643da6d674b8e6b6e",
+      "bytes": 568480
+    },
+    "bin\\DevExpress.Pdf.v24.2.Drawing.xml": {
+      "sha256": "307e73134f92b4a8d904afaf4a048200c23001fe5a840ef28147bb3dea642ce5",
+      "bytes": 114062
+    },
+    "bin\\DevExpress.Printing.v24.2.Core.dll": {
+      "sha256": "241d8f744f8798cc653ab843f5a7c8d2446445cfc51aa057def3bba92eb5bdbd",
+      "bytes": 4621472
+    },
+    "bin\\DevExpress.Printing.v24.2.Core.xml": {
+      "sha256": "bfdf0b86e9a8388540978025ed97843ff9bc27fc3cca9f59c0515dd8b2cb6aff",
+      "bytes": 1729309
+    },
+    "bin\\DevExpress.RichEdit.v24.2.Core.dll": {
+      "sha256": "2c169bd80d0d53a1b688635c2b11b27cbe1491a7b6eb5a2f232cac4ae92e3efd",
+      "bytes": 9352352
+    },
+    "bin\\DevExpress.RichEdit.v24.2.Core.xml": {
+      "sha256": "6eaa8d8c4818ac5531e27560f7b4180eb8f23300bc3b65c9e7e5f145712fe32f",
+      "bytes": 2480007
+    },
+    "bin\\DevExpress.Sparkline.v24.2.Core.dll": {
+      "sha256": "2a9777d73f12bf75ccb8fe155853e275d8a444176099b102cb8dd9b0f2fcd915",
+      "bytes": 96416
+    },
+    "bin\\DevExpress.Sparkline.v24.2.Core.xml": {
+      "sha256": "8ff1e58fc2aaf020cb412330471e00ce0268b0773b4ad65cd99b4fb2eedc7c79",
+      "bytes": 25431
+    },
+    "bin\\DevExpress.Utils.v24.2.dll": {
+      "sha256": "ab82bde2dda4276a64022c9de2cd1d26b9b5f87aba095bc0ca4bbdd108b4f4e6",
+      "bytes": 20528800
+    },
+    "bin\\DevExpress.Utils.v24.2.xml": {
+      "sha256": "ae2d2c28803163fdcbb0d3ff280c7dbe8459485cd9a98072cd58f0677fbd06b7",
+      "bytes": 1271482
+    },
+    "bin\\DevExpress.XtraBars.v24.2.dll": {
+      "sha256": "5a7368fc1000670a00b5d73ee64f760d17831aaf354641cc4e570ec1064beb15",
+      "bytes": 7048864
+    },
+    "bin\\DevExpress.XtraBars.v24.2.xml": {
+      "sha256": "5a68e1f357ff7aac9afef20cf75806ca76c812c1c1dab001520f5621afe6038b",
+      "bytes": 2645409
+    },
+    "bin\\DevExpress.XtraEditors.v24.2.dll": {
+      "sha256": "99b02be7a5cb32dea772983b166c3c114fd661b4471ab52167c132c997f83227",
+      "bytes": 8353952
+    },
+    "bin\\DevExpress.XtraEditors.v24.2.xml": {
+      "sha256": "b7784da53d840083e5d43e5ce3d2725fa6adf0c0a0212051d76870fa2e69a43d",
+      "bytes": 2677337
+    },
+    "bin\\DevExpress.XtraGrid.v24.2.dll": {
+      "sha256": "e4769f81599c9b4d235cce3922aee3088ec9fc1df8dc824bc8fad15ed59fd328",
+      "bytes": 3859616
+    },
+    "bin\\DevExpress.XtraGrid.v24.2.xml": {
+      "sha256": "6ffd63f69b43bb0c1669e6e464ffa974f6ae0b01b0c825ad4f2760fa1f8dba24",
+      "bytes": 1815530
+    },
+    "bin\\DevExpress.XtraLayout.v24.2.dll": {
+      "sha256": "b05d593845ed608f350241de8d4c5fb7a4be82bb8a1732a624c4d3b8e5854e1e",
+      "bytes": 2187424
+    },
+    "bin\\DevExpress.XtraLayout.v24.2.xml": {
+      "sha256": "51986f5e64d578b8717f25924a24105bf8b02fa060b1da53258ea1043a678a1f",
+      "bytes": 412499
+    },
+    "bin\\DevExpress.XtraNavBar.v24.2.dll": {
+      "sha256": "7e33b6fe5a75d5cd53627acf98035b417b70ede75e781c7821089a5f7ca20e81",
+      "bytes": 451744
+    },
+    "bin\\DevExpress.XtraNavBar.v24.2.xml": {
+      "sha256": "af9f7e442470ddf3d346aba4462d8500c64e90b1a17622eaee53aa5943bdf2fd",
+      "bytes": 181694
+    },
+    "bin\\DevExpress.XtraPrinting.v24.2.dll": {
+      "sha256": "f9cae0775ec7822df3cbc4e470058af0d85fe857f39236e536dec5013bb5271e",
+      "bytes": 1154208
+    },
+    "bin\\DevExpress.XtraPrinting.v24.2.xml": {
+      "sha256": "b3ac3e1273b28a32a4be1b15196fa88bce31eec4e45e0b04474a32835c0316dd",
+      "bytes": 219205
+    },
+    "bin\\DevExpress.XtraTreeList.v24.2.dll": {
+      "sha256": "30ff45f2af1be0e51f0851b480c6683c7786d6dc28da84eb9678d4b4f8f48b6c",
+      "bytes": 1711264
+    },
+    "bin\\DevExpress.XtraTreeList.v24.2.xml": {
+      "sha256": "0f6fe317fd920c6bcdaddb1728240e2e8bdc7decec1e4925bea32f4a1872c1d1",
+      "bytes": 772805
+    },
+    "bin\\Library.dll": {
+      "sha256": "85e8d5760e72fd03e07709f9232aac373225e7c6adef00a3c3bcebe64d3a6491",
+      "bytes": 371712
+    },
+    "bin\\Library.pdb": {
+      "sha256": "98d38ef551e9230deb71443254740845594a0b8007c1e455d3b665d386e0b043",
+      "bytes": 951808
+    },
+    "bin\\Server.exe": {
+      "sha256": "20cfffdc5504b19c1b5be23798d837412531199d8802040f1a680f78f99f75b5",
+      "bytes": 1583104
+    },
+    "bin\\Server.exe.config": {
+      "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+      "bytes": 136
+    },
+    "bin\\Server.pdb": {
+      "sha256": "cea320fe7930128a957b8ae007dbafc03388a70584f7029f2b32f948fbc79279",
+      "bytes": 2393600
+    },
+    "bin\\SlimDX.dll": {
+      "sha256": "ba8f80cab13a87e10ecf659e6b3f98c56c51c0a792c104e7b681a81fb86f43fa",
+      "bytes": 3718656
+    },
+    "service\\BotContracts.dll": {
+      "sha256": "f0f78e4b88423ab8b8866f334de641f6acd6bab656ac6bf87166cd7171cf8e62",
+      "bytes": 49152
+    },
+    "service\\BotContracts.pdb": {
+      "sha256": "d56dbdb51596ca58c803cbfce58f72263402412c7a47fe304f751cb1e3071032",
+      "bytes": 146944
+    },
+    "service\\bots.example.json": {
+      "sha256": "a4c04e88989da216dfd6d74f44910c8ca7efc0961b7ff1799fb0c64b589d7660",
+      "bytes": 1252
+    },
+    "service\\bots.gameplay.example.json": {
+      "sha256": "0aa5617730e0d3101f99974dc97602c74f41b89e999f39205b2717646b37112c",
+      "bytes": 3140
+    },
+    "service\\BotService.exe": {
+      "sha256": "96fc6b379dfbeed597f90e7c810d6f10fe2a5953c1fd4efdae1ce7fd175c6c16",
+      "bytes": 66560
+    },
+    "service\\BotService.exe.config": {
+      "sha256": "6f3221e171fd2b95d3a773ddbd99b62289d40a57646fa414cf026b51e60f8cd7",
+      "bytes": 415
+    },
+    "service\\BotService.pdb": {
+      "sha256": "95ac19004ef15b3a50faa8aa22c92bcacfad4117d4bd9725c869e4a8b9f507ab",
+      "bytes": 91648
+    }
+  },
+  "limits": {
+    "phaseMs": 20000,
+    "httpMs": 4000,
+    "gatewayMs": 2100,
+    "sessionAndLeaseMs": 10000,
+    "gcMode": "Default"
+  },
+  "plan": [
+    {
+      "id": "01-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-01"
+    },
+    {
+      "id": "02-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-02"
+    },
+    {
+      "id": "03-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-03"
+    },
+    {
+      "id": "04-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-04"
+    },
+    {
+      "id": "05-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-05"
+    },
+    {
+      "id": "06-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-06"
+    },
+    {
+      "id": "07-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-07"
+    },
+    {
+      "id": "08-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-08"
+    }
+  ],
+  "runs": [
+    {
+      "id": "01-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-01",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-4movv_u_",
+      "startUtc": "2026-11-23T05:20:02.283742+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 53908,
+      "exitCode": 0,
+      "wallMilliseconds": 4704.79059999343,
+      "endUtc": "2026-11-23T05:20:06.989402+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2221566393523,
+            "endQpc": 2221568413092,
+            "elapsedMilliseconds": 201.9569,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2221568421463,
+            "endQpc": 2221569351927,
+            "elapsedMilliseconds": 93.0464,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2221569358369,
+            "endQpc": 2221570455147,
+            "elapsedMilliseconds": 109.6778,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2221570457855,
+            "endQpc": 2221571710978,
+            "elapsedMilliseconds": 125.3123,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2221571712268,
+            "endQpc": 2221572811780,
+            "elapsedMilliseconds": 109.9512,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2221572816620,
+            "endQpc": 2221573748652,
+            "elapsedMilliseconds": 93.2032,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2221597813346,
+            "endQpc": 2221598914691,
+            "elapsedMilliseconds": 110.1345,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2221598915505,
+            "endQpc": 2221599390609,
+            "elapsedMilliseconds": 47.5104,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2221599391701,
+            "endQpc": 2221600501412,
+            "elapsedMilliseconds": 110.9711,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2221600502594,
+            "endQpc": 2221604304470,
+            "elapsedMilliseconds": 380.1876,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2221604305402,
+            "endQpc": 2221604787452,
+            "elapsedMilliseconds": 48.205,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2221604791434,
+            "endQpc": 2221605103698,
+            "elapsedMilliseconds": 31.2264,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 53908,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "direct",
+        "runtimeTrace": true
+      },
+      "servicePid": 34824,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-0b0e77d1a5c34736a872881a3c5f15bc",
+        "beginQpc": 2221550188334,
+        "endQpc": 2221610747944,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    },
+    {
+      "id": "02-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-02",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-ouy4u_tl",
+      "startUtc": "2026-11-23T05:20:08.972792+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 34280,
+      "exitCode": 0,
+      "wallMilliseconds": 4598.498199979076,
+      "endUtc": "2026-11-23T05:20:13.572430+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2221631235293,
+            "endQpc": 2221633555115,
+            "elapsedMilliseconds": 231.9822,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2221633563911,
+            "endQpc": 2221634500456,
+            "elapsedMilliseconds": 93.6545,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2221634506389,
+            "endQpc": 2221635617788,
+            "elapsedMilliseconds": 111.1399,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2221635618628,
+            "endQpc": 2221636873649,
+            "elapsedMilliseconds": 125.5021,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2221636874917,
+            "endQpc": 2221637972485,
+            "elapsedMilliseconds": 109.7568,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2221637973669,
+            "endQpc": 2221638759277,
+            "elapsedMilliseconds": 78.5608,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2221662889012,
+            "endQpc": 2221663961644,
+            "elapsedMilliseconds": 107.2632,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2221663962547,
+            "endQpc": 2221664427489,
+            "elapsedMilliseconds": 46.4942,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2221664428581,
+            "endQpc": 2221665522208,
+            "elapsedMilliseconds": 109.3627,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2221665523012,
+            "endQpc": 2221669925532,
+            "elapsedMilliseconds": 440.252,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2221669928444,
+            "endQpc": 2221670556972,
+            "elapsedMilliseconds": 62.8528,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2221670562678,
+            "endQpc": 2221670871626,
+            "elapsedMilliseconds": 30.8948,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 34280,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "proxy",
+        "runtimeTrace": true
+      },
+      "servicePid": 51524,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-354593fb77df44bd8d3042de46f843a8",
+        "beginQpc": 2221615152746,
+        "endQpc": 2221675992815,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    },
+    {
+      "id": "03-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-03",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fajzhfzd",
+      "startUtc": "2026-11-23T05:20:15.410093+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 18112,
+      "exitCode": 0,
+      "wallMilliseconds": 4465.517599979648,
+      "endUtc": "2026-11-23T05:20:19.876285+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2221695590966,
+            "endQpc": 2221697492147,
+            "elapsedMilliseconds": 190.1181,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2221697499428,
+            "endQpc": 2221698429807,
+            "elapsedMilliseconds": 93.0379,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2221698435599,
+            "endQpc": 2221699528436,
+            "elapsedMilliseconds": 109.2837,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2221699529625,
+            "endQpc": 2221700793157,
+            "elapsedMilliseconds": 126.3532,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2221700794640,
+            "endQpc": 2221701893734,
+            "elapsedMilliseconds": 109.9094,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2221701894860,
+            "endQpc": 2221702673018,
+            "elapsedMilliseconds": 77.8158,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2221726731676,
+            "endQpc": 2221727827926,
+            "elapsedMilliseconds": 109.625,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2221727828440,
+            "endQpc": 2221728291359,
+            "elapsedMilliseconds": 46.2919,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2221728292373,
+            "endQpc": 2221729391179,
+            "elapsedMilliseconds": 109.8806,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2221729392241,
+            "endQpc": 2221733181524,
+            "elapsedMilliseconds": 378.9283,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2221733184064,
+            "endQpc": 2221733649831,
+            "elapsedMilliseconds": 46.5767,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2221733651385,
+            "endQpc": 2221733970311,
+            "elapsedMilliseconds": 31.8926,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 18112,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "direct",
+        "runtimeTrace": true
+      },
+      "servicePid": 51916,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-2af6657693c7439d8138bad11d3c1f15",
+        "beginQpc": 2221679790332,
+        "endQpc": 2221738679945,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    },
+    {
+      "id": "04-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-04",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-vfy388wo",
+      "startUtc": "2026-11-23T05:20:21.418623+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 45692,
+      "exitCode": 0,
+      "wallMilliseconds": 4545.7858000008855,
+      "endUtc": "2026-11-23T05:20:25.965233+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2221755805013,
+            "endQpc": 2221757861272,
+            "elapsedMilliseconds": 205.6259,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2221757868002,
+            "endQpc": 2221758795269,
+            "elapsedMilliseconds": 92.7267,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2221758802428,
+            "endQpc": 2221759884799,
+            "elapsedMilliseconds": 108.2371,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2221759885819,
+            "endQpc": 2221761135813,
+            "elapsedMilliseconds": 124.9994,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2221761136780,
+            "endQpc": 2221762231318,
+            "elapsedMilliseconds": 109.4538,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2221762232132,
+            "endQpc": 2221762862681,
+            "elapsedMilliseconds": 63.0549,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2221786963265,
+            "endQpc": 2221788071593,
+            "elapsedMilliseconds": 110.8328,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2221788072537,
+            "endQpc": 2221788534410,
+            "elapsedMilliseconds": 46.1873,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2221788535126,
+            "endQpc": 2221789631086,
+            "elapsedMilliseconds": 109.596,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2221789631804,
+            "endQpc": 2221793980290,
+            "elapsedMilliseconds": 434.8486,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2221793980974,
+            "endQpc": 2221794452110,
+            "elapsedMilliseconds": 47.1136,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2221794456955,
+            "endQpc": 2221794767681,
+            "elapsedMilliseconds": 31.0726,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 45692,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "proxy",
+        "runtimeTrace": true
+      },
+      "servicePid": 50572,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-581263e0e6c54790b5dfc42bd6436f4e",
+        "beginQpc": 2221742380947,
+        "endQpc": 2221800162038,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    },
+    {
+      "id": "05-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-05",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-chi1kkcb",
+      "startUtc": "2026-11-23T05:20:27.749142+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 35760,
+      "exitCode": 0,
+      "wallMilliseconds": 4506.875499995658,
+      "endUtc": "2026-11-23T05:20:32.256829+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2221818941124,
+            "endQpc": 2221820965001,
+            "elapsedMilliseconds": 202.3877,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2221820974883,
+            "endQpc": 2221821898272,
+            "elapsedMilliseconds": 92.3389,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2221821904714,
+            "endQpc": 2221823000478,
+            "elapsedMilliseconds": 109.5764,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2221823001504,
+            "endQpc": 2221824249835,
+            "elapsedMilliseconds": 124.8331,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2221824250933,
+            "endQpc": 2221825348043,
+            "elapsedMilliseconds": 109.711,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2221825348783,
+            "endQpc": 2221825983599,
+            "elapsedMilliseconds": 63.4816,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2221849994509,
+            "endQpc": 2221851080015,
+            "elapsedMilliseconds": 108.5506,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2221851080748,
+            "endQpc": 2221851544913,
+            "elapsedMilliseconds": 46.4165,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2221851546135,
+            "endQpc": 2221852638833,
+            "elapsedMilliseconds": 109.2698,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2221852639943,
+            "endQpc": 2221856985243,
+            "elapsedMilliseconds": 434.53,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2221856987384,
+            "endQpc": 2221857462732,
+            "elapsedMilliseconds": 47.5348,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2221857463770,
+            "endQpc": 2221857785056,
+            "elapsedMilliseconds": 32.1286,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 35760,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "direct",
+        "runtimeTrace": true
+      },
+      "servicePid": 51980,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-2316882c52b54a4ebd54fbe2b8dc76e9",
+        "beginQpc": 2221803835734,
+        "endQpc": 2221862891042,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    },
+    {
+      "id": "06-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-06",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-rd_1unzt",
+      "startUtc": "2026-11-23T05:20:34.068446+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 43320,
+      "exitCode": 0,
+      "wallMilliseconds": 4540.344600012759,
+      "endUtc": "2026-11-23T05:20:38.609669+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2221882142176,
+            "endQpc": 2221884293083,
+            "elapsedMilliseconds": 215.0907,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2221884301745,
+            "endQpc": 2221885239883,
+            "elapsedMilliseconds": 93.8138,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2221885247771,
+            "endQpc": 2221886346653,
+            "elapsedMilliseconds": 109.8882,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2221886348416,
+            "endQpc": 2221887601456,
+            "elapsedMilliseconds": 125.304,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2221887602628,
+            "endQpc": 2221888686087,
+            "elapsedMilliseconds": 108.3459,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2221888687292,
+            "endQpc": 2221889300064,
+            "elapsedMilliseconds": 61.2772,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2221913445117,
+            "endQpc": 2221914533459,
+            "elapsedMilliseconds": 108.8342,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2221914534223,
+            "endQpc": 2221914996240,
+            "elapsedMilliseconds": 46.2017,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2221914997094,
+            "endQpc": 2221916094893,
+            "elapsedMilliseconds": 109.7799,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2221916095895,
+            "endQpc": 2221920476583,
+            "elapsedMilliseconds": 438.0688,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2221920477248,
+            "endQpc": 2221920938032,
+            "elapsedMilliseconds": 46.0784,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2221920939275,
+            "endQpc": 2221921258844,
+            "elapsedMilliseconds": 31.9569,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 43320,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "proxy",
+        "runtimeTrace": true
+      },
+      "servicePid": 43788,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-f27fcb2116204798bc05baa2526c72d7",
+        "beginQpc": 2221866677299,
+        "endQpc": 2221926491830,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    },
+    {
+      "id": "07-direct",
+      "route": "direct",
+      "diagnostics": true,
+      "capture": "game-07",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-fua_mpre",
+      "startUtc": "2026-11-23T05:20:40.671377+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 50824,
+      "exitCode": 0,
+      "wallMilliseconds": 4631.295400002273,
+      "endUtc": "2026-11-23T05:20:45.303869+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2221947989604,
+            "endQpc": 2221950020308,
+            "elapsedMilliseconds": 203.0704,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2221950029493,
+            "endQpc": 2221950955148,
+            "elapsedMilliseconds": 92.5655,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2221950962759,
+            "endQpc": 2221952055367,
+            "elapsedMilliseconds": 109.2608,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2221952056535,
+            "endQpc": 2221953298583,
+            "elapsedMilliseconds": 124.2048,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2221953300144,
+            "endQpc": 2221954408528,
+            "elapsedMilliseconds": 110.8384,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2221954409808,
+            "endQpc": 2221955174634,
+            "elapsedMilliseconds": 76.4826,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2221979261999,
+            "endQpc": 2221980341305,
+            "elapsedMilliseconds": 107.9306,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2221980342458,
+            "endQpc": 2221980806847,
+            "elapsedMilliseconds": 46.4389,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2221980807942,
+            "endQpc": 2221981894335,
+            "elapsedMilliseconds": 108.6393,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2221981896612,
+            "endQpc": 2221986269100,
+            "elapsedMilliseconds": 437.2488,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2221986270258,
+            "endQpc": 2221986726070,
+            "elapsedMilliseconds": 45.5812,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2221986727784,
+            "endQpc": 2221987197961,
+            "elapsedMilliseconds": 47.0177,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 50824,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "direct",
+        "runtimeTrace": true
+      },
+      "servicePid": 50660,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-d53b4729a8c04148a61fbf9c000cb3e3",
+        "beginQpc": 2221930822051,
+        "endQpc": 2222000239826,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    },
+    {
+      "id": "08-proxy",
+      "route": "proxy",
+      "diagnostics": true,
+      "capture": "game-08",
+      "fixtureRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-sms62cl3",
+      "startUtc": "2026-11-23T05:20:48.076664+00:00",
+      "frozenInputsVerified": true,
+      "passed": true,
+      "serverPid": 1608,
+      "exitCode": 0,
+      "wallMilliseconds": 4581.698399997549,
+      "endUtc": "2026-11-23T05:20:52.659479+00:00",
+      "phaseResult": {
+        "passed": true,
+        "qpcFrequency": 10000000,
+        "phases": [
+          {
+            "phase": "register",
+            "beginQpc": 2222023315477,
+            "endQpc": 2222025617223,
+            "elapsedMilliseconds": 230.1746,
+            "passed": true
+          },
+          {
+            "phase": "activate",
+            "beginQpc": 2222025626098,
+            "endQpc": 2222026552085,
+            "elapsedMilliseconds": 92.5987,
+            "passed": true
+          },
+          {
+            "phase": "initial-explicit-run",
+            "beginQpc": 2222026558481,
+            "endQpc": 2222027792439,
+            "elapsedMilliseconds": 123.3958,
+            "passed": true
+          },
+          {
+            "phase": "individual-stop",
+            "beginQpc": 2222027793171,
+            "endQpc": 2222029039022,
+            "elapsedMilliseconds": 124.5851,
+            "passed": true
+          },
+          {
+            "phase": "initial-plan-start",
+            "beginQpc": 2222029040282,
+            "endQpc": 2222030140219,
+            "elapsedMilliseconds": 109.9937,
+            "passed": true
+          },
+          {
+            "phase": "suppress-plan-role",
+            "beginQpc": 2222030140999,
+            "endQpc": 2222030770443,
+            "elapsedMilliseconds": 62.9444,
+            "passed": true
+          },
+          {
+            "phase": "plan-reenable",
+            "beginQpc": 2222054853574,
+            "endQpc": 2222055619439,
+            "elapsedMilliseconds": 76.5865,
+            "passed": true
+          },
+          {
+            "phase": "plan-stop",
+            "beginQpc": 2222055621802,
+            "endQpc": 2222056088985,
+            "elapsedMilliseconds": 46.7183,
+            "passed": true
+          },
+          {
+            "phase": "plan-restart",
+            "beginQpc": 2222056090087,
+            "endQpc": 2222057180066,
+            "elapsedMilliseconds": 108.9979,
+            "passed": true
+          },
+          {
+            "phase": "explicit-run-after-stop-all",
+            "beginQpc": 2222057181265,
+            "endQpc": 2222060972906,
+            "elapsedMilliseconds": 379.1641,
+            "passed": true
+          },
+          {
+            "phase": "final-stop-all",
+            "beginQpc": 2222060975319,
+            "endQpc": 2222061445774,
+            "elapsedMilliseconds": 47.0455,
+            "passed": true
+          },
+          {
+            "phase": "service-quit",
+            "beginQpc": 2222061447128,
+            "endQpc": 2222061747665,
+            "elapsedMilliseconds": 30.0537,
+            "passed": true
+          }
+        ]
+      },
+      "runtime": {
+        "pid": 1608,
+        "serverGC": true,
+        "processors": 16,
+        "clr": "4.0.30319.42000",
+        "qpcFrequency": 10000000,
+        "mode": "proxy",
+        "runtimeTrace": true
+      },
+      "servicePid": 51740,
+      "etwCapture": {
+        "session": "ZirconT204Stacks-0e511607642149b0bec820117ea4a409",
+        "beginQpc": 2222005175875,
+        "endQpc": 2222067644629,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "verifyByExecutable": true,
+      "etwVerified": true
+    }
+  ],
+  "diagnosticGapMs": 4000,
+  "fixtureWatchdogSeconds": 180,
+  "captureMaxSecondsPerSlot": 240,
+  "faultInjection": false,
+  "acceptance": false,
+  "host": {
+    "admin": false,
+    "host": "DESKTOP-G4122CQ",
+    "processes": [],
+    "os": "10.0.26300.0"
+  },
+  "frozenInputsVerified": true,
+  "collector": {
+    "path": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204StartupEtw-9yz2p3lc\\etw\\EtwTool.exe",
+    "files": {
+      "etw\\amd64\\KernelTraceControl.dll": {
+        "sha256": "98de2f1de4fb1711688c04e2cb0187bf8c47e627771e8f51329671f296bfc688",
+        "bytes": 266696
+      },
+      "etw\\amd64\\msdia140.dll": {
+        "sha256": "52b87b5cacbad5a32362ef467693dd559f380b626af310d3875b05cb5ed81a98",
+        "bytes": 1798584
+      },
+      "etw\\Dia2Lib.dll": {
+        "sha256": "6c4cac68010fe032218efe5e9fcf46eef9f77bfaa5f3bd33f03c5ff77d5a8fac",
+        "bytes": 59024
+      },
+      "etw\\EtwTool.deps.json": {
+        "sha256": "8371591aecce01101debc2d53c1449afb1261d9afdcfb15a148b21ecc1bfbd2e",
+        "bytes": 11939
+      },
+      "etw\\EtwTool.dll": {
+        "sha256": "5ed0a2b5c8a16d8237aebb63d969493c17bcf4deb960c5585cfcfa6cabb0643f",
+        "bytes": 29184
+      },
+      "etw\\EtwTool.exe": {
+        "sha256": "5e30410b6be097bbe3b21103d0e3dd712f378ae8d715ab5474d8555360e64696",
+        "bytes": 150016
+      },
+      "etw\\EtwTool.pdb": {
+        "sha256": "019273b284ae590db0f5f7dbd3308ea167cad691e1df26f18538160390e77f00",
+        "bytes": 13960
+      },
+      "etw\\EtwTool.runtimeconfig.json": {
+        "sha256": "ca1a6b5b185174698e0f5f9ae732ad3d2d3ed5b122ed666f35cc214283e83b7f",
+        "bytes": 397
+      },
+      "etw\\Microsoft.Diagnostics.FastSerialization.dll": {
+        "sha256": "83e89baf0bbecca8cfa194cff13365f716849e22efc374b669206f26998a019f",
+        "bytes": 76336
+      },
+      "etw\\Microsoft.Diagnostics.NETCore.Client.dll": {
+        "sha256": "baed2d25ca5bc53a3447c237d5572c92eac1fd842807b3e72602a711749b1b22",
+        "bytes": 146368
+      },
+      "etw\\Microsoft.Diagnostics.Tracing.TraceEvent.dll": {
+        "sha256": "401e948dac99d0f9756ef96d5a8b8e4736e19e9f82ce8cdd744495951e3a94bb",
+        "bytes": 3213360
+      },
+      "etw\\Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+        "sha256": "9ccd830351aa28bc683d4f8d1cefd9e724161f972d25bfb64eee5bf55c48c5e3",
+        "bytes": 43632
+      },
+      "etw\\Microsoft.Extensions.DependencyInjection.dll": {
+        "sha256": "2aa8182b5356a8cc5c35fc3641a87e814857d8d9be399ac78f260343754d09e0",
+        "bytes": 81536
+      },
+      "etw\\Microsoft.Extensions.Logging.Abstractions.dll": {
+        "sha256": "d575c9d1543ca726ce14dbdffd103e93ea527cd46bb28316da1f4122dbc55d56",
+        "bytes": 62064
+      },
+      "etw\\Microsoft.Extensions.Logging.dll": {
+        "sha256": "183650081b551dfad967a7cbf79946a229cb79458b8d04a12db7c44b03bb9ab7",
+        "bytes": 44656
+      },
+      "etw\\Microsoft.Extensions.Options.dll": {
+        "sha256": "786112cb2f6646ef1170219a8c0bb813c9f14a6781e67c6266414f55a679565d",
+        "bytes": 59008
+      },
+      "etw\\Microsoft.Extensions.Primitives.dll": {
+        "sha256": "8ce9a85927ec7507b11ffe90080e7a811d51304a9e8b1da20c350159ba403902",
+        "bytes": 40048
+      },
+      "etw\\TraceReloggerLib.dll": {
+        "sha256": "6830c0f1d3f3c17719181e73dd5cfa8ccbb3f3c575329d2120576545103467b5",
+        "bytes": 23216
+      }
+    }
+  },
+  "collectorPid": 35188,
+  "calibration": {
+    "schedulerAndGc": {
+      "passed": true,
+      "bothArchitectures": true,
+      "eventsLost": 0,
+      "processes": [
+        {
+          "pid": 50060,
+          "tid": 55076,
+          "pointerBytes": 8,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 2221396700181,
+              "pid": 50060,
+              "tid": 55076,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 2221396707298,
+              "pid": 50060,
+              "tid": 55076,
+              "cpu": 15,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 2221396713819,
+              "inQpc": 2221400292560,
+              "readyQpc": 2221400291428,
+              "milliseconds": 357.8741,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 357.7609,
+              "readyMilliseconds": 0.1132
+            },
+            "lock": {
+              "outQpc": 2221400311757,
+              "inQpc": 2221403915797,
+              "readyQpc": 2221403915766,
+              "milliseconds": 360.404,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 360.4009,
+              "readyMilliseconds": 0.0031
+            }
+          }
+        },
+        {
+          "pid": 53908,
+          "tid": 49184,
+          "pointerBytes": 4,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 2221405382914,
+              "pid": 53908,
+              "tid": 49184,
+              "cpu": 3,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 2221405404722,
+              "pid": 53908,
+              "tid": 49184,
+              "cpu": 11,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 2221405405558,
+              "inQpc": 2221408965645,
+              "readyQpc": 2221408964769,
+              "milliseconds": 356.0087,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 355.9211,
+              "readyMilliseconds": 0.0876
+            },
+            "lock": {
+              "outQpc": 2221408986044,
+              "inQpc": 2221412571685,
+              "readyQpc": 2221412571622,
+              "milliseconds": 358.5641,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 358.5578,
+              "readyMilliseconds": 0.0063
+            }
+          }
+        }
+      ]
+    },
+    "stacks": [
+      {
+        "pointerBytes": 8,
+        "tid": 55076,
+        "phase": "sleep",
+        "matchingStacks": 2
+      },
+      {
+        "pointerBytes": 8,
+        "tid": 55076,
+        "phase": "lock",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 49184,
+        "phase": "sleep",
+        "matchingStacks": 5
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 49184,
+        "phase": "lock",
+        "matchingStacks": 1
+      }
+    ]
+  },
+  "unexecuted": [],
+  "finishedUtc": "2026-11-23T05:23:21.417684+00:00",
+  "evidenceFiles": {
+    "01-direct\\console.txt": {
+      "sha256": "70130ab0fab69f26799cad52867e2d4e30b12c4a7e23042d85de8a51a07fb44e",
+      "bytes": 2624
+    },
+    "01-direct\\initialization-timings.json": {
+      "sha256": "ea08625a5d5c5a575ffee68c2957e355e75909e1ba60ec7a656b35a88d5b7b2d",
+      "bytes": 801
+    },
+    "01-direct\\run.json": {
+      "sha256": "c0bd5614538fb860e3f2314510ebdd4eb8de1fb15c1b8826bd9ed97fdc7fadf0",
+      "bytes": 3040
+    },
+    "01-direct\\runtime-trace\\runtime-34824-1c447d48da024d2fab976a2040a397ff.jsonl": {
+      "sha256": "ce1c2a1ecb112f5186ae0630758b2c8672feeae77cbbf2d77a837593a79f5af7",
+      "bytes": 61179
+    },
+    "01-direct\\runtime-trace\\runtime-53908-42c2b9918c4b4a569f3f6f77a459f94d.jsonl": {
+      "sha256": "4d916396fc984ff69156857f5e7b122c55c6702fbdf1f1698c8b4c4d49c46262",
+      "bytes": 147251
+    },
+    "01-direct\\service\\BotService.exe.config": {
+      "sha256": "cf7c48bdaca33bcc5066bed8235b0599273a13ff1f26f9b6c7fc943e64da7fc8",
+      "bytes": 216
+    },
+    "01-direct\\service-34824.log": {
+      "sha256": "583381a6393b86390d58f69f335486bab7bf1d6556491bbdab515c1aa5adbb65",
+      "bytes": 12856
+    },
+    "01-direct\\startup-phases.json": {
+      "sha256": "383cdb08a3381f99452a46a2e8d02780b0312169d211ff1029f8f3e4076f5b0e",
+      "bytes": 1490
+    },
+    "02-proxy\\console.txt": {
+      "sha256": "ddd10291f96d2e807d93bf56820a1bf1694767518a63709b31e4fa1364867aec",
+      "bytes": 2623
+    },
+    "02-proxy\\initialization-timings.json": {
+      "sha256": "5762d4ac1b934f1622f8f584287b7c6ef65bac2ffe87cc4fdad8cd808e674c31",
+      "bytes": 801
+    },
+    "02-proxy\\proxy-metrics.json": {
+      "sha256": "5cb1111fd3e88d564184da20f6d307e6669f4f6fe9fc3c65209429a2973624a0",
+      "bytes": 575
+    },
+    "02-proxy\\run.json": {
+      "sha256": "48a7f61347eb3f5e5c63ec744982e502118d1ddd1cc74872a38ef1b86a7c595e",
+      "bytes": 3038
+    },
+    "02-proxy\\runtime-trace\\runtime-34280-fcfd7dac23d94ce0bcd0924bb819d540.jsonl": {
+      "sha256": "cd67572fea902cb13bb7e6fd6db457f4883e4757008f4fc0461850d89ee092cf",
+      "bytes": 175658
+    },
+    "02-proxy\\runtime-trace\\runtime-51524-f80c31cc563844a7a692da0d979cf5e4.jsonl": {
+      "sha256": "6b00fe30eaec76bd2cc77f51bc7fa593fd5f11ae48027fd91fdf2b30140f9cfe",
+      "bytes": 61336
+    },
+    "02-proxy\\service\\BotService.exe.config": {
+      "sha256": "d322cf6071a366c908e891773cd725a0b855a39b8ca7d8812c594816b1fa72ae",
+      "bytes": 216
+    },
+    "02-proxy\\service-51524.log": {
+      "sha256": "5e7f0a077accea008158b9a59ee3b41770209ac78d77cd57ef60ba5789277e61",
+      "bytes": 12856
+    },
+    "02-proxy\\startup-phases.json": {
+      "sha256": "8feb954f8ddf0b015cde3bdd57283eb539058b1be097a455aceadadb7fd4d106",
+      "bytes": 1490
+    },
+    "03-direct\\console.txt": {
+      "sha256": "26bc52501f5e97454ce1a743ec5b6a4908ed6b0fa96d9bebc4e7bda6f9e987f8",
+      "bytes": 2624
+    },
+    "03-direct\\initialization-timings.json": {
+      "sha256": "49ee7fd6d0e4a2dd40b4d75a0df38674fbf159c461993ed91d7f0deae3dd070b",
+      "bytes": 802
+    },
+    "03-direct\\run.json": {
+      "sha256": "e3f8da2ebff16d5df71cbf58aac5f74b1277871f7a0f419b6b0ec106a7ec18c3",
+      "bytes": 3041
+    },
+    "03-direct\\runtime-trace\\runtime-18112-a7745ee0af6e401c94fdd5fa1a368e6a.jsonl": {
+      "sha256": "083127f84aad58353bede68fe41e6bb5cd9740afc5de8f9227ec6f5255ca39b3",
+      "bytes": 147563
+    },
+    "03-direct\\runtime-trace\\runtime-51916-e6889767a7b14a15ba08a2bab2599786.jsonl": {
+      "sha256": "67b97811047f42fe92498fe579e5047184028e18b18cd5d5720c35ec96f7df3f",
+      "bytes": 61170
+    },
+    "03-direct\\service\\BotService.exe.config": {
+      "sha256": "b6ba491dbac7a671f6797a2787d700112dfd112baba2d8daabf042d2db34279e",
+      "bytes": 216
+    },
+    "03-direct\\service-51916.log": {
+      "sha256": "8e6395c9c9cbbe0cc4ee05ebf1a6ffe47304e348167291d2219fd15793aeaac6",
+      "bytes": 12856
+    },
+    "03-direct\\startup-phases.json": {
+      "sha256": "4edc88c133c0008fc25ca0fe8cbd02532585aa73f784800d1cb0659207c541e1",
+      "bytes": 1490
+    },
+    "04-proxy\\console.txt": {
+      "sha256": "0bc75d0b2dd2d309aa1301d879c4ee6662af0accfca2808565a9d5a86b839a40",
+      "bytes": 2623
+    },
+    "04-proxy\\initialization-timings.json": {
+      "sha256": "ab4672d5176e5fbc4d78b0b2ff4c03adc6e83fd43dfb44c1bbe4a21cd52e3af3",
+      "bytes": 800
+    },
+    "04-proxy\\proxy-metrics.json": {
+      "sha256": "bbec390cdcddf88ab32091d0e4c68bfb32378c2b05e3e0f04864b43ac2365920",
+      "bytes": 599
+    },
+    "04-proxy\\run.json": {
+      "sha256": "4c7435ae459e430d785b537ee800a7490bdce61d17ee15f02a209d6e9f6d0c27",
+      "bytes": 3039
+    },
+    "04-proxy\\runtime-trace\\runtime-45692-23573dcd3bb94c16866b3dd1c0681f2e.jsonl": {
+      "sha256": "a61a3761531001b61747a625d40d8c943e4475ec1cd97ed7ac325d8b27eece9f",
+      "bytes": 174906
+    },
+    "04-proxy\\runtime-trace\\runtime-50572-39652c8e0a8c4b72bdff3072dbb82040.jsonl": {
+      "sha256": "deb31c3c157a293a78e0a0bf3b460dcf83692ca42f4a240fb02f7cb45c299a5b",
+      "bytes": 61335
+    },
+    "04-proxy\\service\\BotService.exe.config": {
+      "sha256": "98686db9fc8561ba4ba18851f734bf3263460e69f90678067a37f935da49dbf2",
+      "bytes": 216
+    },
+    "04-proxy\\service-50572.log": {
+      "sha256": "d0d559af6a3789be4cfdf45acba4173577cd244ca1678890e54c462d356b0a24",
+      "bytes": 12856
+    },
+    "04-proxy\\startup-phases.json": {
+      "sha256": "e824c0495890a0b49f04e816192b91e92dbe29b075157f33f9e629b7bcbe127f",
+      "bytes": 1490
+    },
+    "05-direct\\console.txt": {
+      "sha256": "ecbedc1bece39651cebb3ab78e3f31982370e10a6b8d8296f14047bbc889d7b9",
+      "bytes": 2622
+    },
+    "05-direct\\initialization-timings.json": {
+      "sha256": "bf1986c31ae48e400ee6eecb939d5ac894dc3012e89a8ffa0ec096c64c485e83",
+      "bytes": 802
+    },
+    "05-direct\\run.json": {
+      "sha256": "4bd36caba34a9605a885d32c06987c63ed97766e4f404cbe53650dd42bab805f",
+      "bytes": 3039
+    },
+    "05-direct\\runtime-trace\\runtime-35760-0181ef61c6524894bae2283a31438d6b.jsonl": {
+      "sha256": "3ef4e939d14bab972e1e33d05ee6c3dd2e7c67f380ae6ada684250ae75930667",
+      "bytes": 149184
+    },
+    "05-direct\\runtime-trace\\runtime-51980-11e561f937fd4adea40c9a685e9dd2b7.jsonl": {
+      "sha256": "21609b5802a4427557da48568ad057b6ddbfddc42f8154b4e7b107fd34c1f59d",
+      "bytes": 61326
+    },
+    "05-direct\\service\\BotService.exe.config": {
+      "sha256": "c7494b62d5318e6f59cba4c07a96f63e3f191b6ab6393f9eea96b7f6fe7f30e8",
+      "bytes": 216
+    },
+    "05-direct\\service-51980.log": {
+      "sha256": "37eba7f0962f21f016002a7c3c25513b5549ba5375f004fd67963a8bd68d78f7",
+      "bytes": 12856
+    },
+    "05-direct\\startup-phases.json": {
+      "sha256": "13747f92391234200b7959313401775d0bbcc04b49aad88cf4de0725e516824b",
+      "bytes": 1488
+    },
+    "06-proxy\\console.txt": {
+      "sha256": "0356da5c324adb6efc7eeb25eac6c61b7ff93902ac2e8f1bf2081d4d04042c4a",
+      "bytes": 2623
+    },
+    "06-proxy\\initialization-timings.json": {
+      "sha256": "2e6fd8eebe5202e9068446c30edeb8d390dcdbe4fb49e74f2554daa51fcf48c0",
+      "bytes": 799
+    },
+    "06-proxy\\proxy-metrics.json": {
+      "sha256": "5f33eba73ddaae1537b3ff19f22e1d512421a04e64d6d9767b74a28b745c76e1",
+      "bytes": 590
+    },
+    "06-proxy\\run.json": {
+      "sha256": "bc0ec517a4d5fdbe1e478954c21c4babffd3f15749954de776f72fb01d29b338",
+      "bytes": 3038
+    },
+    "06-proxy\\runtime-trace\\runtime-43320-f45b6c4b5f2348af93402811c7a72698.jsonl": {
+      "sha256": "cae3079b4a9b097cbaf40fd48075e0d03ad4771c53d7c0dd23aeb09c1f8add03",
+      "bytes": 174906
+    },
+    "06-proxy\\runtime-trace\\runtime-43788-6bf3b405a1bb4ca4bca7d4842cc35164.jsonl": {
+      "sha256": "61fbacf3dcf58ce6f01a05ce73a87f8e9d5755b18e1ccb5d819322cb4b6d59ff",
+      "bytes": 61334
+    },
+    "06-proxy\\service\\BotService.exe.config": {
+      "sha256": "b10c32ba689adbce0dd88a3f6b14584186745287cb139d4175735769c9efb484",
+      "bytes": 216
+    },
+    "06-proxy\\service-43788.log": {
+      "sha256": "79f56e658ae4adbd9cd7eea80c41a5c46bc0cb0028ad9466f1e4bc35d1b45d5f",
+      "bytes": 12856
+    },
+    "06-proxy\\startup-phases.json": {
+      "sha256": "209c2a537dd0b150171b8f642815e58a6183633488c0fa58c665f69e7095cce6",
+      "bytes": 1490
+    },
+    "07-direct\\console.txt": {
+      "sha256": "86beb25bab86e2a794f19db42ade0c927def82f2c7f65e99e3e6d0fa072fa9ca",
+      "bytes": 2625
+    },
+    "07-direct\\initialization-timings.json": {
+      "sha256": "ddc95f2697f7f432fdde13af11ba28b1503f9528ec8e403c69c989a395f7dbf1",
+      "bytes": 797
+    },
+    "07-direct\\run.json": {
+      "sha256": "153112a49033d930adda1a04d6279490ddd08ebdc4e7443f9d66be93ac05587d",
+      "bytes": 3042
+    },
+    "07-direct\\runtime-trace\\runtime-50660-a0baae86872c4a6994bef900b2a95b03.jsonl": {
+      "sha256": "cb5a32f64b3e74d2556e8ed58e628ab7ef222c677341e6564460ce97be84d75d",
+      "bytes": 61333
+    },
+    "07-direct\\runtime-trace\\runtime-50824-e98e78ddbbac4e38808761f56b6276cd.jsonl": {
+      "sha256": "fa9d5ee7920370e1aba75a74acb4e55d9b02cae6d9e9b31406b24cc7ccce0be1",
+      "bytes": 147258
+    },
+    "07-direct\\service\\BotService.exe.config": {
+      "sha256": "7cb1c60b1b961bfb2f3a69e88dc90a38544c04c51c21bc6eb210c7bdff488837",
+      "bytes": 216
+    },
+    "07-direct\\service-50660.log": {
+      "sha256": "69fea46092b858114293080a13990ce09af8d7b3a01d9bcae3440800c62a94f4",
+      "bytes": 12856
+    },
+    "07-direct\\startup-phases.json": {
+      "sha256": "f31c5b18fa17064437503a4aa5dedcc43045fbf0cbbdd6e22e79033851cb0f21",
+      "bytes": 1491
+    },
+    "08-proxy\\console.txt": {
+      "sha256": "67ec54cf643d83d54e1780aa61064638eaafe14be3c7fd36869ac65c445d6b1c",
+      "bytes": 2622
+    },
+    "08-proxy\\initialization-timings.json": {
+      "sha256": "021b7a9743152962661a085f5f612bcd5138565fc3c0cf29b687632bc1a1e523",
+      "bytes": 799
+    },
+    "08-proxy\\proxy-metrics.json": {
+      "sha256": "48c065a666098ef935c4e5933cd8f516e4cdc5f0ada6421adf4397a2afa8c6e7",
+      "bytes": 577
+    },
+    "08-proxy\\run.json": {
+      "sha256": "967e4c1c213f7e4aea0f3197a728850b64741b46a1a86b3210e2f2bcc8d6473e",
+      "bytes": 3036
+    },
+    "08-proxy\\runtime-trace\\runtime-1608-9ad71a7bf5344451aeb25065664e2700.jsonl": {
+      "sha256": "43e815e4855fb494295515f5d334771dd868fbf2e6ce4fff12e95007ca9966ed",
+      "bytes": 172043
+    },
+    "08-proxy\\runtime-trace\\runtime-51740-3e0b9374518a4f8b9415092396684714.jsonl": {
+      "sha256": "cb25cdb046678d8580b7ee352c45b3a28aa2201e7c0b93843a9d2fc606ef0e07",
+      "bytes": 61022
+    },
+    "08-proxy\\service\\BotService.exe.config": {
+      "sha256": "2f4422c0382458263394a5c03e7200e088272faef74df9f1d9596c2ed4b884bb",
+      "bytes": 216
+    },
+    "08-proxy\\service-51740.log": {
+      "sha256": "751f15ea8690120d67dcf491209ae20ca552ea0c15fb5fde33e10ac2aa5d4caa",
+      "bytes": 12856
+    },
+    "08-proxy\\startup-phases.json": {
+      "sha256": "25fe5f5c5962f174f984eb1cbf292ca0da3e2f35654559ff4ccec6ac87f689b4",
+      "bytes": 1490
+    },
+    "calibration-build-x64.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration-build-x86.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "collector-build.txt": {
+      "sha256": "eadc733cf125fe21c5781c6bae5e522e029f22c998bc2f0f99b1d9a1a4b6a7c6",
+      "bytes": 345
+    },
+    "collector-source\\EtwCalibration.cs": {
+      "sha256": "b0ee8246f1f39cf413c2e3132949eb650548607dd0ef1da143c867d6a3577996",
+      "bytes": 1678
+    },
+    "collector-source\\EtwTool.cs": {
+      "sha256": "dee629944bea88298dee1ab3c718842ccd777e08320c5174f47aaff1687a268f",
+      "bytes": 12375
+    },
+    "collector-source\\EtwTool.csproj": {
+      "sha256": "6e61a1d59a04a0d04537e31387e5fa496edce7c39d19fe9f99f383fa1302c3fd",
+      "bytes": 578
+    },
+    "collector-source\\packages.lock.json": {
+      "sha256": "1b019bb3fa4968d12c4d004ec6d6b9a31876a53194271af8a97794ba7c8b7989",
+      "bytes": 6073
+    },
+    "etw\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\calibration-50060.json": {
+      "sha256": "bacd7d08fada50ad0f10af55b6f954ddc51339851d74d9b9b041ad6174beb46b",
+      "bytes": 303
+    },
+    "etw\\calibration\\calibration-53908.json": {
+      "sha256": "64804e483e87c7c24ee1c6873f7c02da10fa7b284e7f0931e668fceb6de0cdbe",
+      "bytes": 303
+    },
+    "etw\\calibration\\calibration-x64.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\calibration-x86.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\capture.json": {
+      "sha256": "fbfcffbbc5ed8e9b940c22d5e0fd759a471a2abb85648f7bf57692431415e8e2",
+      "bytes": 165
+    },
+    "etw\\calibration\\conversion.txt": {
+      "sha256": "288d69a7beab2480d7a44da7df982a7f1b5cdc5313ce6134860bbd907495cc89",
+      "bytes": 41329
+    },
+    "etw\\calibration\\decode.json": {
+      "sha256": "5af7124810a68c956bdab9541cc3312c21c198810d0f7bb49b39c2a1d9cfcdbf",
+      "bytes": 376
+    },
+    "etw\\calibration\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\events.jsonl": {
+      "sha256": "d6a97473f8515ef9359054707027c0fb10fe06aedfea47462ba5731f6b734b9b",
+      "bytes": 921923
+    },
+    "etw\\calibration\\ready.json": {
+      "sha256": "caea6138e73eb4583e2ccf55fd9bca8098197fa19af90a3a2603a06360593c9f",
+      "bytes": 204
+    },
+    "etw\\calibration\\stack-decode.json": {
+      "sha256": "a219dc406555164afc1af32aa91cddb569dfeb42692947b0eb65d05700924e02",
+      "bytes": 323
+    },
+    "etw\\calibration\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\targets.json": {
+      "sha256": "b86cd4836198db1c0ec93fabb05e236590877a6809120333b36e6da932e0c95f",
+      "bytes": 25
+    },
+    "etw\\calibration\\trace.etl": {
+      "sha256": "cd576b0c9ea78c8d70c12152387860bdec11ebad08903516889e520f6536cd7c",
+      "bytes": 59637760
+    },
+    "etw\\calibration\\trace.etlx": {
+      "sha256": "9162a9ec5f5546b058ea21e041282582ce82c88e133372357c902b3c6ff0e5e5",
+      "bytes": 121916554
+    },
+    "etw\\calibration\\wait-stacks.jsonl": {
+      "sha256": "b6f8e185e1a169527173440da5b63612d8423937685c5fb11328aab8e19c4927",
+      "bytes": 1389798
+    },
+    "etw\\cancel": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-01\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-01\\capture.json": {
+      "sha256": "9b7eea155b9d72f81d4256f72258e30004e8aa86fb3cc567c2402bc07a8cf23e",
+      "bytes": 165
+    },
+    "etw\\game-01\\conversion.txt": {
+      "sha256": "a2ce97e8074a8f1f39db1b99bba74cb21f41388b0fe4b81f62321eb6b33c2822",
+      "bytes": 64859
+    },
+    "etw\\game-01\\decode.json": {
+      "sha256": "c7453b1d6e86df6f1580be3ee705d80962ac84ba6e070ba8038524decc514737",
+      "bytes": 652
+    },
+    "etw\\game-01\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-01\\events.jsonl": {
+      "sha256": "9f977f041fcf266d0217c3cbb3916417b1cb3be54bc0e892b9cc7730a3255a7f",
+      "bytes": 8891921
+    },
+    "etw\\game-01\\ready.json": {
+      "sha256": "04c70b5f4f946e26597375e2920a781f4cc86899d21ebe663af80885fafd1205",
+      "bytes": 204
+    },
+    "etw\\game-01\\stack-decode.json": {
+      "sha256": "c8bfcbe1d5a7dbd71f32085f60529d798ec7331274b35a6d62c43f11c472d76d",
+      "bytes": 601
+    },
+    "etw\\game-01\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-01\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-01\\targets.json": {
+      "sha256": "72273d46682d7939ff99c91fc7b339b6f4755f5427836d7c172b12377051d119",
+      "bytes": 25
+    },
+    "etw\\game-01\\trace.etl": {
+      "sha256": "c4cc2ddb817120795d4d9d9993cf2523fab7ba76d0f677d3d5ff884f0276b681",
+      "bytes": 81199104
+    },
+    "etw\\game-01\\trace.etlx": {
+      "sha256": "81b946580b491c10526c957eb5a668aa2634c1baceb1e3889215e3401eaebf9c",
+      "bytes": 185206933
+    },
+    "etw\\game-01\\wait-stacks.jsonl": {
+      "sha256": "60a481b635d0777a4ec4f094165ffa594a15287c139aecdc0d91d409a3a57cc3",
+      "bytes": 13325667
+    },
+    "etw\\game-01-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-02\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-02\\capture.json": {
+      "sha256": "724e87d0ff5dbc470e9ca9d6a90f7f70a28097b1c8bedc38b87c17cf2fde228f",
+      "bytes": 165
+    },
+    "etw\\game-02\\conversion.txt": {
+      "sha256": "6713c7bf61753cf9bec942d636c107bc4a9668324c54229f82d27799e6827148",
+      "bytes": 66930
+    },
+    "etw\\game-02\\decode.json": {
+      "sha256": "c4333a4945fbe381b8e175ac47bca9ba5ab49a46dae54d7db2da8bc04ab80dad",
+      "bytes": 681
+    },
+    "etw\\game-02\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-02\\events.jsonl": {
+      "sha256": "46698ae96bfc09ada79673d6a36c21520c2eb76f5a346118acbf30be62864704",
+      "bytes": 8967073
+    },
+    "etw\\game-02\\ready.json": {
+      "sha256": "e5a7548798559a819770612a9a7b0a0b622bd3ede24c6bbd21e9852d4d16646d",
+      "bytes": 204
+    },
+    "etw\\game-02\\stack-decode.json": {
+      "sha256": "1af00c15b447f109efd8138b89d87b2034357302e28437da5704ebd1488c91f7",
+      "bytes": 630
+    },
+    "etw\\game-02\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-02\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-02\\targets.json": {
+      "sha256": "0827605e9272aefceec44a1c32ab9289e657eb2c952cd46f3d351c96f6a22a83",
+      "bytes": 25
+    },
+    "etw\\game-02\\trace.etl": {
+      "sha256": "d3ab414d39431acb8655da827c59af45dacc2391d166c614a472127078826660",
+      "bytes": 77791232
+    },
+    "etw\\game-02\\trace.etlx": {
+      "sha256": "fc7c8e69ecd2854ab10308b49661ac3fc48858e72e9af07aa3fe17ffd70b8c8d",
+      "bytes": 178378642
+    },
+    "etw\\game-02\\wait-stacks.jsonl": {
+      "sha256": "0febc105aa3e4e7d02b49b541191b7d850e9776650a674bdb13c886cef1a8bba",
+      "bytes": 12553527
+    },
+    "etw\\game-02-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-03\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-03\\capture.json": {
+      "sha256": "5d2b57f299d1d64dbe3a5ca3078732e6f4d37da6edbe54d5ad8478fca038575b",
+      "bytes": 165
+    },
+    "etw\\game-03\\conversion.txt": {
+      "sha256": "9f7398b6f543045afef19b376e1d0ed2b347e14011ce8b44b76d5b9f10b866b7",
+      "bytes": 52060
+    },
+    "etw\\game-03\\decode.json": {
+      "sha256": "ad17aecd0adf2f228cbb3f3c07b02b25307fb6e91f42036c42951eb6aa499af6",
+      "bytes": 655
+    },
+    "etw\\game-03\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-03\\events.jsonl": {
+      "sha256": "00c43e8efb93ffaffeed52015edc7127629e104d9384cea9fdf081e7aac15802",
+      "bytes": 8663907
+    },
+    "etw\\game-03\\ready.json": {
+      "sha256": "b12ab8dfb426941c8b044e2dc7f5c5807bd0e8c1afc14b9979b15e347e3b69cf",
+      "bytes": 204
+    },
+    "etw\\game-03\\stack-decode.json": {
+      "sha256": "3ff40089ea387bc0dc07b704d2593b362b71a88b79c9d2c30c621cb93de10e1f",
+      "bytes": 604
+    },
+    "etw\\game-03\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-03\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-03\\targets.json": {
+      "sha256": "c34c939bcf922105d7a1b086e699436d2abaf8d4a40b4e0592b0a2f5d9b8055f",
+      "bytes": 25
+    },
+    "etw\\game-03\\trace.etl": {
+      "sha256": "435f5207375b4e314ab65c73c60c17c07d2b006d2187b52fcf7e2e1757a7b0f2",
+      "bytes": 68485120
+    },
+    "etw\\game-03\\trace.etlx": {
+      "sha256": "642ca52d605aa5a06e56402dae243ef9f51fd3a542713626fce9f3609ddc73f0",
+      "bytes": 153333999
+    },
+    "etw\\game-03\\wait-stacks.jsonl": {
+      "sha256": "6ec7c5f9eb8a072a4272417fd97bf0c8f5226d9ca15828a145fb0f47a368f733",
+      "bytes": 12380996
+    },
+    "etw\\game-03-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-04\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-04\\capture.json": {
+      "sha256": "a81dedae4fc6461f8d353d5325d45f8fa19433828db607f0c069954adafbcccf",
+      "bytes": 165
+    },
+    "etw\\game-04\\conversion.txt": {
+      "sha256": "319e028912de1171a4d16554d48535a6f4e08ada0edf104a71a111dfcd524df8",
+      "bytes": 46497
+    },
+    "etw\\game-04\\decode.json": {
+      "sha256": "d7c8eb50e775e5ced27faca3626ac5cb798063aaa2a019b061def0520eb5e1ed",
+      "bytes": 680
+    },
+    "etw\\game-04\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-04\\events.jsonl": {
+      "sha256": "07e1382309cef38b0010cdfeff5edb87c8e994fc2737a7a06cd90f3aea633565",
+      "bytes": 9211661
+    },
+    "etw\\game-04\\ready.json": {
+      "sha256": "87eb1629d981ec002211bedaa3ee88c2b9aee9b11d1e40244a2ed5619cfd153d",
+      "bytes": 204
+    },
+    "etw\\game-04\\stack-decode.json": {
+      "sha256": "983302c771a4aefd895f740d68a7e2b14f0e31d16da9b7d80ae2948ffc120463",
+      "bytes": 629
+    },
+    "etw\\game-04\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-04\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-04\\targets.json": {
+      "sha256": "ff87b513504fcdc4b3b460b913582c2ea783f0985a7961a8e19cdc62f2899567",
+      "bytes": 25
+    },
+    "etw\\game-04\\trace.etl": {
+      "sha256": "115d8b2e479284edb53f9ee049ed7234ab71831cca9f066a70d5e27ed21f4597",
+      "bytes": 69271552
+    },
+    "etw\\game-04\\trace.etlx": {
+      "sha256": "27e217f7bc5b8faa9bfb115a4fb1ec24a274f5a0eaeada5b992c3a5a94926404",
+      "bytes": 155384324
+    },
+    "etw\\game-04\\wait-stacks.jsonl": {
+      "sha256": "19a035706699f9eec722a1d560a29582f58751e5005ff1933633867d12c15b02",
+      "bytes": 12591487
+    },
+    "etw\\game-04-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-05\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-05\\capture.json": {
+      "sha256": "5834e523d301d1ebfb91feba94961d1e8e33723e4298f5c01d91b69169d00d6b",
+      "bytes": 165
+    },
+    "etw\\game-05\\conversion.txt": {
+      "sha256": "75663cf471c262035818a460010dd2b7db068f953bfbb67e8c5a95b2184c17a8",
+      "bytes": 48497
+    },
+    "etw\\game-05\\decode.json": {
+      "sha256": "8116cdc665e61cfcedd2e003a94a9f990834d762a3ebadad051f653d80cf6ecc",
+      "bytes": 655
+    },
+    "etw\\game-05\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-05\\events.jsonl": {
+      "sha256": "15b8a68008db93346887652a384fd6539c02a35b018e5be1d1d3a3e7f338176f",
+      "bytes": 7978988
+    },
+    "etw\\game-05\\ready.json": {
+      "sha256": "18694fd3a156acba5e645b1f111016c76f8f46030f3d55d4272ead741932f331",
+      "bytes": 204
+    },
+    "etw\\game-05\\stack-decode.json": {
+      "sha256": "18858fb2e7dda4a6b54ee3779a9112df119df544ee7bf68c99c0c5da06e5ae4f",
+      "bytes": 604
+    },
+    "etw\\game-05\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-05\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-05\\targets.json": {
+      "sha256": "a24c8cd0c9ab6b646bc0a476afb0f509b308d27fe25f535ccf1c6a98d192a61c",
+      "bytes": 25
+    },
+    "etw\\game-05\\trace.etl": {
+      "sha256": "90b71cbcbdeb59c3c70200826cfdab9743e7841d17ec274576c9f1af1d267863",
+      "bytes": 71237632
+    },
+    "etw\\game-05\\trace.etlx": {
+      "sha256": "d099a37631b5468780f471236b06e1e84861c5d6df0dfc5d14b127c4d98c4477",
+      "bytes": 162047216
+    },
+    "etw\\game-05\\wait-stacks.jsonl": {
+      "sha256": "9be2527e2b00b607028ff0bc3415d252f676f01825dc193b939028ef7b469c0c",
+      "bytes": 9620225
+    },
+    "etw\\game-05-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-06\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-06\\capture.json": {
+      "sha256": "8df65800652a8bd802a5004f045d5ed4f545b24b86121765b30e87edfe6deb2f",
+      "bytes": 165
+    },
+    "etw\\game-06\\conversion.txt": {
+      "sha256": "c0f6f76e4b59fb511eaf2376c87701f04f191581a4ac49acdcbd50986101f862",
+      "bytes": 48314
+    },
+    "etw\\game-06\\decode.json": {
+      "sha256": "0e8ebf5400d91157c9ae8a12d0447522a6ac69398a3a54f82505cd9340015612",
+      "bytes": 686
+    },
+    "etw\\game-06\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-06\\events.jsonl": {
+      "sha256": "83f1e62c1161a33a7d7755ff15526f010ea3bf131f3beefee32e6645a23dc88a",
+      "bytes": 8941794
+    },
+    "etw\\game-06\\ready.json": {
+      "sha256": "d145d45e411d2dadf29e63fc9bf7e2644b2e428d67b5b868d2896e506f687f6a",
+      "bytes": 204
+    },
+    "etw\\game-06\\stack-decode.json": {
+      "sha256": "697e0fd51131ef9954d159bcfc5a92124714975ab93ff408fb5f91ef9e8da77b",
+      "bytes": 635
+    },
+    "etw\\game-06\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-06\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-06\\targets.json": {
+      "sha256": "8b371611257e7fd3a3781a2512b23b9ca8355be741ba68738a52152331de3bbf",
+      "bytes": 25
+    },
+    "etw\\game-06\\trace.etl": {
+      "sha256": "37dc1b28888bec37aadac983b768a4e6011a2f399f3a442999bfbddcf07b4a63",
+      "bytes": 69402624
+    },
+    "etw\\game-06\\trace.etlx": {
+      "sha256": "7f57681f01728fd58d15965c6ae5cbf369a1b21df1f2bfff5de0516405bdb2ee",
+      "bytes": 155633575
+    },
+    "etw\\game-06\\wait-stacks.jsonl": {
+      "sha256": "10ec71be8543c7e0c4e61f6447229e2a8eddebb4d8e337636f6146c00c302662",
+      "bytes": 12274891
+    },
+    "etw\\game-06-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-07\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-07\\capture.json": {
+      "sha256": "8c8ba360ad9457974a1ce811fb84a195c8f920deb543218cb6bf5edd5d76100f",
+      "bytes": 165
+    },
+    "etw\\game-07\\conversion.txt": {
+      "sha256": "3403499a2f0379352f7c494c16b0093cc6c1d372f24c166124b7940543e5b02e",
+      "bytes": 77471
+    },
+    "etw\\game-07\\decode.json": {
+      "sha256": "0051b8ae6378e2276b8ab4bb3b73e4594065ce0dafcc15b982e396c8c8639cb1",
+      "bytes": 652
+    },
+    "etw\\game-07\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-07\\events.jsonl": {
+      "sha256": "c2b0e10a610c3f8ee03a8004e0908ec13c088ce747b7c8ba7ef4d94828f04ca8",
+      "bytes": 9807468
+    },
+    "etw\\game-07\\ready.json": {
+      "sha256": "ff6e7f7ccaacccea0a3436b246aa5b73e31200860b842757885b6f6b1c76a6e2",
+      "bytes": 204
+    },
+    "etw\\game-07\\stack-decode.json": {
+      "sha256": "8b217f7564c3d2913aa6301b7a26cbdf4dad3147a805f40254c5bf96eb64d659",
+      "bytes": 601
+    },
+    "etw\\game-07\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-07\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-07\\targets.json": {
+      "sha256": "276cb1d1c17c1824455e19ad0bca9b25e93ea88467b901968e0036f03ec2d62c",
+      "bytes": 25
+    },
+    "etw\\game-07\\trace.etl": {
+      "sha256": "5ad66e3ca1c04c32870aaf18519b19bfbdcc4fcfdcfac9197b4ef94334b95021",
+      "bytes": 97058816
+    },
+    "etw\\game-07\\trace.etlx": {
+      "sha256": "5cf546039462b3f6a2a500fcf61f82e0ffd6bc237657fc0a4114adef4130a257",
+      "bytes": 229838332
+    },
+    "etw\\game-07\\wait-stacks.jsonl": {
+      "sha256": "9dc61d192efba2e2d206b45127e01d739509962af2283355676017944751d0b1",
+      "bytes": 13952330
+    },
+    "etw\\game-07-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-08\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-08\\capture.json": {
+      "sha256": "cf0ea32d0b1485ce718f2438a8b43ebbd0706661ec536064c94a6b70096930a3",
+      "bytes": 165
+    },
+    "etw\\game-08\\conversion.txt": {
+      "sha256": "9311ff1b43ed2358f7274facd75aa34d2cb7cd62c8d0de2708931867615c8ec0",
+      "bytes": 56916
+    },
+    "etw\\game-08\\decode.json": {
+      "sha256": "230106c9b18882dd2dd3f2db965417f0daf742edb4c0f9f16c914425f016b4c9",
+      "bytes": 684
+    },
+    "etw\\game-08\\decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-08\\events.jsonl": {
+      "sha256": "d0fd0b3f1f0012933a15c873cbfc5cba0300fe162ef1963ac23fd932f2f61037",
+      "bytes": 8667606
+    },
+    "etw\\game-08\\ready.json": {
+      "sha256": "4975ce99f8fe4489297a47cce39cda749b5bded5dc108f09cf300b6c996c3f85",
+      "bytes": 204
+    },
+    "etw\\game-08\\stack-decode.json": {
+      "sha256": "57489f11730bdddf5b15bd2a85dfd45f10276896f4c66f422ae3c5294c8d7d48",
+      "bytes": 633
+    },
+    "etw\\game-08\\stacks.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-08\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-08\\targets.json": {
+      "sha256": "54532eafc9512e024cefb4853c4797f0f302de3f3b088928f3330c2ee4e8926a",
+      "bytes": 24
+    },
+    "etw\\game-08\\trace.etl": {
+      "sha256": "6e6013721521441de762305fc503d9bac3004ce4e55f1fa437e2d92c63055044",
+      "bytes": 72679424
+    },
+    "etw\\game-08\\trace.etlx": {
+      "sha256": "a758eade0cea783a5ed810e828b8f79e54ab2bd213d4c415bed6e57c80f18075",
+      "bytes": 163102873
+    },
+    "etw\\game-08\\wait-stacks.jsonl": {
+      "sha256": "d4f3d9bd7f497419650d67e9c47510e7013f4c7fa19f63d27ac628402a70ac59",
+      "bytes": 11210282
+    },
+    "etw\\game-08-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\launch.txt": {
+      "sha256": "d87d6d96e708b13a2bf7cc76ac2f144b1efe4402004d5c06630191b22c90480d",
+      "bytes": 7
+    },
+    "etw\\repetitions.json": {
+      "sha256": "e0c18a6a8d48da87994c100bbb324c758d413e95f0fa5135bd0738a692b4d56f",
+      "bytes": 3
+    },
+    "etw-summary.json": {
+      "sha256": "56d3f77a4f993d9152f5c4ddee674728f4fbe2a51b2f068affdf947dd64bee71",
+      "bytes": 174124
+    }
+  }
+}

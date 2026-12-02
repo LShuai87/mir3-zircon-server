@@ -1,0 +1,11 @@
+{
+  "selectedSourcesMatch": 18,
+  "safetySourceHashesMatch": 17,
+  "safetyChecksPassed": 82,
+  "historicalNegativeControlFailures": 6,
+  "historicalArtifactsMatch": 3,
+  "t20_1And2ByteChecks": true,
+  "functionalAssertions": 494,
+  "gatewayAssertions": 72,
+  "diffCheck": true
+}

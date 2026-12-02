@@ -1,0 +1,324 @@
+{
+  "status": "incomplete",
+  "baseManifest": {
+    "path": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-recovery-matrix\\20261118-115725-aae7c74e\\manifest.json",
+    "sha256": "99ed485f7c451d3adf38d2d38e5d11856b4452d5942c0cfc452c1da9cd678a20",
+    "bytes": 172691
+  },
+  "startUtc": "2026-11-18T04:01:00.586465+00:00",
+  "matrixDeclaredBeforeExecution": [
+    {
+      "id": "01-proxy-diag-1",
+      "route": "proxy",
+      "diagnostics": true,
+      "repeat": 1,
+      "capture": "game-01"
+    },
+    {
+      "id": "02-proxy-diag-1",
+      "route": "proxy",
+      "diagnostics": true,
+      "repeat": 2,
+      "capture": "game-02"
+    },
+    {
+      "id": "05-direct-diag-1",
+      "route": "direct",
+      "diagnostics": true,
+      "repeat": 1,
+      "capture": "game-03"
+    },
+    {
+      "id": "06-direct-diag-1",
+      "route": "direct",
+      "diagnostics": true,
+      "repeat": 2,
+      "capture": "game-04"
+    }
+  ],
+  "frozenBuildFiles": {
+    "bin\\BotContracts.dll": {
+      "sha256": "e1e66ed044d0190e775f77bf007eca8ea163755bbc3982cd3947b65ca49abcb1",
+      "bytes": 49152
+    },
+    "bin\\BotContracts.pdb": {
+      "sha256": "c48540c0575d7cc9c420edb29739b8142b521a39bb4f223b937485a02542c6f9",
+      "bytes": 146944
+    },
+    "bin\\BotProvisionPolicy.example.json": {
+      "sha256": "99eeec347ee53bd2972c15275f884ee900f0138cdee2dddf737d08fbbea998a3",
+      "bytes": 389
+    },
+    "bin\\DevExpress.BonusSkins.v24.2.dll": {
+      "sha256": "7288362ef51f3bdb3ba9ad614353e6271072a8594bb914af8629163b05867616",
+      "bytes": 22622880
+    },
+    "bin\\DevExpress.Data.Desktop.v24.2.dll": {
+      "sha256": "f527594a008cfb5da930555266e7b61ce07c0fa2719b63144e843530850a3636",
+      "bytes": 1141408
+    },
+    "bin\\DevExpress.Data.Desktop.v24.2.xml": {
+      "sha256": "f6828ae8f2b13c5dba4ad20680293a49172e3a27ff7007c503c5d93acccb438d",
+      "bytes": 92698
+    },
+    "bin\\DevExpress.Data.v24.2.dll": {
+      "sha256": "1af35b33336f9403b7be5a0ccc9231f6d7a46cffc900f66199a689046cff2be0",
+      "bytes": 5723808
+    },
+    "bin\\DevExpress.Data.v24.2.xml": {
+      "sha256": "17b7a09a7b359ec376e1149c9c772a68e973e286fa8ff1a20dd58f3d632b9fc0",
+      "bytes": 1325304
+    },
+    "bin\\DevExpress.Drawing.v24.2.dll": {
+      "sha256": "1ee9d03459442bb228991201163451d0b4b385c721a8d7c6dbd60d05dd632703",
+      "bytes": 1051808
+    },
+    "bin\\DevExpress.Drawing.v24.2.xml": {
+      "sha256": "d67c34b1a3b5b0ac04af62a37b9185603ce06b39218ba6ad0ba8516e95f0af96",
+      "bytes": 225731
+    },
+    "bin\\DevExpress.Office.v24.2.Core.dll": {
+      "sha256": "bf093ba229d3779fbc87e82b35e4e83ca1a25fa35c9efb5e136972653c87bb63",
+      "bytes": 3715232
+    },
+    "bin\\DevExpress.Office.v24.2.Core.xml": {
+      "sha256": "e2c909a1167b4ee432ca5ee49e20d23771f4fa87a0e2837fab0759a8abc707db",
+      "bytes": 117220
+    },
+    "bin\\DevExpress.Pdf.v24.2.Core.dll": {
+      "sha256": "0c509be1532ab48b48eaa4bee59d6574888a05c0f19536bb87552d0399c371e6",
+      "bytes": 5235360
+    },
+    "bin\\DevExpress.Pdf.v24.2.Core.xml": {
+      "sha256": "52276fdba1be16f9329f240f5b132a5802d2dd498082a1f9b3e0730fe80962a4",
+      "bytes": 697846
+    },
+    "bin\\DevExpress.Pdf.v24.2.Drawing.dll": {
+      "sha256": "d578b113c52f427a1e4828ac85ea128a08464d3fc23ce0a643da6d674b8e6b6e",
+      "bytes": 568480
+    },
+    "bin\\DevExpress.Pdf.v24.2.Drawing.xml": {
+      "sha256": "307e73134f92b4a8d904afaf4a048200c23001fe5a840ef28147bb3dea642ce5",
+      "bytes": 114062
+    },
+    "bin\\DevExpress.Printing.v24.2.Core.dll": {
+      "sha256": "241d8f744f8798cc653ab843f5a7c8d2446445cfc51aa057def3bba92eb5bdbd",
+      "bytes": 4621472
+    },
+    "bin\\DevExpress.Printing.v24.2.Core.xml": {
+      "sha256": "bfdf0b86e9a8388540978025ed97843ff9bc27fc3cca9f59c0515dd8b2cb6aff",
+      "bytes": 1729309
+    },
+    "bin\\DevExpress.RichEdit.v24.2.Core.dll": {
+      "sha256": "2c169bd80d0d53a1b688635c2b11b27cbe1491a7b6eb5a2f232cac4ae92e3efd",
+      "bytes": 9352352
+    },
+    "bin\\DevExpress.RichEdit.v24.2.Core.xml": {
+      "sha256": "6eaa8d8c4818ac5531e27560f7b4180eb8f23300bc3b65c9e7e5f145712fe32f",
+      "bytes": 2480007
+    },
+    "bin\\DevExpress.Sparkline.v24.2.Core.dll": {
+      "sha256": "2a9777d73f12bf75ccb8fe155853e275d8a444176099b102cb8dd9b0f2fcd915",
+      "bytes": 96416
+    },
+    "bin\\DevExpress.Sparkline.v24.2.Core.xml": {
+      "sha256": "8ff1e58fc2aaf020cb412330471e00ce0268b0773b4ad65cd99b4fb2eedc7c79",
+      "bytes": 25431
+    },
+    "bin\\DevExpress.Utils.v24.2.dll": {
+      "sha256": "ab82bde2dda4276a64022c9de2cd1d26b9b5f87aba095bc0ca4bbdd108b4f4e6",
+      "bytes": 20528800
+    },
+    "bin\\DevExpress.Utils.v24.2.xml": {
+      "sha256": "ae2d2c28803163fdcbb0d3ff280c7dbe8459485cd9a98072cd58f0677fbd06b7",
+      "bytes": 1271482
+    },
+    "bin\\DevExpress.XtraBars.v24.2.dll": {
+      "sha256": "5a7368fc1000670a00b5d73ee64f760d17831aaf354641cc4e570ec1064beb15",
+      "bytes": 7048864
+    },
+    "bin\\DevExpress.XtraBars.v24.2.xml": {
+      "sha256": "5a68e1f357ff7aac9afef20cf75806ca76c812c1c1dab001520f5621afe6038b",
+      "bytes": 2645409
+    },
+    "bin\\DevExpress.XtraEditors.v24.2.dll": {
+      "sha256": "99b02be7a5cb32dea772983b166c3c114fd661b4471ab52167c132c997f83227",
+      "bytes": 8353952
+    },
+    "bin\\DevExpress.XtraEditors.v24.2.xml": {
+      "sha256": "b7784da53d840083e5d43e5ce3d2725fa6adf0c0a0212051d76870fa2e69a43d",
+      "bytes": 2677337
+    },
+    "bin\\DevExpress.XtraGrid.v24.2.dll": {
+      "sha256": "e4769f81599c9b4d235cce3922aee3088ec9fc1df8dc824bc8fad15ed59fd328",
+      "bytes": 3859616
+    },
+    "bin\\DevExpress.XtraGrid.v24.2.xml": {
+      "sha256": "6ffd63f69b43bb0c1669e6e464ffa974f6ae0b01b0c825ad4f2760fa1f8dba24",
+      "bytes": 1815530
+    },
+    "bin\\DevExpress.XtraLayout.v24.2.dll": {
+      "sha256": "b05d593845ed608f350241de8d4c5fb7a4be82bb8a1732a624c4d3b8e5854e1e",
+      "bytes": 2187424
+    },
+    "bin\\DevExpress.XtraLayout.v24.2.xml": {
+      "sha256": "51986f5e64d578b8717f25924a24105bf8b02fa060b1da53258ea1043a678a1f",
+      "bytes": 412499
+    },
+    "bin\\DevExpress.XtraNavBar.v24.2.dll": {
+      "sha256": "7e33b6fe5a75d5cd53627acf98035b417b70ede75e781c7821089a5f7ca20e81",
+      "bytes": 451744
+    },
+    "bin\\DevExpress.XtraNavBar.v24.2.xml": {
+      "sha256": "af9f7e442470ddf3d346aba4462d8500c64e90b1a17622eaee53aa5943bdf2fd",
+      "bytes": 181694
+    },
+    "bin\\DevExpress.XtraPrinting.v24.2.dll": {
+      "sha256": "f9cae0775ec7822df3cbc4e470058af0d85fe857f39236e536dec5013bb5271e",
+      "bytes": 1154208
+    },
+    "bin\\DevExpress.XtraPrinting.v24.2.xml": {
+      "sha256": "b3ac3e1273b28a32a4be1b15196fa88bce31eec4e45e0b04474a32835c0316dd",
+      "bytes": 219205
+    },
+    "bin\\DevExpress.XtraTreeList.v24.2.dll": {
+      "sha256": "30ff45f2af1be0e51f0851b480c6683c7786d6dc28da84eb9678d4b4f8f48b6c",
+      "bytes": 1711264
+    },
+    "bin\\DevExpress.XtraTreeList.v24.2.xml": {
+      "sha256": "0f6fe317fd920c6bcdaddb1728240e2e8bdc7decec1e4925bea32f4a1872c1d1",
+      "bytes": 772805
+    },
+    "bin\\Library.dll": {
+      "sha256": "a4b852c83904fe5eaa239c09bebf324b80cb3a6b738d9276eb01f68d48523a54",
+      "bytes": 371712
+    },
+    "bin\\Library.pdb": {
+      "sha256": "d79b18a8828be14c5585d071f42224e98f0de0cba9ac856a01e671dd306b6b89",
+      "bytes": 951808
+    },
+    "bin\\Server.exe": {
+      "sha256": "4db21c9712473b4c850bd7a2a9ed3d8b437fce4a8cd1c297e9640decd3440f65",
+      "bytes": 1577472
+    },
+    "bin\\Server.exe.config": {
+      "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+      "bytes": 136
+    },
+    "bin\\Server.pdb": {
+      "sha256": "1821e8992a44a82c8b7611a4505199c4fd7363535c1f9ad9f1731e9ac6fc830d",
+      "bytes": 2383360
+    },
+    "bin\\SlimDX.dll": {
+      "sha256": "ba8f80cab13a87e10ecf659e6b3f98c56c51c0a792c104e7b681a81fb86f43fa",
+      "bytes": 3718656
+    },
+    "service\\BotContracts.dll": {
+      "sha256": "61f8cc74a67ff8006dfe8772267c5ecca53e4755baca947e73aa6f684f5ecb02",
+      "bytes": 49152
+    },
+    "service\\BotContracts.pdb": {
+      "sha256": "fa5ff8f13a345c50fce7a72fcdc217ff9b669de014021e4e43959fb23788e0a3",
+      "bytes": 146944
+    },
+    "service\\bots.example.json": {
+      "sha256": "a4c04e88989da216dfd6d74f44910c8ca7efc0961b7ff1799fb0c64b589d7660",
+      "bytes": 1252
+    },
+    "service\\bots.gameplay.example.json": {
+      "sha256": "0aa5617730e0d3101f99974dc97602c74f41b89e999f39205b2717646b37112c",
+      "bytes": 3140
+    },
+    "service\\BotService.exe": {
+      "sha256": "9a80be73243467f1256aabf66f4869f6efc020d33ffd2469c52ac6c2dd0edcac",
+      "bytes": 66048
+    },
+    "service\\BotService.exe.config": {
+      "sha256": "6f3221e171fd2b95d3a773ddbd99b62289d40a57646fa414cf026b51e60f8cd7",
+      "bytes": 415
+    },
+    "service\\BotService.pdb": {
+      "sha256": "a31d9d5a2e8281aea61311ebc8cbdfa8b71a87de179a14337ad1c971520775fb",
+      "bytes": 91648
+    }
+  },
+  "runs": [],
+  "limits": {
+    "phaseMs": 20000,
+    "httpMs": 4000,
+    "gatewayMs": 2100,
+    "sessionAndLeaseMs": 10000,
+    "gcMode": "Default"
+  },
+  "sourceHashes": {
+    "E:\\workspace\\mir3-zircon-server\\tools\\analysis\\recover_dummy_player_t20_recovery_etw.py": {
+      "sha256": "8d19e558220d715dea103257093d3248d230f1a911a98da34ac857d4685420db",
+      "bytes": 4166
+    },
+    "E:\\workspace\\mir3-zircon-server\\tools\\analysis\\retest_dummy_player_t20_recovery.py": {
+      "sha256": "b61e574d173aa151dd0f03559303f2e2e4d239dce54d719abe9061874af01cc2",
+      "bytes": 14556
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\recover_dummy_player_t20_recovery_etw.py\", line 50, in <module>\n    assert launcher.returncode==0, 'Collector launch error'\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Collector launch error\n",
+  "baseManifestUnchanged": true,
+  "endUtc": "2026-11-18T04:03:04.165944+00:00",
+  "evidenceFiles": {
+    "collector-launch.txt": {
+      "sha256": "37f5ca6ec215c9f63593acc05123ead42d84399b62acf63d5b70012578daeb9f",
+      "bytes": 460
+    },
+    "etw\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\calibration\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\cancel": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-01\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-01\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-02\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-02\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-03\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-03\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-04\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\game-04\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "etw\\repetitions.json": {
+      "sha256": "7c468f5e59f2871b946e051445493bbcace531d597edbbcc9935e7d02d025114",
+      "bytes": 3
+    }
+  }
+}

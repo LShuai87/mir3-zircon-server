@@ -31,6 +31,22 @@ foreach ($relative in @('Data\Interface1c.Zl','Data\Map Data\Tiles.Zl','Map\0.ma
     }
 }
 if (Test-Path -LiteralPath (Join-Path $target 'Translations')) { throw 'Translations should not be copied' }
+$sourceUi = Join-Path $source 'Data\GameUI'
+$targetUi = Join-Path $target 'Data\GameUI'
+[IO.Directory]::CreateDirectory($sourceUi) | Out-Null
+[IO.Directory]::CreateDirectory($targetUi) | Out-Null
+[IO.File]::WriteAllText((Join-Path $sourceUi 'OfficialV1.Zl'), 'stale base skin')
+[IO.File]::WriteAllText((Join-Path $sourceUi 'Unused.Zl'), 'must-not-copy')
+$stagedPackage = Join-Path $targetUi 'OfficialV1.Zl'
+[IO.File]::WriteAllText($stagedPackage, 'verified skin')
+$nestedAsset = Join-Path $target 'Data\Map Data\Tiles.Zl'
+Remove-Item -LiteralPath $nestedAsset
+& $setup -ResourceRoot $source -OutputDirectories @($target) -ExcludeGameUi
+if ([IO.File]::ReadAllText($stagedPackage) -cne 'verified skin' -or
+    (Test-Path -LiteralPath (Join-Path $targetUi 'Unused.Zl'))) { throw 'Excluded UI assets changed the staged skin directory' }
+if (!(Test-Path -LiteralPath $nestedAsset -PathType Leaf)) { throw 'UI exclusion also skipped a legacy asset' }
+& $setup -ResourceRoot $source -OutputDirectories @($target)
+if (!(Test-Path -LiteralPath (Join-Path $targetUi 'Unused.Zl') -PathType Leaf)) { throw 'Default deployment no longer copies nested UI assets' }
 $rejected = $false
 try { & $setup -ResourceRoot (Join-Path $root 'missing') -OutputDirectories @($target) } catch { $rejected = $true }
 if (!$rejected) { throw 'Missing resource root should be rejected' }

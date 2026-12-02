@@ -40,11 +40,14 @@ internal static class OfficialUiChatStoreTests
         {
             var saved=Snapshot(size);
             saved.groups[0].tabs[0].name=size.ToString();
+            if (size == Sizes[1]) saved.groups[0].height=108;
+            if (size != Sizes[0] && size != Sizes[1]) { saved.groups[0].height=98; saved.groups[0].y++; }
             Check(store.TrySave(saved),"Save failed: "+store.LastDiagnostic);
             saved.groups[0].tabs[0].name="mutated caller";
             var reloaded=new GameUiChatStore(directory);
             Check(reloaded.TryGet(size,out value),"Saved resolution not found");
             Check(value.groups[0].tabs[0].name==size.ToString(),"Save did not deep-copy caller");
+            Check(value.groups[0].height==saved.groups[0].height,"Legacy or current dock height did not round-trip");
             Check(value.groups[0].selected==1 && value.groups[1].selected==-1,"Selection not retained");
             Check(value.groups[0].tabs[0].flags==4095 && value.groups[0].tabs[1].name=="队伍😀","Flags or Unicode changed");
             value.groups[0].tabs[0].name="mutated reader";

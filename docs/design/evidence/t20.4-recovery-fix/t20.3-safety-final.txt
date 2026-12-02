@@ -1,0 +1,35 @@
+CHECKED docs/design/evidence/t20.1-role-causality.json (7893280 bytes)
+CHECKED docs/design/dummy-player-t20.1-role-causality.md (109233 bytes)
+PASS: 12 roles, 170 fresh observations, 3823 request joins, 48 Loot-origin witnesses; immutable inputs verified
+
+  T20.2.Replay -> C:\Users\shuai\AppData\Local\Temp\ZirconT20.2Replay-fea49_n1\bin\T20.2.Replay.exe
+T20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2
+T20.2 replay assertions passed: 183; events: 24; local-progress counterexamples: 2
+T20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2
+CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.
+
+  T20.2.Replay -> C:\Users\shuai\AppData\Local\Temp\ZirconT20.2Replay-fea49_n1\control-bin\T20.2.Replay.exe
+T20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0
+T20.2 deterministic evidence byte check passed.
+
+  T20.2.Replay -> C:\Users\shuai\AppData\Local\Temp\ZirconT20.3Replay-162sbg8w\before-gate\bin\T20.2.Replay.exe
+CURRENT-VERSION FAILURE: adjacent progress gate failed in 2 captured snapshots under reconstructed peer states.
+T20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 2
+
+  T20.3.Replay -> C:\Users\shuai\AppData\Local\Temp\ZirconT20.3Replay-162sbg8w\before-safety\bin\T20.3.Replay.exe
+T20.3 safety checks passed: 76; failed: 6
+FAILED: pending movement expires exactly at 3000ms
+FAILED: Accepted and Running do not renew movement ownership
+FAILED: nearby peer can attack after moving advisory claim expires
+FAILED: MoveTo requests unsent claim follows action lifetime
+FAILED: MoveTo elapsed unsent claim follows action lifetime
+FAILED: MoveTo maintenance unsent claim follows action lifetime
+
+  T20.2.Replay -> C:\Users\shuai\AppData\Local\Temp\ZirconT20.3Replay-162sbg8w\after-gate\bin\T20.2.Replay.exe
+T20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0
+
+  T20.3.Replay -> C:\Users\shuai\AppData\Local\Temp\ZirconT20.3Replay-162sbg8w\after-safety\bin\T20.3.Replay.exe
+T20.3 safety checks passed: 82; failed: 0
+T20.2 replay assertions passed: 55; events: 4; local-progress counterexamples: 0
+T20.3 safety checks passed: 82; failed: 0
+Wrote docs\design\evidence\t20.4-recovery-fix\t20.3-safety-final.json (403292 bytes).

@@ -424,6 +424,15 @@ internal static partial class GameplayTests
         Assert(brain.ClaimedTarget(at.AddSeconds(1))==0,"halted brain cannot reserve a target");
         brain.HaltReason=null; brain.State="Return";
         Assert(brain.ClaimedTarget(at.AddSeconds(1))==0,"returning brain cannot reserve a hunt target");
+        observation.X=12; observation.Y=12;
+        observation.Gameplay.Candidates=new[]{new CandidateView{ObjectId=129,Kind="Monster",X=18,Y=18}};
+        brain=new BotService.GameplayBrain(p){State="Hunt"}; command=brain.Decide(observation,at); brain.Pending=command;
+        Assert(command.Action=="MoveTo" && brain.ClaimedTarget(at.AddMilliseconds(2999))==129 && brain.ClaimedTarget(at.AddSeconds(3))==0,"pending movement claim expires at the focus deadline");
+        Assert(ReferenceEquals(brain.Pending,command) && brain.Decide(observation,at.AddSeconds(6))==null,"movement claim expiry preserves the sole unresolved command");
+        brain.Complete(new CommandResult{State="Running",Code=Codes.Ok},at.AddSeconds(6));
+        Assert(brain.ClaimedTarget(at.AddSeconds(6))==0 && ReferenceEquals(brain.Pending,command),"Running movement receipt does not renew expired advisory ownership");
+        brain.Complete(new CommandResult{State="Succeeded",Code=Codes.Ok},at.AddSeconds(7));
+        Assert(brain.ClaimedTarget(at.AddSeconds(7))==129 && brain.ClaimedTarget(at.AddSeconds(10))==0,"successful long movement opens only the existing bounded arrival window");
         var areaPlan=new GameplayPlan{TownMapId=1,TownX=4,TownY=4,HuntMapId=1,HuntX=12,HuntY=12};
         Assert(Protocol.Json().Deserialize<GameplayPlan>("{}").HuntRadius==6,"omitted activity radius uses documented default six");
         foreach(int invalidRadius in new[]{0,13}) { areaPlan.HuntRadius=invalidRadius; bool invalid=false; try { areaPlan.Validate(); } catch(ArgumentException) { invalid=true; } Assert(invalid,"activity radius outside one through twelve is rejected"); }
@@ -488,6 +497,7 @@ internal static partial class GameplayTests
         Assert(BotService.GameplayCadence.Delay(true,0,50)==0,"interval boundary returns directly to maintenance");
         Assert(BotService.GameplayCadence.Delay(true,0,200)==0 && BotService.GameplayCadence.Delay(true,0,4000)==0,"slow gameplay and transport work add no fixed sleep");
         Assert(BotService.GameplayCadence.Delay(false,0,200)==2000,"lease-free service keeps the idle reconnect interval");
+        Assert(BotService.GameplayCadence.Delay(true,1,4000,true)==250 && BotService.GameplayCadence.Delay(false,4,4000,true)==250,"live session transport reconciliation retries before the next maintenance deadline");
         Assert(BotService.GameplayCadence.Delay(true,1,4000)==2000 && BotService.GameplayCadence.Delay(true,4,0)==8000,"transport failures retain retry backoff even with leases");
         long clock=0; bool maintenance=false;
         var budget=new BotService.GameplayBudget(()=>clock,()=>maintenance);
@@ -554,6 +564,54 @@ internal static partial class GameplayTests
         BotService.GameplayDispatch.Visit(brain,observe,send,envelope,claims,()=>at);
         Assert(brain.State=="Outbound" && sent.Count==1,"pure waypoint progress is limited to four steps per observation");
     }
+    internal static void EquipReceiptPolicy()
+    {
+        var original=new Request{Version=Protocol.Version,Operation="Command",Action="Equip",CommandId="fence:2",CommandSeq=2,
+            ServiceId="fixture",ProcessInstanceId="process",ServerRunId="run",ServiceSessionId="session",CharacterId=42,
+            Generation=3,FencingToken="fence",Item=new ItemRef{InstanceId="weapon"},Payload="{}"};
+        var brain=new BotService.GameplayBrain(null){Pending=original};
+        var observe=new Request{Operation="Observe"};
+        var sent=new List<Request>();
+        bool Visit(Func<Request,Response> reply) => BotService.GameplayDispatch.Visit(brain,observe,
+            r=>{sent.Add(r);return reply(r);},r=>throw new Exception("Unexpected new command"),()=>new HashSet<uint>(),()=>DateTime.UtcNow);
+        Response Receipt(string state) => new Response{Code=Codes.Ok,Results=new[]{new CommandResult{CommandId=original.CommandId,State=state}}};
+        bool ExactQuery(Request q) => q.Operation=="Results" && q.CommandIds?.Length==1 && q.CommandIds[0]==original.CommandId &&
+            q.Version==original.Version && q.ServiceId==original.ServiceId && q.ProcessInstanceId==original.ProcessInstanceId &&
+            q.ServerRunId==original.ServerRunId && q.ServiceSessionId==original.ServiceSessionId && q.CharacterId==original.CharacterId &&
+            q.Generation==original.Generation && q.FencingToken==original.FencingToken && q.Action==null && q.Item==null &&
+            q.Payload==null && q.CommandId==null && q.CommandSeq==0;
+
+        Visit(_=>null);
+        Visit(_=>new Response{Code=Codes.Busy});
+        bool timeout=false;
+        try { Visit(_=>throw new WebException("lost Equip receipt",WebExceptionStatus.Timeout)); }
+        catch(WebException ex) when(ex.Status==WebExceptionStatus.Timeout) { timeout=true; }
+        Assert(timeout && brain.Pending==original && sent.Count==3 && sent.All(r=>r==original),"unsent or rejected Equip admission can still send the exact original envelope");
+        sent.Clear();
+        Visit(_=>null);
+        Visit(_=>new Response{Code=Codes.Busy});
+        Visit(_=>Receipt("Running"));
+        Assert(brain.Pending==original && brain.HaltReason==null && sent.Count==3 && sent.All(ExactQuery),"uncertain Equip uses only the original scope and exact ID through yielded, Busy and Running queries");
+        sent.Clear();
+        Visit(r=>r.Operation=="Results"?Receipt("Succeeded"):null);
+        Assert(brain.Pending==null && brain.HaltReason==null && sent.Count==2 && ExactQuery(sent[0]) && sent[1]==observe,"confirmed Equip clears pending and permits a fresh observation");
+
+        foreach(var unknown in new[]{new Response{Code=Codes.Unknown},Receipt("Unknown"),new Response{Code=Codes.Ok}})
+        {
+            brain=new BotService.GameplayBrain(null){Pending=original};sent.Clear();
+            Visit(_=>unknown);
+            Assert(brain.Pending==original && brain.HaltReason==null && sent.SequenceEqual(new[]{original}),"explicit Unknown or missing Equip receipt defers to one read-only reconciliation");
+            Visit(_=>Receipt("Unknown"));
+            Visit(_=>throw new Exception("Unknown result must stop dispatch"));
+            Assert(brain.HaltReason!=null && sent.Count==2 && ExactQuery(sent[1]),"unknown Equip history halts without replay or new decisions");
+        }
+        foreach(var expired in new[]{Codes.SessionExpired,Codes.LeaseExpired})
+        {
+            brain=new BotService.GameplayBrain(null){Pending=original};sent.Clear();
+            Visit(_=>new Response{Code=Codes.Unknown});
+            Assert(Visit(_=>new Response{Code=expired}) && brain.Pending==original && sent.Count==2 && ExactQuery(sent[1]),"Equip query reports "+expired+" without executing or confirming the command");
+        }
+    }
     static void BrainLoop()
     {
         var brain=new BotService.GameplayBrain(plan); int cycles=0;
@@ -606,6 +664,10 @@ internal static partial class GameplayTests
         internal Action<Request,Response> Trace;
         internal volatile bool HoldStartList;
         internal volatile int StartListBusyRemaining, StartAcquireBusyRemaining, StartListBusyInjected, StartAcquireBusyInjected;
+        internal volatile bool DropActivationReply, DropCompletedRelease, HeartbeatUnknown, StartAcquireUnknown;
+        internal volatile bool DropActivationBeforeForward;
+        internal volatile int ActivationsDroppedBeforeForward, ActivationRecoveryQueries;
+        internal volatile int ActivationRequests, ActivationRepliesDropped, CompletedReleasesDropped, HeartbeatUnknownInjected, ActivationUnknownReplies;
         readonly Stopwatch timelineClock=Stopwatch.StartNew(); readonly ConcurrentQueue<string> timeline=new ConcurrentQueue<string>();
         void Record(string text) { timeline.Enqueue(timelineClock.ElapsedMilliseconds+" utc="+DateTime.UtcNow.ToString("O")+" qpc="+Stopwatch.GetTimestamp()+" "+text); while(timeline.Count>256) { string ignored; timeline.TryDequeue(out ignored); } }
         internal string DroppedId; internal bool ReleaseDropped, ReleaseBusy; internal int Replays, Requests; internal long Bytes,MaxBytes; internal readonly ConcurrentQueue<double> Latencies=new ConcurrentQueue<double>();
@@ -622,6 +684,17 @@ internal static partial class GameplayTests
                     string body=null; if(context.Request.HttpMethod=="POST") using(var reader=new StreamReader(context.Request.InputStream)) body=reader.ReadToEnd();
                     var request=body==null?null:Protocol.Json().Deserialize<Request>(body); var watch=Stopwatch.StartNew();
                     Record("begin id="+traceId+" "+request?.Operation+" role="+request?.CharacterId+" action="+request?.Action);
+                    if(request?.Operation=="ActivateConfiguration") ActivationRequests++;
+                    if(request?.Operation=="List" && ActivationsDroppedBeforeForward>0) ActivationRecoveryQueries++;
+                    if(request?.Operation=="ActivateConfiguration" && DropActivationBeforeForward)
+                    { DropActivationBeforeForward=false; ActivationsDroppedBeforeForward++; context.Response.ContentLength64=0; context.Response.Close(); continue; }
+                    if(request?.Operation=="Heartbeat" && HeartbeatUnknown)
+                    {
+                        HeartbeatUnknown=false; HeartbeatUnknownInjected++;
+                        var unknown=System.Text.Encoding.UTF8.GetBytes(Protocol.Json().Serialize(new Response {Code=Codes.Unknown}));
+                        context.Response.StatusCode=503; context.Response.ContentType="application/json"; context.Response.ContentLength64=unknown.Length;
+                        context.Response.OutputStream.Write(unknown,0,unknown.Length); context.Response.Close(); continue;
+                    }
                     if(request?.Operation=="List" && (HoldStartList || StartListBusyRemaining>0) || request?.Operation=="Acquire" && StartAcquireBusyRemaining>0)
                     {
                         if(request.Operation=="List") { if(StartListBusyRemaining>0) StartListBusyRemaining--; StartListBusyInjected++; }
@@ -641,7 +714,19 @@ internal static partial class GameplayTests
                     BotRuntimeTrace.Event("proxy-forward-end",traceId,request?.Operation,request?.CharacterId??0);
                     Requests++; Bytes+=data.Length; MaxBytes=Math.Max(MaxBytes,data.Length); Latencies.Enqueue(watch.Elapsed.TotalMilliseconds);
                     Record("end id="+traceId+" "+request?.Operation+" "+Protocol.Json().Deserialize<Response>(System.Text.Encoding.UTF8.GetString(data)).Code+" duration="+watch.ElapsedMilliseconds);
-                    Trace?.Invoke(request,Protocol.Json().Deserialize<Response>(System.Text.Encoding.UTF8.GetString(data)));
+                    var reply=Protocol.Json().Deserialize<Response>(System.Text.Encoding.UTF8.GetString(data));
+                    Trace?.Invoke(request,reply);
+                    if(request?.Operation=="ActivateConfiguration" && reply.Code==Codes.Unknown) ActivationUnknownReplies++;
+                    if(request?.Operation=="ActivateConfiguration" && reply.Code==Codes.Ok && DropActivationReply)
+                    { DropActivationReply=false; ActivationRepliesDropped++; context.Response.ContentLength64=0; context.Response.Close(); continue; }
+                    if(request?.Operation=="Release" && reply.Code==Codes.Ok && DropCompletedRelease)
+                    { DropCompletedRelease=false; CompletedReleasesDropped++; context.Response.ContentLength64=0; context.Response.Close(); continue; }
+                    if(request?.Operation=="Acquire" && reply.Code==Codes.Ok && StartAcquireUnknown)
+                    {
+                        StartAcquireUnknown=false;
+                        data=System.Text.Encoding.UTF8.GetBytes(Protocol.Json().Serialize(new Response {Code=Codes.Unknown}));
+                        context.Response.StatusCode=503;
+                    }
                     if(request?.CommandId==DroppedId && DroppedId!=null) Replays++;
                     if(injectFaults && request?.Action=="Sell" && DroppedId==null && Protocol.Json().Deserialize<Response>(System.Text.Encoding.UTF8.GetString(data)).Results?.FirstOrDefault()?.State=="Succeeded")
                     { DroppedId=request.CommandId; context.Response.ContentLength64=0; context.Response.Close(); continue; }
@@ -664,6 +749,19 @@ internal static partial class GameplayTests
         File.WriteAllText(executable+".config","<configuration><appSettings><add key=\"Endpoint\" value=\""+proxyEndpoint+"\"/><add key=\"ServiceId\" value=\"fixture\"/><add key=\"TokenEnvironment\" value=\"ZIRCON_B_FIXTURE_TOKEN\"/></appSettings></configuration>");
         File.WriteAllText(configPath,Protocol.Json().Serialize(configuration));
         var timer=Stopwatch.StartNew(); var origin=SEnvir.Now; session=null; lease=null;
+        bool slowCheckpoint=false, rejectCheckpoint=false; int delayedCheckpoints=0; Service activationService=null;
+        manager=new BotManagement(policy,()=>
+        {
+            if(rejectCheckpoint) return false;
+            if(slowCheckpoint)
+            {
+                delayedCheckpoints++;
+                Assert(activationService.Count("Configuration active:")==1,"new configuration is not active before the delayed checkpoint");
+                Thread.Sleep(2400);
+                Assert(activationService.Count("Configuration active:")==1,"gateway Unknown never activates a configuration before durable commit");
+            }
+            return SEnvir.BotCheckpoint();
+        });
         world=new BotWorld(); coordinator=new BotCoordinator("fixture",()=>timer.ElapsedMilliseconds,world,new BotLimits(),manager); coordinator.Ready();
         using(var gateway=new BotGateway(endpoint,token,"fixture",coordinator,new BotLimits(),timer,message=>SEnvir.Log(message)))
         using(var proxy=new FaultProxy(proxyEndpoint,endpoint))
@@ -672,10 +770,39 @@ internal static partial class GameplayTests
             using(var service=new Service())
             {
                 Until(pump,()=>service.Has("Registered:"),"independent gameplay process registers after server",service);
+                proxy.DropActivationReply=true;
                 service.Send("reload "+configPath); Until(pump,()=>service.Has("Configuration active:"),"independent process activates B configuration",service);
-                proxy.StartListBusyRemaining=1; proxy.StartAcquireBusyRemaining=1;
+                Assert(proxy.ActivationRepliesDropped==1 && proxy.ActivationRequests==1,"lost activation reply reconciles committed digest without resubmitting activation");
+                activationService=service;
+                var changed=Protocol.Json().Deserialize<BotConfiguration>(Protocol.Json().Serialize(configuration)); changed.Version="b-t204-recovery";
+                File.WriteAllText(configPath,Protocol.Json().Serialize(changed)); slowCheckpoint=true;
+                service.Send("reload "+configPath);
+                Until(pump,()=>service.Count("Configuration active:")==2,"slow durable activation reconciles the gateway Unknown receipt",service);
+                slowCheckpoint=false;
+                Assert(delayedCheckpoints==1 && proxy.ActivationUnknownReplies==1 && proxy.ActivationRequests==2,"slow checkpoint commits once and activates only after accepted digest is observed");
+                var rejected=Protocol.Json().Deserialize<BotConfiguration>(Protocol.Json().Serialize(changed)); rejected.Version="b-t204-rejected";
+                File.WriteAllText(configPath,Protocol.Json().Serialize(rejected)); rejectCheckpoint=true;
+                service.Send("reload "+configPath);
+                Until(pump,()=>service.Has("Persistence checkpoint busy."),"failed checkpoint rejects activation",service);
+                rejectCheckpoint=false;
+                var accepted=manager.Execute(new Request{Operation="List"},true);
+                Assert(service.Count("Configuration active:")==2 && accepted.ConfigurationVersion==changed.Version && accepted.ConfigurationDigest==BotCoordinator.Digest(changed),"failed checkpoint preserves accepted version and digest without local activation");
+                var retry=Protocol.Json().Deserialize<BotConfiguration>(Protocol.Json().Serialize(changed)); retry.Version="b-t204-explicit-retry";
+                File.WriteAllText(configPath,Protocol.Json().Serialize(retry)); proxy.DropActivationBeforeForward=true;
+                service.Send("reload "+configPath);
+                Until(pump,()=>proxy.ActivationRecoveryQueries>=2,"lost unaccepted activation reconciles through read-only queries",service);
+                Assert(proxy.ActivationsDroppedBeforeForward==1 && proxy.ActivationRequests==4 && service.Count("Configuration active:")==2,"uncertain activation is never resubmitted automatically");
+                File.WriteAllText(configPath,Protocol.Json().Serialize(changed)); service.Send("reload "+configPath);
+                Until(pump,()=>service.Has("Retry the same pending configuration"),"different digest cannot replace an unresolved activation",service);
+                File.WriteAllText(configPath,Protocol.Json().Serialize(retry)); service.Send("reload "+configPath);
+                Until(pump,()=>service.Count("Configuration active:")==3,"explicit same-digest reload recovers an activation lost before execution",service);
+                Assert(proxy.ActivationRequests==5,"only the explicit same-digest retry resubmits activation");
+                proxy.HeartbeatUnknown=true;
+                Until(pump,()=>proxy.HeartbeatUnknownInjected==1,"heartbeat uncertainty injected before role startup",service);
+                proxy.StartListBusyRemaining=1; proxy.StartAcquireBusyRemaining=1; proxy.StartAcquireUnknown=true;
                 service.Send("run "+character.Index); Until(pump,()=>P!=null && service.Has("Gameplay started:"),"explicit run retains startup intent across List and Acquire Busy then spawns B role over HTTP",service);
-                Assert(proxy.StartListBusyInjected==1 && proxy.StartAcquireBusyInjected==1 && service.Count("Gameplay started:")==1,"startup Busy retries produce exactly one gameplay brain");
+                Assert(proxy.StartListBusyInjected==1 && proxy.StartAcquireBusyInjected==1 && !proxy.StartAcquireUnknown && service.Count("Gameplay started:")==1,"startup Busy and unknown Acquire retries produce exactly one gameplay brain");
+                Assert(service.Count("Registered:")==1 && !service.Has("Session lost:"),"uncertain heartbeat keeps the original session and configuration");
                 // Real monster and drop rules, controlled by the actual independent service executable.
                 var mob=Monster(13,12);
                 Until(pump,()=>mob.Dead,"independent process travels and kills actual wild monster",service);
@@ -712,8 +839,10 @@ internal static partial class GameplayTests
                 service.Send("plan-start farm 1"); Until(pump,()=>P!=null,"explicit plan reenable restarts reviewed role",service);
                 service.Send("plan-stop farm"); Until(pump,()=>P==null,"plan-stop reduces target and releases role",service);
                 service.Send("plan-start farm 1"); Until(pump,()=>P!=null,"plan can be explicitly enabled after offline cleanup",service);
+                proxy.DropCompletedRelease=true;
                 service.Send("stop-all"); Until(pump,()=>P==null,"stop-all cancels gameplay and releases every controlled role",service);
                 service.Send("run "+character.Index); Until(pump,()=>P!=null,"explicit run can restart stopped role",service);
+                Assert(proxy.CompletedReleasesDropped==1,"explicit restart reconciles a lost completed release without dropping the new intent");
                 service.Process.Kill(); service.Process.WaitForExit(3000);
                 Until(pump,()=>character.Player==null,"killed independent service loses lease and role is cleaned",service);
             }
@@ -787,12 +916,13 @@ internal static partial class GameplayTests
     {
         try
         {
-            if(args.Length!=3 && !(args.Length==4 && (args[3]=="--capacity-only" || args[3]=="--functional-only")) && !(args.Length==6 && args[3]=="--combat-only")) throw new ArgumentException("Fixture root/marker/service executable required."); root=Path.GetFullPath(args[0]); executable=args[2];
+            if(args.Length!=3 && !(args.Length==4 && (args[3]=="--capacity-only" || args[3]=="--functional-only" || args[3]=="--teardown-only")) && !(args.Length==6 && args[3]=="--combat-only")) throw new ArgumentException("Fixture root/marker/service executable required."); root=Path.GetFullPath(args[0]); executable=args[2];
             if(!root.StartsWith(Path.GetFullPath(Path.GetTempPath()),StringComparison.OrdinalIgnoreCase) || !Path.GetFileName(root).StartsWith("ZirconBotGameplayTests-",StringComparison.Ordinal) || File.ReadAllText(Path.Combine(root,".fixture"))!=args[1]) throw new ArgumentException("Refusing nonfixture path.");
             Console.WriteLine("FIXTURE RUNTIME: serverGC="+System.Runtime.GCSettings.IsServerGC+" processors="+Environment.ProcessorCount+" CLR="+Environment.Version);
             if(args.Length==6 && (!int.TryParse(args[4],out combatRoles) || combatRoles<1 || combatRoles>50 || !int.TryParse(args[5],out combatSeconds) || combatSeconds<15 || combatSeconds>300)) throw new ArgumentException("Combat roles 1..50 and seconds 15..300 required.");
-            Setup(); if(args.Length==3 || args[3]=="--functional-only") { Validation(); Assets(); BoundsAndRecovery(); TargetArrival(); Combat(); BrainPolicy(); EmptyHuntRecovery(); BatchPolicy(); DispatchPolicy(); BrainLoop(); world.Shutdown(); Processes(); } else world.Shutdown();
+            Setup(); if(args.Length==3 || args[3]=="--functional-only") { Validation(); Assets(); BoundsAndRecovery(); TargetArrival(); Combat(); BrainPolicy(); EmptyHuntRecovery(); BatchPolicy(); DispatchPolicy(); EquipReceiptPolicy(); BrainLoop(); world.Shutdown(); Processes(); } else world.Shutdown();
             if(args.Length==3 || args[3]=="--capacity-only") Capacity();
+            if(args.Length==4 && args[3]=="--teardown-only") TeardownRegression();
             if(args.Length==6) CombatLoad();
             Console.WriteLine("PASS: "+checks+" B gameplay assertions using isolated real maps, rules and assets."); return 0;
         }

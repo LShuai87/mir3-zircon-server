@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param([string]$CompilerPath, [string]$MSBuildPath)
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -16,7 +16,7 @@ if (!$MSBuildPath) {
 & $MSBuildPath (Join-Path $repositoryRoot 'BotService\BotService.csproj') /t:Rebuild ('/p:OutDir=' + $testRoot + '\package\') ('/p:BaseIntermediateOutputPath=' + $testRoot + '\obj\$(MSBuildProjectName)\') /v:minimal /nologo
 if ($LASTEXITCODE -ne 0) { throw 'Independent BotService build failed.' }
 $executable = Join-Path $testRoot 'BotGatewayTests.exe'
-$sources = @('BotContracts\Protocol.cs', 'BotContracts\Configuration.cs', 'BotContracts\Gameplay.cs', 'Server\Bots\BotCoordinator.cs', 'Server\Bots\BotGateway.cs', 'tests\dummy-player\BotGatewayTests.cs') | ForEach-Object { Join-Path $repositoryRoot $_ }
+$sources = @('BotContracts\Protocol.cs', 'BotContracts\Configuration.cs', 'BotContracts\Gameplay.cs', 'Server\Bots\BotCoordinator.cs', 'Server\Bots\BotGateway.cs', 'diagnostics\BotRuntimeTrace.cs', 'tests\dummy-player\BotGatewayTests.cs') | ForEach-Object { Join-Path $repositoryRoot $_ }
 & $CompilerPath /nologo /langversion:7.3 /target:exe /r:System.Web.Extensions.dll ('/out:' + $executable) $sources
 if ($LASTEXITCODE -ne 0) { throw 'Bot gateway test compilation failed.' }
 Push-Location $testRoot

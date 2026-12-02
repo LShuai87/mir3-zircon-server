@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "task": "T20.4",
+  "date": "2026-11-18",
+  "result": "Implemented and regression-tested recoverable activation, heartbeat, startup and release fixes; historical long OS/GC stalls remain unresolved.",
+  "scope": "Functional recovery only. No T20.5 capacity, deployment, real-player asset or stability acceptance.",
+  "unchanged": {
+    "untilMilliseconds": 20000,
+    "httpTimeoutMilliseconds": 4000,
+    "gatewayResponseWindowMilliseconds": 2100,
+    "serviceTimeoutMilliseconds": 10000,
+    "leaseTimeoutMilliseconds": 10000,
+    "gc": "Default; serverGC=True; GCNoAffinitize not requested",
+    "mapNavigationAndCapacityThresholds": true
+  },
+  "runs": [
+    {
+      "log": "before-functional.txt",
+      "kind": "functional",
+      "status": "failed",
+      "assertions": null,
+      "failure": "Timeout: independent process activates B configuration",
+      "sourceSnapshot": null,
+      "exitCode": null
+    },
+    {
+      "log": "after-functional-01.txt",
+      "kind": "functional",
+      "status": "failed",
+      "assertions": null,
+      "failure": "Timeout: explicit run can restart stopped role",
+      "sourceSnapshot": null,
+      "exitCode": null
+    },
+    {
+      "log": "after-functional-02.txt",
+      "kind": "functional",
+      "status": "passed",
+      "assertions": 483,
+      "failure": null,
+      "sourceSnapshot": null,
+      "exitCode": 0
+    },
+    {
+      "log": "after-functional-03.txt",
+      "kind": "functional",
+      "status": "passed",
+      "assertions": 489,
+      "failure": null,
+      "sourceSnapshot": "after-functional-03-sources.json",
+      "exitCode": 0
+    },
+    {
+      "log": "after-functional-04.txt",
+      "kind": "functional",
+      "status": "passed",
+      "assertions": 494,
+      "failure": null,
+      "sourceSnapshot": "final-sources.json",
+      "exitCode": 0
+    },
+    {
+      "log": "gateway-01.txt",
+      "kind": "gateway",
+      "status": "compile_failed",
+      "assertions": null,
+      "failure": "CS0246 BotDiagnostics missing from test compilation",
+      "sourceSnapshot": null,
+      "exitCode": null
+    },
+    {
+      "log": "gateway-02.txt",
+      "kind": "gateway",
+      "status": "passed",
+      "assertions": 72,
+      "failure": null,
+      "sourceSnapshot": null,
+      "exitCode": 0
+    },
+    {
+      "log": "gateway-03.txt",
+      "kind": "gateway",
+      "status": "passed",
+      "assertions": 72,
+      "failure": null,
+      "sourceSnapshot": "final-sources.json",
+      "exitCode": 0
+    }
+  ],
+  "finalFunctionalFixture": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-6fdbd9937b3d47e3bfbc9deead5066f6",
+  "finalSelectedSourceHashes": "final-sources.json",
+  "sourceSnapshotLimitations": "Selected sources hashed before final build; not a frozen full-repository source archive. Earlier runs without snapshots are identified as such.",
+  "binaries": [
+    {
+      "path": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-6fdbd9937b3d47e3bfbc9deead5066f6\\bin\\Server.exe",
+      "bytes": 1559552,
+      "sha256": "72c2ed760df95e860e5ffb75db0ccc8f3d154558b0ab81ec4cbd063cf7fd30cd"
+    },
+    {
+      "path": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-6fdbd9937b3d47e3bfbc9deead5066f6\\service\\BotService.exe",
+      "bytes": 66048,
+      "sha256": "66b08bff9d7427325534988cdcb8e1446039ce82309a088ec9809d389d13256a"
+    },
+    {
+      "path": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-6fdbd9937b3d47e3bfbc9deead5066f6\\service\\BotContracts.dll",
+      "bytes": 49152,
+      "sha256": "cda461fbd701095aa88c072e7ff3ec122999e2ab4e5664d2e8ee0457bf4a2828"
+    }
+  ],
+  "preservedHistoricalArtifacts": [
+    {
+      "path": "docs/design/evidence/t20.1-role-causality.json",
+      "bytes": 7893280,
+      "sha256": "cdd83c16ca1bb4c4f1ee644dc95276bcd6bdeb7c4250e33d4cff83ef986100a2"
+    },
+    {
+      "path": "docs/design/evidence/t20.2-decision-replay.json",
+      "bytes": 447692,
+      "sha256": "224e9d339bad1ad069b41554795dff957f47fe9f03eb7db8dcec583c62e4ea9f"
+    },
+    {
+      "path": "docs/design/evidence/t20.3-minimal-behavior-fix.json",
+      "bytes": 403292,
+      "sha256": "b61f018cc07dd6f5adf8bfe972f6f789054a5e831910137dc7fdf165be081dc6"
+    }
+  ],
+  "limits": [
+    "Historical activation client off-CPU gaps and earlier plan-start/restart long stalls are not proven eliminated.",
+    "A truly expired session is cleaned and requires explicit new operation; no automatic gameplay resurrection.",
+    "Uncertain activation polls List; only explicit same-digest reload can resubmit.",
+    "Final log retains HttpListenerException while proxy writes to deliberately killed child; cleanup and replacement assertions passed.",
+    "Build retains existing CS0108/CS0162 warnings.",
+    "No ETW session started by this fix validation."
+  ],
+  "files": [
+    {
+      "path": "after-functional-01.txt",
+      "bytes": 41615,
+      "sha256": "35a83542735c02d987208f7c0033a17dd6ca533f3d7e1328e6273cb1ebf27298"
+    },
+    {
+      "path": "after-functional-02.txt",
+      "bytes": 27171,
+      "sha256": "a5c93923d23982a7b797bb4bf635e73ce5f6e84483c6d505f615bd0e0d30470a"
+    },
+    {
+      "path": "after-functional-03-sources.json",
+      "bytes": 1278,
+      "sha256": "75285464edf0cd8dd78298e0dc5e5a50e0a1a1d27cd2bc137217bc75cb2f6495"
+    },
+    {
+      "path": "after-functional-03.txt",
+      "bytes": 27580,
+      "sha256": "4a31a46ca0eab42a3b92996cf16c19a9757e039080d2bb1e909e0cb5a0c16335"
+    },
+    {
+      "path": "after-functional-04.txt",
+      "bytes": 27906,
+      "sha256": "4173a8aca3945799704e019258bedb447d4f876a85f61381084ef1f47aa3ead1"
+    },
+    {
+      "path": "before-functional.txt",
+      "bytes": 28541,
+      "sha256": "5294aa05311df351dbda13742179c9c8693817bdd4012c374ee34b58f9e28f69"
+    },
+    {
+      "path": "final-process-metrics.json",
+      "bytes": 151,
+      "sha256": "d6ec5e22c04fee3af509b212b36c12003f42ff12df24c7eed35fbb7b88c9a65c"
+    },
+    {
+      "path": "final-runtime-trace/runtime-26392-d7dfb8e54a3f453e8bdd0c2aff0c41fb.jsonl",
+      "bytes": 392843,
+      "sha256": "4dd5d18fffb6e525e538df8794435d106eedd51f4c5c0fa0b76f315971ae9eb4"
+    },
+    {
+      "path": "final-runtime-trace/runtime-37196-7c65b92e33ef48ffb0ed3201ac67993e.jsonl",
+      "bytes": 5622,
+      "sha256": "288ab659e0de55627bc9757a0dd9cc64606ad1aa2ee54d7dc32171eec5ffac8b"
+    },
+    {
+      "path": "final-runtime-trace/runtime-56780-3ce37f145c09454785a54e2393c322f4.jsonl",
+      "bytes": 1590586,
+      "sha256": "e395421e6e720389942253818994eee951244d70b5a0f7d30317a4d84502486b"
+    },
+    {
+      "path": "final-Server.exe.config",
+      "bytes": 136,
+      "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa"
+    },
+    {
+      "path": "final-sources.json",
+      "bytes": 2738,
+      "sha256": "8aa7713dd51e94d7c61c0ab315caf250c58865840af3e1dca99c7959cd0c0b1d"
+    },
+    {
+      "path": "gateway-01.txt",
+      "bytes": 401,
+      "sha256": "970e8323d908ff71319903d314643715bdc0a6e3a634a7245502cd92d82923e4"
+    },
+    {
+      "path": "gateway-02.txt",
+      "bytes": 445,
+      "sha256": "d1a1d29039289407d6eb35bab53c79d487dac0be913bc996611cb1d52462b3b1"
+    },
+    {
+      "path": "gateway-03.txt",
+      "bytes": 445,
+      "sha256": "c1b5eb43e41f10e66be8557eec549af26cffd6eeca8114cbee0519a81ceec388"
+    },
+    {
+      "path": "t20.1-2-history.txt",
+      "bytes": 1194,
+      "sha256": "b485bd117239b4b4b5c86a30ad8089342250eaa2c956e06319f192f1909fe502"
+    },
+    {
+      "path": "t20.3-safety-current.json",
+      "bytes": 403292,
+      "sha256": "8ae63d82225e803c86d3e0c860ad5d6cd8845b8ac75a5e44deb963851eb93ccd"
+    },
+    {
+      "path": "t20.3-safety-current.txt",
+      "bytes": 2375,
+      "sha256": "d82e2deed00437c72ef8dfa4bd4e8e12b9980f9ee0a892e52e1d7b085196239a"
+    },
+    {
+      "path": "t20.3-safety-final.json",
+      "bytes": 403292,
+      "sha256": "8e089facfcde2bd8ceca8b611fa761b6d97e98c182c3dd83917388a9aa4842ca"
+    },
+    {
+      "path": "t20.3-safety-final.txt",
+      "bytes": 2373,
+      "sha256": "5c489b23dab62df07f6320d629bc4baf787c614843bc199313eb248b4b42e97d"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 290,
+      "sha256": "93cc8eb4dec940c7d1dfed16573e87d9988831fea0e51dcc7b159bfc7a1da040"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/design/dummy-player-t20.4-recovery-fix.md",
+      "bytes": 6384,
+      "sha256": "ab4bd06f2159387165aa5fe7bcc3b0e547d0e973baf8d68719c755e915cfc6ad"
+    },
+    {
+      "path": "docs/design/dummy-player-t20-closure-plan.md",
+      "bytes": 48975,
+      "sha256": "fddb2edcb60862426621abea1e915f90ab3fc4fb30b038c1a682947cd48a46dd"
+    },
+    {
+      "path": "docs/design/dummy-player-system-implementation-plan.md",
+      "bytes": 78632,
+      "sha256": "83fce7dc8472ed2193218fb5598e39040a1ecf48ff1a2d5363391e0ef2507265"
+    }
+  ]
+}

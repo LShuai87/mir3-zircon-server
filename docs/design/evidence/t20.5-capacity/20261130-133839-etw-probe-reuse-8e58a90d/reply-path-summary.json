@@ -1,0 +1,428 @@
+{
+  "diagnosticsOnly": true,
+  "acceptance": false,
+  "fixture": {
+    "runs": 1,
+    "passed": true,
+    "wallSeconds": 77.339,
+    "assertionsPassed": 25,
+    "serverGC": true
+  },
+  "applicationTrace": {
+    "requestStarts": 973,
+    "requestCompletions": 973,
+    "clientErrors": {},
+    "missingTerminal": [],
+    "stageMaximaMilliseconds": {
+      "clientRoundTrip": {
+        "milliseconds": 1839.3597,
+        "correlationId": "d73de481a8434ac6bd9b1065368edeb2"
+      },
+      "gatewayQueue": {
+        "milliseconds": 829.7848,
+        "correlationId": "139eeba79b7744dcb457cac5f12e33eb"
+      },
+      "gatewayExecute": {
+        "milliseconds": 78.7423,
+        "correlationId": "07e4a2f786a24399a31e7a80c155c5a5"
+      },
+      "proxyReplyReadToWriteBegin": {
+        "milliseconds": 5.0626,
+        "correlationId": "af4e210ec3b4434280202707032190cb"
+      },
+      "proxyWrite": {
+        "milliseconds": 0.5425,
+        "correlationId": "8cd39fdde0a740bf80c5b96fa4626347"
+      },
+      "proxyClose": {
+        "milliseconds": 0.0529,
+        "correlationId": "dd03d101f2384271bf949a6b6b587f0b"
+      },
+      "proxyReplyReadToCloseEnd": {
+        "milliseconds": 5.2813,
+        "correlationId": "af4e210ec3b4434280202707032190cb"
+      },
+      "proxyReplyReadToClientHeaders": {
+        "milliseconds": 344.4064,
+        "correlationId": "b90f25de3fbb49239d44c2e8fce824be"
+      },
+      "clientHeadersToComplete": {
+        "milliseconds": 1822.9793,
+        "correlationId": "d73de481a8434ac6bd9b1065368edeb2"
+      }
+    },
+    "inputSha256": {
+      "runtime-31568-a6a9a124b53640a88a6667bd831edd6c.jsonl": "7e39221d4745d789be16a35036ebc6f227ea8af27ef5dfc5bea153106c7460b3",
+      "runtime-34360-1af82cd8113a4bbcbe2c2fe20b6a42f0.jsonl": "c48c10925bf5369674ed7fba1a4637447a4d9217b7114f02fcd34b39657fdc62"
+    }
+  },
+  "slowestRequest": {
+    "correlationId": "d73de481a8434ac6bd9b1065368edeb2",
+    "operation": "Observe",
+    "clientResult": "Ok",
+    "applicationStages": [
+      {
+        "stage": "client-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 31568,
+        "thread": 1,
+        "qpc": 4221843733491,
+        "utc": "2026-11-30T05:41:22.9373708Z"
+      },
+      {
+        "stage": "client-write-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 31568,
+        "thread": 1,
+        "qpc": 4221843734588,
+        "utc": "2026-11-30T05:41:22.9373708Z"
+      },
+      {
+        "stage": "proxy-received",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 17,
+        "qpc": 4221843736397,
+        "utc": "2026-11-30T05:41:22.9373708Z"
+      },
+      {
+        "stage": "client-write-end",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 31568,
+        "thread": 1,
+        "qpc": 4221843738290,
+        "utc": "2026-11-30T05:41:22.9383724Z"
+      },
+      {
+        "stage": "client-response-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 31568,
+        "thread": 1,
+        "qpc": 4221843738325,
+        "utc": "2026-11-30T05:41:22.9383724Z"
+      },
+      {
+        "stage": "proxy-forward-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 17,
+        "qpc": 4221843740174,
+        "utc": "2026-11-30T05:41:22.9383724Z"
+      },
+      {
+        "stage": "gateway-received",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 23,
+        "qpc": 4221843742293,
+        "utc": "2026-11-30T05:41:22.9383724Z"
+      },
+      {
+        "stage": "gateway-queued",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 23,
+        "qpc": 4221843745641,
+        "utc": "2026-11-30T05:41:22.9383724Z"
+      },
+      {
+        "stage": "gateway-execute-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 1,
+        "qpc": 4221843871959,
+        "utc": "2026-11-30T05:41:22.9515104Z"
+      },
+      {
+        "stage": "gateway-execute-end",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 1,
+        "qpc": 4221843881781,
+        "utc": "2026-11-30T05:41:22.9525194Z"
+      },
+      {
+        "stage": "gateway-send-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 34360,
+        "thread": 3,
+        "qpc": 4221843882253,
+        "utc": "2026-11-30T05:41:22.9525194Z"
+      },
+      {
+        "stage": "gateway-send-end",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 34360,
+        "thread": 3,
+        "qpc": 4221843886218,
+        "utc": "2026-11-30T05:41:22.9525194Z"
+      },
+      {
+        "stage": "proxy-forward-end",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 17,
+        "qpc": 4221843886929,
+        "utc": "2026-11-30T05:41:22.9525194Z"
+      },
+      {
+        "stage": "proxy-client-write-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 17,
+        "qpc": 4221843896003,
+        "utc": "2026-11-30T05:41:22.9535457Z"
+      },
+      {
+        "stage": "proxy-client-write-end",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 17,
+        "qpc": 4221843896974,
+        "utc": "2026-11-30T05:41:22.9535457Z"
+      },
+      {
+        "stage": "proxy-client-close-begin",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 17,
+        "qpc": 4221843896998,
+        "utc": "2026-11-30T05:41:22.9535457Z"
+      },
+      {
+        "stage": "proxy-client-close-end",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 34360,
+        "thread": 17,
+        "qpc": 4221843897015,
+        "utc": "2026-11-30T05:41:22.9535457Z"
+      },
+      {
+        "stage": "client-response-headers",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": null,
+        "pid": 31568,
+        "thread": 1,
+        "qpc": 4221843897295,
+        "utc": "2026-11-30T05:41:22.9535457Z"
+      },
+      {
+        "stage": "client-end",
+        "id": "d73de481a8434ac6bd9b1065368edeb2",
+        "operation": "Observe",
+        "role": 0,
+        "detail": "Ok",
+        "pid": 31568,
+        "thread": 1,
+        "qpc": 4221862127088,
+        "utc": "2026-11-30T05:41:24.7765072Z"
+      }
+    ],
+    "phasesMilliseconds": {
+      "clientRoundTrip": 1839.3597,
+      "gatewayQueue": 12.6318,
+      "gatewayExecute": 0.9822,
+      "proxyReplyReadToWriteBegin": 0.9074,
+      "proxyWrite": 0.0971,
+      "proxyClose": 0.0017,
+      "proxyReplyReadToCloseEnd": 1.0086,
+      "proxyReplyReadToClientHeaders": 1.0366,
+      "clientHeadersToComplete": 1822.9793
+    },
+    "clientClrEvents": [
+      {
+        "qpc": 4221843897529,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/SuspendEEStart",
+        "payload": {
+          "Reason": "SuspendForGC",
+          "Count": "10",
+          "ClrInstanceID": "7"
+        }
+      },
+      {
+        "qpc": 4221843897625,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/SuspendEEStop",
+        "payload": {
+          "ClrInstanceID": "7"
+        }
+      },
+      {
+        "qpc": 4221843897645,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/Triggered",
+        "payload": {
+          "Reason": "AllocLarge",
+          "ClrInstanceID": "7"
+        }
+      },
+      {
+        "qpc": 4221843897778,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/Start",
+        "payload": {
+          "Count": "11",
+          "Reason": "AllocLarge",
+          "Depth": "2",
+          "Type": "NonConcurrentGC",
+          "ClrInstanceID": "7",
+          "ClientSequenceNumber": "0"
+        }
+      },
+      {
+        "qpc": 4221862121128,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/Stop",
+        "payload": {
+          "Count": "11",
+          "Depth": "2",
+          "ClrInstanceID": "7"
+        }
+      },
+      {
+        "qpc": 4221862121152,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/RestartEEStart",
+        "payload": {
+          "ClrInstanceID": "7"
+        }
+      },
+      {
+        "qpc": 4221862121223,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/RestartEEStop",
+        "payload": {
+          "ClrInstanceID": "7"
+        }
+      },
+      {
+        "qpc": 4221862121373,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/AllocationTick",
+        "payload": {
+          "AllocationAmount": "131104",
+          "AllocationKind": "Large",
+          "ClrInstanceID": "7",
+          "AllocationAmount64": "131104",
+          "TypeID": "1902259280",
+          "TypeName": "System.Char[]",
+          "HeapIndex": "0",
+          "Address": "62102104",
+          "ObjectSize": "0"
+        }
+      },
+      {
+        "qpc": 4221862123005,
+        "pid": 31568,
+        "tid": 10008,
+        "cpu": 1,
+        "provider": "Microsoft-Windows-DotNETRuntime",
+        "name": "GC/AllocationTick",
+        "payload": {
+          "AllocationAmount": "105224",
+          "AllocationKind": "Small",
+          "ClrInstanceID": "7",
+          "AllocationAmount64": "105224",
+          "TypeID": "1902548824",
+          "TypeName": "System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Reflection.RuntimePropertyInfo]]",
+          "HeapIndex": "0",
+          "Address": "45663124",
+          "ObjectSize": "0"
+        }
+      }
+    ],
+    "clientGcPauseMilliseconds": 1822.3694,
+    "clientHeadersToGcStartMilliseconds": 0.0234,
+    "clientGcResumeToCompletionMilliseconds": 0.5865
+  },
+  "historicalTimeout": {
+    "correlationId": "3737d0e0c18048e9a17d3b975f7db519",
+    "clientHeadersObserved": false,
+    "proxyReadToClientTimeoutMilliseconds": 4018.0974,
+    "sameFailureReproduced": false
+  },
+  "etwScope": {
+    "fileSizeBytes": 1073741824,
+    "circularBufferSizeBytes": 1073741824,
+    "fullLifetimeVerificationEligible": false,
+    "limitation": "Circular ETL reached its size limit. The retained, timestamp-matched CLR events explain this one client interval, not the whole run or the historical timeout."
+  }
+}

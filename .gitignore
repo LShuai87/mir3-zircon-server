@@ -1,15 +1,25 @@
-# Byte-compiled / optimized / DLL files
-.vs
-obj
-# Python UI conversion tests
-build/game-ui/__pycache__/
-tests/game-ui/__pycache__/
-# Local game assets and runtime database
-/data/
-/System.db
+# IDE settings and build output
+.idea/
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
 # Python bytecode caches
 __pycache__/
 *.py[cod]
 
-/BotContracts/bin/
-/BotService/bin/
+# Local game assets and runtime database
+/data/
+/System.db
+
+# Generated T20 diagnostic runs. Keep compact manifests and analysis summaries.
+/docs/design/evidence/t20.[345]-*/20[0-9][0-9][0-9][0-9][0-9][0-9]*/*
+!/docs/design/evidence/t20.[345]-*/20[0-9][0-9][0-9][0-9][0-9][0-9]*/manifest.json
+!/docs/design/evidence/t20.[345]-*/20[0-9][0-9][0-9][0-9][0-9][0-9]*/*-summary.json
+!/docs/design/evidence/t20.[345]-*/20[0-9][0-9][0-9][0-9][0-9][0-9]*/*-correlation.json
+!/docs/design/evidence/t20.[345]-*/20[0-9][0-9][0-9][0-9][0-9][0-9]*/offline-verified.json
+/docs/design/evidence/t20.[345]-*/**/*.jsonl
+/docs/design/evidence/t20.[345]-*/**/*.zip
+/docs/design/evidence/t20.[345]-*/**/*.exe.config

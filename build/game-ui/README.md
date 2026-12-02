@@ -11,6 +11,28 @@
 
 开发测试目录可通过 `Prepare-GameUiPreview.ps1 -ClientDirectory <目录> -PackagePath <包>` 暂存匹配包并生成新 UI 预览及旧 UI 启动入口。脚本不修改 INI；已有测试配置需将 `[Graphics] GameUiStyle` 改为 `OfficialV1`。普通启动策略与发布验收字段独立：编译目录的 `RuntimeReady=false` 及部署工具的发布检查保持，普通启动仍执行完整资源预检。本节描述当前入口，下文带日期的验收记录保留当时状态。
 
+## 给已有素材的电脑补装新 UI
+
+推荐构建单文件 Windows 图形安装器。另一台电脑双击 EXE，选择包含 `Zircon.exe` 的目录，然后点「检查兼容性」或「安装新 UI」，不需要解压或手动运行命令。它使用客户端已要求的 .NET Framework，内部运行系统自带的 Windows PowerShell。
+
+```powershell
+& .\build\game-ui\New-OfficialUiAssetPatch.ps1 -OutputPath 'E:\workspace\Release\OfficialV1-UI-Installer.exe'
+```
+
+不必重打整个客户端。在开发机从已经配对的客户端程序和 UI 库生成增量包（`-ClientDirectory` 默认指向标准 Release 客户端，`-PackagePath` 可指定其他位置的 UI 库）：
+
+```powershell
+& .\build\game-ui\New-OfficialUiAssetPatch.ps1 -OutputPath 'E:\workspace\Release\OfficialV1-UI-Patch.zip'
+```
+
+在另一台电脑关闭游戏、完整解压 ZIP，在解压目录运行下面的命令。`-ClientDirectory` 指向实际已有 `Zircon.exe` 的目录；加 `-ValidateOnly` 可先检查是否兼容。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-OfficialUi.ps1 -ClientDirectory 'D:\Games\Zircon'
+```
+
+成功后在原客户端目录运行 `Start-OfficialUiPreview.cmd`。脚本只添加 `Data\GameUI\OfficialV1.Zl` 和两个启动入口，不动已有贴图、地图、声音、配置、存档或程序。支持重复安装同一补丁；遇到同名不同内容的 UI 包或启动脚本时不会覆盖。目标若仍使用不支持新 UI 的旧程序，只需另行更新客户端程序及匹配 DLL，不需要替换旧素材。这个增量包不改动正式发布门禁。
+
 
 此工具只读取正式版 Data 目录，转存 UI、Interface、GameInter、ProgUse 四库。保留原索引、空槽、逻辑尺寸和有符号偏移。
 

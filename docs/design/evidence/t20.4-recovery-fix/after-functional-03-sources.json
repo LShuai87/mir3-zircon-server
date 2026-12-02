@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-11-18T11:25:45.3210625+08:00",
+  "sources": [
+    {
+      "path": "BotService/Program.cs",
+      "sha256": "7644bb772aa97e09fb8de177c2df6f89006c40e898fe34717919d4401f5adef3"
+    },
+    {
+      "path": "BotService/GameplayScheduler.cs",
+      "sha256": "71692fc4b9ce2f7b0501d1928af7c4febd72199ab05d5928da399c438e9c1935"
+    },
+    {
+      "path": "BotService/GameplayDispatch.cs",
+      "sha256": "8edf63d5f33fe2f410293541ce397417aa0b4303ff3c1000c3fa1a7eb831555a"
+    },
+    {
+      "path": "BotService/BatchScheduler.cs",
+      "sha256": "e9c06ca7cb617cb8ec4de84267dd8cee6552882b4b55d74127c7113493bdddac"
+    },
+    {
+      "path": "BotService/GameplayBrain.cs",
+      "sha256": "f6a92a650d2c074f02f6b0cc2eea87d4689545e02fc724a1fefeb591f2da9c0e"
+    },
+    {
+      "path": "tests/dummy-player/GameplayTests.cs",
+      "sha256": "33346076343460952d73e63057c84578aa543d7f4ba02fb07c3f528ffa6211a9"
+    },
+    {
+      "path": "tests/dummy-player/Run-GameplayTests.ps1",
+      "sha256": "4af1b5e3e5f85ae15ebde7ce92f770b48f845c8457f2f34cd13ecd1090eaea73"
+    },
+    {
+      "path": "tests/dummy-player/Run-BotGatewayTests.ps1",
+      "sha256": "c6bc9e78f1c35af4c911efc36a27f1465d34e0783d379b27b5152ac95421897f"
+    }
+  ]
+}

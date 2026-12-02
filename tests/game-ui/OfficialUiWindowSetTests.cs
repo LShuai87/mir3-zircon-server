@@ -317,10 +317,10 @@ internal static partial class OfficialUiWindowSetTests
         var store=new GameUiLayoutStore(Path.Combine(directory,"quickbar-migration"));
         foreach(var resolution in new[]{new Size(1024,768),new Size(1366,768),new Size(1280,800),new Size(1440,900),new Size(1600,900),new Size(1920,1080)})
         {
-            foreach(var oldOffset in new[]{198,182})
+            foreach(var sizeAndOffset in new[]{new Size(459,198),new Size(459,182),new Size(518,182)})
             {
-            var oldDefault=new Point((resolution.Width-459)/2,resolution.Height-oldOffset);
-            var size=new Size(459,44);
+            var oldDefault=new Point((resolution.Width-sizeAndOffset.Width)/2,resolution.Height-sizeAndOffset.Height);
+            var size=new Size(sizeAndOffset.Width,44);
             foreach(var delta in new[]{Point.Empty,new Point(1,0),new Point(0,-1)})
             {
                 var position=new Point(oldDefault.X+delta.X,oldDefault.Y+delta.Y);
@@ -328,7 +328,7 @@ internal static partial class OfficialUiWindowSetTests
                 var bytes=File.ReadAllBytes(store.FilePath);
                 store.Reload(); GameUiWindowLayout saved;
                 Check(store.TryGet(resolution,WindowType.BeltBox,out saved),"Saved belt disappeared");
-                var expected=delta==Point.Empty?new Point((resolution.Width-518)/2,resolution.Height-182):position;
+                var expected=delta==Point.Empty?new Point((resolution.Width-518)/2,resolution.Height-181):position;
                 Check(saved.Location==expected && saved.Size==new Size(518,44) && saved.Visible==false,"Migration moved custom belt or lost settings");
                 store.Reload(); Check(store.TryGet(resolution,WindowType.BeltBox,out saved) && saved.Location==expected,"Migration applied twice");
                 Check(File.ReadAllBytes(store.FilePath).SequenceEqual(bytes),"Read migration changed on-disk settings");
@@ -427,7 +427,7 @@ internal static partial class OfficialUiWindowSetTests
                 minimap.SetGameUiMiniMapCollapsed(false);minimap.SetGameUiMiniMapEnlarged(false);Check(set.Apply(resolution),"Normal map restore failed");
                 Check(new Rectangle(chatGroup.Location,chatGroup.Size)==expectedPlacements[resolution.Width+"x"+resolution.Height+"|chat"],"Chat group differs from independent placement contract");
                 Check(new Rectangle(input.Location,input.Size)==expectedPlacements[resolution.Width+"x"+resolution.Height+"|chatInput"],"Input differs from independent placement contract");
-                Check(chat.Location==Point.Empty&&chat.TextPanel.Location==new Point(4,2)&&chat.TextPanel.Size==new Size(548,100),"Grouped message viewport differs");
+                Check(chat.Location==Point.Empty&&chat.TextPanel.Location==new Point(4,2)&&chat.TextPanel.Size==new Size(548,92),"Grouped message viewport differs");
                 Check(input.TextBox.Location==new Point(64,1)&&input.TextBox.Size.Width==480&&input.OptionsButton.Label.Text=="设","Original input controls not fitted to frame");
                 Check(chatGroup.GameUiChatGroup!=null&&input.GameUiInputLayout!=null&&input.WindowSkin!=null,"Chat adapters missing");
                 Check(Children(root).Where(c=>order.Contains(c)).SequenceEqual(order),"Resize changed scene stacking order");
@@ -563,7 +563,10 @@ internal static partial class OfficialUiWindowSetTests
         device.Clear(ClearFlags.Target,Color.Magenta,1,0);device.BeginScene();DXManager.Sprite.Begin(SpriteFlags.AlphaBlend);
         var interfaceField=typeof(DXControl).GetField("InterfaceLibrary",BindingFlags.Static|BindingFlags.NonPublic);
         var previousLibrary=interfaceField.GetValue(null);interfaceField.SetValue(null,input.WindowSkin.Library);
-        try { group.Draw();input.Draw();rail.Draw(); }
+        var inputBase = Children(input.Parent)[Children(input.Parent).IndexOf(input)-1];
+        Check(inputBase.DisplayArea==new Rectangle(input.DisplayArea.Left,input.DisplayArea.Bottom,input.Size.Width,9) && inputBase.PassThrough,
+            "Input base does not cover the gap to the experience strip without capturing input");
+        try { group.Draw();inputBase.Draw();input.Draw();rail.Draw(); }
         finally { interfaceField.SetValue(null,previousLibrary);DXManager.Sprite.End();device.EndScene(); }
         Surface.ToFile(DXManager.MainSurface,path,ImageFileFormat.Png);
         using(var image=new Bitmap(path))
@@ -572,6 +575,16 @@ internal static partial class OfficialUiWindowSetTests
             Check(image.GetPixel(group.Location.X+280,group.Location.Y+50).ToArgb()==Color.Black.ToArgb(),"History background is not opaque black");
             Check(image.GetPixel(input.Location.X+280,input.Location.Y+10).ToArgb()==Color.Black.ToArgb(),"Input background is not opaque black");
             Check(image.GetPixel(group.Location.X+100,group.Location.Y).ToArgb()!=Color.Black.ToArgb(),"Original bronze border artwork was not drawn");
+            Check(group.DisplayArea.Bottom==input.DisplayArea.Top,"Docked chat and input leave a gap");
+            Check(group.DisplayArea.Top==rail.DisplayArea.Top && input.DisplayArea.Bottom==rail.DisplayArea.Bottom,
+                "Chat history and input stack must align with the top and bottom of the channel buttons");
+            int background=Color.Magenta.ToArgb();
+            for(int y=input.DisplayArea.Top-2;y<input.DisplayArea.Top+2;y++)
+                for(int x=input.DisplayArea.Left;x<input.DisplayArea.Right;x++)
+                    Check(image.GetPixel(x,y).ToArgb()!=background,"Scene remains visible at the chat seam: "+x+","+y);
+            for(int y=inputBase.DisplayArea.Top;y<inputBase.DisplayArea.Bottom;y++)
+                for(int x=inputBase.DisplayArea.Left;x<inputBase.DisplayArea.Right;x++)
+                    Check(image.GetPixel(x,y).ToArgb()==inputBase.BackColour.ToArgb(),"Scene remains visible below chat input: "+x+","+y);
         }
     }
     private static void ExerciseChat(TestScene root,GameUiVerifiedPackage package,string directory)
@@ -605,7 +618,7 @@ internal static partial class OfficialUiWindowSetTests
                 set.Install(Config.GameSize);
                 Check(!a.TabButton.Visible&&!b.TabButton.Visible&&!c.TabButton.Visible&&a.Location==Point.Empty, "Official chat retained a visible header or its empty row");
                 Check(set.BoundGroupCount==2&&ChatListenerCount()==initialListeners+1,"Chat owner missing or leaked listener");
-                Check(new Rectangle(primary.Location,primary.Size)==new Rectangle(225,630,574,106),"Primary chat docking differs");
+                Check(new Rectangle(primary.Location,primary.Size)==new Rectangle(225,631,574,98),"Primary chat docking differs");
                 Check(new Rectangle(secondary.Location,secondary.Size)==secondaryBounds,"Secondary group moved on install");
                 var frame=Children(primary).OfType<DXWindow>().Single();
                 Check(frame.WindowSkin==historySkin&&!a.DrawTexture&&!a.DrawOtherBorder,"Chat frame/native background conflict");
@@ -615,6 +628,9 @@ internal static partial class OfficialUiWindowSetTests
                 Check(frame.Visible&&a.ScrollBar.Visible&&a.AllowResize&&!a.DrawTexture&&!a.DrawOtherBorder,"Opaque chat did not retain frame ownership");
                 Check(frame.Opacity==1F,"Chat background inherited the native half opacity");
                 var buttons=(DXButton[])Field(typeof(GameUiChatGroupBinding),"channelButtons").GetValue(primary.GameUiChatGroup);
+                var rail=buttons[0].Parent;
+                Check(rail.DisplayArea==new Rectangle(189,631,31,120)&&Children(rail).SequenceEqual(buttons),
+                    "Channel rail must fill only the original button stack, without drawing a second border over the HUD slot");
                 var filters=new[]{a.Panel.LocalCheckBox,a.Panel.WhisperCheckBox,a.Panel.ShoutCheckBox,a.Panel.GroupCheckBox,a.Panel.GuildCheckBox};
                 var types=new[]{MessageType.Normal,MessageType.WhisperIn,MessageType.Shout,MessageType.Group,MessageType.Guild};
                 var names=new[]{"公聊","私聊","喊话","组队聊天","行会聊天"};
@@ -622,7 +638,9 @@ internal static partial class OfficialUiWindowSetTests
                 {
                     filters[i].Checked=true;
                     Check(buttons[i].Hint.StartsWith("拒绝"+names[i]+"信息")&&!buttons[i].Pressed,"Channel order/initial state differs");
-                    var bounds=buttons[i].DisplayArea;int mouseX=bounds.X+bounds.Width/2,mouseY=bounds.Y+bounds.Height/2;
+                    var bounds=buttons[i].DisplayArea;
+                    Check(bounds==new Rectangle(189,631+i*24,31,24),"Channel button art and hit area do not fit the HUD slot: "+i);
+                    int mouseX=bounds.X+bounds.Width/2,mouseY=bounds.Y+bounds.Height/2;
                     root.OnMouseMove(new System.Windows.Forms.MouseEventArgs(System.Windows.Forms.MouseButtons.None,0,mouseX,mouseY,0));
                     Check(DXControl.MouseControl==buttons[i],"Scene pointer routing did not reach channel button");
                     var originalSound=buttons[i].Sound;buttons[i].Sound=SoundIndex.None;
@@ -665,8 +683,8 @@ internal static partial class OfficialUiWindowSetTests
                 Check(buttons[0].Pressed,"Settings panel did not synchronize reject appearance");
                 a.Panel.LocalCheckBox.Checked=true;
                 primary.Location=new Point(300,500);
-                Check(buttons[0].Parent.Location==new Point(265,500),"Channel rail did not follow a dragged group");
-                primary.Location=new Point(225,630);
+                Check(rail.Location==new Point(264,500),"Channel rail did not follow a dragged group");
+                primary.Location=new Point(225,631);
                 // Execute original native drag handlers: temporary label, drop-created group, then merge.
                 a.TabButton.IsMoving=true;a.TabButton.Location=new Point(40,-200);
                 Check(a.Parent is DXLabel&&a.GameUiViewportLayout==null,"Native drag-out did not release viewport");

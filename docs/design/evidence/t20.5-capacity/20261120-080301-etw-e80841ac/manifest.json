@@ -1,0 +1,245 @@
+{
+  "status": "incomplete",
+  "baseline": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.5-capacity\\20261118-222832-e53b9e12\\manifest.json",
+  "baselineDigest": {
+    "sha256": "c50a36184bce3a582e36f6426c83401a442b9932d6f4ae3a8e89a4576f7dfa12",
+    "bytes": 11015
+  },
+  "matrix": [
+    {
+      "id": "functional-01",
+      "roles": 0,
+      "args": [
+        "--functional-only"
+      ]
+    },
+    {
+      "id": "functional-02",
+      "roles": 0,
+      "args": [
+        "--functional-only"
+      ]
+    },
+    {
+      "id": "functional-03",
+      "roles": 0,
+      "args": [
+        "--functional-only"
+      ]
+    }
+  ],
+  "fixtureInputsVerified": true,
+  "runtimeTrace": true,
+  "acceptance": false,
+  "startUtc": "2026-11-20T00:03:01.285347+00:00",
+  "runs": [
+    {
+      "id": "functional-01",
+      "passed": true,
+      "slot": "game-01",
+      "exitCode": 0,
+      "capture": {
+        "session": "ZirconT204Stacks-39eb7bb4a2754f32a2a25a2869323ab9",
+        "beginQpc": 6354021221105,
+        "endQpc": 6354533577062,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "targets": [
+        36272,
+        51308,
+        62388
+      ]
+    },
+    {
+      "id": "functional-02",
+      "passed": true,
+      "slot": "game-02",
+      "exitCode": 0,
+      "capture": {
+        "session": "ZirconT204Stacks-d48788c6838b4429be68afd2ae3143fb",
+        "beginQpc": 6354534144716,
+        "endQpc": 6355003960632,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "targets": [
+        8968,
+        35152,
+        45892
+      ]
+    },
+    {
+      "id": "functional-03",
+      "passed": true,
+      "slot": "game-03",
+      "exitCode": 0,
+      "capture": {
+        "session": "ZirconT204Stacks-095534522a3b44d988a02774478c407a",
+        "beginQpc": 6355004627499,
+        "endQpc": 6355489608219,
+        "qpcFrequency": 10000000,
+        "timedOut": false,
+        "error": null
+      },
+      "targets": [
+        24752,
+        34928,
+        55004
+      ]
+    }
+  ],
+  "tool": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT205Etw-zffcalb9\\etw\\EtwTool.exe",
+  "collectorPid": 48576,
+  "calibration": {
+    "schedulerAndGc": {
+      "passed": true,
+      "bothArchitectures": true,
+      "eventsLost": 0,
+      "processes": [
+        {
+          "pid": 29996,
+          "tid": 46820,
+          "pointerBytes": 8,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 6353711887296,
+              "pid": 29996,
+              "tid": 46820,
+              "cpu": 2,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 6353711892564,
+              "pid": 29996,
+              "tid": 46820,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "6"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 6353711896611,
+              "inQpc": 6353715479198,
+              "readyQpc": 6353715477773,
+              "milliseconds": 358.2587,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 358.1162,
+              "readyMilliseconds": 0.1425
+            },
+            "lock": {
+              "outQpc": 6353715502546,
+              "inQpc": 6353719082445,
+              "readyQpc": 6353719082058,
+              "milliseconds": 357.9899,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 357.9512,
+              "readyMilliseconds": 0.0387
+            }
+          }
+        },
+        {
+          "pid": 51552,
+          "tid": 42844,
+          "pointerBytes": 4,
+          "clr": "4.0.30319.42000",
+          "suspendEvents": [
+            {
+              "qpc": 6353726549441,
+              "pid": 51552,
+              "tid": 42844,
+              "cpu": 12,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/SuspendEEStart",
+              "payload": {
+                "Reason": "SuspendForGC",
+                "Count": "0",
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "restartEvents": [
+            {
+              "qpc": 6353726575663,
+              "pid": 51552,
+              "tid": 42844,
+              "cpu": 13,
+              "provider": "Microsoft-Windows-DotNETRuntime",
+              "name": "GC/RestartEEStop",
+              "payload": {
+                "ClrInstanceID": "7"
+              }
+            }
+          ],
+          "knownWaits": {
+            "sleep": {
+              "outQpc": 6353726583107,
+              "inQpc": 6353730102127,
+              "readyQpc": 6353730101149,
+              "milliseconds": 351.902,
+              "waitReason": "ExecutionDelay",
+              "state": "Wait",
+              "waitMilliseconds": 351.8042,
+              "readyMilliseconds": 0.0978
+            },
+            "lock": {
+              "outQpc": 6353730118170,
+              "inQpc": 6353733681231,
+              "readyQpc": 6353733681096,
+              "milliseconds": 356.3061,
+              "waitReason": "UserRequest",
+              "state": "Wait",
+              "waitMilliseconds": 356.2926,
+              "readyMilliseconds": 0.0135
+            }
+          }
+        }
+      ]
+    },
+    "stacks": [
+      {
+        "pointerBytes": 8,
+        "tid": 46820,
+        "phase": "sleep",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 8,
+        "tid": 46820,
+        "phase": "lock",
+        "matchingStacks": 3
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 42844,
+        "phase": "sleep",
+        "matchingStacks": 1
+      },
+      {
+        "pointerBytes": 4,
+        "tid": 42844,
+        "phase": "lock",
+        "matchingStacks": 1
+      }
+    ]
+  },
+  "error": "Traceback (most recent call last):\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\diagnose_dummy_player_t20_capacity.py\", line 90, in main\n    capture.decode(exe, trace / run['slot'], run['targets'])\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\retest_dummy_player_t20_recovery.py\", line 73, in decode\n    snap.run_command([exe, mode, capture, capture / 'targets.json'], capture / (mode + '.txt'), timeout=180)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\investigate_dummy_player_t20_snapshots.py\", line 28, in run_command\n    completed=subprocess.run([str(v) for v in command],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=timeout)\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 556, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 1239, in communicate\n    sts = self.wait(timeout=self._remaining_time(endtime))\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 1278, in wait\n    return self._wait(timeout=timeout)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shuai\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 1607, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['C:\\\\Users\\\\shuai\\\\AppData\\\\Local\\\\Temp\\\\ZirconT205Etw-zffcalb9\\\\etw\\\\EtwTool.exe', 'decode', 'E:\\\\workspace\\\\mir3-zircon-server\\\\docs\\\\design\\\\evidence\\\\t20.5-capacity\\\\20261120-080301-etw-e80841ac\\\\etw\\\\game-01', 'E:\\\\workspace\\\\mir3-zircon-server\\\\docs\\\\design\\\\evidence\\\\t20.5-capacity\\\\20261120-080301-etw-e80841ac\\\\etw\\\\game-01\\\\targets.json']' timed out after 180 seconds\n",
+  "endUtc": "2026-11-20T00:09:15.566725+00:00"
+}

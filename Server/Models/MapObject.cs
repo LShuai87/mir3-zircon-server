@@ -348,7 +348,7 @@ namespace Server.Models
                         }
                         #endregion
                         
-                        ChangeHP(-damage);
+                        ChangeHP(-damage, poison.Owner, poison.Type);
                     }
 
                     if (Dead) break;
@@ -1104,7 +1104,7 @@ namespace Server.Models
                 Die();
             }
         }
-        public void ChangeHP(int amount)
+        public void ChangeHP(int amount, MapObject damageSource = null, PoisonType damageEffect = PoisonType.None)
         {
             if (Dead) return;
 
@@ -1142,9 +1142,12 @@ namespace Server.Models
                     return;
                 }
 
-                Die();
+                DieFromDamage(damageSource, damageEffect);
             }
         }
+
+        protected virtual void DieFromDamage(MapObject source, PoisonType effect) => Die();
+
         public void SetMP(int amount)
         {
             CurrentMP = Math.Min(amount, Stats[Stat.Mana]);

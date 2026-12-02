@@ -1,0 +1,39 @@
+{
+  "manifest": "docs\\design\\evidence\\t20.4-functional-snapshots\\20261117-220638-45e18cda\\manifest.json",
+  "gameRerun": false,
+  "checks": {
+    "pythonSyntax": true,
+    "untilOriginalBodyPreserved": true,
+    "fixedPumpSleepLoopsUnchangedAndLabeled": 4,
+    "observerRejectsWorkspaceRoot": true,
+    "entryRejectsWrongMarkerBeforePublish": true,
+    "productionAndGameExecutionSourcesStillMatchFrozen": true
+  },
+  "postRunToolChanges": {
+    "tools/analysis/investigate_dummy_player_t20_functional_snapshots.py": {
+      "executed": {
+        "sha256": "84704d1180c2b27d882a514e22963c7f3497737417b6406a1a27d2a01ba5defb",
+        "bytes": 13875
+      },
+      "current": {
+        "sha256": "a7ed6bf081ead0c415da7f0ebd747e1e414bdd8d78c2f2ec46d0ffd3ab01ca41",
+        "bytes": 14506
+      }
+    },
+    "tools/analysis/summarize_dummy_player_t20_functional_snapshots.py": {
+      "executed": {
+        "sha256": "106295b3cb811f8b11986944e2d81dad0906b2223b10c3f9f07377c283286c34",
+        "bytes": 7919
+      },
+      "current": {
+        "sha256": "a8b6dbeab5e5772515d22074525a18e10cc8133a59e9052feec5bec2a7d4aa1d",
+        "bytes": 8883
+      }
+    }
+  },
+  "generatedFixtureDigest": {
+    "sha256": "9fd8e4eac58b6dc4fee80297ff4ce2d29d944cc151bada888ea3e31cdae484a6",
+    "bytes": 92947
+  },
+  "reviewRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Functional-review-7htw7_ap"
+}

@@ -1,0 +1,24 @@
+{
+  "format": "QPC application stage maxima, not synchronized ETW",
+  "acceptance": false,
+  "requestsCompleted": 1119,
+  "clientErrors": 0,
+  "noTerminalEvent": 0,
+  "maxima": {
+    "clientRoundTrip": {
+      "milliseconds": 96.5085,
+      "correlationId": "d2a09e083c8944bbaec95f6d4323307b",
+      "operation": "Register"
+    },
+    "gatewayReplyReadToProxyClose": {
+      "milliseconds": 16.2135,
+      "correlationId": "dbfea5bdb24e410bb3d0a32915853624",
+      "operation": "Observe"
+    },
+    "clientHeadersToComplete": {
+      "milliseconds": 16.497,
+      "correlationId": "d2a09e083c8944bbaec95f6d4323307b",
+      "operation": "Register"
+    }
+  }
+}

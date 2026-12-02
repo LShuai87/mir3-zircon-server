@@ -1,0 +1,28 @@
+{
+  "status": "incomplete",
+  "baseline": "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.5-capacity\\20261120-081220-0eeb865b\\manifest.json",
+  "baselineDigest": {
+    "sha256": "bde8d3e9b2fdac0e9b3e898e4f91fab948ed584b21ab9cb8ae58ea208224d7df",
+    "bytes": 11082
+  },
+  "matrix": [
+    {
+      "id": "combat-01-1",
+      "roles": 1,
+      "args": [
+        "--combat-only",
+        "1",
+        "60"
+      ]
+    }
+  ],
+  "fixtureInputsVerified": true,
+  "runtimeTrace": true,
+  "acceptance": false,
+  "startUtc": "2026-11-21T08:43:34.750511+00:00",
+  "runs": [],
+  "tool": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT205Etw-fpgdjnzu\\etw\\EtwTool.exe",
+  "collectorPid": 29680,
+  "error": "Traceback (most recent call last):\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\diagnose_dummy_player_t20_capacity.py\", line 76, in main\n    manifest['calibration'] = capture.calibrate(exe, tools, trace / 'calibration')\n                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\retest_dummy_player_t20_recovery.py\", line 91, in calibrate\n    etw.wait_file(calibration / 'ready.json', 30)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\workspace\\mir3-zircon-server\\tools\\analysis\\investigate_dummy_player_t20_etw.py\", line 25, in wait_file\n    if time.monotonic()>deadline:raise TimeoutError(str(path))\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.5-capacity\\20261121-164334-etw-combat-23120f45\\etw\\calibration\\ready.json\n",
+  "endUtc": "2026-11-21T08:44:25.380460+00:00"
+}

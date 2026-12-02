@@ -1,0 +1,39 @@
+{
+  "method": "Same .NET Framework class and small JSON payload, StringReader, 32 warmups, 512 calls, AppDomain managed allocations, no game/HTTP/ETW in measured interval. Old parser extracted unchanged for test access; reconstruction matches frozen source bytes.",
+  "originalProgramVerified": {
+    "sha256": "9ab752168177ac6f9b9df220acb11a4912c2d2c8b60ea1e57d71f28e97371a69",
+    "bytes": 22939
+  },
+  "samples": {
+    "before": {
+      "totalManagedBytes": 68001792,
+      "smallResponseCount": 512,
+      "managedBytesPerResponse": 132816.0,
+      "readBufferCharacters": 65537,
+      "log": {
+        "sha256": "b8d6e557c9abad515588f9a065bf9f32de97077792e0375bc354ab32801eb0b2",
+        "bytes": 1071
+      },
+      "source": {
+        "sha256": "21c20c7cd712fc572794c4348c409abcb130ada5e70d5cd49849cf3a1ee358b4",
+        "bytes": 23003
+      }
+    },
+    "after": {
+      "totalManagedBytes": 1990656,
+      "smallResponseCount": 512,
+      "managedBytesPerResponse": 3888.0,
+      "readBufferCharacters": 1024,
+      "log": {
+        "sha256": "ca5eab69ecdd26ec68e43afff8810b50e327be0f103f272c1999f9970c29209e",
+        "bytes": 559
+      },
+      "source": {
+        "sha256": "43260c9781789b30606a9bca78cf40a28b5623eb353184003c29e2043ebe43d3",
+        "bytes": 23172
+      }
+    }
+  },
+  "allocationReductionPercent": 97.07264185037947,
+  "limitation": "This isolates parser allocations; does not measure process-wide GC pauses or historical timeouts."
+}

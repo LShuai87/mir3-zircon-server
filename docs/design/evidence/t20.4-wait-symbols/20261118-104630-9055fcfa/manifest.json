@@ -1,0 +1,82 @@
+{
+  "kind": "T20.4-offline-wait-symbols",
+  "startUtc": "2026-11-18T02:46:30.888498+00:00",
+  "status": "complete",
+  "gameLaunched": false,
+  "originalManifest": {
+    "path": "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-103356-5c50aaaa\\manifest.json",
+    "sha256": "5d04efdb1c5a3f77cf23d4bf1a7cd37d9bef124e17c3c7cfe0e4082d6c25b0e6",
+    "bytes": 307727
+  },
+  "toolManifest": {
+    "path": "docs\\design\\evidence\\t20.4-functional-wait-stacks\\20261118-103356-5c50aaaa\\manifest.json",
+    "sha256": "5d04efdb1c5a3f77cf23d4bf1a7cd37d9bef124e17c3c7cfe0e4082d6c25b0e6",
+    "bytes": 307727
+  },
+  "slot": "game-01",
+  "sourceArtifacts": {
+    "trace.etl": {
+      "sha256": "41b5c8366a059bda49aa5d184188d422275ffe3a3657cad9ebac0e1354712293",
+      "bytes": 502530048
+    },
+    "trace.etlx": {
+      "sha256": "f677e78b0a3392d74393f7030cd49673ab7f5ae40bbf011ecf2cf413ed3e6e3b",
+      "bytes": 1493292370
+    },
+    "targets.json": {
+      "sha256": "22aadc3ff5304e7cd7273e6d75a608409aa974d1313a940245044cce17c0afc0",
+      "bytes": 34
+    }
+  },
+  "script": {
+    "path": "tools\\analysis\\export_dummy_player_t20_wait_symbols.py",
+    "sha256": "03b233ae565510e71636f5bc85e9f3387907859f8fad8c7fe8daa56f9ae580dd",
+    "bytes": 2772
+  },
+  "result": {
+    "command": [
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204WaitStacks-build-t3ca6rbh\\etw\\EtwTool.exe",
+      "symbols",
+      "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-wait-symbols\\20261118-104630-9055fcfa",
+      "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-wait-symbols\\20261118-104630-9055fcfa\\targets.json"
+    ],
+    "startUtc": "2026-11-18T02:46:46.389600+00:00",
+    "endUtc": "2026-11-18T02:46:53.053835+00:00",
+    "exitCode": 0
+  },
+  "endUtc": "2026-11-18T02:46:53.053881+00:00",
+  "artifactDigests": {
+    "conversion-symbols.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stack-decode-symbols.json": {
+      "sha256": "dbe916d9e7de4bd1798abbb96cd3d8581be8a5db1603a3732baf3de19b271639",
+      "bytes": 845
+    },
+    "symbol-lookup.txt": {
+      "sha256": "6f219df8823abc19fc2f3bc1cc8fee12f190a87f4739761201010f3ef26f2e9c",
+      "bytes": 71446
+    },
+    "symbols-console.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "targets.json": {
+      "sha256": "22aadc3ff5304e7cd7273e6d75a608409aa974d1313a940245044cce17c0afc0",
+      "bytes": 34
+    },
+    "trace.etl": {
+      "sha256": "41b5c8366a059bda49aa5d184188d422275ffe3a3657cad9ebac0e1354712293",
+      "bytes": 502530048
+    },
+    "trace.etlx": {
+      "sha256": "f677e78b0a3392d74393f7030cd49673ab7f5ae40bbf011ecf2cf413ed3e6e3b",
+      "bytes": 1493292370
+    },
+    "wait-stacks-symbols.jsonl": {
+      "sha256": "82792d5954bd300248c9f602dbac8e99324252d75e7d30116040fb05926847cd",
+      "bytes": 104189169
+    }
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "kind": "T20.4-passive-os-wait-investigation",
+  "manifest": "docs\\design\\evidence\\t20.4-passive\\20261117-224026-0538dfd8\\manifest.json",
+  "manifestDigest": {
+    "sha256": "a88fc3d7a7a33b6118b3beccb9f45cf09c04566d5520018733afcaefe812850f",
+    "bytes": 265558
+  },
+  "verifiedSourceFiles": 697,
+  "verifiedArtifacts": 723,
+  "calibration": {
+    "mainWaitStateObserved": true,
+    "osSnapshots": 23,
+    "noCapture": true
+  },
+  "run": {
+    "root": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-3310668df1ff495d9eba3f04b422057b",
+    "command": [
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-3310668df1ff495d9eba3f04b422057b\\bin\\Server.exe",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-3310668df1ff495d9eba3f04b422057b",
+      "693e4a320e724a28a43ab83f3d1aee9c",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-3310668df1ff495d9eba3f04b422057b\\service\\BotService.exe",
+      "--functional-only"
+    ],
+    "startUtc": "2026-11-17T14:40:38.890836+00:00",
+    "watchdogExpired": false,
+    "observerReadyUtc": "2026-11-17T14:40:38.998992+00:00",
+    "fixtureLaunchUtc": "2026-11-17T14:40:38.999535+00:00",
+    "pid": 50880,
+    "exitCode": 1,
+    "wallMilliseconds": 46805.14010001207,
+    "observerExitCode": 0,
+    "binariesAndConfigs": {
+      "bin/Server.exe": {
+        "sha256": "007f01b54313649976844cece9389c5fd9b3f4d95efa71b8b42793dec2183ef1",
+        "bytes": 1565184
+      },
+      "bin/Server.exe.config": {
+        "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+        "bytes": 136
+      },
+      "service/BotService.exe": {
+        "sha256": "1527e9af3c971a136d36446ea3076388ac9467997d77bf5f653fd8ea3647b3fa",
+        "bytes": 64512
+      },
+      "service/BotService.exe.config": {
+        "sha256": "8c73ecc70a0ab96c9ab0cb0972b5080b2f3bdf9b5f1064fffbef03549802c604",
+        "bytes": 216
+      }
+    },
+    "endUtc": "2026-11-17T14:41:25.822309+00:00"
+  },
+  "waits": [
+    {
+      "id": 1,
+      "label": "wait-startup-1",
+      "description": "independent gameplay process registers after server",
+      "beginQpc": 4288257261595,
+      "endQpc": 4288258986829,
+      "passed": true,
+      "thresholdMilliseconds": 4000,
+      "servicePid": 34512,
+      "milliseconds": 172.5234
+    },
+    {
+      "id": 2,
+      "label": "wait-long-2",
+      "description": "independent process activates B configuration",
+      "beginQpc": 4288258990551,
+      "endQpc": 4288280033656,
+      "passed": true,
+      "thresholdMilliseconds": 16000,
+      "servicePid": 34512,
+      "milliseconds": 2104.3105
+    },
+    {
+      "id": 3,
+      "label": "wait-startup-3",
+      "description": "explicit run retains startup intent across List and Acquire Busy then spawns B role over HTTP",
+      "beginQpc": 4288280034087,
+      "endQpc": 4288304224966,
+      "passed": true,
+      "thresholdMilliseconds": 4000,
+      "servicePid": 34512,
+      "milliseconds": 2419.0879
+    },
+    {
+      "id": 4,
+      "label": "wait-long-4",
+      "description": "independent process travels and kills actual wild monster",
+      "beginQpc": 4288304230501,
+      "endQpc": 4288369092365,
+      "passed": true,
+      "thresholdMilliseconds": 16000,
+      "servicePid": 34512,
+      "milliseconds": 6486.1864
+    },
+    {
+      "id": 5,
+      "label": "wait-long-5",
+      "description": "independent process picks ordinary combat drop",
+      "beginQpc": 4288369092473,
+      "endQpc": 4288369558000,
+      "passed": true,
+      "thresholdMilliseconds": 16000,
+      "servicePid": 34512,
+      "milliseconds": 46.5527
+    },
+    {
+      "id": 6,
+      "label": "wait-long-6",
+      "description": "low HP causes independent return to town",
+      "beginQpc": 4288369559358,
+      "endQpc": 4288384256792,
+      "passed": true,
+      "thresholdMilliseconds": 16000,
+      "servicePid": 34512,
+      "milliseconds": 1469.7434
+    },
+    {
+      "id": 7,
+      "label": "wait-long-7",
+      "description": "independent return sells real combat loot at NPC",
+      "beginQpc": 4288384256886,
+      "endQpc": 4288548787242,
+      "passed": false,
+      "thresholdMilliseconds": 16000,
+      "servicePid": 34512,
+      "milliseconds": 16453.0356
+    }
+  ],
+  "failedWait": {
+    "id": 7,
+    "label": "wait-long-7",
+    "description": "independent return sells real combat loot at NPC",
+    "beginQpc": 4288384256886,
+    "endQpc": 4288548787242,
+    "passed": false,
+    "thresholdMilliseconds": 16000,
+    "servicePid": 34512,
+    "milliseconds": 16453.0356
+  },
+  "failure": {
+    "exceptionType": "System.NullReferenceException",
+    "message": "System.NullReferenceException: 未将对象引用设置到对象的实例。",
+    "stack": [
+      "   在 GameplayTests.<>c__DisplayClass59_4.<Processes>b__11() 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 708",
+      "   在 GameplayTests.Until(Action pump, Func`1 done, String description, Service service) 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 616",
+      "   在 GameplayTests.Processes() 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 708",
+      "   在 GameplayTests.Main(String[] args) 位置 E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\instrumented-sources\\GameplayTests.cs:行号 817"
+    ],
+    "consoleLine": 453,
+    "isUntilTimeout": false
+  },
+  "criticalRestartReached": false,
+  "noDump": true,
+  "observer": {
+    "sampleCount": 698,
+    "maximumGapMilliseconds": 78.5411,
+    "maximumStalenessSample": {
+      "stage": "sample",
+      "beginQpc": 4288548422676,
+      "endQpc": 4288548422734,
+      "gapMilliseconds": 62.0959,
+      "live": {
+        "Sequence": 52,
+        "ChangedQpc": 4288384256887,
+        "Pid": 50880,
+        "ThreadId": 9892,
+        "InsideTimingProbe": false,
+        "Label": "wait-long-7"
+      },
+      "progressQpc": 4288409085983,
+      "progressAgeMilliseconds": 13933.6751,
+      "step": 2,
+      "servicePid": 34512
+    }
+  },
+  "osMainThread": {
+    "samples": 42,
+    "states": [
+      {
+        "state": "Wait",
+        "waitReason": "UserRequest",
+        "count": 42
+      }
+    ],
+    "firstSampleBeginQpc": 4288419625679,
+    "lastSampleEndQpc": 4288548505287,
+    "minimumProgressAgeMilliseconds": 1053.1006,
+    "maximumProgressAgeMilliseconds": 13933.6751,
+    "minimumCpuMilliseconds": 828.125,
+    "maximumCpuMilliseconds": 828.125
+  },
+  "runtime": [
+    {
+      "path": "docs\\design\\evidence\\t20.4-passive\\20261117-224026-0538dfd8\\01-full-functional-no-dump\\runtime-trace\\runtime-50880-a829d98aa0a744dcb94aef1adbea1d60.jsonl",
+      "pid": 50880,
+      "inputIntegrity": {
+        "path": "docs\\design\\evidence\\t20.4-passive\\20261117-224026-0538dfd8\\01-full-functional-no-dump\\runtime-trace\\runtime-50880-a829d98aa0a744dcb94aef1adbea1d60.jsonl",
+        "validRecords": 3983,
+        "unterminatedFinalRecords": [],
+        "complete": true
+      },
+      "firstRecordedQpc": 4288115520741,
+      "lastRecordedQpc": 4288548981763,
+      "firstSampleQpc": 4288116625226,
+      "lastSampleQpc": 4288548981763,
+      "serverGC": true,
+      "eventCount": 3983,
+      "sampleCount": 18,
+      "maximumReportedSamplerGapMilliseconds": 13987.6598,
+      "largestRecordedSampleInterval": {
+        "milliseconds": 13987.6598,
+        "before": {
+          "stage": "runtime-sample",
+          "pid": 50880,
+          "qpc": 4288408617338,
+          "utc": "2026-11-17T14:41:08.7198993Z",
+          "gapMilliseconds": 109.2773,
+          "gc0": 1,
+          "gc1": 0,
+          "gc2": 0,
+          "cpuMilliseconds": 1406.25,
+          "workers": 32764,
+          "io": 1000,
+          "dropped": 0
+        },
+        "after": {
+          "stage": "runtime-sample",
+          "pid": 50880,
+          "qpc": 4288548493936,
+          "utc": "2026-11-17T14:41:22.7073999Z",
+          "gapMilliseconds": 13987.6598,
+          "gc0": 2,
+          "gc1": 1,
+          "gc2": 0,
+          "cpuMilliseconds": 1640.625,
+          "workers": 32763,
+          "io": 1000,
+          "dropped": 0
+        },
+        "cpuDeltaMilliseconds": 234.375,
+        "gcCountDelta": {
+          "gc0": 1,
+          "gc1": 1,
+          "gc2": 0
+        }
+      }
+    },
+    {
+      "path": "docs\\design\\evidence\\t20.4-passive\\20261117-224026-0538dfd8\\01-full-functional-no-dump\\runtime-trace\\runtime-34512-6080d0e156ed433f8d02642b891ee67e.jsonl",
+      "pid": 34512,
+      "inputIntegrity": {
+        "path": "docs\\design\\evidence\\t20.4-passive\\20261117-224026-0538dfd8\\01-full-functional-no-dump\\runtime-trace\\runtime-34512-6080d0e156ed433f8d02642b891ee67e.jsonl",
+        "validRecords": 1410,
+        "unterminatedFinalRecords": [],
+        "complete": true
+      },
+      "firstRecordedQpc": 4288257996290,
+      "lastRecordedQpc": 4288544852720,
+      "firstSampleQpc": 4288259457650,
+      "lastSampleQpc": 4288544852720,
+      "serverGC": false,
+      "eventCount": 1410,
+      "sampleCount": 27,
+      "maximumReportedSamplerGapMilliseconds": 112.1429,
+      "largestRecordedSampleInterval": {
+        "milliseconds": 1103.7334,
+        "before": {
+          "stage": "runtime-sample",
+          "pid": 34512,
+          "qpc": 4288489832375,
+          "utc": "2026-11-17T14:41:16.8414012Z",
+          "gapMilliseconds": 108.6714,
+          "gc0": 8,
+          "gc1": 8,
+          "gc2": 8,
+          "cpuMilliseconds": 265.625,
+          "workers": 2047,
+          "io": 1000,
+          "dropped": 0
+        },
+        "after": {
+          "stage": "runtime-sample",
+          "pid": 34512,
+          "qpc": 4288500869709,
+          "utc": "2026-11-17T14:41:17.9451030Z",
+          "gapMilliseconds": 110.4654,
+          "gc0": 8,
+          "gc1": 8,
+          "gc2": 8,
+          "cpuMilliseconds": 265.625,
+          "workers": 2047,
+          "io": 1000,
+          "dropped": 0
+        },
+        "cpuDeltaMilliseconds": 0.0,
+        "gcCountDelta": {
+          "gc0": 0,
+          "gc1": 0,
+          "gc2": 0
+        }
+      }
+    }
+  ],
+  "lastRequestBeforeStall": {
+    "id": "ebb6e2ee07f3449592734d007ae28241",
+    "events": [
+      {
+        "stage": "client-begin",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 34512,
+        "thread": 1,
+        "qpc": 4288408934415,
+        "utc": "2026-11-17T14:41:08.7516223Z"
+      },
+      {
+        "stage": "client-write-begin",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 34512,
+        "thread": 1,
+        "qpc": 4288408935520,
+        "utc": "2026-11-17T14:41:08.7516223Z"
+      },
+      {
+        "stage": "proxy-received",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 50880,
+        "thread": 16,
+        "qpc": 4288408937109,
+        "utc": "2026-11-17T14:41:08.7516223Z"
+      },
+      {
+        "stage": "client-write-end",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 34512,
+        "thread": 1,
+        "qpc": 4288408938049,
+        "utc": "2026-11-17T14:41:08.7516223Z"
+      },
+      {
+        "stage": "client-response-begin",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 34512,
+        "thread": 1,
+        "qpc": 4288408938076,
+        "utc": "2026-11-17T14:41:08.7516223Z"
+      },
+      {
+        "stage": "proxy-forward-begin",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 50880,
+        "thread": 16,
+        "qpc": 4288408939293,
+        "utc": "2026-11-17T14:41:08.7516223Z"
+      },
+      {
+        "stage": "gateway-received",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": null,
+        "role": 0,
+        "detail": null,
+        "pid": 50880,
+        "thread": 24,
+        "qpc": 4288408940696,
+        "utc": "2026-11-17T14:41:08.7516223Z"
+      },
+      {
+        "stage": "gateway-queued",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 50880,
+        "thread": 24,
+        "qpc": 4288408943218,
+        "utc": "2026-11-17T14:41:08.7526246Z"
+      },
+      {
+        "stage": "gateway-execute-begin",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 50880,
+        "thread": 1,
+        "qpc": 4288409084841,
+        "utc": "2026-11-17T14:41:08.7666220Z"
+      },
+      {
+        "stage": "gateway-execute-end",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 50880,
+        "thread": 1,
+        "qpc": 4288409085962,
+        "utc": "2026-11-17T14:41:08.7666220Z"
+      },
+      {
+        "stage": "gateway-send-begin",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 50880,
+        "thread": 14,
+        "qpc": 4288409086186,
+        "utc": "2026-11-17T14:41:08.7666220Z"
+      },
+      {
+        "stage": "gateway-send-end",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": null,
+        "role": 0,
+        "detail": "Ok",
+        "pid": 50880,
+        "thread": 14,
+        "qpc": 4288409088299,
+        "utc": "2026-11-17T14:41:08.7666220Z"
+      },
+      {
+        "stage": "proxy-forward-end",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": null,
+        "pid": 50880,
+        "thread": 16,
+        "qpc": 4288409088730,
+        "utc": "2026-11-17T14:41:08.7666220Z"
+      },
+      {
+        "stage": "client-error",
+        "id": "ebb6e2ee07f3449592734d007ae28241",
+        "operation": "Command",
+        "role": 3,
+        "detail": "Timeout",
+        "pid": 34512,
+        "thread": 1,
+        "qpc": 4288449064969,
+        "utc": "2026-11-17T14:41:12.7641023Z"
+      }
+    ],
+    "clientElapsedUntilErrorMilliseconds": 4013.0554
+  },
+  "progressProbe": {
+    "qpcFrequency": 10000000,
+    "Calls": 2914,
+    "TotalQpc": 25548,
+    "MaxQpc": 375,
+    "totalMilliseconds": 2.5548,
+    "maximumMilliseconds": 0.0375
+  },
+  "causalClosure": false,
+  "t205Executed": false,
+  "productionBehaviorOrConfigurationChanged": false
+}

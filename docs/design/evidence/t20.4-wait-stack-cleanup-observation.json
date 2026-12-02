@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-18T10:55:45.7666804+08:00",
+  "knownPids": [
+    4144,
+    7372,
+    8956,
+    10720,
+    11036,
+    17072,
+    20416,
+    24512,
+    24532,
+    26104,
+    28076,
+    29032,
+    31100,
+    36096,
+    37340,
+    40632,
+    42720,
+    44848,
+    45576,
+    49072,
+    50316,
+    52356,
+    56716,
+    57964,
+    59180
+  ],
+  "knownPidObservations": [
+    {
+      "ProcessId": 7372,
+      "Name": "msedge.exe",
+      "CreationDate": "2026-11-18T10:47:40.359052+08:00",
+      "ExecutablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=renderer --extension-process --renderer-sub-type=extension --pdf-upsell-enabled --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=193 --skip-read-main-dll --launch-time-ticks=472432868688 --metrics-shmem-handle=6520,i,6594355356399201625,6604690591301236552,1048576 --field-trial-handle=2864,i,7723258712852829684,17671190175697005090,262144 --variations-seed-version --pseudonymization-salt-handle=2868,i,1860601790569254247,17751335826556334753,4 --trace-process-track-uuid=3190709167160948351 --mojo-platform-channel-handle=6596 /prefetch:9"
+    },
+    {
+      "ProcessId": 56716,
+      "Name": "conhost.exe",
+      "CreationDate": "2026-11-18T10:53:49.810276+08:00",
+      "ExecutablePath": "C:\\WINDOWS\\system32\\conhost.exe",
+      "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    }
+  ],
+  "matchingTaskProcesses": [],
+  "taskProcessCount": 0,
+  "etwQueryExitCode": 0,
+  "etwMatchingSessions": [],
+  "etwMatchingSessionCount": 0,
+  "etwQueryOutput": [
+    "",
+    "Data Collector Set                      Type                          Status",
+    "-------------------------------------------------------------------------------",
+    "MSDTC_TRACE_SESSION                     Trace                         Running ",
+    "",
+    "The command completed successfully."
+  ],
+  "processesTerminatedByThisCheck": 0,
+  "limitation": "Read-only point-in-time observation; known PID reuse is shown with creation time and command. This is not gameplay save/normal-exit acceptance."
+}

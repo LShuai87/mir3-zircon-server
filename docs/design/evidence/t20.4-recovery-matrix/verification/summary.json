@@ -1,0 +1,1155 @@
+{
+  "result": "8/8 functional matrix passed; ETW blocked by launch timeout and canceled elevation; T20.4 remains incomplete",
+  "functionalRuns": 8,
+  "functionalPasses": 8,
+  "phaseWaitsPassed": 96,
+  "assertionsPassed": 208,
+  "startTransitionsPassed": 40,
+  "totalFixtureWallMilliseconds": 38157.78439998394,
+  "sourceHashesVerified": 692,
+  "priorRecoverySelectedSourceHashesVerified": 18,
+  "frozenBuildFiles": 51,
+  "archives": {
+    "sources.zip": {
+      "sha256": "25473629266052f303123e57e8bf7715c138667d2fc1a701dc0e4de5d233ecea",
+      "bytes": 2545241
+    },
+    "fixture-build.zip": {
+      "sha256": "eadfca67ce610f953072fb2a99277451c305f28c87bf5dd366c3774bfc73fd0b",
+      "bytes": 55892652
+    }
+  },
+  "verificationTools": {
+    "tools\\analysis\\summarize_dummy_player_t20_recovery_matrix.py": {
+      "sha256": "c4345f3ad876d46dce27c00d2307525e6df4bb764ea94a52d20c32c1bdb86871",
+      "bytes": 7683
+    },
+    "tools\\analysis\\recover_dummy_player_t20_recovery_etw.py": {
+      "sha256": "8d19e558220d715dea103257093d3248d230f1a911a98da34ac857d4685420db",
+      "bytes": 4166
+    }
+  },
+  "mainManifest": {
+    "path": "docs\\design\\evidence\\t20.4-recovery-matrix\\20261118-115725-aae7c74e\\manifest.json",
+    "sha256": "99ed485f7c451d3adf38d2d38e5d11856b4452d5942c0cfc452c1da9cd678a20",
+    "bytes": 172691
+  },
+  "etwRecoveryManifest": {
+    "path": "docs\\design\\evidence\\t20.4-recovery-matrix\\20261118-120100-etw-recovery\\manifest.json",
+    "sha256": "102d212ea7117be612a9654853173f04cc9a4fe920a55948542a1c593a4e9cfc",
+    "bytes": 12159
+  },
+  "etwCapturedRuns": 0,
+  "etwCalibrated": false,
+  "longHistoricalPauseResolved": false,
+  "thresholdsUnchanged": {
+    "phaseMs": 20000,
+    "httpMs": 4000,
+    "gatewayMs": 2100,
+    "sessionAndLeaseMs": 10000,
+    "gcMode": "Default"
+  },
+  "runs": [
+    {
+      "id": "01-proxy-diag-1",
+      "passed": true,
+      "route": "proxy",
+      "diagnostics": true,
+      "wallMilliseconds": 5332.611599995289,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 384.1131,
+        "activate": 92.9917,
+        "initial-explicit-run": 110.9916,
+        "individual-stop": 141.6593,
+        "initial-plan-start": 110.5247,
+        "suppress-plan-role": 76.9274,
+        "plan-reenable": 109.8172,
+        "plan-stop": 46.0214,
+        "plan-restart": 109.8879,
+        "explicit-run-after-stop-all": 379.2771,
+        "final-stop-all": 46.815,
+        "service-quit": 30.9509
+      },
+      "diagnostic": {
+        "requests": 43,
+        "requestJoins": [
+          {
+            "id": "bbb3e9cc261a47cc84e4e6c8b232aa10",
+            "operation": "Register",
+            "milliseconds": 262.0394
+          },
+          {
+            "id": "8aad99f1b010461d80cf1bce556c2bcc",
+            "operation": "List",
+            "milliseconds": 15.7367
+          },
+          {
+            "id": "e3cf118b01a64cfd88a278ee996ba34a",
+            "operation": "Heartbeat",
+            "milliseconds": 7.7938
+          },
+          {
+            "id": "4af08ffd796b4100a24a1b2d945a1551",
+            "operation": "Preflight",
+            "milliseconds": 4.5186
+          },
+          {
+            "id": "3bfd008bd6114c72aaf592902afd077b",
+            "operation": "ActivateConfiguration",
+            "milliseconds": 25.7852
+          },
+          {
+            "id": "d9b2323547c7455299ea3b7976174c84",
+            "operation": "List",
+            "milliseconds": 15.3536
+          },
+          {
+            "id": "d3fbd44c655848f88675801c00a10744",
+            "operation": "Acquire",
+            "milliseconds": 14.4682
+          },
+          {
+            "id": "fd1f0e5a42a8451fa37a3693d7d8677c",
+            "operation": "RenewLease",
+            "milliseconds": 17.0315
+          },
+          {
+            "id": "ddc0fceae5a94bfc8078ed371e6134a7",
+            "operation": "Command",
+            "milliseconds": 20.8175
+          },
+          {
+            "id": "4547116360cb4eb7be47a8fa03eb5343",
+            "operation": "Observe",
+            "milliseconds": 34.7949
+          },
+          {
+            "id": "3760c8f507e347eaab70ba878d0e7066",
+            "operation": "Command",
+            "milliseconds": 43.0679
+          },
+          {
+            "id": "33861460d36540efb3de09f16d012858",
+            "operation": "Release",
+            "milliseconds": 25.6664
+          },
+          {
+            "id": "5bdd3b129fa94e06ac1dd8fff9eb1c5a",
+            "operation": "List",
+            "milliseconds": 16.371
+          },
+          {
+            "id": "e2be62bf2ec14ef7a84ca2e433601c1e",
+            "operation": "List",
+            "milliseconds": 8.646
+          },
+          {
+            "id": "a5867570d12f4bffb2dfef394eff18df",
+            "operation": "Acquire",
+            "milliseconds": 15.9432
+          },
+          {
+            "id": "15305dd8bfce4d5e8db0fb8f69c4c861",
+            "operation": "RenewLease",
+            "milliseconds": 14.3736
+          },
+          {
+            "id": "1c7820c55bb745e597d4a8faa19d17f5",
+            "operation": "Command",
+            "milliseconds": 16.2994
+          },
+          {
+            "id": "62b59b04fd7e45269b1ca973d6de023e",
+            "operation": "Observe",
+            "milliseconds": 16.1228
+          },
+          {
+            "id": "60eebea80b034f9cb140d16ad07aea8e",
+            "operation": "Command",
+            "milliseconds": 15.451
+          },
+          {
+            "id": "f8115c8f916d4fda8796adc288d419b8",
+            "operation": "Release",
+            "milliseconds": 32.3753
+          },
+          {
+            "id": "85a25aa1359f42c29301056b6e11f3f5",
+            "operation": "Heartbeat",
+            "milliseconds": 16.854
+          },
+          {
+            "id": "3d74572f0f8e468db55481aa43ddf241",
+            "operation": "List",
+            "milliseconds": 15.0419
+          },
+          {
+            "id": "12b245e4fec248099cbf7016e3ec14e9",
+            "operation": "Acquire",
+            "milliseconds": 15.2791
+          },
+          {
+            "id": "7f85ca68bd714c159cacf8a1aaa5c450",
+            "operation": "RenewLease",
+            "milliseconds": 16.6331
+          },
+          {
+            "id": "afe67d2f053e4718a7e193aa94930cab",
+            "operation": "Command",
+            "milliseconds": 21.3875
+          },
+          {
+            "id": "8474a6497d8a46a889835d39b4cb3686",
+            "operation": "Observe",
+            "milliseconds": 11.9927
+          },
+          {
+            "id": "556f8419d9994921ba7326f5591fbc13",
+            "operation": "Command",
+            "milliseconds": 13.9647
+          },
+          {
+            "id": "73eb45b9fe2a43d7ba5c29df23c5f449",
+            "operation": "Release",
+            "milliseconds": 14.8195
+          },
+          {
+            "id": "394aca40de194c64ab74035925a53c14",
+            "operation": "List",
+            "milliseconds": 16.2581
+          },
+          {
+            "id": "85704bd9aec147afbd029f0ff34ebe60",
+            "operation": "Acquire",
+            "milliseconds": 15.1229
+          },
+          {
+            "id": "13f0514b45da4a9995ed78c89d2cc614",
+            "operation": "RenewLease",
+            "milliseconds": 16.9179
+          },
+          {
+            "id": "de8353bb71f8421c86c749a6382db4e9",
+            "operation": "Command",
+            "milliseconds": 16.1753
+          },
+          {
+            "id": "c6eef7bd405e453e8474b40fd48cd299",
+            "operation": "Observe",
+            "milliseconds": 16.2413
+          },
+          {
+            "id": "41d84bfd535949ec80fba07a6303e93a",
+            "operation": "Command",
+            "milliseconds": 14.6209
+          },
+          {
+            "id": "d3a7634d173e49728551cf506fedcdfc",
+            "operation": "Release",
+            "milliseconds": 15.7088
+          },
+          {
+            "id": "0f68b7bd6a7a4adeb4a4a61d4d831085",
+            "operation": "List",
+            "milliseconds": 17.8338
+          },
+          {
+            "id": "392cfa520c4b4e44bd5b37eefc61cab6",
+            "operation": "Acquire",
+            "milliseconds": 14.9334
+          },
+          {
+            "id": "60577e8590e942d39af7b20d3ca1b3da",
+            "operation": "RenewLease",
+            "milliseconds": 17.1455
+          },
+          {
+            "id": "af1f221369974ce1a25f1bb2e2b12962",
+            "operation": "Command",
+            "milliseconds": 16.5211
+          },
+          {
+            "id": "1bbcb3bad30b42cfbec414b083e56ae2",
+            "operation": "Observe",
+            "milliseconds": 16.9037
+          },
+          {
+            "id": "096913a81bd9424e850c8c41c6d39e13",
+            "operation": "Command",
+            "milliseconds": 13.4542
+          },
+          {
+            "id": "0f3a641b1b024039aa0041a27149320f",
+            "operation": "Release",
+            "milliseconds": 16.1056
+          },
+          {
+            "id": "7c330b9020084286bb3e7c32639e1c7c",
+            "operation": "Unregister",
+            "milliseconds": 16.9725
+          }
+        ],
+        "maxRequestMilliseconds": 262.0394,
+        "checkpointMilliseconds": [
+          20.4308,
+          520.6952,
+          8.3847,
+          9.2385,
+          9.2049
+        ],
+        "maxSamplerGapMilliseconds": 487.4244,
+        "droppedRecords": 0,
+        "etwAvailable": false
+      }
+    },
+    {
+      "id": "02-proxy-diag-1",
+      "passed": true,
+      "route": "proxy",
+      "diagnostics": true,
+      "wallMilliseconds": 4502.966200001538,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 229.9868,
+        "activate": 94.5263,
+        "initial-explicit-run": 109.9184,
+        "individual-stop": 111.4855,
+        "initial-plan-start": 109.0821,
+        "suppress-plan-role": 62.8278,
+        "plan-reenable": 110.198,
+        "plan-stop": 46.4005,
+        "plan-restart": 111.4241,
+        "explicit-run-after-stop-all": 378.3564,
+        "final-stop-all": 47.5371,
+        "service-quit": 31.8371
+      },
+      "diagnostic": {
+        "requests": 43,
+        "requestJoins": [
+          {
+            "id": "77115dfe689647ce8519d51d48f303cb",
+            "operation": "Register",
+            "milliseconds": 123.5214
+          },
+          {
+            "id": "9b7c081119614872a6e3b2b9b801777d",
+            "operation": "List",
+            "milliseconds": 11.759
+          },
+          {
+            "id": "8db30a3a5cdc4c71ac852a2546a506b4",
+            "operation": "Heartbeat",
+            "milliseconds": 8.6306
+          },
+          {
+            "id": "a3f5f45cf1cc48eba83521fe04195448",
+            "operation": "Preflight",
+            "milliseconds": 15.3307
+          },
+          {
+            "id": "f9508784929a49f88fd8295e705d5cbb",
+            "operation": "ActivateConfiguration",
+            "milliseconds": 24.2955
+          },
+          {
+            "id": "5d31b8fb8bbd45a3a1784bf6bb8a14c9",
+            "operation": "List",
+            "milliseconds": 15.1796
+          },
+          {
+            "id": "6a219762f5984ad2a180a5498771715e",
+            "operation": "Acquire",
+            "milliseconds": 15.455
+          },
+          {
+            "id": "aaf0507a7a5d4cf380ab4a0d43779a04",
+            "operation": "RenewLease",
+            "milliseconds": 16.9987
+          },
+          {
+            "id": "a68358ea2f8447ccbdb4d86f42f049c7",
+            "operation": "Command",
+            "milliseconds": 20.5382
+          },
+          {
+            "id": "791949c4de9c4a6cbbc6ed9504b41c9e",
+            "operation": "Observe",
+            "milliseconds": 33.1475
+          },
+          {
+            "id": "fa64672d32ee4a0c9ea7f2da6a6157bc",
+            "operation": "Command",
+            "milliseconds": 36.6175
+          },
+          {
+            "id": "3a99e3a495594c0eb6561d0dd65a1f13",
+            "operation": "Release",
+            "milliseconds": 21.9305
+          },
+          {
+            "id": "b3850f86960d4cd6a7344b8ce434a56d",
+            "operation": "List",
+            "milliseconds": 16.9001
+          },
+          {
+            "id": "bd23e6b7c5ba415f8b3ddca8c2f638fb",
+            "operation": "List",
+            "milliseconds": 9.198
+          },
+          {
+            "id": "442731dbba024ddfa5569f9275a8e31e",
+            "operation": "Acquire",
+            "milliseconds": 14.7555
+          },
+          {
+            "id": "c8a552486d354ab9861764034feab838",
+            "operation": "RenewLease",
+            "milliseconds": 16.6425
+          },
+          {
+            "id": "517d28f8186b46f19e0d7b2596eb74b5",
+            "operation": "Command",
+            "milliseconds": 16.8714
+          },
+          {
+            "id": "c26ca705ea004317a4f7b29bfe69fcb3",
+            "operation": "Observe",
+            "milliseconds": 16.1394
+          },
+          {
+            "id": "b5d65857a8834842b560bfd186e1d502",
+            "operation": "Command",
+            "milliseconds": 15.8676
+          },
+          {
+            "id": "6b2e3f403a414110a2dcc0e660d753f9",
+            "operation": "Release",
+            "milliseconds": 29.519
+          },
+          {
+            "id": "8d5c9b9c864c491d81ef55c2101d3950",
+            "operation": "Heartbeat",
+            "milliseconds": 15.7951
+          },
+          {
+            "id": "86b93f1f31254ed89eae6a04b1fd8326",
+            "operation": "List",
+            "milliseconds": 16.6114
+          },
+          {
+            "id": "d486df6d42ea4f55b0b5301e0888d02e",
+            "operation": "Acquire",
+            "milliseconds": 14.9274
+          },
+          {
+            "id": "eb657964f31647b19ccafabe1bf0c68c",
+            "operation": "RenewLease",
+            "milliseconds": 16.9793
+          },
+          {
+            "id": "09a69d0abc754e55b64823b51a24a524",
+            "operation": "Command",
+            "milliseconds": 19.4079
+          },
+          {
+            "id": "9b6f03b93726411380a632e1de06d7be",
+            "operation": "Observe",
+            "milliseconds": 14.629
+          },
+          {
+            "id": "cf474021a2074c67a00f26676133db9b",
+            "operation": "Command",
+            "milliseconds": 13.652
+          },
+          {
+            "id": "9235545f94c740febad058dc28adafd9",
+            "operation": "Release",
+            "milliseconds": 15.243
+          },
+          {
+            "id": "b17fba106948412ea49a22a4f7fdd315",
+            "operation": "List",
+            "milliseconds": 18.046
+          },
+          {
+            "id": "2f6efdd158e54fbb999830d89b580b8c",
+            "operation": "Acquire",
+            "milliseconds": 14.7862
+          },
+          {
+            "id": "f4157dbd47a846918e91d7cb53ff6728",
+            "operation": "RenewLease",
+            "milliseconds": 17.0206
+          },
+          {
+            "id": "8c47b460b4fb46e59408a82ed03a0502",
+            "operation": "Command",
+            "milliseconds": 17.0229
+          },
+          {
+            "id": "98ff63c06b4c43fba7e3f274eb75c3e9",
+            "operation": "Observe",
+            "milliseconds": 16.2394
+          },
+          {
+            "id": "2c41dc7fdd6749ceb3a554d49f5d153c",
+            "operation": "Command",
+            "milliseconds": 15.1577
+          },
+          {
+            "id": "fa38cad551844b2699d9d01ca3d3e959",
+            "operation": "Release",
+            "milliseconds": 15.9765
+          },
+          {
+            "id": "4f2d0d38bd43452fafdbbd4019eb806d",
+            "operation": "List",
+            "milliseconds": 16.8308
+          },
+          {
+            "id": "e214fb2efd56421c9bd382b051a17519",
+            "operation": "Acquire",
+            "milliseconds": 14.6962
+          },
+          {
+            "id": "9a6001f7aa3c461a8291d18ede3766fd",
+            "operation": "RenewLease",
+            "milliseconds": 16.4533
+          },
+          {
+            "id": "10701e9323864be6973151d280921742",
+            "operation": "Command",
+            "milliseconds": 17.1339
+          },
+          {
+            "id": "7ad10d6bfaaf4aeea339f0d6931dc411",
+            "operation": "Observe",
+            "milliseconds": 15.9157
+          },
+          {
+            "id": "973744a53bf543c3b527f286523bdfc9",
+            "operation": "Command",
+            "milliseconds": 14.8888
+          },
+          {
+            "id": "7c94da09b8df488885ad203b01c87d45",
+            "operation": "Release",
+            "milliseconds": 15.5584
+          },
+          {
+            "id": "a9a4157b48c84b64a2864000ea6b1101",
+            "operation": "Unregister",
+            "milliseconds": 17.9748
+          }
+        ],
+        "maxRequestMilliseconds": 123.5214,
+        "checkpointMilliseconds": [
+          22.7454,
+          7.9773,
+          7.4357,
+          7.717,
+          7.5185
+        ],
+        "maxSamplerGapMilliseconds": 111.5699,
+        "droppedRecords": 0,
+        "etwAvailable": false
+      }
+    },
+    {
+      "id": "03-proxy-diag-0",
+      "passed": true,
+      "route": "proxy",
+      "diagnostics": false,
+      "wallMilliseconds": 4767.191699997056,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 233.1694,
+        "activate": 94.1477,
+        "initial-explicit-run": 106.0295,
+        "individual-stop": 110.6125,
+        "initial-plan-start": 109.4951,
+        "suppress-plan-role": 62.6876,
+        "plan-reenable": 108.5667,
+        "plan-stop": 47.438,
+        "plan-restart": 109.6618,
+        "explicit-run-after-stop-all": 439.9676,
+        "final-stop-all": 45.867,
+        "service-quit": 31.8824
+      }
+    },
+    {
+      "id": "04-proxy-diag-0",
+      "passed": true,
+      "route": "proxy",
+      "diagnostics": false,
+      "wallMilliseconds": 4564.645200036466,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 243.5425,
+        "activate": 94.4596,
+        "initial-explicit-run": 108.8107,
+        "individual-stop": 109.6295,
+        "initial-plan-start": 110.0669,
+        "suppress-plan-role": 63.9658,
+        "plan-reenable": 111.0085,
+        "plan-stop": 47.9,
+        "plan-restart": 110.0969,
+        "explicit-run-after-stop-all": 376.8423,
+        "final-stop-all": 47.8013,
+        "service-quit": 31.4595
+      }
+    },
+    {
+      "id": "05-direct-diag-1",
+      "passed": true,
+      "route": "direct",
+      "diagnostics": true,
+      "wallMilliseconds": 4743.414599972311,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 226.7346,
+        "activate": 93.0763,
+        "initial-explicit-run": 110.708,
+        "individual-stop": 108.3707,
+        "initial-plan-start": 110.3941,
+        "suppress-plan-role": 63.2686,
+        "plan-reenable": 111.9857,
+        "plan-stop": 47.0162,
+        "plan-restart": 109.9385,
+        "explicit-run-after-stop-all": 440.8719,
+        "final-stop-all": 46.8257,
+        "service-quit": 31.6967
+      },
+      "diagnostic": {
+        "requests": 43,
+        "requestJoins": [
+          {
+            "id": "0409e29b098043aeb74f766e6271e7a3",
+            "operation": "Register",
+            "milliseconds": 117.2991
+          },
+          {
+            "id": "559b758d681d43ad945d8419df4dcc72",
+            "operation": "List",
+            "milliseconds": 17.7346
+          },
+          {
+            "id": "bd7fbf4168b74de694e606b1ab6087ad",
+            "operation": "Heartbeat",
+            "milliseconds": 8.7892
+          },
+          {
+            "id": "b41dc1e6edf94e929a5a9abf76a745ac",
+            "operation": "Preflight",
+            "milliseconds": 16.6762
+          },
+          {
+            "id": "767c1ef90c9840ec972e1b61a0202fd1",
+            "operation": "ActivateConfiguration",
+            "milliseconds": 25.3141
+          },
+          {
+            "id": "8d4cec750ab34b1ca1c2958c96a0a715",
+            "operation": "List",
+            "milliseconds": 14.659
+          },
+          {
+            "id": "9623f8687b5744b6a273ed8b30df163f",
+            "operation": "Acquire",
+            "milliseconds": 15.3896
+          },
+          {
+            "id": "de5ec41581d7410d80ed6339e074c30f",
+            "operation": "RenewLease",
+            "milliseconds": 16.5623
+          },
+          {
+            "id": "8ee49c002b604a338d00e304066464e0",
+            "operation": "Command",
+            "milliseconds": 21.1597
+          },
+          {
+            "id": "a907ee26640a4a7b926710fe9b7b3262",
+            "operation": "Observe",
+            "milliseconds": 32.4165
+          },
+          {
+            "id": "afff48d6d1164990993cc385377cba20",
+            "operation": "Command",
+            "milliseconds": 29.5615
+          },
+          {
+            "id": "2f112eeb884745edb3ec55e9b9f9acf4",
+            "operation": "Release",
+            "milliseconds": 23.6563
+          },
+          {
+            "id": "dc2288e78a6a40f58e0ae3cfcf057b91",
+            "operation": "List",
+            "milliseconds": 16.3766
+          },
+          {
+            "id": "9334b3b0b0d449d791b70556f68a599b",
+            "operation": "List",
+            "milliseconds": 10.6475
+          },
+          {
+            "id": "e0f7a9439c5440d9a4d83cf56a876ebc",
+            "operation": "Acquire",
+            "milliseconds": 15.8515
+          },
+          {
+            "id": "c770027ec2ee4cc396d984b7d28fe72b",
+            "operation": "RenewLease",
+            "milliseconds": 15.6356
+          },
+          {
+            "id": "2349e7c49e994420bedc04358a8b11a6",
+            "operation": "Command",
+            "milliseconds": 16.7839
+          },
+          {
+            "id": "29f11c4360944ebaa4c9a922c3aadf8f",
+            "operation": "Observe",
+            "milliseconds": 15.5457
+          },
+          {
+            "id": "8edfb6059bf744d0b7aa5d682c72ca62",
+            "operation": "Command",
+            "milliseconds": 16.3233
+          },
+          {
+            "id": "288690b478574943b2369f98f147a741",
+            "operation": "Release",
+            "milliseconds": 25.609
+          },
+          {
+            "id": "f0097356ef994df58e259c1bc5fdf33b",
+            "operation": "Heartbeat",
+            "milliseconds": 15.9714
+          },
+          {
+            "id": "de1494c5df9a466ab25bf3c9c95a5672",
+            "operation": "List",
+            "milliseconds": 16.4752
+          },
+          {
+            "id": "c406fe3e1cbd4f8e92236b1e1968c803",
+            "operation": "Acquire",
+            "milliseconds": 15.5647
+          },
+          {
+            "id": "43084d85e42740c2b40a4bc243c83324",
+            "operation": "RenewLease",
+            "milliseconds": 16.859
+          },
+          {
+            "id": "39ef21b8bec64908b8801089bb780dfc",
+            "operation": "Command",
+            "milliseconds": 19.1566
+          },
+          {
+            "id": "47b005f490554885b56b99410dd62283",
+            "operation": "Observe",
+            "milliseconds": 14.1254
+          },
+          {
+            "id": "8f6fd56e504c4e25a602c96b480097e1",
+            "operation": "Command",
+            "milliseconds": 14.9203
+          },
+          {
+            "id": "f262cc8c26654c3799e55aac7ba12c97",
+            "operation": "Release",
+            "milliseconds": 14.8943
+          },
+          {
+            "id": "f3fc040d954446b7b97571dc5cef3230",
+            "operation": "List",
+            "milliseconds": 16.5969
+          },
+          {
+            "id": "7496fe7f024c4fcb85e37ead615daf8e",
+            "operation": "Acquire",
+            "milliseconds": 14.9572
+          },
+          {
+            "id": "201e7b8c314a4c16bd578a712cc6bece",
+            "operation": "RenewLease",
+            "milliseconds": 16.5822
+          },
+          {
+            "id": "38e2aa1f06dc4ec4af6fbfdcf984697d",
+            "operation": "Command",
+            "milliseconds": 16.8428
+          },
+          {
+            "id": "8c75dfe57fbf41a29502d8c7e7ce80ac",
+            "operation": "Observe",
+            "milliseconds": 15.9392
+          },
+          {
+            "id": "cc753c65cc6f4c4995def90d0fc3c1d6",
+            "operation": "Command",
+            "milliseconds": 14.7808
+          },
+          {
+            "id": "3f711383757f4bafb368d34ffdba4fba",
+            "operation": "Release",
+            "milliseconds": 15.184
+          },
+          {
+            "id": "a1f28f5f362044299d878d07f79e7ef3",
+            "operation": "List",
+            "milliseconds": 17.0227
+          },
+          {
+            "id": "2482479b91874f57b3e601956ddcbdfc",
+            "operation": "Acquire",
+            "milliseconds": 15.6153
+          },
+          {
+            "id": "3b6d714296f04dd782d4749d7c7341a8",
+            "operation": "RenewLease",
+            "milliseconds": 16.5934
+          },
+          {
+            "id": "d48c230d947e488aafa9db4784db6e50",
+            "operation": "Command",
+            "milliseconds": 16.3975
+          },
+          {
+            "id": "2a778c4c6da34a8b8140f523a551571d",
+            "operation": "Observe",
+            "milliseconds": 16.1091
+          },
+          {
+            "id": "2dd0730c1f394b9d804348fc49cf81ad",
+            "operation": "Command",
+            "milliseconds": 14.8887
+          },
+          {
+            "id": "7c3b3b8b6b1649e2933464bb3600a102",
+            "operation": "Release",
+            "milliseconds": 15.237
+          },
+          {
+            "id": "11fc671113d0495c90b3a42db4ef1cd6",
+            "operation": "Unregister",
+            "milliseconds": 11.1692
+          }
+        ],
+        "maxRequestMilliseconds": 117.2991,
+        "checkpointMilliseconds": [
+          20.1994,
+          10.2756,
+          8.356,
+          8.577,
+          9.82
+        ],
+        "maxSamplerGapMilliseconds": 116.2836,
+        "droppedRecords": 0,
+        "etwAvailable": false
+      }
+    },
+    {
+      "id": "06-direct-diag-1",
+      "passed": true,
+      "route": "direct",
+      "diagnostics": true,
+      "wallMilliseconds": 4654.2328000068665,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 199.3602,
+        "activate": 109.3373,
+        "initial-explicit-run": 109.7688,
+        "individual-stop": 109.9239,
+        "initial-plan-start": 110.0267,
+        "suppress-plan-role": 62.2849,
+        "plan-reenable": 109.0742,
+        "plan-stop": 47.8413,
+        "plan-restart": 110.4786,
+        "explicit-run-after-stop-all": 377.9118,
+        "final-stop-all": 46.9963,
+        "service-quit": 30.9664
+      },
+      "diagnostic": {
+        "requests": 43,
+        "requestJoins": [
+          {
+            "id": "3c8994430fac4ed7930dc5b415227050",
+            "operation": "Register",
+            "milliseconds": 89.7238
+          },
+          {
+            "id": "f3f910ae6b0d4ccf90c9af15669642e2",
+            "operation": "List",
+            "milliseconds": 14.9975
+          },
+          {
+            "id": "9ac720341b4f496fbe1d90f79b65606a",
+            "operation": "Heartbeat",
+            "milliseconds": 8.9764
+          },
+          {
+            "id": "6438c3577a3c459b97c99c53fde25835",
+            "operation": "Preflight",
+            "milliseconds": 15.5932
+          },
+          {
+            "id": "47b0ba49df604eb9b952b7becf41aa7a",
+            "operation": "ActivateConfiguration",
+            "milliseconds": 43.5059
+          },
+          {
+            "id": "3d9b8254f61f4fb9aa520311e1f4d054",
+            "operation": "List",
+            "milliseconds": 14.8441
+          },
+          {
+            "id": "e14341899fd04c16bf9cb87bc343f6b5",
+            "operation": "Acquire",
+            "milliseconds": 14.9157
+          },
+          {
+            "id": "3966a260bb9340f0a9d7e1e72886915f",
+            "operation": "RenewLease",
+            "milliseconds": 16.2428
+          },
+          {
+            "id": "d4189cc0e6114d02835611c1ff115c67",
+            "operation": "Command",
+            "milliseconds": 19.9156
+          },
+          {
+            "id": "42d9fd7c2c8d459ab694107a462dc347",
+            "operation": "Observe",
+            "milliseconds": 33.6229
+          },
+          {
+            "id": "2ce13a6b23e44b4a85a6b3d0646d2e74",
+            "operation": "Command",
+            "milliseconds": 34.5865
+          },
+          {
+            "id": "38c2dcb263ce4e2f818d9b5be8d59e0b",
+            "operation": "Release",
+            "milliseconds": 24.2868
+          },
+          {
+            "id": "52ec36d23340499198807ad0c9e968b8",
+            "operation": "List",
+            "milliseconds": 15.9708
+          },
+          {
+            "id": "f6af40a5d3cb4e44a00c2e476beb26ae",
+            "operation": "List",
+            "milliseconds": 9.4874
+          },
+          {
+            "id": "47abb0d9b4bd4fdba59d126e3c57e796",
+            "operation": "Acquire",
+            "milliseconds": 14.886
+          },
+          {
+            "id": "af99e03ea290483988145e2f50858872",
+            "operation": "RenewLease",
+            "milliseconds": 16.6
+          },
+          {
+            "id": "be12dd3cfec342e5996afb8d555cc26b",
+            "operation": "Command",
+            "milliseconds": 16.2732
+          },
+          {
+            "id": "77e2ea4443764606886376d9feac9b04",
+            "operation": "Observe",
+            "milliseconds": 16.3218
+          },
+          {
+            "id": "26c07579e7c0458191503e6645da64f6",
+            "operation": "Command",
+            "milliseconds": 16.0297
+          },
+          {
+            "id": "c90da2f26da54860b8b22e3b8a5e7fe9",
+            "operation": "Release",
+            "milliseconds": 25.8961
+          },
+          {
+            "id": "2d7267ee3a1f41dbb84e46c077be8084",
+            "operation": "Heartbeat",
+            "milliseconds": 16.3314
+          },
+          {
+            "id": "b2498e349be24392aa7484ccac575695",
+            "operation": "List",
+            "milliseconds": 15.9109
+          },
+          {
+            "id": "9803e75ba1b644449b1270b6c23937d0",
+            "operation": "Acquire",
+            "milliseconds": 15.0311
+          },
+          {
+            "id": "74c19dd977d24909b4f4486f40351841",
+            "operation": "RenewLease",
+            "milliseconds": 16.8661
+          },
+          {
+            "id": "aa55b24a20c3443183f7a3a2230e09e1",
+            "operation": "Command",
+            "milliseconds": 18.0522
+          },
+          {
+            "id": "042b265b8b6940628d693fa113c661d0",
+            "operation": "Observe",
+            "milliseconds": 13.3757
+          },
+          {
+            "id": "c7489ff3b64c47b49f0d5af591f89f74",
+            "operation": "Command",
+            "milliseconds": 14.3953
+          },
+          {
+            "id": "0a417a3e40a444a3a6edc36981458451",
+            "operation": "Release",
+            "milliseconds": 15.5528
+          },
+          {
+            "id": "4d37c04773bb4fe0a1e51ae12bd56d52",
+            "operation": "List",
+            "milliseconds": 16.9492
+          },
+          {
+            "id": "33bee06a2b01458c8ab01b7199f6204c",
+            "operation": "Acquire",
+            "milliseconds": 15.3163
+          },
+          {
+            "id": "7d533f312e524aca8e3b0d280dbc6975",
+            "operation": "RenewLease",
+            "milliseconds": 16.6
+          },
+          {
+            "id": "20c01112d02241b7bf6a5eadc5f0b691",
+            "operation": "Command",
+            "milliseconds": 16.9845
+          },
+          {
+            "id": "e83ce870188746c5a477c975bfb492f3",
+            "operation": "Observe",
+            "milliseconds": 16.4558
+          },
+          {
+            "id": "efc0fb920a3e45debbfe8a71b4a481ae",
+            "operation": "Command",
+            "milliseconds": 13.8606
+          },
+          {
+            "id": "38546b08285147758b2ad9559d912e23",
+            "operation": "Release",
+            "milliseconds": 16.3207
+          },
+          {
+            "id": "34c67f1db6ce4555ac414e7dc6a0e686",
+            "operation": "List",
+            "milliseconds": 16.9603
+          },
+          {
+            "id": "3819206a2813472ebfb15632b549f70f",
+            "operation": "Acquire",
+            "milliseconds": 15.7086
+          },
+          {
+            "id": "3e27108257a84e2e935f5ef4acbf5bed",
+            "operation": "RenewLease",
+            "milliseconds": 15.99
+          },
+          {
+            "id": "cdedade9ec9543f1b60135c3f316074d",
+            "operation": "Command",
+            "milliseconds": 16.5035
+          },
+          {
+            "id": "0b1f2416258a4da28396405de26e557c",
+            "operation": "Observe",
+            "milliseconds": 15.8774
+          },
+          {
+            "id": "5a90d213a67e4828846a7650f754af46",
+            "operation": "Command",
+            "milliseconds": 14.855
+          },
+          {
+            "id": "bac78e2880b9414b8eedfba012060bfe",
+            "operation": "Release",
+            "milliseconds": 15.4104
+          },
+          {
+            "id": "945fb47340574ef19a41f4f35231f0f9",
+            "operation": "Unregister",
+            "milliseconds": 12.8439
+          }
+        ],
+        "maxRequestMilliseconds": 89.7238,
+        "checkpointMilliseconds": [
+          21.1592,
+          10.2157,
+          8.812,
+          8.1323,
+          27.0318
+        ],
+        "maxSamplerGapMilliseconds": 114.6188,
+        "droppedRecords": 0,
+        "etwAvailable": false
+      }
+    },
+    {
+      "id": "07-direct-diag-0",
+      "passed": true,
+      "route": "direct",
+      "diagnostics": false,
+      "wallMilliseconds": 4770.90489998227,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 203.7851,
+        "activate": 93.1621,
+        "initial-explicit-run": 108.521,
+        "individual-stop": 126.4504,
+        "initial-plan-start": 109.1868,
+        "suppress-plan-role": 62.3857,
+        "plan-reenable": 79.9541,
+        "plan-stop": 47.4832,
+        "plan-restart": 109.6686,
+        "explicit-run-after-stop-all": 377.569,
+        "final-stop-all": 47.9878,
+        "service-quit": 30.752
+      }
+    },
+    {
+      "id": "08-direct-diag-0",
+      "passed": true,
+      "route": "direct",
+      "diagnostics": false,
+      "wallMilliseconds": 4821.817399992142,
+      "assertions": 26,
+      "phaseMilliseconds": {
+        "register": 212.0008,
+        "activate": 93.9098,
+        "initial-explicit-run": 110.0204,
+        "individual-stop": 110.5241,
+        "initial-plan-start": 109.8703,
+        "suppress-plan-role": 62.3979,
+        "plan-reenable": 110.208,
+        "plan-stop": 47.3396,
+        "plan-restart": 110.5761,
+        "explicit-run-after-stop-all": 436.9541,
+        "final-stop-all": 46.7908,
+        "service-quit": 32.1296
+      }
+    }
+  ],
+  "t205Executed": false
+}

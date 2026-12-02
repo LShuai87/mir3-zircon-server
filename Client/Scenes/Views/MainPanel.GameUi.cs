@@ -14,6 +14,8 @@ namespace Client.Scenes.Views
     public sealed partial class MainPanel
     {
         private HudSnapshot gameUiHudSnapshot;
+        private DXControl gameUiWeightBar;
+        private GameUiWeightFill gameUiWeightFill;
         private Dictionary<string, DXImageControl> gameUiHudRoots;
         private Dictionary<string, DXControl> gameUiHudControls;
         private readonly Dictionary<string, DXLabel> gameUiHudCaptions = new Dictionary<string, DXLabel>();
@@ -81,6 +83,13 @@ namespace Client.Scenes.Views
                     GameUiExitButton.MouseClick += (o, e) => GameScene.Game?.ExitBox?.ShowConfirmation();
                     GameUiOrbOverlay = new GameUiHudOrbOverlay { Parent = gameUiHudRoots["orb"] };
                     GameUiOrbOverlay.Disposing += OnHudPartDisposing;
+                    Rectangle weightBounds = Envir.GameUiHudLayout.WeightBarBounds;
+                    gameUiWeightBar = new DXControl
+                    {
+                        Parent = gameUiHudRoots["orb"], Location = weightBounds.Location, Size = weightBounds.Size,
+                        Sort = false,
+                    };
+                    gameUiWeightFill = new GameUiWeightFill(gameUiWeightBar);
                     GameUiHealthFill = new GameUiHudFill(GameUiHudFillDirection.Bottom, () => ResourceFraction(true));
                     GameUiManaFill = new GameUiHudFill(GameUiHudFillDirection.Bottom, () => ResourceFraction(false));
                     GameUiExperienceFill = new GameUiHudFill(GameUiHudFillDirection.Left, ExperienceFraction);
@@ -112,6 +121,9 @@ namespace Client.Scenes.Views
                 ExperienceBar.DrawImage = false; ExperienceBar.FixedSize = true; ExperienceBar.PixelDetect = false;
                 ApplyHud(layout);
                 ExperienceLabel.Visible = false;
+                ClassLabel.Visible = false;
+                var user = GameScene.Game?.User;
+                UpdateGameUiWeight(user?.BagWeight ?? 0, user?.Stats?[Stat.BagWeight] ?? 0);
             }
             catch
             {
@@ -119,6 +131,12 @@ namespace Client.Scenes.Views
                 else { GameUiHudLayout = previous; ApplyHud(previous); }
                 throw;
             }
+        }
+
+        internal void UpdateGameUiWeight(int current, int maximum)
+        {
+            if (gameUiWeightBar == null) return;
+            gameUiWeightBar.Hint = gameUiWeightFill.UpdateWeight(current, maximum);
         }
 
         public void UpdateCombatStatus()
@@ -348,6 +366,8 @@ namespace Client.Scenes.Views
             if (GameUiExperienceFill != null && GameUiExperienceFill != disposingPart) GameUiExperienceFill.Dispose();
             if (GameUiOrbOverlay != null && GameUiOrbOverlay != disposingPart) GameUiOrbOverlay.Dispose();
             GameUiOrbOverlay = null;
+            gameUiWeightBar = null;
+            gameUiWeightFill = null;
             GameUiExitButton = null;
             GameUiMountButton = GameUiCombatButton = GameUiPotentialButton = null;
             if (gameUiHudRoots != null) foreach (var r in gameUiHudRoots.Values) if (r != disposingPart) r.Dispose();
@@ -370,7 +390,7 @@ namespace Client.Scenes.Views
             {
                 OriginalOrder = owner.Controls.ToArray(); DrawImage = owner.DrawImage; PassThrough = owner.PassThrough;
                 Controls = OriginalOrder.SelectMany(NativeTree).Distinct()
-                    .Select(c => new HudControlState(c, c == owner.OtherBar || c == owner.ExperienceLabel || c == owner.MailButton || c == owner.GuildButton || owner.gameUiLegacyCaptions.Contains(c as DXLabel), bindings.Values.Contains(c))).ToArray();
+                    .Select(c => new HudControlState(c, c == owner.OtherBar || c == owner.ExperienceLabel || c == owner.ClassLabel || c == owner.MailButton || c == owner.GuildButton || owner.gameUiLegacyCaptions.Contains(c as DXLabel), bindings.Values.Contains(c))).ToArray();
             }
         }
         private static IEnumerable<DXControl> NativeTree(DXControl control)

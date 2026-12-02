@@ -15,6 +15,7 @@ using Client.Scenes.Views;
 using Library;
 using Library.Network;
 using Library.SystemModels;
+using C = Library.Network.ClientPackets;
 using G = Library.Network.GeneralPackets;
 using S = Library.Network.ServerPackets;
 
@@ -59,6 +60,23 @@ internal static partial class OfficialUiFullSceneTests
             Connection.TimeOutTime = DateTime.MinValue;
             Connection.Process();
             Check(!Connection.Connected && CEnvir.Connection == null, "Socket EOF did not reach native disconnect path");
+        }
+        internal void ReceiveLogout()
+        {
+            peer.ReceiveTimeout = 5000;
+            using (var reader = new BinaryReader(peer.GetStream(), System.Text.Encoding.UTF8, true))
+            {
+                var timer = Stopwatch.StartNew();
+                while (timer.ElapsedMilliseconds < 5000)
+                {
+                    Connection.Process();
+                    if (!peer.GetStream().DataAvailable) { Thread.Sleep(1); continue; }
+                    int length = reader.ReadInt32();
+                    byte[] message = BitConverter.GetBytes(length).Concat(reader.ReadBytes(length - 4)).ToArray();
+                    if (Packet.ReceivePacket(message, out var extra) is C.Logout && extra.Length == 0) return;
+                }
+            }
+            Check(false, "Loopback peer did not receive the serialized Logout request");
         }
         public void Dispose()
         {
@@ -211,10 +229,7 @@ internal static partial class OfficialUiFullSceneTests
             Check(closes == 1 && confirmed && !Field<bool>(CEnvir.Target, "closeConfirmed") && !CEnvir.Target.IsDisposed, "Confirmed exit did not use one-shot bypass / clear it after cancelled close");
             Check(wire.Connection.SendList.Count == queued, "Full exit incorrectly sent character logout packet");
 
-            dialog.ToSelectButton.InvokeMouseClick();
-            Check(!dialog.Visible && wire.Connection.SendList.Count == queued + 1 && wire.Connection.SendList.Last() is Library.Network.ClientPackets.Logout,
-                "Return to character selection did not enqueue native Logout exactly once");
-            transitions.Add((official ? "official" : "legacy") + "-exit-confirmation|HUD/window entry, modal focus, cancel/Escape, combat block, exact 10s boundary, one-shot confirmed close, native Logout");
+            transitions.Add((official ? "official" : "legacy") + "-exit-confirmation|HUD/window entry, modal focus, cancel/Escape, combat block, exact 10s boundary, one-shot confirmed close");
         }
         finally
         {
@@ -222,6 +237,78 @@ internal static partial class OfficialUiFullSceneTests
             scene.User.CombatTime = combat;
             dialog.Visible = false;
         }
+    }
+
+    private static void ExerciseDeathConfirmation(GameScene scene, Loopback wire, string evidence, bool official)
+    {
+        var dialog = scene.DeathBox;
+        var death = new S.ObjectDied { ObjectID = scene.User.ObjectID, Direction = scene.User.Direction, Location = scene.User.CurrentLocation };
+        var revive = new S.ObjectRevive { ObjectID = scene.User.ObjectID, Location = scene.User.CurrentLocation };
+        var detail = new S.DeathRecap { ObjectID = scene.User.ObjectID, SourceKind = S.DeathSourceKind.Pet,
+            SourceName = "神兽", SourceOwnerName = "青锋", MapName = "祖玛寺庙" };
+        wire.Send(new S.ObjectDied { ObjectID = uint.MaxValue });
+        Check(!scene.User.Dead && !dialog.Visible, "Another object's death opened the local modal");
+        scene.Observer = true;
+        wire.Send(death); wire.Send(detail);
+        Check(scene.User.Dead && !dialog.Visible, "Observer received a local death modal");
+        wire.Send(revive);
+        scene.Observer = false;
+
+        var editor = scene.ChatTextBox.TextBox;
+        editor.SetFocus();
+        scene.ExitBox.ShowConfirmation();
+        scene.MapControl.MapButtons = System.Windows.Forms.MouseButtons.Left;
+        wire.Send(death);
+        Check(dialog.IsVisible && !scene.ExitBox.Visible && dialog.CauseLabel.Text == "你倒下了。" &&
+            scene.MapControl.MapButtons == System.Windows.Forms.MouseButtons.None && DXControl.FocusControl == dialog &&
+            DXControl.MouseControl == dialog && DXTextBox.ActiveTextBox == null, "Death modal did not replace the exit modal / capture input immediately");
+        Check(dialog.Location.X + dialog.Size.Width / 2 == scene.Size.Width / 2 &&
+            dialog.Location.Y + dialog.Size.Height / 2 == scene.Size.Height * 3 / 8 &&
+            dialog.DisplayArea.Bottom < scene.MainPanel.DisplayArea.Top,
+            "Death modal was not centred above the bottom HUD");
+        var buttonArea = dialog.ToSelectButton.DisplayArea;
+        var click = new System.Windows.Forms.MouseEventArgs(System.Windows.Forms.MouseButtons.Left, 1, buttonArea.X + 8, buttonArea.Y + 8, 0);
+        scene.OnMouseMove(click);
+        scene.OnMouseClick(click); // Release from a press started before death, not a fresh button press.
+        scene.OnMouseUp(click);
+        scene.OnKeyDown(new System.Windows.Forms.KeyEventArgs(System.Windows.Forms.Keys.Enter));
+        Check(!wire.Connection.SendList.Any(p => p is C.TownRevive || p is C.Logout), "Pre-death click or Enter triggered a death action");
+
+        wire.Send(detail);
+        Check(dialog.CauseLabel.Text == "你被「青锋」的神兽杀死了。" && dialog.MapLabel.Text == "祖玛寺庙", "Serialized recap did not render the pet/death location copy");
+        if (official && !noScreenshots) Render(scene, Path.Combine(evidence, "official-death-confirmation.png"));
+        var close = new System.Windows.Forms.KeyEventArgs(System.Windows.Forms.Keys.Escape);
+        scene.OnKeyDown(close);
+        Check(close.Handled && !dialog.Visible && DXTextBox.ActiveTextBox == editor, "Escape did not dismiss the death modal and restore focus");
+        wire.Send(death); wire.Send(detail);
+        Check(!dialog.Visible, "Duplicate death or recap reopened a dismissed dialog");
+        var link = ChatTab.Tabs.SelectMany(tab => tab.History).First(label => label.Text == "你已经死了。点击此处回城复活。");
+        link.InvokeMouseClick(); link.InvokeMouseClick();
+        Check(wire.Connection.SendList.Count(p => p is C.TownRevive) == 1 && !dialog.ToSelectButton.IsEnabled,
+            "Chat revive link failed to share the request latch");
+        var now = CEnvir.Now;
+        CEnvir.Now = now.AddSeconds(5);
+        scene.Process();
+        CEnvir.Now = now;
+        Check(dialog.ToSelectButton.Enabled && wire.Connection.SendList.Count(p => p is C.TownRevive) == 1, "Timeout did not rearm without resending");
+        wire.Send(revive);
+        Check(!scene.User.Dead && !dialog.Visible && link.IsDisposed, "Revival did not clear UI state and invalidate the old chat link");
+
+        wire.Send(new S.CombatTime());
+        wire.Send(death);
+        Check(scene.User.Dead && scene.User.CombatTime == CEnvir.Now && dialog.IsVisible && dialog.ReviveButton.IsEnabled,
+            "A second death did not reopen an actionable modal inside the combat lock");
+        buttonArea = dialog.ToSelectButton.DisplayArea;
+        click = new System.Windows.Forms.MouseEventArgs(System.Windows.Forms.MouseButtons.Left, 1, buttonArea.X + 8, buttonArea.Y + 8, 0);
+        scene.OnMouseMove(click);
+        scene.OnMouseDown(click);
+        scene.OnMouseClick(click);
+        scene.OnMouseUp(click);
+        dialog.ToSelectButton.InvokeMouseClick(); dialog.ReviveButton.InvokeMouseClick();
+        Check(wire.Connection.SendList.Count(p => p is C.Logout) == 1 && !wire.Connection.SendList.Any(p => p is C.TownRevive) &&
+            !dialog.ToSelectButton.IsEnabled && DXControl.ActiveScene == scene, "Death modal did not immediately queue exactly one Logout and wait for the server");
+        wire.ReceiveLogout();
+        transitions.Add((official ? "official" : "legacy") + "-death-confirmation|private recap, modal input, dismiss/revive, timeout, second death, immediate native Logout");
     }
 
     private static void ExerciseNativeModalFocus(GameScene scene)
@@ -326,9 +413,12 @@ internal static partial class OfficialUiFullSceneTests
                     scene.ChatTextBox.TextBox.TextBox.Text = "仅旧场景草稿";
                     Check((bool)Call(typeof(GameScene), scene, "SaveChatTabs"), "Native chat save failed before logout");
                 }
+                ExerciseDeathConfirmation(scene, wire, evidence, official);
+                var deathDialog = scene.DeathBox;
                 var old = new RetiredScene(scene);
                 wire.Send(new S.GameLogout { Characters = Characters() });
-                Check(DXControl.ActiveScene is SelectScene && ReferenceEquals(CEnvir.Connection, wire.Connection), "GameLogout did not retain connection / enter select");
+                Check(DXControl.ActiveScene is SelectScene && ReferenceEquals(CEnvir.Connection, wire.Connection) && wire.Connection.Connected && deathDialog.IsDisposed,
+                    "GameLogout did not retain connection, enter select, and dispose the death modal");
                 old.AssertReleased(owner, listeners, "game-logout");
                 scene = EnterThroughPacket(wire, owner, map, listeners, official);
                 if (official) AssertRestoredChat(scene, name);
@@ -344,8 +434,13 @@ internal static partial class OfficialUiFullSceneTests
                 scene = EnterThroughPacket(wire, owner, map, listeners, official);
                 if (official) AssertRestoredChat(scene, name);
                 old = new RetiredScene(scene);
+                wire.Send(new S.ObjectDied { ObjectID = scene.User.ObjectID, Location = scene.User.CurrentLocation });
+                scene.DeathBox.ToSelectButton.InvokeMouseClick();
+                Check(scene.DeathBox.Visible && !scene.DeathBox.ToSelectButton.IsEnabled, "EOF fixture did not have a pending death action");
                 wire.ClosePeerAndProcess();
                 Check(ReferenceEquals(DXControl.ActiveScene, scene) && !scene.IsDisposed, "Socket EOF disposed scene before native acknowledgement");
+                Check(!scene.DeathBox.Visible && !ChatTab.Tabs.SelectMany(tab => tab.History).Any(label => label.Text == "你已经死了。点击此处回城复活。"),
+                    "Socket EOF did not dismiss the death modal and clear the revive links");
                 var box = NativeChildren(scene).OfType<DXMessageBox>().Single();
                 Check(box.WindowSkin == null && box.Modal && box.OKButton != null, "Disconnect message lost native popup behavior/style");
                 box.OKButton.InvokeMouseClick();

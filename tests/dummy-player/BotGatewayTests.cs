@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -37,8 +38,63 @@ internal static class BotGatewayTests
     static int Main(string[] args)
     {
         clientExecutable = args.Length > 0 ? args[0] : null;
-        try { Core(); Http(); Console.WriteLine("PASS: " + checks + " assertions; isolated in-memory world, no game database or game listener opened."); return 0; }
+        try { if (clientExecutable != null) ClientResponses(); Core(); Http(); Console.WriteLine("PASS: " + checks + " assertions; isolated in-memory world, no game database or game listener opened."); return 0; }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
+    }
+    sealed class FragmentedResponse : StringReader
+    {
+        internal int MaxBufferLength, CharactersRead;
+        internal FragmentedResponse(string body) : base(body) { }
+        public override int Read(char[] buffer, int index, int count)
+        {
+            MaxBufferLength = Math.Max(MaxBufferLength, buffer.Length);
+            int read = base.Read(buffer, index, Math.Min(count, 173));
+            CharactersRead += read;
+            return read;
+        }
+    }
+    static void ClientResponses()
+    {
+        var program = Assembly.LoadFrom(clientExecutable).GetType("BotService.Program", true);
+        var read = (Func<TextReader, object>)Delegate.CreateDelegate(typeof(Func<TextReader, object>),
+            program.GetMethod("ReadResponse", BindingFlags.Static | BindingFlags.NonPublic));
+        const string small = "{\"Code\":\"Ok\",\"Message\":\"test\"}";
+        var response = new FragmentedResponse(small);
+        var reply = read(response);
+        Assert((string)reply.GetType().GetProperty("Code").GetValue(reply) == Codes.Ok, "client reads ordinary response");
+        string unicode = "\u4e2d\U0001F600";
+        const string prefix = "{\"Code\":\"Ok\",\"Message\":\"";
+        string message = new string('x', 65536 - prefix.Length - unicode.Length - 2) + unicode;
+        string limit = prefix + message + "\"}";
+        var exactLimit = new FragmentedResponse(limit);
+        reply = read(exactLimit);
+        Assert(limit.Length == 65536 && exactLimit.CharactersRead == 65536 &&
+            (string)reply.GetType().GetProperty("Message").GetValue(reply) == message, "fragmented response at UTF-16 limit retains its full body");
+        foreach (string excess in new[] { " ", new string(' ', 65536) })
+        {
+            var oversized = new FragmentedResponse(limit + excess);
+            bool rejected = false;
+            try { read(oversized); }
+            catch (InvalidOperationException ex) { rejected = ex.Message == "Gateway response exceeds protocol limit."; }
+            Assert(rejected && oversized.CharactersRead == 65537, "client rejects oversized response without consuming the remainder");
+        }
+        foreach (string invalid in new[] { "", "null", "{}", "{\"Code\":\"\"}", "{\"Code\":\"Ok", small + " rubbish" })
+        {
+            bool receiveFailure = false;
+            try { read(new FragmentedResponse(invalid)); }
+            catch (WebException ex) { receiveFailure = ex.Status == WebExceptionStatus.ReceiveFailure; }
+            Assert(receiveFailure, "client classifies invalid or missing response envelope as ReceiveFailure");
+        }
+        AppDomain.MonitoringIsEnabled = true;
+        for (int i = 0; i < 32; i++) read(new StringReader(small));
+        long before = AppDomain.CurrentDomain.MonitoringTotalAllocatedMemorySize;
+        const int samples = 512;
+        for (int i = 0; i < samples; i++) read(new StringReader(small));
+        long bytes = AppDomain.CurrentDomain.MonitoringTotalAllocatedMemorySize - before;
+        Console.WriteLine("Client response allocation sample: " + bytes + " managed bytes / " + samples +
+            " small responses; supplied read buffer " + response.MaxBufferLength + " chars.");
+        Assert(response.MaxBufferLength <= 4096 && exactLimit.MaxBufferLength <= 4096,
+            "client does not allocate a protocol-limit-sized array as the response read buffer");
     }
     static void Core()
     {

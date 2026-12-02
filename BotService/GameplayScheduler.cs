@@ -25,16 +25,18 @@ namespace BotService
             catch(System.IO.IOException) { PendingGameplayStarts.Remove(id); throw; }
             return true;
         }
-        // False means a known Busy rejection, before any spawn command is created.
+        // False retains startup intent while cleanup or an idempotent List/Acquire is unresolved.
         static bool StartGameplay(long id)
         {
-            if(Brains.ContainsKey(id)) { Console.WriteLine("Already running: "+id); return true; }
-            if(configuration==null || configurationDigest==null) throw new ArgumentException("Reload and activate configuration before run.");
+            GameplayBrain existing;
+            if(Brains.TryGetValue(id,out existing))
+            { if(existing.HaltReason!=null) return false; Console.WriteLine("Already running: "+id); return true; }
+            if(pendingActivation!=null || configuration==null || configurationDigest==null) throw new ArgumentException("Reload and activate configuration before run.");
             BotBindingView binding=null; long cursor=0;
             for(int page=0;page<3;page++)
             {
                 var list=SessionRequest("List"); list.AfterCursor=cursor; var response=Send(list);
-                if(response.Code!=Codes.Ok) { Show(response); return response.Code!=Codes.Busy; }
+                if(response.Code!=Codes.Ok) { Show(response); return response.Code!=Codes.Busy && response.Code!=Codes.Unknown && response.Code!=Codes.NotReady; }
                 binding=response.Bindings?.FirstOrDefault(x=>x.CharacterId==id);
                 if(binding!=null || !response.HistoryTruncated) break; cursor=response.Cursor;
             }
@@ -45,7 +47,7 @@ namespace BotService
             if(Brains.Values.Count(b=>b.Plan.HuntMapId==plan.HuntMapId)>=plan.MapBotLimit) throw new ArgumentException("Hunt-map quota reached.");
             var acquire=SessionRequest("Acquire"); acquire.CharacterId=id;
             var acquired=ExecuteRoleRequest(acquire,id);
-            if(acquired.Code==Codes.Busy) return false;
+            if(acquired.Code==Codes.Busy || acquired.Code==Codes.Unknown || acquired.Code==Codes.NotReady) return false;
             if(acquired.Code!=Codes.Ok || acquired.Lease==null) return true;
             var brain=new GameplayBrain(plan); Brains.Add(id,brain);
             brain.Pending=Envelope(id,new Request{Action="Spawn"});
@@ -80,7 +82,7 @@ namespace BotService
                 GameplayBrain brain; if(!Brains.TryGetValue(id,out brain)) continue;
                 if(!Leases.ContainsKey(id)) { SuppressBatchRole(id); Brains.Remove(id); continue; }
                 if(brain.HaltReason!=null)
-                { if(!budget.Take()) break; SuppressBatchRole(id); Console.WriteLine("Gameplay stopped: "+id+" "+brain.HaltReason); Operate("release "+id); continue; }
+                { if(!budget.Take()) break; SuppressBatchRole(id); Console.WriteLine("Gameplay stopped: "+id+" "+brain.HaltReason); ReleaseGameplayLease(id); continue; }
                 var observe=SessionRequest("Observe"); observe.CharacterIds=new[]{id};
                 bool expired=GameplayDispatch.Visit(brain,observe,
                     request=>budget.Take()?Send(request):null,
@@ -89,6 +91,14 @@ namespace BotService
                     ()=>DateTime.UtcNow);
                 if(expired) { SuppressBatchRole(id); Brains.Remove(id); }
             }
+        }
+        static void ReleaseGameplayLease(long id)
+        {
+            // Internal cleanup must not cancel an explicit run queued after stop-all.
+            LeaseView lease; if(!Leases.TryGetValue(id,out lease)) return;
+            var request=SessionRequest("Release"); request.CharacterId=id;
+            request.Generation=lease.Generation; request.FencingToken=lease.FencingToken;
+            ExecuteRoleRequest(request,id);
         }
         static bool GameplayMaintenanceDue()
         {

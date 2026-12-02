@@ -1,0 +1,1431 @@
+{
+  "schemaVersion": 1,
+  "kind": "T20.4-calibrated-ETW",
+  "startUtc": "2026-11-18T00:07:35.696806+00:00",
+  "status": "captured-awaiting-causal-analysis",
+  "toolRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao",
+  "baseManifest": {
+    "path": "docs\\design\\evidence\\t20.4-paired-snapshots\\20261117-223537-5c2782d3\\manifest.json",
+    "sha256": "74278d776b42919895b0b49635fe54026ed14e0b05082884c4f507616009882d",
+    "bytes": 282493
+  },
+  "matrixDeclaredBeforeExecution": [
+    {
+      "id": "01-full-functional-etw",
+      "mode": "--functional-only",
+      "diagnostics": true
+    }
+  ],
+  "runs": [
+    {
+      "id": "01-full-functional-etw",
+      "root": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-20c8340a3eea48fc976c49266281fa09",
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-20c8340a3eea48fc976c49266281fa09\\bin\\Server.exe",
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-20c8340a3eea48fc976c49266281fa09",
+        "900cbb6698ba4ea08d6fdf647f04f747",
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconBotGameplayTests-20c8340a3eea48fc976c49266281fa09\\service\\BotService.exe",
+        "--functional-only"
+      ],
+      "startUtc": "2026-11-18T00:08:35.903354+00:00",
+      "watchdogExpired": false,
+      "observerReadyUtc": "2026-11-18T00:08:36.014538+00:00",
+      "fixtureLaunchUtc": "2026-11-18T00:08:36.015236+00:00",
+      "pid": 11972,
+      "exitCode": 0,
+      "wallMilliseconds": 58690.396399993915,
+      "observerExitCode": 0,
+      "binariesAndConfigs": {
+        "bin/Server.exe": {
+          "sha256": "007f01b54313649976844cece9389c5fd9b3f4d95efa71b8b42793dec2183ef1",
+          "bytes": 1565184
+        },
+        "bin/Server.exe.config": {
+          "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+          "bytes": 136
+        },
+        "service/BotService.exe": {
+          "sha256": "1527e9af3c971a136d36446ea3076388ac9467997d77bf5f653fd8ea3647b3fa",
+          "bytes": 64512
+        },
+        "service/BotService.exe.config": {
+          "sha256": "8df2fb797f514bc254644577118d2ee3d46a7ed0bd7362913683b119a4293cd9",
+          "bytes": 216
+        }
+      },
+      "endUtc": "2026-11-18T00:09:34.729254+00:00"
+    }
+  ],
+  "gcMode": "Default",
+  "originalUntilMilliseconds": 20000,
+  "gameWatchdogSeconds": 180,
+  "collectorWatchdogSecondsPerSession": 240,
+  "circularMegabytesPerSession": 256,
+  "privilegeBoundary": "Only fixed-function collector elevated via Windows UAC; calibration and game stay in the controller token.",
+  "causalClosure": false,
+  "t205Executed": false,
+  "productionBehaviorOrConfigurationChanged": false,
+  "verifiedBaseProductionAndTestSources": [
+    "BotContracts/BotContracts.csproj",
+    "BotContracts/Configuration.cs",
+    "BotContracts/Gameplay.cs",
+    "BotContracts/Protocol.cs",
+    "BotService/App.config",
+    "BotService/BatchScheduler.cs",
+    "BotService/BotService.csproj",
+    "BotService/Configuration/ConfigurationFile.cs",
+    "BotService/GameplayBrain.cs",
+    "BotService/GameplayDispatch.cs",
+    "BotService/GameplayScheduler.cs",
+    "BotService/PlanBatch.cs",
+    "BotService/Program.cs",
+    "Client/Client.csproj",
+    "Client/Controls/DXAnimatedControl.cs",
+    "Client/Controls/DXButton.cs",
+    "Client/Controls/DXCheckBox.cs",
+    "Client/Controls/DXColourControl.cs",
+    "Client/Controls/DXComboBox.cs",
+    "Client/Controls/DXConfigWindow.cs",
+    "Client/Controls/DXControl.cs",
+    "Client/Controls/DXImageControl.cs",
+    "Client/Controls/DXInputWindow.cs",
+    "Client/Controls/DXItemAmountWindow.cs",
+    "Client/Controls/DXItemCell.cs",
+    "Client/Controls/DXItemGrid.cs",
+    "Client/Controls/DXKeyBindWindow.cs",
+    "Client/Controls/DXLabel.cs",
+    "Client/Controls/DXListBox.cs",
+    "Client/Controls/DXMessageBox.cs",
+    "Client/Controls/DXNumberBox.cs",
+    "Client/Controls/DXNumberTextBox.cs",
+    "Client/Controls/DXScene.cs",
+    "Client/Controls/DXTabControl.cs",
+    "Client/Controls/DXTextBox.cs",
+    "Client/Controls/DXVScrollBar.cs",
+    "Client/Controls/DXWindow.cs",
+    "Client/Controls/GameUiChatArtwork.cs",
+    "Client/Controls/GameUiHudFill.cs",
+    "Client/Controls/GameUiHudOrbOverlay.cs",
+    "Client/Controls/GameUiWindowSkin.cs",
+    "Client/Envir/AutoCombatSettingsStore.cs",
+    "Client/Envir/CConnection.cs",
+    "Client/Envir/CEnvir.cs",
+    "Client/Envir/ClientConnectionAttempt.cs",
+    "Client/Envir/Config.cs",
+    "Client/Envir/DXManager.cs",
+    "Client/Envir/DXSound.cs",
+    "Client/Envir/DXSoundManager.cs",
+    "Client/Envir/GameUiBeltLayout.cs",
+    "Client/Envir/GameUiButtonHitMask.cs",
+    "Client/Envir/GameUiCharacterAttributeLayout.cs",
+    "Client/Envir/GameUiCharacterCompositionLayout.cs",
+    "Client/Envir/GameUiCharacterControlLayout.cs",
+    "Client/Envir/GameUiCharacterEquipmentLayout.cs",
+    "Client/Envir/GameUiCharacterReadouts.cs",
+    "Client/Envir/GameUiChatGroupBinding.cs",
+    "Client/Envir/GameUiChatLayout.cs",
+    "Client/Envir/GameUiChatStore.cs",
+    "Client/Envir/GameUiHudLayout.cs",
+    "Client/Envir/GameUiInventoryLayout.cs",
+    "Client/Envir/GameUiItemTooltipLayout.cs",
+    "Client/Envir/GameUiLayoutCoordinator.cs",
+    "Client/Envir/GameUiLayoutStore.cs",
+    "Client/Envir/GameUiMiniMapLayout.cs",
+    "Client/Envir/GameUiNpcGoodsBinding.cs",
+    "Client/Envir/GameUiNpcGroupLayout.cs",
+    "Client/Envir/GameUiNpcItemServiceBinding.cs",
+    "Client/Envir/GameUiNpcQuestBinding.cs",
+    "Client/Envir/GameUiNpcRefineRetrieveBinding.cs",
+    "Client/Envir/GameUiOfficialV1Catalog.g.cs",
+    "Client/Envir/GameUiOfficialV1ChatSet.cs",
+    "Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "Client/Envir/GameUiPackagePreflight.cs",
+    "Client/Envir/GameUiSceneLayoutHost.cs",
+    "Client/Envir/GameUiStartupSession.cs",
+    "Client/Envir/GameUiStorageLayout.cs",
+    "Client/Envir/ItemListStorage.cs",
+    "Client/Envir/Translations/ChineseMessages.cs",
+    "Client/Envir/Translations/EnglishMessages.cs",
+    "Client/Envir/Translations/StringMessages.cs",
+    "Client/Models/Automation/ActionContext.cs",
+    "Client/Models/Automation/AutomaticActionCoordinator.cs",
+    "Client/Models/Automation/AutomaticActionExecutor.cs",
+    "Client/Models/Combat/AutoCombatController.cs",
+    "Client/Models/Combat/AutoCombatSettings.cs",
+    "Client/Models/Combat/AutoCombatSkillPolicy.cs",
+    "Client/Models/Combat/AutoCombatState.cs",
+    "Client/Models/Combat/AutoCombatTargetSelector.cs",
+    "Client/Models/Combat/AutoSkillScheduler.cs",
+    "Client/Models/Combat/CombatActionService.cs",
+    "Client/Models/DamageInfo.cs",
+    "Client/Models/GameUi/GameUiFillGeometry.cs",
+    "Client/Models/ItemObject.cs",
+    "Client/Models/MapObject.cs",
+    "Client/Models/MirEffect.cs",
+    "Client/Models/MirLibrary.cs",
+    "Client/Models/MirProjectile.cs",
+    "Client/Models/MonsterHudState.cs",
+    "Client/Models/MonsterObject.cs",
+    "Client/Models/NPCObject.cs",
+    "Client/Models/ObjectAction.cs",
+    "Client/Models/PlayerObject.cs",
+    "Client/Models/SpellObject.cs",
+    "Client/Models/UserObject.cs",
+    "Client/Navigation/MapNavigationController.cs",
+    "Client/Navigation/NavigationGrid.cs",
+    "Client/Navigation/NavigationMoveGate.cs",
+    "Client/Navigation/NavigationSearch.cs",
+    "Client/Program.cs",
+    "Client/Properties/AssemblyInfo.cs",
+    "Client/Properties/Resources.Designer.cs",
+    "Client/Properties/Settings.Designer.cs",
+    "Client/Scenes/GameScene.cs",
+    "Client/Scenes/LoginScene.cs",
+    "Client/Scenes/SelectScene.cs",
+    "Client/Scenes/Views/AttackModeSelector.cs",
+    "Client/Scenes/Views/AutoCombatFloatingButton.cs",
+    "Client/Scenes/Views/AutoPotionDialog.Combat.cs",
+    "Client/Scenes/Views/AutoPotionDialog.cs",
+    "Client/Scenes/Views/BeltDialog.GameUi.cs",
+    "Client/Scenes/Views/BeltDialog.cs",
+    "Client/Scenes/Views/BigMapDialog.Navigation.cs",
+    "Client/Scenes/Views/BigMapDialog.cs",
+    "Client/Scenes/Views/BlockDialog.cs",
+    "Client/Scenes/Views/BuffDialog.cs",
+    "Client/Scenes/Views/CharacterDialog.GameUi.cs",
+    "Client/Scenes/Views/CharacterDialog.GameUiAttributes.cs",
+    "Client/Scenes/Views/CharacterDialog.GameUiCompanions.cs",
+    "Client/Scenes/Views/CharacterDialog.GameUiComposition.cs",
+    "Client/Scenes/Views/CharacterDialog.GameUiControls.cs",
+    "Client/Scenes/Views/CharacterDialog.cs",
+    "Client/Scenes/Views/ChatOptionsDialog.cs",
+    "Client/Scenes/Views/ChatTab.cs",
+    "Client/Scenes/Views/ChatTextBox.cs",
+    "Client/Scenes/Views/CompanionDialog.cs",
+    "Client/Scenes/Views/EditCharacterDialog.cs",
+    "Client/Scenes/Views/ExitDialog.cs",
+    "Client/Scenes/Views/FortuneCheckerDialog.cs",
+    "Client/Scenes/Views/GroupDialog.cs",
+    "Client/Scenes/Views/GuildDialog.cs",
+    "Client/Scenes/Views/InspectDialog.cs",
+    "Client/Scenes/Views/InventoryDialog.GameUi.cs",
+    "Client/Scenes/Views/InventoryDialog.cs",
+    "Client/Scenes/Views/MagicBarDialog.cs",
+    "Client/Scenes/Views/MagicDialog.cs",
+    "Client/Scenes/Views/MailDialog.cs",
+    "Client/Scenes/Views/MainPanel.GameUi.cs",
+    "Client/Scenes/Views/MainPanel.cs",
+    "Client/Scenes/Views/MapControl.cs",
+    "Client/Scenes/Views/MapNavigationOverlay.cs",
+    "Client/Scenes/Views/MarketPlaceDialog.cs",
+    "Client/Scenes/Views/MiniMapDialog.GameUi.cs",
+    "Client/Scenes/Views/MiniMapDialog.GameUiToolbar.cs",
+    "Client/Scenes/Views/MiniMapDialog.Navigation.cs",
+    "Client/Scenes/Views/MiniMapDialog.cs",
+    "Client/Scenes/Views/MonsterDialog.cs",
+    "Client/Scenes/Views/MonsterDropItemsDialog.cs",
+    "Client/Scenes/Views/MonsterDropListDialog.cs",
+    "Client/Scenes/Views/NPCDialog.cs",
+    "Client/Scenes/Views/QuestDialog.cs",
+    "Client/Scenes/Views/QuestTrackerDialog.cs",
+    "Client/Scenes/Views/RankingDialog.cs",
+    "Client/Scenes/Views/StorageDialog.GameUi.cs",
+    "Client/Scenes/Views/StorageDialog.cs",
+    "Client/Scenes/Views/TradeDialog.cs",
+    "Client/TargetForm.cs",
+    "Client/UserModels/ChatTabControlSetting.cs",
+    "Client/UserModels/ChatTabPageSetting.cs",
+    "Client/UserModels/KeyBindInfo.cs",
+    "Client/UserModels/WindowSetting.cs",
+    "ImageManager/App.config",
+    "ImageManager/IMain.Designer.cs",
+    "ImageManager/IMain.cs",
+    "ImageManager/ImageManager.csproj",
+    "ImageManager/Mir3Library.cs",
+    "ImageManager/OfficialUiAssetBuilder.cs",
+    "ImageManager/OfficialUiBuilder.cs",
+    "ImageManager/Program.cs",
+    "ImageManager/Properties/AssemblyInfo.cs",
+    "ImageManager/Properties/Resources.Designer.cs",
+    "ImageManager/Properties/Settings.Designer.cs",
+    "ImageManager/WTLLibrary.cs",
+    "Launcher/Config.cs",
+    "Launcher/LMain.Designer.cs",
+    "Launcher/LMain.cs",
+    "Launcher/Launcher.csproj",
+    "Launcher/PatchInformation.cs",
+    "Launcher/Program.cs",
+    "Launcher/Properties/AssemblyInfo.cs",
+    "Launcher/Properties/Resources.Designer.cs",
+    "Launcher/Properties/Settings.Designer.cs",
+    "Library/ConfigReader.cs",
+    "Library/Enum.cs",
+    "Library/FrameSet.cs",
+    "Library/Functions.cs",
+    "Library/Globals.cs",
+    "Library/Libraries.cs",
+    "Library/Library.csproj",
+    "Library/MirDB/ADBCollection.cs",
+    "Library/MirDB/Attributes.cs",
+    "Library/MirDB/DBBindingList.cs",
+    "Library/MirDB/DBCollection.cs",
+    "Library/MirDB/DBMapping.cs",
+    "Library/MirDB/DBObject.cs",
+    "Library/MirDB/DBRelationship.cs",
+    "Library/MirDB/DBValue.cs",
+    "Library/MirDB/Session.cs",
+    "Library/Network/BaseConnection.cs",
+    "Library/Network/ClientPackets.cs",
+    "Library/Network/GeneralPackets.cs",
+    "Library/Network/MapNpcEntry.cs",
+    "Library/Network/Packet.cs",
+    "Library/Network/ProtocolCompatibility.cs",
+    "Library/Network/ServerPackets.cs",
+    "Library/Properties/AssemblyInfo.cs",
+    "Library/Stat.cs",
+    "Library/SystemModels/BaseStat.cs",
+    "Library/SystemModels/CastleInfo.cs",
+    "Library/SystemModels/CompanionInfo.cs",
+    "Library/SystemModels/CompanionLevelInfo.cs",
+    "Library/SystemModels/CompanionSkillInfo.cs",
+    "Library/SystemModels/DropInfo.cs",
+    "Library/SystemModels/EventInfo.cs",
+    "Library/SystemModels/GuardInfo.cs",
+    "Library/SystemModels/ItemInfo.cs",
+    "Library/SystemModels/ItemInfoStat.cs",
+    "Library/SystemModels/MagicInfo.cs",
+    "Library/SystemModels/MapInfo.cs",
+    "Library/SystemModels/MapRegion.cs",
+    "Library/SystemModels/MineInfo.cs",
+    "Library/SystemModels/MonsterInfo.cs",
+    "Library/SystemModels/MonsterInfoStat.cs",
+    "Library/SystemModels/MovementInfo.cs",
+    "Library/SystemModels/NPCInfo.cs",
+    "Library/SystemModels/QuestInfo.cs",
+    "Library/SystemModels/RespawnInfo.cs",
+    "Library/SystemModels/SafeZoneInfo.cs",
+    "Library/SystemModels/SetInfo.cs",
+    "Library/SystemModels/SetInfoStat.cs",
+    "Library/SystemModels/StoreInfo.cs",
+    "Library/SystemModels/WeaponCraftStatsInfo.cs",
+    "Library/Time.cs",
+    "MirDB/ADBCollection.cs",
+    "MirDB/Attributes.cs",
+    "MirDB/DBBindingList.cs",
+    "MirDB/DBCollection.cs",
+    "MirDB/DBMapping.cs",
+    "MirDB/DBObject.cs",
+    "MirDB/DBValue.cs",
+    "MirDB/MirDB.csproj",
+    "MirDB/Properties/AssemblyInfo.cs",
+    "MirDB/Session.cs",
+    "MirDB/SystemModels/DropInfo.cs",
+    "MirDB/SystemModels/GuardInfo.cs",
+    "MirDB/SystemModels/ItemInfo.cs",
+    "MirDB/SystemModels/ItemInfoStat.cs",
+    "MirDB/SystemModels/MagicInfo.cs",
+    "MirDB/SystemModels/MapInfo.cs",
+    "MirDB/SystemModels/MonsterInfo.cs",
+    "MirDB/SystemModels/MonsterInfoStat.cs",
+    "MirDB/SystemModels/MovementInfo.cs",
+    "MirDB/SystemModels/NPCInfo.cs",
+    "MirDB/SystemModels/RespawnInfo.cs",
+    "MirDB/SystemModels/SafeZoneInfo.cs",
+    "MirDB/SystemModels/SetInfo.cs",
+    "MirDB/SystemModels/SetInfoStat.cs",
+    "PatchManager/Config.cs",
+    "PatchManager/PMain.Designer.cs",
+    "PatchManager/PMain.cs",
+    "PatchManager/PatchInformation.cs",
+    "PatchManager/PatchManager.csproj",
+    "PatchManager/Program.cs",
+    "PatchManager/Properties/AssemblyInfo.cs",
+    "PatchManager/Properties/Resources.Designer.cs",
+    "PatchManager/Properties/Settings.Designer.cs",
+    "Patcher/App.config",
+    "Patcher/PMain.Designer.cs",
+    "Patcher/PMain.cs",
+    "Patcher/Patcher.csproj",
+    "Patcher/Program.cs",
+    "Patcher/Properties/AssemblyInfo.cs",
+    "Patcher/Properties/Resources.Designer.cs",
+    "Patcher/Properties/Settings.Designer.cs",
+    "Server/App.config",
+    "Server/Bots/BotCoordinator.cs",
+    "Server/Bots/BotGameplayPolicy.cs",
+    "Server/Bots/BotGameplayWorld.cs",
+    "Server/Bots/BotGateway.cs",
+    "Server/Bots/BotHost.cs",
+    "Server/Bots/BotManagement.cs",
+    "Server/Bots/BotWorld.cs",
+    "Server/DBModels/AccountInfo.cs",
+    "Server/DBModels/AuctionHistoryInfo.cs",
+    "Server/DBModels/AuctionInfo.cs",
+    "Server/DBModels/AutoPotionLink.cs",
+    "Server/DBModels/BlockInfo.cs",
+    "Server/DBModels/BotCharacterInfo.cs",
+    "Server/DBModels/BuffInfo.cs",
+    "Server/DBModels/CharacterBeltLink.cs",
+    "Server/DBModels/CharacterInfo.cs",
+    "Server/DBModels/GameGoldPayment.cs",
+    "Server/DBModels/GameStoreSale.cs",
+    "Server/DBModels/GuildInfo.cs",
+    "Server/DBModels/GuildMemberInfo.cs",
+    "Server/DBModels/GuildWarInfo.cs",
+    "Server/DBModels/MailInfo.cs",
+    "Server/DBModels/RefineInfo.cs",
+    "Server/DBModels/UserCompanion.cs",
+    "Server/DBModels/UserCompanionUnlock.cs",
+    "Server/DBModels/UserConquest.cs",
+    "Server/DBModels/UserConquestStats.cs",
+    "Server/DBModels/UserDrop.cs",
+    "Server/DBModels/UserFortuneInfo.cs",
+    "Server/DBModels/UserItem.cs",
+    "Server/DBModels/UserItemStat.cs",
+    "Server/DBModels/UserMagic.cs",
+    "Server/DBModels/UserQuest.cs",
+    "Server/Envir/Config.cs",
+    "Server/Envir/SConnection.MapNpcDirectory.cs",
+    "Server/Envir/SConnection.cs",
+    "Server/Envir/SEnvir.cs",
+    "Server/Envir/Translations/ChineseMessages.cs",
+    "Server/Envir/Translations/EnglishMessages.cs",
+    "Server/Envir/Translations/StringMessages.cs",
+    "Server/Models/ConquestWar.cs",
+    "Server/Models/DelayedAction.cs",
+    "Server/Models/ItemCheck.cs",
+    "Server/Models/ItemObject.cs",
+    "Server/Models/Map.cs",
+    "Server/Models/MapObject.cs",
+    "Server/Models/MonsterObject.cs",
+    "Server/Models/Monsters/Affliction.cs",
+    "Server/Models/Monsters/ArachnidGrazer.cs",
+    "Server/Models/Monsters/ArchLichTaedu.cs",
+    "Server/Models/Monsters/BanyaLeftGuard.cs",
+    "Server/Models/Monsters/BanyoCaptain.cs",
+    "Server/Models/Monsters/BanyoLordGuzak.cs",
+    "Server/Models/Monsters/BanyoWarrior.cs",
+    "Server/Models/Monsters/CarnivorousPlant.cs",
+    "Server/Models/Monsters/CastleLord.cs",
+    "Server/Models/Monsters/ChaosKnight.cs",
+    "Server/Models/Monsters/ChristmasMonster.cs",
+    "Server/Models/Monsters/Companion.cs",
+    "Server/Models/Monsters/CorrosivePoisonSpitter.cs",
+    "Server/Models/Monsters/CrimsonNecromancer.cs",
+    "Server/Models/Monsters/DepartedMonster.cs",
+    "Server/Models/Monsters/DoomClaw.cs",
+    "Server/Models/Monsters/DragonLord.cs",
+    "Server/Models/Monsters/DragonQueen.cs",
+    "Server/Models/Monsters/EmperorSaWoo.cs",
+    "Server/Models/Monsters/EnragedArchLichTaedu.cs",
+    "Server/Models/Monsters/EnragedLordNiJae.cs",
+    "Server/Models/Monsters/EscortCommander.cs",
+    "Server/Models/Monsters/EvilElephant.cs",
+    "Server/Models/Monsters/FerociousIceTiger.cs",
+    "Server/Models/Monsters/FieryDancer.cs",
+    "Server/Models/Monsters/FlameDemon.cs",
+    "Server/Models/Monsters/FrostLordHwa.cs",
+    "Server/Models/Monsters/GhostMage.cs",
+    "Server/Models/Monsters/GhostSorcerer.cs",
+    "Server/Models/Monsters/GiantLizard.cs",
+    "Server/Models/Monsters/GoruArcher.cs",
+    "Server/Models/Monsters/GoruSpearman.cs",
+    "Server/Models/Monsters/Guard.cs",
+    "Server/Models/Monsters/HalloweenMonster.cs",
+    "Server/Models/Monsters/HealerAnt.cs",
+    "Server/Models/Monsters/IcyGoddess.cs",
+    "Server/Models/Monsters/IcySpiritGeneral.cs",
+    "Server/Models/Monsters/IcySpiritWarrior.cs",
+    "Server/Models/Monsters/JinamStoneGate.cs",
+    "Server/Models/Monsters/JinchonDevil.cs",
+    "Server/Models/Monsters/JinhwanSpirit.cs",
+    "Server/Models/Monsters/Larva.cs",
+    "Server/Models/Monsters/LordNiJae.cs",
+    "Server/Models/Monsters/MirrorImage.cs",
+    "Server/Models/Monsters/MonasteryBoss.cs",
+    "Server/Models/Monsters/Monkey.cs",
+    "Server/Models/Monsters/MoonFeralWarrior.cs",
+    "Server/Models/Monsters/NetherworldGate.cs",
+    "Server/Models/Monsters/NumaHighMage.cs",
+    "Server/Models/Monsters/NumaMage.cs",
+    "Server/Models/Monsters/NumaStoneThrower.cs",
+    "Server/Models/Monsters/OmaMage.cs",
+    "Server/Models/Monsters/OmaWarlord.cs",
+    "Server/Models/Monsters/OxFeralGeneral.cs",
+    "Server/Models/Monsters/PachontheChaosbringer.cs",
+    "Server/Models/Monsters/PinkBat.cs",
+    "Server/Models/Monsters/Puppet.cs",
+    "Server/Models/Monsters/QuartzTree.cs",
+    "Server/Models/Monsters/QuartzTurtleSub.cs",
+    "Server/Models/Monsters/QueenOfDawn.cs",
+    "Server/Models/Monsters/RazorTusk.cs",
+    "Server/Models/Monsters/RedMoonTheFallen.cs",
+    "Server/Models/Monsters/SamaBlack.cs",
+    "Server/Models/Monsters/SamaBlue.cs",
+    "Server/Models/Monsters/SamaFireGuardian.cs",
+    "Server/Models/Monsters/SamaIceGuardian.cs",
+    "Server/Models/Monsters/SamaLightningGuardian.cs",
+    "Server/Models/Monsters/SamaPhoenix.cs",
+    "Server/Models/Monsters/SamaProphet.cs",
+    "Server/Models/Monsters/SamaScorcer.cs",
+    "Server/Models/Monsters/SamaWhite.cs",
+    "Server/Models/Monsters/SamaWindGuardian.cs",
+    "Server/Models/Monsters/Shinsu.cs",
+    "Server/Models/Monsters/SkeletonAxeThrower.cs",
+    "Server/Models/Monsters/SonicLizard.cs",
+    "Server/Models/Monsters/SpittingSpider.cs",
+    "Server/Models/Monsters/Stomper.cs",
+    "Server/Models/Monsters/SunFeralWarrior.cs",
+    "Server/Models/Monsters/TreeMonster.cs",
+    "Server/Models/Monsters/UmaKing.cs",
+    "Server/Models/Monsters/VoraciousGhost.cs",
+    "Server/Models/Monsters/Warewolf.cs",
+    "Server/Models/Monsters/WedgeMothLarva.cs",
+    "Server/Models/Monsters/WhiteBone.cs",
+    "Server/Models/Monsters/WindfurySorcerer.cs",
+    "Server/Models/Monsters/WingedHorror.cs",
+    "Server/Models/Monsters/YumgonWitch.cs",
+    "Server/Models/Monsters/ZumaGuardian.cs",
+    "Server/Models/Monsters/ZumaKing.cs",
+    "Server/Models/NPCObject.cs",
+    "Server/Models/PlayerObject.cs",
+    "Server/Models/PlayerSets.cs",
+    "Server/Models/SpellObject.cs",
+    "Server/Program.cs",
+    "Server/Properties/AssemblyInfo.cs",
+    "Server/Properties/Resources.Designer.cs",
+    "Server/Properties/Settings.Designer.cs",
+    "Server/SMain.Designer.cs",
+    "Server/SMain.cs",
+    "Server/Server.csproj",
+    "Server/Views/AccountView.Designer.cs",
+    "Server/Views/AccountView.cs",
+    "Server/Views/BaseStatView.Designer.cs",
+    "Server/Views/BaseStatView.cs",
+    "Server/Views/BotManagementView.cs",
+    "Server/Views/CastleInfoView.Designer.cs",
+    "Server/Views/CastleInfoView.cs",
+    "Server/Views/CharacterView.Designer.cs",
+    "Server/Views/CharacterView.cs",
+    "Server/Views/CompanionInfoView.Designer.cs",
+    "Server/Views/CompanionInfoView.cs",
+    "Server/Views/ConfigView.Designer.cs",
+    "Server/Views/ConfigView.cs",
+    "Server/Views/DiagnosticView.cs",
+    "Server/Views/DiagnosticView.designer.cs",
+    "Server/Views/DropInfoView.Designer.cs",
+    "Server/Views/DropInfoView.cs",
+    "Server/Views/EventInfoView.Designer.cs",
+    "Server/Views/EventInfoView.cs",
+    "Server/Views/GameGoldPaymentView.Designer.cs",
+    "Server/Views/GameGoldPaymentView.cs",
+    "Server/Views/GameStoreSaleView.Designer.cs",
+    "Server/Views/GameStoreSaleView.cs",
+    "Server/Views/ItemInfoStatView.Designer.cs",
+    "Server/Views/ItemInfoStatView.cs",
+    "Server/Views/ItemInfoView.Designer.cs",
+    "Server/Views/ItemInfoView.cs",
+    "Server/Views/MagicInfoView.Designer.cs",
+    "Server/Views/MagicInfoView.cs",
+    "Server/Views/MapInfoView.Designer.cs",
+    "Server/Views/MapInfoView.cs",
+    "Server/Views/MapRegionView.Designer.cs",
+    "Server/Views/MapRegionView.cs",
+    "Server/Views/MapViewer.Designer.cs",
+    "Server/Views/MapViewer.cs",
+    "Server/Views/MonsterInfoStatView.cs",
+    "Server/Views/MonsterInfoStatView.designer.cs",
+    "Server/Views/MonsterInfoView.Designer.cs",
+    "Server/Views/MonsterInfoView.cs",
+    "Server/Views/MovementInfoView.Designer.cs",
+    "Server/Views/MovementInfoView.cs",
+    "Server/Views/NPCInfoView.Designer.cs",
+    "Server/Views/NPCInfoView.cs",
+    "Server/Views/NPCPageView.Designer.cs",
+    "Server/Views/NPCPageView.cs",
+    "Server/Views/QuestInfoView.Designer.cs",
+    "Server/Views/QuestInfoView.cs",
+    "Server/Views/RespawnInfoView.Designer.cs",
+    "Server/Views/RespawnInfoView.cs",
+    "Server/Views/SafeZoneInfoView.Designer.cs",
+    "Server/Views/SafeZoneInfoView.cs",
+    "Server/Views/SetInfoView.Designer.cs",
+    "Server/Views/SetInfoView.cs",
+    "Server/Views/StoreInfoView.Designer.cs",
+    "Server/Views/StoreInfoView.cs",
+    "Server/Views/SystemLogView.Designer.cs",
+    "Server/Views/SystemLogView.cs",
+    "Server/Views/UserConquestStatsView.Designer.cs",
+    "Server/Views/UserConquestStatsView.cs",
+    "Server/Views/UserDropView.Designer.cs",
+    "Server/Views/UserDropView.cs",
+    "Server/Views/UserItemView.Designer.cs",
+    "Server/Views/UserItemView.cs",
+    "Server/Views/UserMailView.Designer.cs",
+    "Server/Views/UserMailView.cs",
+    "Server/Views/WeaponCraftStatInfoView.cs",
+    "Server/Views/WeaponCraftStatInfoView.designer.cs",
+    "build/Dependencies.props",
+    "diagnostics/BotRuntimeTrace.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/Client/Envir/GameUiChatGroupBinding.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/Client/Envir/GameUiChatStore.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/Client/Envir/GameUiOfficialV1ChatSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/Client/Envir/GameUiStartupSession.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/Client/Scenes/GameScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/Client/Scenes/Views/ChatOptionsDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence-routing/source-before/tests/game-ui/OfficialUiSceneStartupTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence/source-before/Client/Client.csproj",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence/source-before/Client/Envir/GameUiOfficialV1ChatSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence/source-before/Client/Envir/GameUiStartupSession.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence/source-before/Client/Scenes/GameScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence/source-before/Client/Scenes/Views/ChatOptionsDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-persistence/source-before/tests/game-ui/OfficialUiSceneStartupTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-reconstruction/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-reconstruction/source-before/Client/Scenes/GameScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-reconstruction/source-before/Client/Scenes/Views/ChatOptionsDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/chat-reconstruction/source-before/tests/game-ui/OfficialUiSceneStartupTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/equipment-gesture-matrix/source-before/tests/game-ui/OfficialUiItemInteractionTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/hud-font-ownership/source-before/Client/Scenes/Views/MainPanel.GameUi.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/hud-font-ownership/source-before/tests/game-ui/OfficialUiHudLayoutTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/hud-level-bezel/source-before/Client/Envir/GameUiHudLayout.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/hud-level-bezel/source-before/Client/Scenes/Views/MainPanel.GameUi.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/hud-level-bezel/source-before/tests/game-ui/OfficialUiHudLayoutTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/inventory-footer/layout-validation/OfficialUiLayout.Generated.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/layout-persistence-reentry/source-before/tests/game-ui/OfficialUiSceneStartupTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/manual-preview-entry/source-before/Client/Envir/GameUiStartupSession.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/manual-preview-entry/source-before/Client/Program.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/manual-preview-entry/source-before/tests/game-ui/OfficialUiFullSceneTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/manual-preview-entry/source-before/tests/game-ui/OfficialUiStartupTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Client/Envir/CConnection.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Client/Envir/GameUiCharacterReadouts.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Client/Models/UserObject.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Client/Scenes/GameScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Client/Scenes/Views/CharacterDialog.GameUiAttributes.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Client/Scenes/Views/CharacterDialog.GameUiControls.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Client/Scenes/Views/CharacterDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/Server/Models/PlayerObject.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-character-refresh/source-before/tests/game-ui/OfficialUiFullSceneTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Controls/DXMessageBox.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Envir/CConnection.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Envir/CEnvir.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Envir/GameUiChatGroupBinding.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Envir/GameUiOfficialV1ChatSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Envir/GameUiStartupSession.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Scenes/GameScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Scenes/LoginScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Scenes/SelectScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Client/Scenes/Views/ChatTab.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Library/Network/BaseConnection.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/Library/Network/Packet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/native-scene-transitions/source-before/tests/game-ui/OfficialUiFullSceneTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-card-scroll/source-before/Client/Controls/DXLabel.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-card-scroll/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-card-scroll/source-before/Client/Scenes/Views/NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-card-scroll/source-before/tests/game-ui/OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-foreground-routing/source-before/tests/game-ui/OfficialUiNpcQuestTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-group-safe-area/source-before/Client/Client.csproj",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-group-safe-area/source-before/Client/Controls/DXWindow.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-group-safe-area/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-group-safe-area/source-before/Client/Scenes/Views/NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-group-safe-area/source-before/tests/game-ui/OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-lifecycle/source-before/Client/Scenes/Views/NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-lifecycle/source-before/tests/game-ui/OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-open/source-before/Client/Envir/GameUiNpcGroupLayout.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-open/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-open/source-before/tests/game-ui/OfficialUiNpcQuestTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-open/source-before/tests/game-ui/OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-services/source-before/Client__Client.csproj",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-services/source-before/Client__Envir__GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-services/source-before/Client__Scenes__Views__NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-quest-services/source-before/tests__game-ui__OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-service-layout-routing/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-service-layout-routing/source-before/Client/Scenes/Views/NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-service-layout-routing/source-before/tests/game-ui/OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-shop-binding/GameUiOfficialV1Catalog.g.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-text-latency/baseline-profile-test-source.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-text-latency/source-before/Client/Scenes/Views/NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/npc-text-latency/source-before/tests/game-ui/OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/preparatory/character-readouts/generated-layout/OfficialUiLayout.Generated.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/preparatory/layout-contract/generated/OfficialUiLayout.Generated.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/scope-enforcement/source-before/Client__Envir__GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/scope-enforcement/source-before/tests__game-ui__OfficialUiNpcItemServiceTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/scope-enforcement/source-before/tests__game-ui__OfficialUiNpcQuestTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/scope-enforcement/source-before/tests__game-ui__OfficialUiNpcRefineTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/scope-enforcement/source-before/tests__game-ui__OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-binding/source-before/Client/Client.csproj",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-binding/source-before/Client/Scenes/Views/StorageDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-package/source-before/Client/Envir/GameUiOfficialV1Catalog.g.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-package/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-package/source-before/Client/Scenes/GameScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-package/source-before/Client/Scenes/Views/NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-package/source-before/tests/game-ui/OfficialUiCatalogTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-package/source-before/tests/game-ui/OfficialUiStartupTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-window-set/source-before/Client/Envir/GameUiOfficialV1WindowSet.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-window-set/source-before/Client/Scenes/GameScene.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-window-set/source-before/Client/Scenes/Views/NPCDialog.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-window-set/source-before/tests/game-ui/OfficialUiNpcTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-window-set/source-before/tests/game-ui/OfficialUiStorageSceneTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/warehouse-window-set/source-before/tests/game-ui/OfficialUiWindowSetTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/window-title-bounds/source-before/Client/Controls/DXWindow.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/window-title-bounds/source-before/tests/game-ui/OfficialUiMiniMapLayoutTests.cs",
+    "docs/design/assets/official-ingame-ui/acceptance/window-title-bounds/source-before/tests/game-ui/OfficialUiMiniMapRenderTests.cs",
+    "tests/ClientConnectionAttemptTests.cs",
+    "tests/ItemListStorageTests.cs",
+    "tests/MapNavigationControllerTests.cs",
+    "tests/MapNavigationUiTests.cs",
+    "tests/MonsterHudTests.cs",
+    "tests/NavigationMoveGateTests.cs",
+    "tests/SharedEquipmentSlotTests.cs",
+    "tests/auto-combat/AutoCombatControllerStubs.cs",
+    "tests/auto-combat/AutoCombatControllerTests.cs",
+    "tests/auto-combat/AutoCombatSceneTests.cs",
+    "tests/auto-combat/AutoCombatTests.cs",
+    "tests/dummy-player/AccountIsolationTests.cs",
+    "tests/dummy-player/BotGatewayTests.cs",
+    "tests/dummy-player/CombatLoadTests.cs",
+    "tests/dummy-player/GameplayTests.cs",
+    "tests/dummy-player/GcRuntimeProbe.cs",
+    "tests/dummy-player/GcRuntimeProbe.csproj",
+    "tests/dummy-player/InternalSessionTests.cs",
+    "tests/dummy-player/ProvisioningTests.cs",
+    "tests/game-ui/GameUiReleaseFixture.cs",
+    "tests/game-ui/OfficialUiAssetTests.cs",
+    "tests/game-ui/OfficialUiAttackModeSelectorTests.cs",
+    "tests/game-ui/OfficialUiBeltLayoutTests.cs",
+    "tests/game-ui/OfficialUiButtonHitMaskTests.cs",
+    "tests/game-ui/OfficialUiCatalogFixture.cs",
+    "tests/game-ui/OfficialUiCatalogTests.cs",
+    "tests/game-ui/OfficialUiCharacterAttributeTests.cs",
+    "tests/game-ui/OfficialUiCharacterCellFrameTests.cs",
+    "tests/game-ui/OfficialUiCharacterCompositionTests.cs",
+    "tests/game-ui/OfficialUiCharacterControlTests.cs",
+    "tests/game-ui/OfficialUiCharacterPageTests.cs",
+    "tests/game-ui/OfficialUiCharacterReadoutTests.cs",
+    "tests/game-ui/OfficialUiChatLayoutTests.cs",
+    "tests/game-ui/OfficialUiChatPersistenceTests.cs",
+    "tests/game-ui/OfficialUiChatStoreTests.cs",
+    "tests/game-ui/OfficialUiComposedRenderTests.cs",
+    "tests/game-ui/OfficialUiControlTests.cs",
+    "tests/game-ui/OfficialUiCoordinatorTests.cs",
+    "tests/game-ui/OfficialUiFillTests.cs",
+    "tests/game-ui/OfficialUiFullSceneTests.cs",
+    "tests/game-ui/OfficialUiHudLayoutTests.cs",
+    "tests/game-ui/OfficialUiHudRenderTests.cs",
+    "tests/game-ui/OfficialUiInventoryLayoutTests.cs",
+    "tests/game-ui/OfficialUiItemDropTests.cs",
+    "tests/game-ui/OfficialUiItemInteractionTests.cs",
+    "tests/game-ui/OfficialUiItemTooltipTests.cs",
+    "tests/game-ui/OfficialUiLayoutContractTests.cs",
+    "tests/game-ui/OfficialUiLayoutTests.cs",
+    "tests/game-ui/OfficialUiMiniMapLayoutTests.cs",
+    "tests/game-ui/OfficialUiMiniMapRenderTests.cs",
+    "tests/game-ui/OfficialUiMiniMapToolbarTests.cs",
+    "tests/game-ui/OfficialUiMiniMapViewportTests.cs",
+    "tests/game-ui/OfficialUiNativeCharacterRefreshTests.cs",
+    "tests/game-ui/OfficialUiNativeSceneTransitionTests.cs",
+    "tests/game-ui/OfficialUiNpcGoodsTests.cs",
+    "tests/game-ui/OfficialUiNpcItemServiceTests.cs",
+    "tests/game-ui/OfficialUiNpcQuestTests.cs",
+    "tests/game-ui/OfficialUiNpcRefineTests.cs",
+    "tests/game-ui/OfficialUiNpcTests.cs",
+    "tests/game-ui/OfficialUiPackagePreflightTests.cs",
+    "tests/game-ui/OfficialUiRenderTests.cs",
+    "tests/game-ui/OfficialUiSceneLayoutHostTests.cs",
+    "tests/game-ui/OfficialUiSceneStartupTests.cs",
+    "tests/game-ui/OfficialUiStartupTests.cs",
+    "tests/game-ui/OfficialUiStorageLayoutTests.cs",
+    "tests/game-ui/OfficialUiStorageSceneTests.cs",
+    "tests/game-ui/OfficialUiWindowSetTests.cs",
+    "tests/game-ui/OfficialUiWindowTests.cs",
+    "tests/map-navigation/MapNavigationControllerStubs.cs",
+    "tests/map-navigation/NavigationSearchTests.cs",
+    "tests/map-navigation/NpcDirectoryProtocolTests.cs",
+    "tools\\analysis\\t20_4_snapshot\\LiveInitialization.cs",
+    "tools\\analysis\\t20_4_snapshot\\SnapshotCalibration.cs",
+    "tools\\analysis\\t20_4_snapshot\\SnapshotTool.cs",
+    "tools\\analysis\\t20_4_snapshot\\SnapshotTool.csproj",
+    "tools\\analysis\\t20_4_paired\\PairedCalibration.cs",
+    "tools\\analysis\\t20_4_paired\\PairedProgress.cs",
+    "tools\\analysis\\t20_4_paired\\SnapshotTool.cs"
+  ],
+  "buildRoot": "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Paired-build-9c_4l6iu",
+  "sourceFiles": {
+    "tools\\analysis\\investigate_dummy_player_t20_etw.py": {
+      "sha256": "4862a184abe56798e7ee6338a525b24e50eaaa383c98409777a235acea21c664",
+      "bytes": 12381
+    },
+    "tools\\analysis\\t20_4_etw\\EtwCalibration.cs": {
+      "sha256": "b0ee8246f1f39cf413c2e3132949eb650548607dd0ef1da143c867d6a3577996",
+      "bytes": 1678
+    },
+    "tools\\analysis\\t20_4_etw\\EtwTool.cs": {
+      "sha256": "3c57dd14277cd2314258dca2ffaec8f96463094453eaf9bf90aba0d8ba90817a",
+      "bytes": 6689
+    },
+    "tools\\analysis\\t20_4_etw\\EtwTool.csproj": {
+      "sha256": "6e61a1d59a04a0d04537e31387e5fa496edce7c39d19fe9f99f383fa1302c3fd",
+      "bytes": 578
+    },
+    "tools\\analysis\\t20_4_etw\\packages.lock.json": {
+      "sha256": "1b019bb3fa4968d12c4d004ec6d6b9a31876a53194271af8a97794ba7c8b7989",
+      "bytes": 6073
+    },
+    "tools\\analysis\\t20_4_paired\\PassiveTool.cs": {
+      "sha256": "570102a87cb85a0242ab0583b83a42edaac7ab60ed3e5a9158243add4dfefb03",
+      "bytes": 13489
+    },
+    "tools\\analysis\\t20_4_snapshot\\SnapshotTool.csproj": {
+      "sha256": "dfdee24b7f9601aca51ac88c30722e6c5f28dd7ddd24b7700758a4c994df1f56",
+      "bytes": 577
+    },
+    "tools\\analysis\\t20_4_snapshot\\packages.lock.json": {
+      "sha256": "018d7af07608cf78e0ebf8a0f00eb0b139eed993f8fd97fe749454758bb29d88",
+      "bytes": 4310
+    },
+    "tools\\analysis\\t20_4_startup\\Test-StartupEtw.ps1": {
+      "sha256": "a517d76497e46aef2d8133e83b71d6f41368da5d0e6653f8633283b3a8de31fa",
+      "bytes": 3784
+    }
+  },
+  "toolBuild": {
+    "command": [
+      "dotnet",
+      "build",
+      "E:\\workspace\\mir3-zircon-server\\tools\\analysis\\t20_4_etw\\EtwTool.csproj",
+      "-c",
+      "Release",
+      "-o",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\etw",
+      "-p:RestoreLockedMode=true",
+      "--nologo",
+      "--verbosity",
+      "minimal"
+    ],
+    "startUtc": "2026-11-18T00:07:36.565164+00:00",
+    "endUtc": "2026-11-18T00:07:38.280156+00:00",
+    "exitCode": 0
+  },
+  "observerBuild": {
+    "command": [
+      "dotnet",
+      "build",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\observer-source\\SnapshotTool.csproj",
+      "-c",
+      "Release",
+      "-o",
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\observer",
+      "-p:RestoreLockedMode=true",
+      "--nologo",
+      "--verbosity",
+      "minimal"
+    ],
+    "startUtc": "2026-11-18T00:07:38.283604+00:00",
+    "endUtc": "2026-11-18T00:07:40.105566+00:00",
+    "exitCode": 0
+  },
+  "calibrationBuilds": [
+    {
+      "command": [
+        "C:\\WINDOWS\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+        "/nologo",
+        "/target:exe",
+        "/platform:x64",
+        "/out:C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\Calibration-x64.exe",
+        "/r:System.Web.Extensions.dll",
+        "E:\\workspace\\mir3-zircon-server\\tools\\analysis\\t20_4_etw\\EtwCalibration.cs"
+      ],
+      "startUtc": "2026-11-18T00:07:40.105646+00:00",
+      "endUtc": "2026-11-18T00:07:40.361333+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\WINDOWS\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+        "/nologo",
+        "/target:exe",
+        "/platform:x86",
+        "/out:C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\Calibration-x86.exe",
+        "/r:System.Web.Extensions.dll",
+        "E:\\workspace\\mir3-zircon-server\\tools\\analysis\\t20_4_etw\\EtwCalibration.cs"
+      ],
+      "startUtc": "2026-11-18T00:07:40.361408+00:00",
+      "endUtc": "2026-11-18T00:07:40.528140+00:00",
+      "exitCode": 0
+    }
+  ],
+  "toolDigests": {
+    "Calibration-x64.exe": {
+      "sha256": "15264e74bf650e61bdb87c786cfbb1e59232d0e90ebca11bbb37450dd63c9862",
+      "bytes": 9728
+    },
+    "Calibration-x86.exe": {
+      "sha256": "3d837499c2e465ee793c3f4887345250ff6ea16235a1a59f98e233d08cfa0c3c",
+      "bytes": 10240
+    },
+    "etw\\amd64\\KernelTraceControl.dll": {
+      "sha256": "98de2f1de4fb1711688c04e2cb0187bf8c47e627771e8f51329671f296bfc688",
+      "bytes": 266696
+    },
+    "etw\\amd64\\msdia140.dll": {
+      "sha256": "52b87b5cacbad5a32362ef467693dd559f380b626af310d3875b05cb5ed81a98",
+      "bytes": 1798584
+    },
+    "etw\\Dia2Lib.dll": {
+      "sha256": "6c4cac68010fe032218efe5e9fcf46eef9f77bfaa5f3bd33f03c5ff77d5a8fac",
+      "bytes": 59024
+    },
+    "etw\\EtwTool.deps.json": {
+      "sha256": "8371591aecce01101debc2d53c1449afb1261d9afdcfb15a148b21ecc1bfbd2e",
+      "bytes": 11939
+    },
+    "etw\\EtwTool.dll": {
+      "sha256": "dfbef2c7bbb296e7f30071cd34eca51be8e7c96cb7734667795632134df60904",
+      "bytes": 18944
+    },
+    "etw\\EtwTool.exe": {
+      "sha256": "d98b5c38ef5a5b5e53b048d3f8b3fae0fb2141c735066d20001205fac16607af",
+      "bytes": 150016
+    },
+    "etw\\EtwTool.pdb": {
+      "sha256": "ae5e1d9f107a28b6d9432027ff3051e95b28318182313c6450990fc803ff62bc",
+      "bytes": 13640
+    },
+    "etw\\EtwTool.runtimeconfig.json": {
+      "sha256": "ca1a6b5b185174698e0f5f9ae732ad3d2d3ed5b122ed666f35cc214283e83b7f",
+      "bytes": 397
+    },
+    "etw\\Microsoft.Diagnostics.FastSerialization.dll": {
+      "sha256": "83e89baf0bbecca8cfa194cff13365f716849e22efc374b669206f26998a019f",
+      "bytes": 76336
+    },
+    "etw\\Microsoft.Diagnostics.NETCore.Client.dll": {
+      "sha256": "baed2d25ca5bc53a3447c237d5572c92eac1fd842807b3e72602a711749b1b22",
+      "bytes": 146368
+    },
+    "etw\\Microsoft.Diagnostics.Tracing.TraceEvent.dll": {
+      "sha256": "401e948dac99d0f9756ef96d5a8b8e4736e19e9f82ce8cdd744495951e3a94bb",
+      "bytes": 3213360
+    },
+    "etw\\Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+      "sha256": "9ccd830351aa28bc683d4f8d1cefd9e724161f972d25bfb64eee5bf55c48c5e3",
+      "bytes": 43632
+    },
+    "etw\\Microsoft.Extensions.DependencyInjection.dll": {
+      "sha256": "2aa8182b5356a8cc5c35fc3641a87e814857d8d9be399ac78f260343754d09e0",
+      "bytes": 81536
+    },
+    "etw\\Microsoft.Extensions.Logging.Abstractions.dll": {
+      "sha256": "d575c9d1543ca726ce14dbdffd103e93ea527cd46bb28316da1f4122dbc55d56",
+      "bytes": 62064
+    },
+    "etw\\Microsoft.Extensions.Logging.dll": {
+      "sha256": "183650081b551dfad967a7cbf79946a229cb79458b8d04a12db7c44b03bb9ab7",
+      "bytes": 44656
+    },
+    "etw\\Microsoft.Extensions.Options.dll": {
+      "sha256": "786112cb2f6646ef1170219a8c0bb813c9f14a6781e67c6266414f55a679565d",
+      "bytes": 59008
+    },
+    "etw\\Microsoft.Extensions.Primitives.dll": {
+      "sha256": "8ce9a85927ec7507b11ffe90080e7a811d51304a9e8b1da20c350159ba403902",
+      "bytes": 40048
+    },
+    "etw\\TraceReloggerLib.dll": {
+      "sha256": "6830c0f1d3f3c17719181e73dd5cfa8ccbb3f3c575329d2120576545103467b5",
+      "bytes": 23216
+    },
+    "observer\\Microsoft.Bcl.AsyncInterfaces.dll": {
+      "sha256": "3815a1da8afeda653a7a5c2a3df98bef61416552a5d96cd32782ff22b29e5cce",
+      "bytes": 14920
+    },
+    "observer\\Microsoft.Diagnostics.NETCore.Client.dll": {
+      "sha256": "5ac3876fd5971a365f2aa9b3dd7747d9f6676fef681d0a40ae0fd41907f8d1ba",
+      "bytes": 139712
+    },
+    "observer\\Microsoft.Diagnostics.Runtime.dll": {
+      "sha256": "06f9910c8a37f8d4d758538e6dd307de58bcfb3bb13e83658142c08087a25382",
+      "bytes": 682024
+    },
+    "observer\\Microsoft.Extensions.Configuration.Abstractions.dll": {
+      "sha256": "4cb5a4f1cedfb8fdee5de6de23b0d29ac86d9ce24dabfb9924146c7d70f3b78d",
+      "bytes": 20472
+    },
+    "observer\\Microsoft.Extensions.Configuration.Binder.dll": {
+      "sha256": "43cae0256a8bc4fd190b8397862a852ab1016fdc0c0ed6ab61c999a1a7396fbf",
+      "bytes": 25080
+    },
+    "observer\\Microsoft.Extensions.Configuration.dll": {
+      "sha256": "3d5d8fddc11b27573942d1feba5d8ac91e2504c82ad489003acf3e17fdb130ec",
+      "bytes": 25592
+    },
+    "observer\\Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+      "sha256": "901b7c5727f29fa4f55eb2cf9f1a44d15afd02f1d14103eb08966de31f5bb12f",
+      "bytes": 36856
+    },
+    "observer\\Microsoft.Extensions.Logging.Abstractions.dll": {
+      "sha256": "8c7763fce381531dda9e9d6b533599e789f705da613ac711b7c82f8c08185bb4",
+      "bytes": 47632
+    },
+    "observer\\Microsoft.Extensions.Logging.dll": {
+      "sha256": "aa5217fad65fd54f843c348160e02abce8bb321f0714577754a5995d3489896a",
+      "bytes": 31736
+    },
+    "observer\\Microsoft.Extensions.Options.dll": {
+      "sha256": "1323345e21f12e5c0cd90ed2a96fc497010a94667ea4fdaf4c9bbbdb1610f148",
+      "bytes": 40440
+    },
+    "observer\\Microsoft.Extensions.Primitives.dll": {
+      "sha256": "fa58254542604e4c90e9876b5a5c7653d6ac8a3164102e5604981fba6660f750",
+      "bytes": 35832
+    },
+    "observer\\SnapshotTool.deps.json": {
+      "sha256": "d61a70809aca8425c3096f6658272a00b9eb4bf5e986b4d60d9112599205d19e",
+      "bytes": 9533
+    },
+    "observer\\SnapshotTool.dll": {
+      "sha256": "85dda4721e884ae3615e2fd24bfd33a1d13eea0e7b0c4162b67d47b111e9bc3f",
+      "bytes": 51712
+    },
+    "observer\\SnapshotTool.exe": {
+      "sha256": "54c2d269da49b66872fba20be2ff027b36e80cd35c2af9ed0e18cf7fe5264ee1",
+      "bytes": 150016
+    },
+    "observer\\SnapshotTool.pdb": {
+      "sha256": "5d72ef9adcf63a315c9d72a53b7ce75aca8f1ebe80c0553ea8cd0095a375306e",
+      "bytes": 15332
+    },
+    "observer\\SnapshotTool.runtimeconfig.json": {
+      "sha256": "ca1a6b5b185174698e0f5f9ae732ad3d2d3ed5b122ed666f35cc214283e83b7f",
+      "bytes": 397
+    }
+  },
+  "collectorPid": 18264,
+  "calibrationRuns": [
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\Calibration-x64.exe",
+        "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\calibration"
+      ],
+      "startUtc": "2026-11-18T00:08:28.715874+00:00",
+      "endUtc": "2026-11-18T00:08:29.549720+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\Calibration-x86.exe",
+        "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\calibration"
+      ],
+      "startUtc": "2026-11-18T00:08:29.549764+00:00",
+      "endUtc": "2026-11-18T00:08:30.480805+00:00",
+      "exitCode": 0
+    }
+  ],
+  "calibrationCapture": {
+    "session": "ZirconT204-17a3302777df42b68f3d63c4ac98829a",
+    "beginQpc": 4628809213639,
+    "endQpc": 4628832354283,
+    "qpcFrequency": 10000000,
+    "timedOut": false,
+    "error": null
+  },
+  "calibrationDecode": {
+    "command": [
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\etw\\EtwTool.exe",
+      "decode",
+      "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\calibration",
+      "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\calibration\\targets.json"
+    ],
+    "startUtc": "2026-11-18T00:08:30.886336+00:00",
+    "endUtc": "2026-11-18T00:08:35.656657+00:00",
+    "exitCode": 0
+  },
+  "calibrationVerified": {
+    "passed": true,
+    "bothArchitectures": true,
+    "eventsLost": 0,
+    "processes": [
+      {
+        "pid": 30384,
+        "tid": 22148,
+        "pointerBytes": 4,
+        "clr": "4.0.30319.42000",
+        "suspendEvents": [
+          {
+            "qpc": 4628820272077,
+            "pid": 30384,
+            "tid": 22148,
+            "cpu": 14,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "GC/SuspendEEStart",
+            "payload": {
+              "Reason": "SuspendForGC",
+              "Count": "0",
+              "ClrInstanceID": "7"
+            }
+          }
+        ],
+        "restartEvents": [
+          {
+            "qpc": 4628820289489,
+            "pid": 30384,
+            "tid": 22148,
+            "cpu": 2,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "GC/RestartEEStop",
+            "payload": {
+              "ClrInstanceID": "7"
+            }
+          }
+        ],
+        "knownWaits": {
+          "sleep": {
+            "outQpc": 4628820290038,
+            "inQpc": 4628823890072,
+            "readyQpc": 4628823889559,
+            "milliseconds": 360.0034,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 359.9521,
+            "readyMilliseconds": 0.0513
+          },
+          "lock": {
+            "outQpc": 4628823904512,
+            "inQpc": 4628827523977,
+            "readyQpc": 4628827523906,
+            "milliseconds": 361.9465,
+            "waitReason": "UserRequest",
+            "state": "Wait",
+            "waitMilliseconds": 361.9394,
+            "readyMilliseconds": 0.0071
+          }
+        }
+      },
+      {
+        "pid": 31732,
+        "tid": 43276,
+        "pointerBytes": 8,
+        "clr": "4.0.30319.42000",
+        "suspendEvents": [
+          {
+            "qpc": 4628811710351,
+            "pid": 31732,
+            "tid": 43276,
+            "cpu": 2,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "GC/SuspendEEStart",
+            "payload": {
+              "Reason": "SuspendForGC",
+              "Count": "0",
+              "ClrInstanceID": "6"
+            }
+          }
+        ],
+        "restartEvents": [
+          {
+            "qpc": 4628811716610,
+            "pid": 31732,
+            "tid": 43276,
+            "cpu": 9,
+            "provider": "Microsoft-Windows-DotNETRuntime",
+            "name": "GC/RestartEEStop",
+            "payload": {
+              "ClrInstanceID": "6"
+            }
+          }
+        ],
+        "knownWaits": {
+          "sleep": {
+            "outQpc": 4628811717019,
+            "inQpc": 4628815321020,
+            "readyQpc": 4628815320123,
+            "milliseconds": 360.4001,
+            "waitReason": "ExecutionDelay",
+            "state": "Wait",
+            "waitMilliseconds": 360.3104,
+            "readyMilliseconds": 0.0897
+          },
+          "lock": {
+            "outQpc": 4628815336791,
+            "inQpc": 4628818912738,
+            "readyQpc": 4628818912667,
+            "milliseconds": 357.5947,
+            "waitReason": "UserRequest",
+            "state": "Wait",
+            "waitMilliseconds": 357.5876,
+            "readyMilliseconds": 0.0071
+          }
+        }
+      }
+    ]
+  },
+  "gameCapture": {
+    "session": "ZirconT204-e031784e417a411dab9da6a3b9125a83",
+    "beginQpc": 4628881134564,
+    "endQpc": 4629473870925,
+    "qpcFrequency": 10000000,
+    "timedOut": false,
+    "error": null
+  },
+  "gameDecode": {
+    "command": [
+      "C:\\Users\\shuai\\AppData\\Local\\Temp\\ZirconT204Etw-build-3s861iao\\etw\\EtwTool.exe",
+      "decode",
+      "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\game",
+      "E:\\workspace\\mir3-zircon-server\\docs\\design\\evidence\\t20.4-etw\\20261118-080735-ebf90f58\\game\\targets.json"
+    ],
+    "startUtc": "2026-11-18T00:09:34.995386+00:00",
+    "endUtc": "2026-11-18T00:10:52.517109+00:00",
+    "exitCode": 0
+  },
+  "endUtc": "2026-11-18T00:10:52.518496+00:00",
+  "sourceFilesUnchanged": true,
+  "artifactDigests": {
+    ".t204-etw": {
+      "sha256": "ce245a7c5a6fb7beea3f2fe46cf07c965332e770899a6afbf90c8ebbd9cff82a",
+      "bytes": 32
+    },
+    "01-full-functional-etw\\configs\\bin\\Server.exe.config": {
+      "sha256": "171251f46e875e37fd2a18f1d7720ce942be0ea7ad0c2e3d1aea02e3bb8fbcaa",
+      "bytes": 136
+    },
+    "01-full-functional-etw\\configs\\service\\BotService.exe.config": {
+      "sha256": "8df2fb797f514bc254644577118d2ee3d46a7ed0bd7362913683b119a4293cd9",
+      "bytes": 216
+    },
+    "01-full-functional-etw\\console.txt": {
+      "sha256": "638fa88250209266a713a9404000e871e51b42788986792c788090dbbcf877c3",
+      "bytes": 25109
+    },
+    "01-full-functional-etw\\functional-waits.json": {
+      "sha256": "48616238e619ab33135b326a36bd3a88e2c5e4137b22bb37f859c8c480ad6b52",
+      "bytes": 5555
+    },
+    "01-full-functional-etw\\live-events.json": {
+      "sha256": "996464b3172ee8132b6b463dbe3f32497bb81c267bb0144555acce143def2460",
+      "bytes": 10245
+    },
+    "01-full-functional-etw\\live-state.bin": {
+      "sha256": "1ceb3c04d4339f7e0d7ab2012f94d3f6a2d6b263d89fb7a130fbc776c0ee5a1e",
+      "bytes": 512
+    },
+    "01-full-functional-etw\\observer-console.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "01-full-functional-etw\\process-metrics.json": {
+      "sha256": "cd8d20300ba5bebc7995d92d4deef35810f3e2f48ffb82ac2a42f2fdc5128e7b",
+      "bytes": 151
+    },
+    "01-full-functional-etw\\progress-metrics.json": {
+      "sha256": "f0a55d49b267521f0f81a0bbf958b136c21e560dddc4ce5571f7f485225dd872",
+      "bytes": 70
+    },
+    "01-full-functional-etw\\proxy-timeline-d88c2a2f86ea4d80a5bbac8dc2fa10a9.log": {
+      "sha256": "cde2fa86ff577eab1c6c40adbc217f40f0679425e154faddcf5b52706da91d05",
+      "bytes": 31815
+    },
+    "01-full-functional-etw\\run.json": {
+      "sha256": "6d0a99effdc530fc9f5a1a75fff8a3708c32a3fd89d3caa71a6e0fdeca7396e9",
+      "bytes": 1528
+    },
+    "01-full-functional-etw\\runtime-trace\\runtime-11972-2e48699946bf48df99c484d8dbfb3953.jsonl": {
+      "sha256": "ba3e2702bf860736a64173670ce1e2afe360b206bc35b1f81a0a7b9909c977e3",
+      "bytes": 1828112
+    },
+    "01-full-functional-etw\\runtime-trace\\runtime-19848-2f176cfc09fc48ce945166cce3c175c6.jsonl": {
+      "sha256": "5dc4945257b72661e907411ffc924e3f256a7d80144cdc4dcbb4cb1f4531d028",
+      "bytes": 5831
+    },
+    "01-full-functional-etw\\runtime-trace\\runtime-2236-35f6a43ffa864cb7b9726605229a51bd.jsonl": {
+      "sha256": "bbde023c531ba23007b6a8cc2069267a86579ea535a3efb35678e4fb224ac3ec",
+      "bytes": 343758
+    },
+    "01-full-functional-etw\\service-19848.log": {
+      "sha256": "b3b9a5db8217103cb78cdc38a0844167389cb8ec9233764898b0189ca977deea",
+      "bytes": 3321
+    },
+    "01-full-functional-etw\\service-2236.log": {
+      "sha256": "1bbd005d9f62e54be88a739fd624857b0212618f42c013e2468c6f530c68cccb",
+      "bytes": 15459
+    },
+    "01-full-functional-etw\\snapshots.jsonl": {
+      "sha256": "a1ff84838a06cc47d3c1485a76aa2a2f514ffb1491b3641a1d56bb6102306946",
+      "bytes": 417942
+    },
+    "01-full-functional-etw\\target.json": {
+      "sha256": "b45370857c2c944cbbb687118942069241f1525967b4eaedc968a875d2fbf0d6",
+      "bytes": 22
+    },
+    "calibration\\.t204-etw": {
+      "sha256": "478261d00773cc0733f99d0cac5e3a14c2a9cf5cc1287f4fa0ff5c12ae8d1ca0",
+      "bytes": 32
+    },
+    "calibration\\calibration-30384.json": {
+      "sha256": "7f9645e14ff424ae85ce04e38f512f3b16c0cf3528d0570a4f90680c935a2038",
+      "bytes": 303
+    },
+    "calibration\\calibration-31732.json": {
+      "sha256": "eb9998956a1f036c1065eeb0d4d3b5ba0d1fc002ed6f38b04e8ef2a51174cf7d",
+      "bytes": 303
+    },
+    "calibration\\capture.json": {
+      "sha256": "374b3e5fed7701e2c9f2b9d391da53f2540895abcc855088a2fe4a494f4d1bba",
+      "bytes": 159
+    },
+    "calibration\\decode.json": {
+      "sha256": "e5d019de67b59647823bacd09b90d79489ce7278af6903f4959bf755e3992ea6",
+      "bytes": 376
+    },
+    "calibration\\events.jsonl": {
+      "sha256": "de2eaa2b9e599fecc6732fbd7b233513d61fb2fe990728f57c835a451a4699eb",
+      "bytes": 1159332
+    },
+    "calibration\\ready.json": {
+      "sha256": "9d5adf76ac283b23d95d9c6d21f526ecbb0b9d9845f223c15164a744d713690d",
+      "bytes": 197
+    },
+    "calibration\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration\\targets.json": {
+      "sha256": "95c76e09e25f52f02c1eb6761db96bf4467a2498fb16b357809f2c330edbfb83",
+      "bytes": 25
+    },
+    "calibration\\trace.etl": {
+      "sha256": "9a512687df6a4b643b07e469d9fe5bbe2150f6137a338e03d141148fb3c98bef",
+      "bytes": 38535168
+    },
+    "calibration\\verified.json": {
+      "sha256": "e5b4f3c54980dd1a3dc3763124ca87095503eea204b807708b3b50c6002b7e56",
+      "bytes": 3154
+    },
+    "calibration-build-x64.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration-build-x86.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration-decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration-x64.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "calibration-x86.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "cancel": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "collector-launch.txt": {
+      "sha256": "f409f1457e7106c9c1378e506627a2e7edd320dc3373b0cfc17eba692201a17a",
+      "bytes": 7
+    },
+    "executed-sources\\tools\\analysis\\investigate_dummy_player_t20_etw.py": {
+      "sha256": "4862a184abe56798e7ee6338a525b24e50eaaa383c98409777a235acea21c664",
+      "bytes": 12381
+    },
+    "executed-sources\\tools\\analysis\\t20_4_etw\\EtwCalibration.cs": {
+      "sha256": "b0ee8246f1f39cf413c2e3132949eb650548607dd0ef1da143c867d6a3577996",
+      "bytes": 1678
+    },
+    "executed-sources\\tools\\analysis\\t20_4_etw\\EtwTool.cs": {
+      "sha256": "3c57dd14277cd2314258dca2ffaec8f96463094453eaf9bf90aba0d8ba90817a",
+      "bytes": 6689
+    },
+    "executed-sources\\tools\\analysis\\t20_4_etw\\EtwTool.csproj": {
+      "sha256": "6e61a1d59a04a0d04537e31387e5fa496edce7c39d19fe9f99f383fa1302c3fd",
+      "bytes": 578
+    },
+    "executed-sources\\tools\\analysis\\t20_4_etw\\packages.lock.json": {
+      "sha256": "1b019bb3fa4968d12c4d004ec6d6b9a31876a53194271af8a97794ba7c8b7989",
+      "bytes": 6073
+    },
+    "executed-sources\\tools\\analysis\\t20_4_paired\\PassiveTool.cs": {
+      "sha256": "570102a87cb85a0242ab0583b83a42edaac7ab60ed3e5a9158243add4dfefb03",
+      "bytes": 13489
+    },
+    "executed-sources\\tools\\analysis\\t20_4_snapshot\\packages.lock.json": {
+      "sha256": "018d7af07608cf78e0ebf8a0f00eb0b139eed993f8fd97fe749454758bb29d88",
+      "bytes": 4310
+    },
+    "executed-sources\\tools\\analysis\\t20_4_snapshot\\SnapshotTool.csproj": {
+      "sha256": "dfdee24b7f9601aca51ac88c30722e6c5f28dd7ddd24b7700758a4c994df1f56",
+      "bytes": 577
+    },
+    "executed-sources\\tools\\analysis\\t20_4_startup\\Test-StartupEtw.ps1": {
+      "sha256": "a517d76497e46aef2d8133e83b71d6f41368da5d0e6653f8633283b3a8de31fa",
+      "bytes": 3784
+    },
+    "game\\.t204-etw": {
+      "sha256": "765cf6f99b832c0b9ef2ced48fbe90cecc54d014590d756ff737001424d6bffa",
+      "bytes": 32
+    },
+    "game\\capture.json": {
+      "sha256": "4883c45ae721f5756af5d5968c53af27f3a01f4b2cb742e40fadd7dc81c43d49",
+      "bytes": 159
+    },
+    "game\\decode.json": {
+      "sha256": "376418da1ba6a9e155872de823892f707a355fa6a230f4f9a090cb03ddb6a6b5",
+      "bytes": 884
+    },
+    "game\\events.jsonl": {
+      "sha256": "f49655e1d8d109f9f0043ce5e595c79620db976f66854e6f5c2a045dc85fd3fe",
+      "bytes": 24636537
+    },
+    "game\\ready.json": {
+      "sha256": "bef5f0f6f65cbfd675d2f2b513b415b28e73edc6c12ec4ec4a84d119a1138aca",
+      "bytes": 197
+    },
+    "game\\stop": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game\\targets.json": {
+      "sha256": "e222b7ce51c5ed440354a7ca34daa2890bdfa70a9cdbef12fa236bdd44c907a5",
+      "bytes": 34
+    },
+    "game\\trace.etl": {
+      "sha256": "e8db0b676fd60e917487d4e220d89a7245a6fec01f96c0b2cf13b671e45e327f",
+      "bytes": 177405952
+    },
+    "game-authorized": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "game-decode.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "observer-build.txt": {
+      "sha256": "26c998004a1eb63022f04dc226b4bd4f441ed6dc8269a0fe18b4439b3ce50518",
+      "bytes": 364
+    },
+    "ordinary-token-collector\\.t204-etw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ordinary-token-collector\\capture.json": {
+      "sha256": "41ffcbb6abc5bb60d3e6a201d15f7c93ab15523888e38452ce0f647670640860",
+      "bytes": 635
+    },
+    "preflight\\preflight.json": {
+      "sha256": "25edacc72bef159abf15a68c50f13d0e11c272f901afce53d4813712c8ec9d83",
+      "bytes": 4189
+    },
+    "tool-build.txt": {
+      "sha256": "5a0aabea2633e15cbf59d484b28a7d88ef007e67ce92d67e1e2d0bf709f2675f",
+      "bytes": 322
+    }
+  }
+}
