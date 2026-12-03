@@ -1,7 +1,7 @@
 namespace Client.Models.Combat
 {
     public enum AutoCombatState { Stopped, Searching, Approaching, Fighting, Returning, Waiting, Paused, ResourceWait, Looting }
-    public enum AutoCombatStopReason { None, Manual, InvalidEnvironment, LowHealth, Dead, SafeZone, MapChanged, Disconnected, Mounted, AttackMode, Displaced, ActionTimeout, ReturnBlocked, Resources }
+    public enum AutoCombatStopReason { None, Manual, InvalidEnvironment, LowHealth, Dead, MapChanged, Disconnected, Mounted, AttackMode, Displaced, ActionTimeout, ReturnBlocked, Resources }
     public enum TargetSearchResult { TargetFound, NoEligibleKnownTarget, Searching, TemporarilyUnreachable, BudgetDeferred }
     public enum CombatRejection { None, Busy, Cooldown, Controlled, Mana, Material, NoSkill, OutOfRange, InvalidTarget, InvalidState, InvalidContext }
     public static class AutoCombatTiming

@@ -82,7 +82,6 @@ namespace Client.Models.Combat
             if (user == null || scene.Observer || scene.MapControl?.Cells == null || scene.MapControl.MapInfo == null || CEnvir.GameUiOperationsBlocked)
                 return AutoCombatStopReason.InvalidEnvironment;
             if (user.Dead) return AutoCombatStopReason.Dead;
-            if (user.InSafeZone) return AutoCombatStopReason.SafeZone;
             if (user.Horse != HorseType.None) return AutoCombatStopReason.Mounted;
             if (user.AttackMode != AttackMode.Peace) return AutoCombatStopReason.AttackMode;
             if (user.Stats[Stat.Health] <= 0 || (long)user.CurrentHP * 100 <= (long)user.Stats[Stat.Health] * settings.StopHealthPercent)
@@ -97,7 +96,6 @@ namespace Client.Models.Combat
             {
                 case AutoCombatStopReason.LowHealth: return "血量过低，挂机已停止";
                 case AutoCombatStopReason.Dead: return "角色死亡，挂机已停止";
-                case AutoCombatStopReason.SafeZone: return "安全区内不能挂机";
                 case AutoCombatStopReason.Mounted: return "请下马后开始挂机";
                 case AutoCombatStopReason.AttackMode: return "请切换和平模式后开始挂机";
                 case AutoCombatStopReason.Disconnected: return "连接已断开，挂机已停止";

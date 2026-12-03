@@ -193,9 +193,22 @@ internal static class AutoCombatControllerTests
             Run("map invalidation stops and clears old feedback",()=>{using(var w=new World()){
                 w.Start();w.Scene.Automation.MapChanged();w.Step();Check(!w.Combat.Active && w.Combat.StopReason==AutoCombatStopReason.MapChanged,"map epoch stops");
             }});
+            Run("start in a safe zone and cast at a wild monster",()=>{using(var w=new World()){
+                w.Scene.User.InSafeZone=true;w.Start(MirClass.Wizard);var mob=w.Add(1,36,32);
+                w.Until(()=>w.Scene.CombatActions.CastCount==1);
+                Check(w.Combat.Active && w.Combat.Target==mob && w.Scene.CombatActions.MoveCount==0,"safe-zone start still selects and casts at a wild monster in range");
+            }});
+            Run("cross into a safe zone while chasing and keep hunting",()=>{using(var w=new World()){
+                w.Start();var center=w.Combat.Center;var mob=w.Add(1,38,32);
+                w.Until(()=>w.Scene.CombatActions.MoveCount==1);w.MoveAck();w.Scene.User.InSafeZone=true;
+                w.Until(()=>w.Scene.CombatActions.MoveCount==2);w.MoveAck();
+                w.Until(()=>w.Scene.CombatActions.MoveCount==3);w.MoveAck();
+                w.Until(()=>w.Scene.CombatActions.AttackCount==1);
+                Check(w.Combat.Active && w.Combat.Center==center && w.Combat.Target==mob,"entering a safe zone keeps the same hunt and target");
+            }});
             Run("fatal environment conditions stop without automatic restart",()=>{
-                Action<World>[] changes={w=>w.Scene.User.CurrentHP=20,w=>w.Scene.User.Dead=true,w=>w.Scene.User.InSafeZone=true,w=>w.Scene.User.Horse=(HorseType)1,w=>w.Scene.User.AttackMode=(AttackMode)1,w=>CEnvir.Connection.Connected=false,w=>w.Scene.User.CurrentLocation=new Point(43,32)};
-                AutoCombatStopReason[] reasons={AutoCombatStopReason.LowHealth,AutoCombatStopReason.Dead,AutoCombatStopReason.SafeZone,AutoCombatStopReason.Mounted,AutoCombatStopReason.AttackMode,AutoCombatStopReason.Disconnected,AutoCombatStopReason.Displaced};
+                Action<World>[] changes={w=>w.Scene.User.CurrentHP=20,w=>w.Scene.User.Dead=true,w=>w.Scene.User.Horse=(HorseType)1,w=>w.Scene.User.AttackMode=(AttackMode)1,w=>CEnvir.Connection.Connected=false,w=>w.Scene.User.CurrentLocation=new Point(43,32)};
+                AutoCombatStopReason[] reasons={AutoCombatStopReason.LowHealth,AutoCombatStopReason.Dead,AutoCombatStopReason.Mounted,AutoCombatStopReason.AttackMode,AutoCombatStopReason.Disconnected,AutoCombatStopReason.Displaced};
                 for(int i=0;i<changes.Length;i++)using(var w=new World()){w.Start();changes[i](w);w.Step();Check(!w.Combat.Active && w.Combat.StopReason==reasons[i],"environment stop "+reasons[i]);w.Scene.User.CurrentHP=100;w.Step();Check(!w.Combat.Active,"no automatic restart");}
             });
             Console.WriteLine("AutoCombat controller headless: "+cases+" cases, "+checks+" assertions; actual controller/search/executor, scene and transport adapters, no window or D3D.");return 0;

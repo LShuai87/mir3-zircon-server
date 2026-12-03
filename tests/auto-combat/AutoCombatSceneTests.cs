@@ -162,7 +162,9 @@ internal static partial class OfficialUiFullSceneTests
         button.OnMouseClick(Pointer(p));
         Check(!scene.AutoCombat.Active && !button.IsMoving && DXControl.FocusControl!=button,"Window deactivation releases drag and cancels click");
         scene.User.InSafeZone=true; FloatingClick(scene);
-        Check(!scene.AutoCombat.Active && button.Caption=="自动" && button.Hint.Contains("安全区"),"Shortcut preserves start restrictions and explains rejection");
+        Check(scene.AutoCombat.Active && button.Caption=="停止","Shortcut can start hunting in a safe zone");
+        FloatingClick(scene);
+        Check(!scene.AutoCombat.Active && button.Caption=="自动","Shortcut can stop hunting in a safe zone");
         scene.User.InSafeZone=false;
         scene.AutoPotionBox.ToggleAutoCombat(); Check(scene.AutoCombat.Active && button.Caption=="停止","Settings switch updates floating state");
         scene.AutoCombat.Stop(AutoCombatStopReason.Dead,"角色死亡，挂机已停止");
@@ -211,10 +213,12 @@ internal static partial class OfficialUiFullSceneTests
         click();
         Check(!scene.AutoCombat.Active && button.Label.Text == "开始挂机", "Native settings click stops combat");
         Check(chat.History.Last().Text.Contains("[自动战斗] 挂机已停止"), "Manual stop publishes immediate feedback");
-        scene.User.InSafeZone = true; rejected("安全区");
+        scene.User.InSafeZone = true; click();
+        Check(scene.AutoCombat.Active && button.Label.Text == "停止挂机", "Settings can start hunting in a safe zone");
+        click();
+        scene.User.Horse = HorseType.Brown; rejected("下马");
         Render(scene, Path.Combine(evidence, "combat-start-rejected.png"));
-        scene.User.InSafeZone = false;
-        scene.User.Horse = HorseType.Brown; rejected("下马"); scene.User.Horse = HorseType.None;
+        scene.User.InSafeZone = false; scene.User.Horse = HorseType.None;
         scene.User.AttackMode = AttackMode.All; rejected("和平模式"); scene.User.AttackMode = AttackMode.Peace;
         var health = scene.User.CurrentHP;
         scene.User.CurrentHP = 1; rejected("血量过低"); scene.User.CurrentHP = health;
@@ -227,9 +231,9 @@ internal static partial class OfficialUiFullSceneTests
         Check(scene.AutoCombat.Active && status.ForeColour != Color.OrangeRed, "Correcting startup conditions allows native retry and clears error highlight");
         click();
         box.Visible = false;
-        scene.User.InSafeZone = true; FloatingClick(scene);
-        Check(!scene.AutoCombat.Active && chat.History.Last().Text.Contains("安全区"), "Hidden-window shortcut publishes the same rejection feedback");
-        scene.User.InSafeZone = false;
+        scene.User.Horse = HorseType.Brown; FloatingClick(scene);
+        Check(!scene.AutoCombat.Active && chat.History.Last().Text.Contains("下马"), "Hidden-window shortcut publishes the same rejection feedback");
+        scene.User.Horse = HorseType.None;
         QueueClear(connection); ReadyActions(scene);
     }
     private static void AutoScene(GameScene scene, CConnection connection, TargetForm form, string evidence)
@@ -270,15 +274,18 @@ internal static partial class OfficialUiFullSceneTests
         var decoy = Mob(scene, 42, new Point(64,66));
         scene.MouseObject = decoy; scene.TargetObject = decoy;
         Check(scene.AutoCombat.Start(config), "Restart combat"); ReadyActions(scene);
+        connection.Process(new S.SafeZoneChanged { InSafeZone = true });
+        Check(user.InSafeZone, "Server safe-zone notification updates the player state");
         for (int frame=0; frame<30 && !connection.SendList.OfType<C.Attack>().Any(); frame++)
         { CEnvir.Now += TimeSpan.FromMilliseconds(150); scene.AutoCombat.Tick(); }
-        Check(connection.SendList.OfType<C.Attack>().Count() == 1, "Adjacent warrior must send one attack: " + scene.AutoCombat.StatusText);
+        Check(scene.AutoCombat.Active && connection.SendList.OfType<C.Attack>().Count() == 1, "Adjacent warrior must keep hunting and send one attack in a safe zone: " + scene.AutoCombat.StatusText);
         Check(scene.AutoCombat.Target == target, "Mouse target must not replace selected combat target");
         CEnvir.Now += TimeSpan.FromMilliseconds(150); scene.AutoCombat.Tick();
         Check(connection.SendList.OfType<C.Attack>().Count() == 1, "Pending receipt must prevent duplicate attack");
         scene.ConfigBox.Visible = true; scene.AutoCombat.Tick();
         CEnvir.Now += TimeSpan.FromSeconds(6); scene.Automation.Tick(CEnvir.Now);
         Check(!scene.AutoCombat.Active && scene.AutoCombat.StopReason == AutoCombatStopReason.ActionTimeout, "Receipt must timeout while paused");
+        connection.Process(new S.SafeZoneChanged { InSafeZone = false });
         scene.ConfigBox.Visible = false; QueueClear(connection); ReadyActions(scene);
         user.Class = MirClass.Wizard;
         target.CurrentLocation = new Point(70,64); decoy.Dead = true;
